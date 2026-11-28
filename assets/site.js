@@ -37,31 +37,6 @@
   function reportDate(post){ return post.reportDate || post.date || ''; }
   function rootPath(path){ return `/${String(path || '').replace(/^\/+/, '')}`; }
 
-  // The 450px thumbnail beside every cover, and the widths the homepage
-  // actually draws a cover at. Kept in step with functions/_seo.js, which
-  // renders the same cards on the server; the browser re-renders them here.
-  const COVER_THUMBNAIL_WIDTH = 450;
-  const COVER_ORIGINAL_WIDTH = 900;
-  const LATEST_CARD_COVER_SIZES = '(max-width: 760px) 30vw, 112px';
-  const HERO_FEATURED_COVER_SIZES = '(max-width: 760px) 48px, 78px';
-  // Only a thumbnail the post's metadata records is offered: the field is
-  // written when the file was committed and dropped when it was not, and a
-  // browser shows a broken image for a missing srcset candidate rather than
-  // falling back to src.
-  function coverThumbnailOf(post){
-    const thumbnail = String(post && post.coverThumbnail || '');
-    return /-450\.webp$/i.test(thumbnail) ? rootPath(thumbnail) : '';
-  }
-  function coverImageMarkup(post, sizes){
-    const original = rootPath(post.coverImage);
-    const thumbnail = coverThumbnailOf(post);
-    if (!thumbnail) return `<img src="${esc(original)}" alt="" loading="lazy">`;
-    return `<img src="${esc(original)}"`
-      + ` srcset="${esc(thumbnail)} ${COVER_THUMBNAIL_WIDTH}w, ${esc(original)} ${COVER_ORIGINAL_WIDTH}w"`
-      + ` sizes="${esc(sizes)}"`
-      + ` width="${COVER_ORIGINAL_WIDTH}" height="${COVER_ORIGINAL_WIDTH * 3 / 2}"`
-      + ` alt="" loading="lazy">`;
-  }
   function cleanReportUrl(href){
     const str = String(href || '').trim();
     const match = str.match(/^([^?#]*)([?#].*)?$/);
@@ -71,7 +46,6 @@
     return /^\/reports\//i.test(p) ? `${p.replace(/\.html?$/i, '')}${suffix}` : `${p}${suffix}`;
   }
   function categoryInfo(type){ return categories[type] || { label: type || (locale === 'en' ? 'Report' : '리포트'), english: 'REPORT', description: '' }; }
-  function latestFor(type){ return posts.find(post=>post.type===type) || null; }
 
   const TAG_REGISTRY = (window.TAG_REGISTRY && typeof window.TAG_REGISTRY === 'object')
     ? window.TAG_REGISTRY
@@ -477,7 +451,7 @@
   /* ==========================================================================
      Homepage Archive & Calendar View Engine
      ========================================================================== */
-  const isHomepage = Boolean(document.getElementById('latest-category-cards') && document.getElementById('report-list'));
+  const isHomepage = Boolean(document.getElementById('report-list'));
   if(!isHomepage) return;
 
   const list = document.getElementById('report-list');
@@ -585,41 +559,11 @@
     }
   }
 
-  function renderHighlights(){
-    const host=document.getElementById('latest-category-cards');
-    if (!host) return;
-    const highlights=['daily','weekly','note','research'].map(type=>latestFor(type)).filter(Boolean);
-    const section=host.closest('.site-introduction');
-    if(section) section.hidden=!highlights.length;
-    host.innerHTML=highlights.map(post=>{
-      const info=categoryInfo(post.type);
-      const summary=editorialBlurb(post);
-      const readLabel=locale==='en'?'Read report':'리포트 보기';
-      const visual=post.coverImage
-        ? `<span class="latest-card-cover">${coverImageMarkup(post, LATEST_CARD_COVER_SIZES)}</span>`
-        : '<span class="latest-card-art" aria-hidden="true"></span>';
-      const summaryCopy=summary?`<p class="latest-card-summary">${esc(summary)}</p>`:'';
-      const readingTimeStr = formatReadingTime(post.readingMinutes, locale);
-      const readingSuffix = readingTimeStr ? ` · ${readingTimeStr}` : '';
-      const tagsStr = formatTags(post.tags, locale);
-      const tagsHtml = tagsStr ? `<div class="latest-card-tags">${esc(tagsStr)}</div>` : '';
-
-      return `<a class="latest-card latest-card-${esc(post.type)}" href="${esc(cleanReportUrl(post.href))}">
-        <span class="latest-card-meta">
-          <b>${esc(info.english)}${esc(readingSuffix)}</b>
-          <time datetime="${esc(reportDate(post))}">${esc(reportDate(post))}</time>
-        </span>
-        <strong class="latest-card-title">${esc(post.title)}</strong>
-        <span class="latest-card-body">
-          ${visual}
-          <span class="latest-card-copy">
-            ${summaryCopy}
-            ${tagsHtml}
-            <span class="latest-card-read">${esc(readLabel)} <i aria-hidden="true">→</i></span>
-          </span>
-        </span>
-      </a>`;
-    }).join('');
+  function renderEdition() {
+    const host = document.getElementById('home-edition');
+    if (host && !host.firstElementChild && window.HOME_EDITORIAL) {
+      host.innerHTML = window.HOME_EDITORIAL.renderEdition(posts, locale);
+    }
   }
 
   function renderNavigation(){
@@ -1312,15 +1256,6 @@
     });
   }
 
-  /* Hero Carousel -----------------------------------------------------------
-     Dynamic editorial carousel on the homepage:
-     - Slide 01: Brand Hero (static SSR copy & entries)
-     - Slide 02: Notice (when active announcement exists, items[0] from /api/announcements)
-     - Slide 02/03: Latest Research (dynamically bound from locale posts)
-     Active notice order: BRAND (01/03) -> NOTICE (02/03) -> LATEST RESEARCH (03/03)
-     No active notice order: BRAND (01/02) -> LATEST RESEARCH (02/02)
-     Manual controls only (no automatic timers). Supports click, keyboard, and touch swipe.
-  -------------------------------------------------------------------------- */
   function formatAnnouncementDate(isoString, isEn) {
     if (!isoString) return '—';
     const date = new Date(isoString);
@@ -1337,218 +1272,35 @@
     return `${y}.${m}.${d}`;
   }
 
-  function initHeroCarousel() {
-    const heroSection = document.querySelector('.brand-hero');
-    const slide1 = document.getElementById('hero-slide-1');
-    const slideNotice = document.getElementById('hero-slide-notice');
-    const slide2 = document.getElementById('hero-slide-2');
-    const prevBtn = document.getElementById('hero-carousel-prev');
-    const nextBtn = document.getElementById('hero-carousel-next');
-    const counterCurrent = document.getElementById('carousel-current');
-    const counterTotal = heroSection?.querySelector('.carousel-total');
-    if (!heroSection || !slide1 || !slide2) return null;
-
-    const extraCards = document.getElementById('hero-report-extra');
-    if (extraCards && window.HOME_EDITORIAL?.renderFeatureCards) {
-      extraCards.innerHTML = window.HOME_EDITORIAL.renderFeatureCards(allPosts, locale);
-    }
-
-    const isEn = locale === 'en';
-    const slidesWrap = document.getElementById('hero-slides');
-
-    // Track active slide elements
-    let activeSlides = [slide1];
-    let activeIndex = 0;
-
-    // Find the latest research for this locale
-    const latestResearch = posts.find(p => p.type === 'research');
-
-    if (latestResearch) {
-      const dateEl = document.getElementById('hero-featured-date');
-      const readingEl = document.getElementById('hero-featured-reading');
-      const titleLink = document.getElementById('hero-featured-title-link');
-      const snippetEl = document.getElementById('hero-featured-snippet');
-      const actionBtn = document.getElementById('hero-featured-action-btn');
-      const imgLink = document.getElementById('hero-featured-img-link');
-      const imgEl = document.getElementById('hero-featured-img');
-
-      const href = cleanReportUrl(latestResearch.href);
-      const dateStr = reportDate(latestResearch);
-      const readingStr = formatReadingTime(latestResearch.readingMinutes, locale);
-      const copySnippet = editorialBlurb(latestResearch);
-
-      if (dateEl) dateEl.textContent = dateStr || '—';
-      if (readingEl) {
-        if (readingStr) {
-          readingEl.textContent = readingStr;
-          readingEl.hidden = false;
-        } else {
-          readingEl.hidden = true;
-        }
-      }
-      if (titleLink) {
-        titleLink.textContent = latestResearch.title || '';
-        titleLink.href = href;
-      }
-      if (snippetEl) {
-        snippetEl.textContent = copySnippet;
-        snippetEl.hidden = !copySnippet;
-      }
-      if (actionBtn) actionBtn.href = href;
-      if (imgLink) imgLink.href = href;
-      if (imgEl) {
-        const cover = latestResearch.coverImage ? rootPath(latestResearch.coverImage) : '';
-        const thumbnail = cover ? coverThumbnailOf(latestResearch) : '';
-        imgEl.srcset = cover && thumbnail ? `${thumbnail} 450w, ${cover} 900w` : '';
-        imgEl.sizes = cover && thumbnail ? HERO_FEATURED_COVER_SIZES : '';
-        imgEl.src = cover || '/assets/social/snowshagal-home.jpg';
-        imgEl.alt = latestResearch.title || '';
-      }
-      activeSlides.push(slide2);
-    } else {
-      const controls = heroSection.querySelector('.hero-carousel-controls') || document.querySelector('.hero-carousel-controls');
-      if (controls) controls.hidden = true;
-      slide2.hidden = true;
-    }
-
-    function syncSlideAriaLabels() {
-      const total = activeSlides.length;
-      activeSlides.forEach((slide, idx) => {
-        const num = idx + 1;
-        let title = '';
-        if (slide === slide1) {
-          title = isEn ? 'Brand' : '브랜드';
-        } else if (slide === slideNotice) {
-          title = isEn ? 'Announcement' : '공지사항';
-        } else if (slide === slide2) {
-          title = isEn ? 'Latest Reports' : '최신 리포트';
-        }
-        slide.setAttribute('aria-label', `${num} of ${total}: ${title}`);
-      });
-    }
-
-    function updateCounterAndControls() {
-      syncSlideAriaLabels();
-      const total = activeSlides.length;
-      if (counterTotal) {
-        counterTotal.textContent = String(total).padStart(2, '0');
-      }
-      const controls = heroSection.querySelector('.hero-carousel-controls') || document.querySelector('.hero-carousel-controls');
-      if (controls) {
-        controls.hidden = total <= 1;
-      }
-      if (counterCurrent) {
-        counterCurrent.textContent = String(activeIndex + 1).padStart(2, '0');
-      }
-      if (prevBtn) {
-        const canPrev = activeIndex > 0;
-        prevBtn.disabled = !canPrev;
-        prevBtn.setAttribute('aria-disabled', String(!canPrev));
-      }
-      if (nextBtn) {
-        const canNext = activeIndex < total - 1;
-        nextBtn.disabled = !canNext;
-        nextBtn.setAttribute('aria-disabled', String(!canNext));
-      }
-    }
-
-    function goTo(index) {
-      if (activeSlides.length <= 1) {
-        activeIndex = 0;
-        activeSlides.forEach((slide) => {
-          slide.classList.add('active');
-          slide.setAttribute('aria-hidden', 'false');
-        });
-        updateCounterAndControls();
-        return;
-      }
-      const nextIndex = Math.max(0, Math.min(activeSlides.length - 1, index));
-      // From the first real move on, a newly shown slide fades in. The first
-      // paint never fades (see .hero-slides[data-hero-moved] in home-v2.css).
-      if (nextIndex !== activeIndex) slidesWrap?.setAttribute('data-hero-moved', '');
-      activeIndex = nextIndex;
-      activeSlides.forEach((slide, idx) => {
-        const isActive = idx === activeIndex;
-        slide.classList.toggle('active', isActive);
-        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-      });
-      updateCounterAndControls();
-    }
-
-    prevBtn?.addEventListener('click', () => goTo(activeIndex - 1));
-    nextBtn?.addEventListener('click', () => goTo(activeIndex + 1));
-
-    // Keyboard navigation
-    heroSection.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        goTo(activeIndex - 1);
-      } else if (e.key === 'ArrowRight') {
-        goTo(activeIndex + 1);
-      }
-    });
-
-    // Touch / swipe for mobile
-    let touchStartX = 0;
-    let touchStartY = 0;
-    heroSection.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0]?.clientX || 0;
-      touchStartY = e.touches[0]?.clientY || 0;
-    }, { passive: true });
-
-    heroSection.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0]?.clientX || 0;
-      const touchEndY = e.changedTouches[0]?.clientY || 0;
-      const deltaX = touchEndX - touchStartX;
-      const deltaY = touchEndY - touchStartY;
-      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
-        if (deltaX < 0) goTo(activeIndex + 1); // Swipe left -> Next
-        else goTo(activeIndex - 1); // Swipe right -> Prev
-      }
-    }, { passive: true });
-
-    let activeNoticeItem = null;
+  function initHomeNotice() {
+    const section = document.getElementById('home-notice');
+    if (!section) return;
 
     function bindNotice(notice) {
-      activeNoticeItem = notice;
-
-      const dateFormatted = formatAnnouncementDate(notice.exposureStartAt || notice.createdAt, isEn);
-
-      // Hero slide binding (strictly textContent, no translation or language parsing)
-      const heroNoticeDate = document.getElementById('hero-notice-date');
-      const heroNoticeTitle = document.getElementById('hero-notice-title');
-      const heroNoticeSnippet = document.getElementById('hero-notice-snippet');
-
-      if (heroNoticeDate) heroNoticeDate.textContent = dateFormatted;
-      if (heroNoticeTitle) heroNoticeTitle.textContent = notice.title || '';
-      if (heroNoticeSnippet) heroNoticeSnippet.textContent = notice.content || '';
-
-      // Dialog binding (strictly textContent)
-      const dialogDate = document.getElementById('notice-dialog-date');
-      const dialogTitle = document.getElementById('notice-dialog-title');
-      const dialogContent = document.getElementById('notice-dialog-content');
-
-      if (dialogDate) dialogDate.textContent = dateFormatted;
-      if (dialogTitle) dialogTitle.textContent = notice.title || '';
-      if (dialogContent) dialogContent.textContent = notice.content || '';
-
-      // Unhide notice slide
-      slideNotice.hidden = false;
-
-      // Rebuild activeSlides: [BRAND, NOTICE, LATEST RESEARCH]
-      activeSlides = [slide1, slideNotice];
-      if (latestResearch && !slide2.hidden) {
-        activeSlides.push(slide2);
+      if (!notice) return;
+      const date = formatAnnouncementDate(notice.exposureStartAt || notice.createdAt, locale === 'en');
+      const fields = {
+        'hero-notice-date': date,
+        'hero-notice-title': notice.title || '',
+        'notice-dialog-date': date,
+        'notice-dialog-title': notice.title || '',
+        'notice-dialog-content': notice.content || ''
+      };
+      for (const [id, text] of Object.entries(fields)) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = text;
       }
+      section.hidden = false;
     }
 
-    // A notice the server already rendered (or its confirmed absence) is bound
-    // before the first paint, so the counter starts at its final total.
-    const hasInitialNotice = !!HOME_BOOTSTRAP && Object.prototype.hasOwnProperty.call(HOME_BOOTSTRAP, 'announcement');
-    const initialNotice = hasInitialNotice ? HOME_BOOTSTRAP.announcement : null;
-    if (initialNotice && typeof initialNotice === 'object' && slideNotice) bindNotice(initialNotice);
-
-    // Initial state
-    goTo(0);
+    if (HOME_BOOTSTRAP && Object.prototype.hasOwnProperty.call(HOME_BOOTSTRAP, 'announcement')) {
+      bindNotice(HOME_BOOTSTRAP.announcement);
+    } else {
+      fetch('/api/announcements', { headers: { Accept: 'application/json' } })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => bindNotice(data?.items?.[0]))
+        .catch(() => {});
+    }
 
     // Dialog setup
     const noticeDialog = document.getElementById('notice-dialog');
@@ -1606,40 +1358,11 @@
       });
     }
 
-    // Asynchronous announcement binding (single request to /api/announcements),
-    // only when the server did not already render it.
-    const noticePromise = hasInitialNotice
-      ? Promise.resolve(activeNoticeItem)
-      : fetch('/api/announcements', { headers: { Accept: 'application/json' } })
-        .then(res => res.ok ? res.json() : null)
-        .then(data => {
-          const items = Array.isArray(data?.items) ? data.items : [];
-          if (items.length > 0 && slideNotice) {
-            bindNotice(items[0]);
-            // Refresh current position & controls
-            goTo(activeIndex);
-          }
-          return activeNoticeItem;
-        })
-        .catch(() => null);
-
-    const controller = {
-      goTo,
-      getActiveIndex: () => activeIndex,
-      getSlides: () => activeSlides,
-      latestResearch,
-      getActiveNotice: () => activeNoticeItem,
-      noticeReady: noticePromise,
-      openNoticeDialog,
-      closeNoticeDialog
-    };
-    window.__heroCarouselTest = controller;
-    return controller;
   }
 
   populateFilterOptions();
-  initHeroCarousel();
+  initHomeNotice();
   renderTodayMarket();
-  renderHighlights();
+  renderEdition();
   renderArchive();
 })();

@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Calendar pages expose canonical SEO, alternates, and 9-item navigation', async () => {
+test('Calendar pages expose canonical SEO, alternates, and secondary navigation', async () => {
   const [ko, en] = await Promise.all([
     read('calendar/index.html'),
     read('en/calendar/index.html')
@@ -24,8 +24,8 @@ test('Calendar pages expose canonical SEO, alternates, and 9-item navigation', a
   assert.match(en, /hreflang="en" href="https:\/\/snowshagal\.com\/en\/calendar\/"/);
 
   // Active navigation
-  assert.match(ko, /<a class="active" href="\/calendar\/" aria-current="page">캘린더<\/a>/);
-  assert.match(en, /<a class="active" href="\/en\/calendar\/" aria-current="page">Calendar<\/a>/);
+  assert.match(ko, /<a href="\/calendar\/" aria-current="page">경제 캘린더<\/a>/);
+  assert.match(en, /<a href="\/en\/calendar\/" aria-current="page">Economic calendar<\/a>/);
 
   // Script tags
   assert.match(ko, /<script src="\/assets\/calendar\.js(\?v=[a-f0-9]+)?"><\/script>/);

@@ -94,7 +94,7 @@ test('the /market/ shell gets the session head, a server-rendered <main> and no 
     assert.doesNotMatch(html, /id="market-close-root"/);
     assert.doesNotMatch(html, /data-market-source/);
     // Header, footer, search and theme scripts stay.
-    assert.match(html, /<header class="site-header">/);
+    assert.match(html, /<header class="site-header editorial-header">/);
     assert.match(html, /<footer id="site-footer"/);
     assert.match(html, /\/assets\/site\.js\?v=/);
     // The numbers are in the response itself.

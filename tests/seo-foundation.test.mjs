@@ -91,7 +91,7 @@ async function renderHome(lang, posts) {
   return middlewareRequest({
     request: new Request(`https://snowshagal.com${path}`),
     env: { ASSETS: { fetch: async () => Response.json(posts) } },
-    next: async () => new Response(`<!doctype html><html><head></head><body><nav>${nav}</nav><div id="latest-category-cards"></div><div id="report-list"></div></body></html>`, { headers: { 'content-type': 'text/html' } })
+    next: async () => new Response(`<!doctype html><html><head></head><body><nav>${nav}</nav><div id="home-edition"></div><div id="report-list"></div></body></html>`, { headers: { 'content-type': 'text/html' } })
   });
 }
 
@@ -130,14 +130,14 @@ test('homepage discovery renderers expose real localized report anchors', async 
 test('middleware puts crawlable report links into homepage and category source', async () => {
   const posts = JSON.parse(await read('data/posts.json'));
   const assets = { fetch: async () => Response.json(posts) };
-  const homeSource = '<!doctype html><html><body><div id="latest-category-cards"></div><div id="report-list"></div></body></html>';
+  const homeSource = '<!doctype html><html><body><div id="home-edition"></div><div id="report-list"></div></body></html>';
   const home = await middlewareRequest({
     request: new Request('https://branch.market-research-site.pages.dev/'),
     env: { ASSETS: assets },
     next: async () => new Response(homeSource, { headers: { 'content-type': 'text/html' } })
   });
   const homeHtml = await home.text();
-  assert.match(homeHtml, /id="latest-category-cards"><a class="latest-card/);
+  assert.match(homeHtml, /id="home-edition"><div class="edition-front">[\s\S]*?<h2><a href="\/reports\//);
   assert.match(homeHtml, /id="report-list"><a class="report-item"/);
 
   const landing = await middlewareRequest({

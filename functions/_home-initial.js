@@ -50,12 +50,6 @@ const STRIP_ITEMS = [
   { label: 'GOLD', group: 'commodities_crypto', key: 'GOLD', format: 'usd' }
 ];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const HERO_FEATURED_COVER_SIZES = '(max-width: 760px) 48px, 78px';
-const DEFAULT_FEATURED_IMAGE = '/assets/social/snowshagal-home.jpg';
-const SLIDE_TITLES = {
-  ko: { brand: '브랜드', notice: '공지사항', research: '최신 리포트' },
-  en: { brand: 'Brand', notice: 'Announcement', research: 'Latest Reports' }
-};
 const EN_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 function localeApi() {
@@ -66,55 +60,6 @@ function localeApi() {
 export function homeInitialLang(pathname) {
   const match = HOME_PATH.exec(pathname);
   return match ? (match[1] ? 'en' : 'ko') : null;
-}
-
-/* ------------------------------------------------------ Latest Research */
-
-function rootPath(path) {
-  return `/${String(path || '').replace(/^\/+/, '')}`;
-}
-
-function coverThumbnailOf(post) {
-  const thumbnail = String(post && post.coverThumbnail || '');
-  return /-450\.webp$/i.test(thumbnail) ? rootPath(thumbnail) : '';
-}
-
-function formatReadingTime(minutes, lang) {
-  if (typeof minutes !== 'number' || minutes <= 0) return '';
-  return lang === 'en' ? `${minutes} min read` : `약 ${minutes}분`;
-}
-
-/** The post site.js puts on the Latest Research slide, or null. */
-export function latestResearchPost(posts, lang) {
-  const api = localeApi();
-  return api.sortPosts(api.localePosts(posts, lang)).find(post => post.type === 'research') || null;
-}
-
-function researchEdits(post, lang) {
-  const href = cleanReportHref(post.href);
-  const reading = formatReadingTime(post.readingMinutes, lang);
-  const blurb = localeApi().editorialBlurb(post);
-  const cover = post.coverImage ? rootPath(post.coverImage) : '';
-  const thumbnail = cover ? coverThumbnailOf(post) : '';
-  const image = { src: cover || DEFAULT_FEATURED_IMAGE, alt: post.title || '' };
-  if (cover && thumbnail) {
-    image.srcset = `${thumbnail} 450w, ${cover} 900w`;
-    image.sizes = HERO_FEATURED_COVER_SIZES;
-  }
-  return [
-    { id: 'hero-featured-date', text: post.reportDate || post.date || '—' },
-    reading
-      ? { id: 'hero-featured-reading', text: reading, removeAttrs: ['hidden'] }
-      : { id: 'hero-featured-reading', attrs: { hidden: '' } },
-    { id: 'hero-featured-title-link', text: post.title || '', attrs: { href } },
-    // The editorial blurb or nothing, exactly as assets/site.js sets it.
-    blurb
-      ? { id: 'hero-featured-snippet', text: blurb, removeAttrs: ['hidden'] }
-      : { id: 'hero-featured-snippet', text: '', attrs: { hidden: '' } },
-    { id: 'hero-featured-action-btn', attrs: { href } },
-    { id: 'hero-featured-img-link', attrs: { href } },
-    { id: 'hero-featured-img', attrs: image, removeAttrs: cover && thumbnail ? [] : ['srcset', 'sizes'] }
-  ];
 }
 
 /* ---------------------------------------------------------------- notice */
@@ -135,38 +80,11 @@ function noticeEdits(notice, lang) {
   return [
     { id: 'hero-notice-date', text: date },
     { id: 'hero-notice-title', text: notice.title || '' },
-    { id: 'hero-notice-snippet', text: notice.content || '' },
+    { id: 'home-notice', removeAttrs: ['hidden'] },
     { id: 'notice-dialog-date', text: date },
     { id: 'notice-dialog-title', text: notice.title || '' },
     { id: 'notice-dialog-content', text: notice.content || '' }
   ];
-}
-
-/** Slide order, counter and controls exactly as initHeroCarousel leaves them after goTo(0). */
-function carouselEdits({ research, notice, lang }) {
-  const titles = SLIDE_TITLES[lang];
-  const slides = [['hero-slide-1', titles.brand]];
-  if (notice) slides.push(['hero-slide-notice', titles.notice]);
-  if (research) slides.push(['hero-slide-2', titles.research]);
-  const total = slides.length;
-  const edits = slides.map(([id, title], index) => ({
-    id,
-    attrs: { 'aria-label': `${index + 1} of ${total}: ${title}`, 'aria-hidden': index === 0 ? 'false' : 'true' }
-  }));
-  if (notice) edits.push({ id: 'hero-slide-notice', removeAttrs: ['hidden'] });
-  if (!research) edits.push({ id: 'hero-slide-2', attrs: { hidden: '' } });
-  edits.push(
-    { id: 'carousel-total', text: String(total).padStart(2, '0') },
-    { id: 'carousel-current', text: '01' },
-    total <= 1
-      ? { id: 'hero-carousel-controls', attrs: { hidden: '' } }
-      : { id: 'hero-carousel-controls', removeAttrs: ['hidden'] },
-    { id: 'hero-carousel-prev', attrs: { disabled: '', 'aria-disabled': 'true' } },
-    total <= 1
-      ? { id: 'hero-carousel-next', attrs: { disabled: '', 'aria-disabled': 'true' } }
-      : { id: 'hero-carousel-next', attrs: { 'aria-disabled': 'false' }, removeAttrs: ['disabled'] }
-  );
-  return edits;
 }
 
 /* ----------------------------------------------------------- TODAY strip */
@@ -430,23 +348,14 @@ export async function buildHomeInitial(url, env, posts, { now = new Date(), budg
     const edits = [];
     const bootstrap = {};
 
-    // The carousel depends on both the research post and the notice, so it is
-    // rendered only when both are known; otherwise site.js builds it as before.
     const hasPosts = Array.isArray(posts);
-    const research = hasPosts ? latestResearchPost(posts, lang) : null;
-    if (hasPosts) edits.push({ id: 'hero-report-extra', html: globalThis.HOME_EDITORIAL.renderFeatureCards(posts, lang) });
-    if (hasPosts && notice) {
-      if (research) edits.push(...researchEdits(research, lang));
-      if (notice.notice) edits.push(...noticeEdits(notice.notice, lang));
-      edits.push(...carouselEdits({ research, notice: notice.notice, lang }));
+    if (hasPosts) edits.push({ id: 'home-edition', html: globalThis.HOME_EDITORIAL.renderEdition(posts, lang) });
+    if (notice) {
       const item = notice.notice;
+      if (item) edits.push(...noticeEdits(item, lang));
       bootstrap.announcement = item
         ? { title: item.title || '', content: item.content || '', exposureStartAt: item.exposureStartAt || null, createdAt: item.createdAt || null }
         : null;
-    } else if (research) {
-      // Without the notice the slide count is unknown, but the research slide's
-      // own content is not: render it and leave the counter to the script.
-      edits.push(...researchEdits(research, lang));
     }
 
     // Judged once, at this request's time; the bootstrap carries both the

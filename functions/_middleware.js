@@ -10,7 +10,6 @@ import {
   escapeHtml,
   findPostByPath,
   findTranslationCounterpart,
-  homepageLatestLinks,
   homepageReportLinks,
   loadPosts,
   loadTags,
@@ -398,7 +397,7 @@ export async function onRequest(context) {
       if (!isProduction) retry.headers.set('x-robots-tag', 'noindex, nofollow');
       return retry;
     }
-    // / and /en/: Latest Research, the active notice and the TODAY strip, from
+    // / and /en/: the editorial edition, active notice and market strip, from
     // the same handlers the page script calls, plus a bootstrap so the script
     // does not request them again. Null on any failure: the shell is served as
     // before and the script fetches everything itself.
@@ -419,7 +418,6 @@ export async function onRequest(context) {
     if (typeof HTMLRewriter === 'undefined') {
       let body = await response.text();
       if (posts && homeLang) {
-        body = replaceElementContentsById(body, 'latest-category-cards', homepageLatestLinks(posts, homeLang, tags));
         body = replaceElementContentsById(body, 'report-list', homepageReportLinks(posts, homeLang, 20, tags));
       }
       if (posts && landing) {
@@ -427,6 +425,9 @@ export async function onRequest(context) {
           .filter((p) => postLanguage(p) === landing.lang && p?.type === landing.type && normalizeSitePath(p?.href));
         body = replaceElementContentsById(body, 'category-featured-cards', categoryFeaturedCards(posts, landing.type, landing.lang, tags));
         body = replaceElementContentsById(body, 'category-report-list', categoryArchiveLinks(posts, landing.type, landing.lang, tags));
+        if (landing.type === 'basics') {
+          body = replaceElementContentsById(body, 'category-data-guide-list', globalThis.HOME_EDITORIAL.renderGuides(posts, landing.lang));
+        }
         if (categoryPosts.length <= 2) {
           body = body.replace(/(<section\b[^>]*\bid=["']category-archive-section["'][^>]*)/i, '$1 hidden');
         }
@@ -457,10 +458,8 @@ export async function onRequest(context) {
 
     let rewriter = applyGa4ToRewriter(new HTMLRewriter(), ga4);
     if (posts && homeLang) {
-      const latest = homepageLatestLinks(posts, homeLang, tags);
       const archive = homepageReportLinks(posts, homeLang, 20, tags);
       rewriter = rewriter
-        .on('#latest-category-cards', { element(element) { element.setInnerContent(latest, { html: true }); } })
         .on('#report-list', { element(element) { element.setInnerContent(archive, { html: true }); } });
     }
     if (posts && landing) {
@@ -477,6 +476,12 @@ export async function onRequest(context) {
         })
         .on('link[rel="alternate"][hreflang]', { element(element) { element.remove(); } })
         .on('head', { element(element) { if (landingAlternates) element.append(landingAlternates, { html: true }); } });
+      if (landing.type === 'basics') {
+        const guides = globalThis.HOME_EDITORIAL.renderGuides(posts, landing.lang);
+        rewriter = rewriter.on('#category-data-guide-list', {
+          element(element) { element.setInnerContent(guides, { html: true }); }
+        });
+      }
       if (categoryPosts.length <= 2) {
         rewriter = rewriter.on('#category-archive-section', {
           element(element) { element.setAttribute('hidden', ''); }

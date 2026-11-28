@@ -198,13 +198,13 @@ test('no note posts state exposes Investment Insights in KO and EN navs and in r
     read('functions/_middleware.js')
   ]);
 
-  // KO desktop & mobile nav has 투자 인사이트
-  assert.match(koHome, /<nav class="main-nav"[\s\S]*?data-nav-category="research"[\s\S]*?data-nav-category="note"[^>]*>투자 인사이트<\/a>[\s\S]*?data-nav-category="basics"[^>]*>시장 입문<\/a>/);
-  assert.match(koHome, /<nav class="mobile-quick-nav"[\s\S]*?data-nav-category="research"[\s\S]*?data-nav-category="note"[^>]*>투자 인사이트<\/a>[\s\S]*?data-nav-category="basics"[^>]*>시장 입문<\/a>/);
-
-  // EN desktop & mobile nav has Investment Insights
-  assert.match(enHome, /<nav class="main-nav"[\s\S]*?data-nav-category="research"[\s\S]*?data-nav-category="note"[^>]*>Investment Insights<\/a>[\s\S]*?data-nav-category="basics"[^>]*>Market Basics<\/a>/);
-  assert.match(enHome, /<nav class="mobile-quick-nav"[\s\S]*?data-nav-category="research"[\s\S]*?data-nav-category="note"[^>]*>Investment Insights<\/a>[\s\S]*?data-nav-category="basics"[^>]*>Market Basics<\/a>/);
+  for (const [html, prefix] of [[koHome, ''], [enHome, '/en']]) {
+    for (const selector of ['main-nav', 'mobile-quick-nav']) {
+      const nav = new RegExp('<nav class="'+selector+'"[^>]*>([\\s\\S]*?)<\\/nav>').exec(html)[1];
+      assert.ok(nav.includes('data-nav-category="note" href="'+prefix+'/notes/"'));
+      assert.ok(nav.indexOf('data-nav-category="note"') < nav.indexOf('data-nav-category="research"'));
+    }
+  }
 
   // Report shell nav order: research -> note -> basics
   assert.ok(shell.indexOf("categoryPath('research')") < shell.indexOf("categoryPath('note')"));

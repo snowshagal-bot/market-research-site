@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated: 2026-10-01
+Updated: 2026-11-29
 
 This roadmap records implementation order, completed capabilities, and operational priorities, not a promise to build every future idea. Keep the current site small and stable until real traffic, indexing, and operational needs justify added complexity.
 
@@ -10,7 +10,8 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
-- **SEO Phase 2C SSR, crawling and engagement**. Local verification passed on `fix/seo-remediation-phase-2c`. Preview awaits approval. See [the verification report](SEO_REMEDIATION_PHASE_2C.md).
+- **Phase 3A and 3B**. Review the editorial homepage, category pages, and shared navigation in the Cloudflare Preview for the Phase 3 branch. Production awaits separate approval. Market details, search UI, report reading UI, and saved reports are outside this review.
+- **SEO Phase 2C SSR, crawling and engagement**. Deployed to Production at `a2ef3b7edc233d2c873a79b4826653e643c03af4`. See [the verification report](SEO_REMEDIATION_PHASE_2C.md).
 - **SEO Phase 2B resource and server work**. Production deployed at `4fdd4a6cc8cd83c681d4331fbee4e8a0999191f0`. The scoped Browser TTL rule is `24e6e1cdd9254182b655ed16b7997b93`.
 - **SEO Phase 2A internal links and locales**. Production deployed at `ced50a72b8c6f15fdaa4de1a14580613fa3bc9a9`. See [the local validation report](SEO_REMEDIATION_PHASE_2A.md).
 

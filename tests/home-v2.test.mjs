@@ -4,51 +4,23 @@ import test from 'node:test';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('homepage presents the Snowshagal brand hero before latest reports and archive', async () => {
-  const [html, englishHtml] = await Promise.all([read('index.html'), read('en/index.html')]);
-  const order = [
-    html.indexOf('class="site-header"'),
-    html.indexOf('class="brand-hero"'),
-    html.indexOf('class="today-strip"'),
-    html.indexOf('class="site-introduction"'),
-    html.indexOf('class="section archive-section"'),
-    html.search(/class="footer\b/)
-  ];
-  assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.match(html, /<strong>SNOWSHAGAL<\/strong><small>MARKET RESEARCH<\/small>/);
-  assert.doesNotMatch(html, /class="hero-kicker"/);
-  assert.doesNotMatch(englishHtml, /class="hero-kicker"/);
-  assert.match(html, /<span>하루의 움직임에서,<\/span><span>다음 흐름까지\.<\/span>/);
-  assert.match(html, /가격·수급·금리·환율을 연결해/);
-  assert.match(html, /한국 시장의 흐름을 읽습니다\./);
-  assert.match(html, /class="hero-entries"/);
-  assert.doesNotMatch(html, /Login|data-carousel|featured-slide/);
-  assert.match(html, /<footer[^>]*>[\s\S]*?<span[^>]*>SNOWSHAGAL<\/span>/);
-  assert.doesNotMatch(html, /Independent Market Research/);
-  assert.match(html, /home-v2\.css\?v=[a-f0-9]{10}/);
-  assert.match(englishHtml, /home-v2\.css\?v=[a-f0-9]{10}/);
-  assert.match(html, /locale\.js\?v=[a-f0-9]{10}/);
-  assert.match(englishHtml, /locale\.js\?v=[a-f0-9]{10}/);
-  assert.match(html, /site\.js\?v=[a-f0-9]{10}/);
-  assert.match(englishHtml, /site\.js\?v=[a-f0-9]{10}/);
-  assert.match(html, /src="\/data\/market-summary\.js"/);
-  assert.match(englishHtml, /src="\/data\/market-summary\.js"/);
+test('homepage presents market context, editorial reports and the archive in reading order', async () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const html = await read(file);
+    const order = ['class="site-header editorial-header"', 'class="today-strip"', 'id="home-edition"', 'class="section archive-section"', '<footer'].map(token => html.indexOf(token));
+    assert.ok(order.every(i => i >= 0), file);
+    assert.deepEqual(order, [...order].sort((a, b) => a-b));
+    assert.match(html, /<strong>Snowshagal<\/strong>/);
+    assert.doesNotMatch(html, /Login|data-carousel|class="brand-hero"/);
+    for (const asset of ['editorial-shell.css', 'home-v2.css', 'locale.js', 'site.js']) assert.ok(html.match(new RegExp(asset+'\\?v=[a-f0-9]{10}')), asset);
+    assert.match(html, /src="\/data\/market-summary\.js"/);
+  }
 });
 
-test('homepage serves the approved research desk watercolor with a smaller eager mobile asset', async () => {
-  const [html, englishHtml] = await Promise.all([read('index.html'), read('en/index.html')]);
-  for (const source of [html, englishHtml]) {
-    assert.match(source, /rel="preload" as="image" href="\/assets\/snowshagal-research-desk\.webp" media="\(min-width: 761px\)"/);
-    assert.match(source, /rel="preload" as="image" href="\/assets\/snowshagal-research-desk-mobile\.webp" media="\(max-width: 760px\)"/);
-    assert.match(source, /<picture>[\s\S]*?<source media="\(max-width: 760px\)" srcset="\/assets\/snowshagal-research-desk-mobile\.webp">[\s\S]*?<img src="\/assets\/snowshagal-research-desk\.webp"[^>]*fetchpriority="high">[\s\S]*?<\/picture>/);
-    assert.doesNotMatch(source, /snowshagal-research-desk-mobile\.webp[^>]*loading="lazy"/);
+test('homepage removes the retired decorative image preloads', async () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    assert.doesNotMatch(await read(file), /snowshagal-research-desk(?:-mobile)?\.webp/);
   }
-  const [desktopHero, mobileHero] = await Promise.all([
-    stat(new URL('../assets/snowshagal-research-desk.webp', import.meta.url)),
-    stat(new URL('../assets/snowshagal-research-desk-mobile.webp', import.meta.url))
-  ]);
-  assert.ok(desktopHero.size > mobileHero.size);
-  assert.ok(mobileHero.size <= 150_000);
 });
 
 test('official Snowshagal owl branding replaces decorative sparkles without changing functional upload marks', async () => {
@@ -65,7 +37,7 @@ test('official Snowshagal owl branding replaces decorative sparkles without chan
   ]);
 
   for (const source of [home, englishHome, market, englishMarket, about, englishAbout]) {
-    assert.match(source, /class="brand-owl" src="\/assets\/brand\/snowshagal-owl\.webp"/);
+    assert.match(source, /src="\/assets\/brand\/snowshagal-owl\.webp"/);
     assert.doesNotMatch(source, /class="brand-mark"|>✦</);
   }
 
@@ -83,43 +55,18 @@ test('official Snowshagal owl branding replaces decorative sparkles without chan
   assert.ok(owlAsset.size > 0);
 });
 
-test('desktop and mobile navigation use the approved category order across pages', async () => {
-  const pages = [
-    ['index.html', ['홈', '마켓', '데일리', '위클리', '리서치', '투자 인사이트', '시장 입문']],
-    ['en/index.html', ['Home', 'Market', 'Daily', 'Weekly', 'Research', 'Investment Insights', 'Market Basics']],
-    ['market/index.html', ['홈', '마켓', '데일리', '위클리', '리서치', '투자 인사이트', '시장 입문']],
-    ['en/market/index.html', ['Home', 'Market', 'Daily', 'Weekly', 'Research', 'Investment Insights', 'Market Basics']],
-    ['about/index.html', ['홈', '마켓', '데일리', '위클리', '리서치', '투자 인사이트', '시장 입문']],
-    ['en/about/index.html', ['Home', 'Market', 'Daily', 'Weekly', 'Research', 'Investment Insights', 'Market Basics']]
-  ];
-
-  for (const [path, expectedLabels] of pages) {
-    const source = await read(path);
-    const mainNav = source.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    const mainPositions = expectedLabels.map(label => mainNav.indexOf(`>${label}</a>`));
-    assert.ok(mainPositions.every(position => position >= 0), `${path} main-nav is missing a requested label`);
-    assert.deepEqual(mainPositions, [...mainPositions].sort((a, b) => a - b), `${path} main-nav order`);
-
-    const quickNav = source.match(/<nav class="mobile-quick-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    const quickPositions = expectedLabels.map(label => quickNav.indexOf(`>${label}</a>`));
-    assert.ok(quickPositions.every(position => position >= 0), `${path} mobile-quick-nav is missing a requested label`);
-    assert.deepEqual(quickPositions, [...quickPositions].sort((a, b) => a - b), `${path} mobile-quick-nav order`);
-
-    const mobileNav = source.match(/<nav class="mobile-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.equal(mobileNav, '', `${path} still contains obsolete mobile-nav`);
+test('desktop and mobile navigation match the approved labels across public hubs', async () => {
+  for (const en of [false, true]) {
+    const desktop = en ? ['Home','Investment Insights','Research','Market Basics','Daily','Weekly','Market'] : ['홈','투자 인사이트','리서치','시장 입문서','데일리','위클리','마켓'];
+    const mobile = en ? ['Home','Insights','Research','Basics','Market'] : ['홈','인사이트','리서치','입문서','마켓'];
+    for (const file of ['index.html', 'market/index.html', 'about/index.html', 'research/index.html']) {
+      const source = await read((en ? 'en/' : '')+file);
+      for (const [selector, expected] of [['main-nav', desktop], ['mobile-quick-nav', mobile]]) {
+        const nav = new RegExp('<nav class="'+selector+'"[^>]*>([\\s\\S]*?)<\\/nav>').exec(source)[1];
+        assert.deepEqual([...nav.matchAll(/<span>([^<]+)<\/span><\/a>/g)].map(m => m[1]), expected, file);
+      }
+    }
   }
-
-  const [brandStyles, marketStyles, reportShell] = await Promise.all([
-    read('assets/brand.css'),
-    read('assets/market-close.css'),
-    read('assets/report-shell.js')
-  ]);
-  assert.match(brandStyles, /\.main-nav\s*\{\s*font-size: 14px;/);
-  assert.match(brandStyles, /@media \(max-width: 760px\)[\s\S]*?\.main-nav\s*\{\s*font-size: 13px;/);
-  assert.match(marketStyles, /@media\(max-width:1060px\)\{\.market-close-page \.main-nav\{gap:8px;font-size:13px\}/);
-  assert.match(reportShell, /a\{[\s\S]*?font-size:14px/);
-  assert.match(reportShell, /@media\(max-width:680px\)[\s\S]*?font-size:12px/);
-  assert.ok(reportShell.indexOf('<a href="${marketPath}">${copy.market}</a>') < reportShell.indexOf("categoryPath('daily')"));
 });
 
 test('basics is added without replacing notes across public and admin controls', async () => {
@@ -141,52 +88,21 @@ test('basics is added without replacing notes across public and admin controls',
   assert.match(middleware, /active = 'basics'/);
 });
 
-test('brand hero is fixed while latest cards remain post-driven and responsive', async () => {
-  const [script, homeStyles, polishStyles] = await Promise.all([
-    read('assets/site.js'),
-    read('assets/home-v2.css'),
-    read('assets/ui-polish.css')
-  ]);
-  assert.match(script, /const coreTypes = \['daily', 'weekly', 'research', 'note', 'basics'\]/);
-  assert.match(script, /\['daily','weekly','note','research'\]\.map\(type=>latestFor\(type\)\)\.filter\(Boolean\)/);
-  assert.match(script, /const visual=post\.coverImage/);
-  assert.match(script, /latest-card-cover/);
-  // Card copy is the shared editorial blurb (assets/locale.js): never a subtitle stand-in.
-  assert.match(script, /const summary=editorialBlurb\(post\)/);
-  assert.doesNotMatch(script, /\|\|\s*(?:post|p|item|latestResearch)\.subtitle/);
-  assert.match(script, /locale==='en'\?'Read report':'리포트 보기'/);
-  assert.match(script, /latest-card-body/);
-  assert.match(script, /latest-card-title/);
-  assert.match(script, /latest-card-copy/);
-  assert.match(script, /latest-card-summary/);
-  assert.match(script, /latest-card-read/);
-  assert.match(script, /latest-card-meta[\s\S]*latest-card-title[\s\S]*latest-card-body[\s\S]*latest-card-copy[\s\S]*latest-card-read/);
-  assert.match(script, /post\.title/);
-  assert.doesNotMatch(script, /setInterval|autoplay|data-slide|buildCarousel/i);
-  assert.match(homeStyles, /\.hero-shell\s*\{[\s\S]*?grid-template-columns:/);
-  assert.match(homeStyles, /\.hero-art img\s*\{[\s\S]*?object-fit: cover/);
-  assert.match(homeStyles, /\.latest-card-cover img\s*\{[\s\S]*?object-position: center center/);
-  assert.match(homeStyles, /\.latest-card-body\s*\{[\s\S]*?grid-template-columns:[\s\S]*?align-items: center/);
-  assert.match(homeStyles, /\.latest-card-copy\s*\{[\s\S]*?flex-direction: column;[\s\S]*?align-self: center/);
-  assert.match(homeStyles, /\.latest-card-read\s*\{[\s\S]*?margin-top: 12px/);
-  assert.doesNotMatch(homeStyles, /grid-template-rows: auto minmax\(0, 1fr\) auto/);
-  assert.match(homeStyles, /\.latest-card-summary\s*\{[\s\S]*?-webkit-line-clamp: 4/);
-  assert.match(homeStyles, /@media \(max-width: 760px\)/);
-  assert.match(homeStyles, /\.hero-shell\s*\{[\s\S]*?display: flex;[\s\S]*?flex-direction: column/);
-  assert.match(homeStyles, /\.latest-cards\s*\{ grid-template-columns: 1fr/);
-  assert.match(homeStyles, /@media \(max-width: 760px\)[\s\S]*?\.latest-card-body\s*\{[\s\S]*?grid-template-columns: minmax\(84px, 30%\) minmax\(0, 1fr\)/);
-  assert.match(homeStyles, /@media \(max-width: 760px\)[\s\S]*?\.latest-card-summary\s*\{[\s\S]*?-webkit-line-clamp: 3/);
-  assert.doesNotMatch(polishStyles, /\.hero-art/);
-  const heroAsset = await stat(new URL('../assets/snowshagal-hero.webp', import.meta.url));
-  assert.ok(heroAsset.size > 0);
+test('editorial covers stay legible, and the homepage waits for no animation to display its lead', async () => {
+  const [styles, renderer] = await Promise.all([read('assets/editorial-shell.css'), read('assets/home-editorial.js')]);
+  assert.match(styles, /\.edition-cover\s*\{[^}]*object-fit:\s*contain/);
+  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.edition-front\s*\{[^}]*grid-template-columns:\s*1fr/);
+  assert.match(renderer, /fetchpriority="high"/);
+  assert.doesNotMatch(renderer, /setInterval|setTimeout|autoplay|data-slide/);
 });
 
-test('homepage keeps dynamic latest cards without restoring the old archive hero', async () => {
-  const html = await read('index.html');
-  assert.doesNotMatch(html, /class="intro-copy"/);
-  assert.doesNotMatch(html, /INDEPENDENT ARCHIVE/);
-  assert.doesNotMatch(html, /data-carousel/);
-  assert.match(html, /id="latest-category-cards"/);
+test('homepage leaves a mount for the live edition and retains the archive', async () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const html = await read(file);
+    assert.match(html, /id="home-edition"><\/div>/);
+    assert.match(html, /id="report-list"/);
+    assert.doesNotMatch(html, /class="intro-copy"|INDEPENDENT ARCHIVE|data-carousel/);
+  }
 });
 
 test('homepage archive uses a responsive two-column index with dynamic category counts', async () => {
@@ -246,50 +162,15 @@ test('admin exposes an optional validated cover input', async () => {
   assert.match(script, /form\.append\('cover'/);
 });
 
-test('public pages remove hamburger menu and expose horizontal swipe navigation with language pill and active reveal', async () => {
-  const [home, enHome, market, enMarket, about, enAbout, siteCss, siteJs] = await Promise.all([
-    read('index.html'),
-    read('en/index.html'),
-    read('market/index.html'),
-    read('en/market/index.html'),
-    read('about/index.html'),
-    read('en/about/index.html'),
-    read('assets/site.css'),
-    read('assets/site.js')
-  ]);
-
-  const publicPages = [home, enHome, market, enMarket, about, enAbout];
-
-  for (const page of publicPages) {
-    // 1. No hamburger button or expanded mobile nav
-    assert.doesNotMatch(page, /data-menu-toggle/);
-    assert.doesNotMatch(page, /class="[^"]*mobile-nav[^"]*"/);
-
-    // 2. Language pill present
-    assert.match(page, /class="language-pill"/);
-
-    // 3. Desktop main-nav intact
-    assert.match(page, /<nav class="main-nav"[\s\S]*?<\/nav>/);
-
-    // 4. Mobile quick nav has all 6 items
-    assert.match(page, /<nav class="mobile-quick-nav"[\s\S]*?<\/nav>/);
-  }
-
-  // 5. CSS horizontal scrolling & scrollbar hidden
-  assert.match(siteCss, /\.mobile-quick-nav\s*\{[\s\S]*?overflow-x:\s*auto/);
-  assert.match(siteCss, /\.mobile-quick-nav\s*\{[\s\S]*?white-space:\s*nowrap/);
-  assert.match(siteCss, /\.mobile-quick-nav\s*\{[\s\S]*?scrollbar-width:\s*none/);
-  assert.match(siteCss, /\.mobile-quick-nav::-webkit-scrollbar\s*\{\s*display:\s*none/);
-
-  // 6. Language pill styling
-  assert.match(siteCss, /\.language-pill\s*\{[\s\S]*?min-width:\s*38px/);
-
-  // 7. Active item initial reveal logic
-  assert.match(siteJs, /function scrollActiveMobileNavIntoView\(\)/);
-  assert.match(siteJs, /scrollActiveMobileNavIntoView\(\);/);
+test('the mobile bar leaves safe space and does not compete with dialogs', async () => {
+  const css = await read('assets/editorial-shell.css');
+  assert.match(css, /body\.editorial-shell-page\s*\{[^}]*padding-bottom:[^}]*safe-area-inset-bottom/);
+  assert.match(css, /\.editorial-header \.mobile-quick-nav\s*\{[^}]*position:\s*fixed/);
+  assert.match(css, /body:has\(dialog\[open\]\) \.editorial-header \.mobile-quick-nav\s*\{ display: none/);
+  assert.match(css, /\.editorial-header \.mobile-quick-nav a\s*\{[^}]*min-height:\s*55px/);
 });
 
-test('homepage presents TODAY market summary strip between brand hero and latest reports with mobile swipe', async () => {
+test('homepage presents TODAY market summary strip ahead of the editorial edition', async () => {
   const [home, enHome, homeCss, siteJs, marketData] = await Promise.all([
     read('index.html'),
     read('en/index.html'),

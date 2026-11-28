@@ -196,9 +196,9 @@ test('admin and public surfaces preserve the announcement contract across admin 
   // Homepage hero carousel and dialog bindings
   assert.match(site, /\/api\/announcements/);
   assert.match(site, /formatAnnouncementDate/);
-  assert.match(homeKo, /id="hero-slide-notice"/);
+  assert.match(homeKo, /id="home-notice"/);
   assert.match(homeKo, /id="notice-dialog"/);
-  assert.match(homeEn, /id="hero-slide-notice"/);
+  assert.match(homeEn, /id="home-notice"/);
   assert.match(homeEn, /id="notice-dialog"/);
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(client, /return item\.status !== 'expired';/);

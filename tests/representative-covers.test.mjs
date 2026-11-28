@@ -41,13 +41,10 @@ test('post cover metadata stays synchronized and points to supported static imag
   }
 });
 
-test('coverless posts still use the homepage visual fallback', async () => {
-  const [script, styles] = await Promise.all([
-    read('assets/site.js').then(buffer => buffer.toString('utf8')),
-    read('assets/home-v2.css').then(buffer => buffer.toString('utf8'))
-  ]);
-
-  assert.match(script, /const visual=post\.coverImage/);
-  assert.match(script, /class="latest-card-art"/);
-  assert.match(styles, /\.latest-card-art/);
+test('coverless posts leave the editorial lead as text without a broken image', async () => {
+  await import('../assets/locale.js');
+  await import('../assets/home-editorial.js');
+  const edition = globalThis.HOME_EDITORIAL.renderEdition([{href:'reports/coverless.html', type:'research', title:'A coverless report'}], 'ko');
+  assert.match(edition, /A coverless report/);
+  assert.doesNotMatch(edition, /<img |class="edition-lead-visual"/);
 });

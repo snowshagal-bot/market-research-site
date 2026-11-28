@@ -1031,7 +1031,7 @@ const SHELL_REPLACEMENTS = [
   ['twitterTitle', /<meta name="twitter:title" content="[^"]*">/],
   ['twitterDescription', /<meta name="twitter:description" content="[^"]*">/],
   ['jsonLd', /<script type="application\/ld\+json">[\s\S]*?<\/script>/],
-  ['body', /<body class="market-close-page"[^>]*>/],
+  ['body', /<body class="market-close-page(?: editorial-shell-page)?"[^>]*>/],
   ['languagePill', /<a class="language-pill" data-language-choice="(?:en|ko)" href="[^"]*"/],
   ['main', /<main id="market-close-root">[\s\S]*?<\/main>/],
   ['dashboardScript', /<script src="\/assets\/market-close\.js[^"]*"><\/script>\n?/]
@@ -1060,7 +1060,7 @@ export function applyMarketShell(shell, page) {
     twitterTitle: `<meta name="twitter:title" content="${html(page.title)}">`,
     twitterDescription: `<meta name="twitter:description" content="${html(page.description)}">`,
     jsonLd: `<script type="application/ld+json">${serializeJsonLd(page.jsonLd)}</script>`,
-    body: '<body class="market-close-page market-date-body">',
+    body: '<body class="market-close-page market-date-body editorial-shell-page">',
     languagePill: `<a class="language-pill" data-language-choice="${other}" href="${html(page.alternates[other].replace(PRODUCTION_ORIGIN, ''))}"`,
     main: page.main,
     dashboardScript: ''

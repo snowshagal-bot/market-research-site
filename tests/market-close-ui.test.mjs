@@ -49,8 +49,8 @@ test('KO and EN Market pages use only the public latest API at runtime', async (
     assert.match(page, /href="\/about\/">소개<\/a>|href="\/en\/about\/">About<\/a>/);
     assert.doesNotMatch(page, /LME|chart\.js|highcharts|plotly/i);
   }
-  assert.match(ko, /href="\/market\/" aria-current="page">마켓<\/a>/);
-  assert.match(en, /href="\/en\/market\/" aria-current="page">Market<\/a>/);
+  assert.match(ko, /href="\/market\/" aria-current="page">[\s\S]*?<span>마켓<\/span><\/a>/);
+  assert.match(en, /href="\/en\/market\/" aria-current="page">[\s\S]*?<span>Market<\/span><\/a>/);
 });
 
 test('Market renderer distinguishes loading, empty, and retryable error states', async () => {
@@ -403,7 +403,7 @@ test('findExactDaily strictly matches post.reportDate and locale with zero fallb
   assert.doesNotMatch(targetWithoutDaily.innerHTML, /reports\/daily-0828\.html/);
 });
 
-test('public pages keep mobile navigation elements outside header-row', async () => {
+test('public pages keep mobile navigation elements outside the masthead', async () => {
   function extractDivContent(html, pattern) {
     const match = html.match(pattern);
     if (!match) return null;
@@ -437,17 +437,17 @@ test('public pages keep mobile navigation elements outside header-row', async ()
 
   for (const pagePath of pages) {
     const html = await read(pagePath);
-    const headerRow = extractDivContent(html, /<div[^>]*class="[^"]*header-row[^"]*"[^>]*>/);
-    assert.ok(headerRow, `header-row not found in ${pagePath}`);
+    const headerRow = extractDivContent(html, /<div[^>]*class="[^"]*editorial-masthead[^"]*"[^>]*>/);
+    assert.ok(headerRow, `editorial-masthead not found in ${pagePath}`);
     assert.doesNotMatch(
       headerRow,
       /class="[^"]*mobile-quick-nav[^"]*"/,
-      `mobile-quick-nav is improperly nested inside header-row in ${pagePath}`
+      `mobile-quick-nav is improperly nested inside editorial-masthead in ${pagePath}`
     );
     assert.doesNotMatch(
       headerRow,
       /class="[^"]*mobile-nav[^"]*"/,
-      `mobile-nav is improperly nested inside header-row in ${pagePath}`
+      `mobile-nav is improperly nested inside editorial-masthead in ${pagePath}`
     );
   }
 });

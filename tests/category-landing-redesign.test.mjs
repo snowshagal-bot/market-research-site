@@ -125,14 +125,14 @@ test('10 & 11. Navigation contains Home / 홈 as first item on all public pages'
   for (const p of koPages) {
     const html = await read(p);
     const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>홈<\/a>/);
+    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>[\s\S]*?<span>홈<\/span><\/a>/);
   }
 
   const enPages = ['en/index.html', 'en/market/index.html', 'en/about/index.html', 'en/daily/index.html'];
   for (const p of enPages) {
     const html = await read(p);
     const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>Home<\/a>/);
+    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>/);
   }
 });
 
@@ -143,19 +143,19 @@ test('12. Category active state attribute preserved on landing pages', async () 
   assert.match(enLanding, /data-category="weekly"/);
 });
 
-test('13. Mobile navigation exposes Home / 홈 as first swipe link', async () => {
+test('13. Mobile navigation exposes Home / 홈 as first tab', async () => {
   const koPages = ['index.html', 'market/index.html', 'about/index.html', 'daily/index.html'];
   for (const p of koPages) {
     const html = await read(p);
     const quickNav = html.match(/<nav class="mobile-quick-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(quickNav, /<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>홈<\/a>/);
+    assert.match(quickNav, /<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>[\s\S]*?<span>홈<\/span><\/a>/);
   }
 
   const enPages = ['en/index.html', 'en/market/index.html', 'en/about/index.html', 'en/daily/index.html'];
   for (const p of enPages) {
     const html = await read(p);
     const quickNav = html.match(/<nav class="mobile-quick-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(quickNav, /<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>Home<\/a>/);
+    assert.match(quickNav, /<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>/);
   }
 });
 

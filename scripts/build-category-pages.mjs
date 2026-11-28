@@ -11,6 +11,7 @@ import {
   structuredDataScript
 } from '../functions/_seo.js';
 import { siteFooter } from '../functions/_footer.js';
+import { editorialHeader } from './editorial-header.mjs';
 import { feedDiscoveryTag } from '../functions/_feed.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,20 +32,6 @@ const CATEGORY_EYEBROWS = {
   note: 'INVESTMENT INSIGHTS'
 };
 
-function nav(lang) {
-  const labels = lang === 'en'
-    ? { home: 'Home', market: 'Market', disclosures: 'Disclosure', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics' }
-    : { home: '홈', market: '마켓', disclosures: '공시', calendar: '캘린더', daily: '데일리', weekly: '위클리', research: '리서치', note: '투자 인사이트', basics: '시장 입문' };
-  const localePrefix = lang === 'en' ? '/en' : '';
-  const homePath = lang === 'en' ? '/en/' : '/';
-  const navTypes = ['daily', 'weekly', 'research', 'note', 'basics'];
-  return `<a data-nav-category="all" href="${homePath}">${labels.home}</a>
-        <a href="${localePrefix}/market/">${labels.market}</a>
-        <a href="${localePrefix}/disclosures/">${labels.disclosures}</a>
-        <a href="${localePrefix}/calendar/">${labels.calendar}</a>
-        ${navTypes.map((type) => `<a data-nav-category="${type}" href="${categoryLandingPath(type, lang)}">${labels[type]}</a>`).join('\n        ')}`;
-}
-
 function searchDialog(lang) {
   const en = lang === 'en';
   return `<dialog id="search-dialog" class="search-dialog" aria-label="${en ? 'Search' : '검색'}">
@@ -62,14 +49,13 @@ function searchDialog(lang) {
 function page(type, lang) {
   const text = CATEGORY_LANDINGS[type][lang];
   const canonicalPath = categoryLandingPath(type, lang);
-  const koPath = categoryLandingPath(type, 'ko');
-  const enPath = categoryLandingPath(type, 'en');
   const en = lang === 'en';
   const home = en ? '/en/' : '/';
   // Market Basics points to the glossary built from every report's tooltips.
   const glossaryLink = type === 'basics'
     ? `<p class="category-landing-glossary"><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Market Glossary: every term our reports explain' : '시장 용어 사전: 리포트에 나온 용어 한눈에 보기'} <span aria-hidden="true">→</span></a></p>`
     : '';
+  const guideSection = type === 'basics' ? `<section class="category-data-guides site-wrap" id="data-guides" aria-labelledby="data-guides-heading"><div class="category-landing-list-head"><h2 id="data-guides-heading">${en ? 'Data Guides' : '데이터 길라잡이'}</h2><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Glossary' : '용어집'} →</a></div><div id="category-data-guide-list"></div></section>` : '';
   const featuredHeading = FEATURED_HEADINGS[type]?.[lang] || (en ? 'Latest Reports' : '최신 리포트');
   const eyebrow = CATEGORY_EYEBROWS[type] || type.toUpperCase();
   return `<!doctype html>
@@ -86,14 +72,15 @@ ${feedDiscoveryTag(lang)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Snowshagal"><meta property="og:locale" content="${en ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(text.title)}"><meta property="og:description" content="${escapeHtml(text.description)}"><meta property="og:url" content="${PRODUCTION_ORIGIN}${canonicalPath}"><meta property="og:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(text.title)}"><meta name="twitter:description" content="${escapeHtml(text.description)}"><meta name="twitter:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg">
 ${structuredDataScript(categoryStructuredData(type, lang))}
 <link rel="stylesheet" href="/assets/site.css?v=0c38d298fc"><link rel="stylesheet" href="/assets/brand.css?v=e9db46679f"><link rel="stylesheet" href="/assets/language.css?v=0c4ca7f4fc"><link rel="stylesheet" href="/assets/category-state.css?v=4328e4b8c2"><link rel="stylesheet" href="/assets/ui-polish.css?v=6ec39e1026"><link rel="stylesheet" href="/assets/home-v2.css?v=2b075378be"><link rel="stylesheet" href="/assets/category-landing.css?v=6da877e833">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=db68dd1556">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
-<body class="home-page category-page" data-category="${type}">
-<header class="site-header"><div class="site-wrap"><div class="header-row"><a class="brand snowshagal-brand" href="${home}" aria-label="Snowshagal Market Research"><img class="brand-owl" src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256" aria-hidden="true"><span class="brand-copy"><strong>SNOWSHAGAL</strong><small>MARKET RESEARCH</small></span></a><nav class="main-nav" aria-label="${en ? 'Main menu' : '주 메뉴'}">${nav(lang)}</nav><div class="header-actions"><button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="${en ? 'Search' : '검색'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button><a class="language-pill" data-language-choice="${en ? 'ko' : 'en'}" href="${en ? koPath : enPath}" aria-label="${en ? '한국어로 보기' : 'Read in English'}">${en ? 'KO' : 'EN'}</a><button class="icon-btn" type="button" data-theme-toggle aria-label="${en ? 'Switch theme' : '다크 모드 전환'}">◐</button></div></div><nav class="mobile-quick-nav" aria-label="${en ? 'Main menu' : '주 메뉴'}">${nav(lang)}</nav></div></header>
-<main><section class="category-landing-hero"><div class="site-wrap"><p class="category-landing-eyebrow">${eyebrow}</p><h1>${escapeHtml(text.heading)}</h1><p class="category-landing-lead">${escapeHtml(text.lead)}</p>${glossaryLink}</div></section><section class="category-landing-featured-section" id="category-featured-section" aria-labelledby="category-featured-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-featured-heading">${escapeHtml(featuredHeading)}</h2></div><div id="category-featured-cards" class="category-featured-grid" data-category-featured-cards></div></div></section><section class="category-landing-list-section" id="category-archive-section" aria-labelledby="category-list-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-list-heading">${en ? 'Previous Reports' : '지난 리포트'}</h2><a class="category-landing-home" href="${home}">${en ? 'All reports' : '전체 리포트'} <span aria-hidden="true">→</span></a></div><div id="category-report-list" class="report-list" data-category-report-list data-category="${type}"></div></div></section></main>
+<body class="home-page category-page editorial-shell-page editorial-category-page" data-category="${type}">
+${editorialHeader(lang, canonicalPath, type)}
+<main><section class="category-landing-hero"><div class="site-wrap"><p class="category-landing-eyebrow">${eyebrow}</p><h1>${escapeHtml(text.heading)}</h1><p class="category-landing-lead">${escapeHtml(text.lead)}</p>${glossaryLink}</div></section><section class="category-landing-featured-section" id="category-featured-section" aria-labelledby="category-featured-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-featured-heading">${escapeHtml(featuredHeading)}</h2></div><div id="category-featured-cards" class="category-featured-grid" data-category-featured-cards></div></div></section>${guideSection}<section class="category-landing-list-section" id="category-archive-section" aria-labelledby="category-list-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-list-heading">${en ? 'Previous Reports' : '지난 리포트'}</h2><a class="category-landing-home" href="${home}">${en ? 'All reports' : '전체 리포트'} <span aria-hidden="true">→</span></a></div><div id="category-report-list" class="report-list" data-category-report-list data-category="${type}"></div></div></section></main>
 ${siteFooter(lang)}
 ${searchDialog(lang)}
-<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=bb23e734b4"></script><script src="/assets/site.js?v=1ff1fa2efd"></script><script src="/assets/category-landing.js?v=142ae892bd"></script>
+<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=bb23e734b4"></script><script src="/assets/site.js?v=229573d81c"></script>${type === 'basics' ? '<script src="/assets/home-editorial.js?v=4ff1a3f2fe"></script>' : ''}<script src="/assets/category-landing.js?v=4a3977cec3"></script>
 </body></html>
 `;
 }

@@ -69,16 +69,11 @@ test('a post with no thumbnail on record gets the plain original and names no -4
   assert.equal(coverImageMarkup({ ...daily, coverImage: '' }, LATEST_CARD_COVER_SIZES), '');
 });
 
-test('the browser-side renderer decides the same way, from the same field', async () => {
-  const site = await text('assets/site.js');
-  assert.match(site, /function coverThumbnailOf\(post\)\{\s*const thumbnail = String\(post && post\.coverThumbnail \|\| ''\);/);
-  assert.match(site, /coverImageMarkup\(post, LATEST_CARD_COVER_SIZES\)/);
-  assert.match(site, /const thumbnail = cover \? coverThumbnailOf\(latestResearch\) : '';/);
-  assert.match(site, /imgEl\.srcset = cover && thumbnail \? `\$\{thumbnail\} 450w, \$\{cover\} 900w` : '';/);
-  assert.match(site, /imgEl\.sizes = cover && thumbnail \? HERO_FEATURED_COVER_SIZES : '';/);
-  assert.doesNotMatch(site, /coverThumbnailPath\(/, 'the browser never derives a thumbnail name it has not been given');
-  assert.match(site, new RegExp(`const LATEST_CARD_COVER_SIZES = '${LATEST_CARD_COVER_SIZES.replace(/[()]/g, '\\$&')}';`));
-  assert.match(site, new RegExp(`const HERO_FEATURED_COVER_SIZES = '${HERO_FEATURED_COVER_SIZES.replace(/[()]/g, '\\$&')}';`));
+test('the shared edition renderer uses only the thumbnail recorded in metadata', async () => {
+  const site = await text('assets/home-editorial.js');
+  assert.match(site, /test\(post\.coverThumbnail \|\| ''\)/);
+  assert.match(site, /esc\(thumb\).*450w.*esc\(original\).*900w/);
+  assert.doesNotMatch(site, /coverThumbnailPath\(/);
 });
 
 /* --------------- 4. every published cover has its thumbnail, on disk and on record */

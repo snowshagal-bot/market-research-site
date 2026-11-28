@@ -5,6 +5,7 @@ import {
   getAssetVersionMap,
   stampAssetVersionsInContent
 } from './asset-versions.mjs';
+import { syncEditorialHeaders } from './sync-editorial-headers.mjs';
 import { syncStaticFooters } from './sync-static-footers.mjs';
 
 const root = process.cwd();
@@ -27,6 +28,7 @@ const STATIC_TARGETS = STAMP_TARGETS.filter((t) =>
 );
 
 syncStaticFooters(root);
+syncEditorialHeaders(root);
 
 for (const relPath of STATIC_TARGETS) {
   const fullPath = path.join(root, relPath);

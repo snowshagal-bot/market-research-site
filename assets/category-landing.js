@@ -74,6 +74,11 @@
     return;
   }
 
+  const guideHost = document.getElementById('category-data-guide-list');
+  if (guideHost && !guideHost.firstElementChild && window.HOME_EDITORIAL) {
+    guideHost.innerHTML = window.HOME_EDITORIAL.renderGuides(allPosts, lang);
+  }
+
   const featuredPosts = posts.slice(0, 2);
   const archivePosts = posts.slice(2);
 

@@ -12,7 +12,6 @@ import { parseHtml } from './helpers/html-dom.mjs';
 import {
   categoryArchiveLinks,
   categoryFeaturedCards,
-  homepageLatestLinks,
   homepageReportLinks,
   reportDescription,
   reportSeoTags,
@@ -119,7 +118,7 @@ function stub(id = '') {
 
 /** Runs assets/locale.js and assets/site.js for the homepage; returns its elements. */
 async function bootHome(posts, lang, { search = '', calendarDay = '' } = {}) {
-  const [locale, site] = await Promise.all([read('assets/locale.js'), read('assets/site.js')]);
+  const [locale, edition, site] = await Promise.all([read('assets/locale.js'), read('assets/home-editorial.js'), read('assets/site.js')]);
   const elements = {};
   const byId = (id) => (elements[id] ||= stub(id));
   const day = Object.assign(stub('day'), { dataset: { calDate: calendarDay } });
@@ -146,6 +145,7 @@ async function bootHome(posts, lang, { search = '', calendarDay = '' } = {}) {
     }
   });
   vm.runInContext(locale, context);
+  vm.runInContext(edition, context);
   vm.runInContext(site, context);
   if (calendarDay) day.click();
   return byId;
@@ -188,29 +188,17 @@ test('HOME archive: an explicit subtitle only, and the first HTML matches the pa
   }
 });
 
-test('HOME latest cards: the editorial blurb, identical in the first HTML and after site.js runs', async () => {
-  for (const lang of ['ko', 'en']) {
-    const posts = corpus(lang);
-    const server = cards(homepageLatestLinks(posts, lang, TAGS), 'latest-card');
-    assert.deepEqual(server.map((card) => card.summary), ['요약 문장', '설명 문장', null, null], `${lang}: A → summary, B → description, C/D → none`);
-    const browser = cards((await bootHome(posts, lang))('latest-category-cards').innerHTML, 'latest-card');
-    assert.deepEqual(browser, server, lang);
-  }
-});
-
-test('Latest Research slide: the editorial blurb or a hidden empty line, the same from the server and site.js', async () => {
-  const url = (lang) => new URL(lang === 'en' ? 'https://snowshagal.com/en/' : 'https://snowshagal.com/');
+test('the editorial lead uses the stored summary or description, with server and browser parity', async () => {
   const none = async () => null;
   for (const lang of ['ko', 'en']) {
+    const url = new URL(lang === 'en' ? 'https://snowshagal.com/en/' : 'https://snowshagal.com/');
     for (const [extra, expected] of [[BLURBS.A, '요약 문장'], [BLURBS.B, '설명 문장'], [BLURBS.C, ''], [BLURBS.D, '']]) {
       const posts = [post(lang, 'research', 'research', '2026-09-08', extra)];
-      const home = await buildHomeInitial(url(lang), {}, posts, { readMarket: none, readNotice: none, readGlobal: none });
-      const edit = home.edits.find((item) => item.id === 'hero-featured-snippet');
-      const snippet = (await bootHome(posts, lang))('hero-featured-snippet');
-      assert.equal(edit.text, expected, `${lang}: server`);
-      assert.equal(snippet.textContent, expected, `${lang}: browser`);
-      assert.equal(Boolean(edit.attrs && 'hidden' in edit.attrs), !expected, `${lang}: server hides an empty line`);
-      assert.equal(snippet.hidden, !expected, `${lang}: browser hides an empty line`);
+      const home = await buildHomeInitial(url, {}, posts, { readMarket: none, readNotice: none, readGlobal: none });
+      const markup = home.edits.find(item => item.id === 'home-edition').html;
+      const snippet = /<p class="edition-lead-summary">([^<]+)<\/p>/.exec(markup)?.[1] || '';
+      assert.equal(snippet, expected);
+      assert.equal((await bootHome(posts, lang))('home-edition').innerHTML, markup);
     }
   }
 });

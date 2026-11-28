@@ -25,9 +25,8 @@ function assertDirectCategoryLinks(nav, links, lang = 'ko') {
   const isEn = lang === 'en';
   const prefix = isEn ? '/en' : '';
   assert.match(nav, new RegExp(`href="${prefix}\\/market\\/"`));
-  assert.match(nav, new RegExp(`href="${prefix}\\/disclosures\\/"`));
-  assert.match(nav, new RegExp(`href="${prefix}\\/calendar\\/"`));
   for (const [type, href] of Object.entries(links)) {
+    if (nav.includes("mobile-quick-nav") && ["daily", "weekly"].includes(type)) continue;
     assert.match(nav, new RegExp(`data-nav-category="${type}"[^>]*href="${href.replaceAll('/', '\\/')}"`));
   }
   assert.doesNotMatch(nav, /\?category=/);
@@ -61,7 +60,7 @@ test('KO Market desktop and mobile navigation use category landings and keep Mar
   assert.equal(navs.length, 2);
   navs.forEach(nav => {
     assertDirectCategoryLinks(nav, KO_CATEGORY_LINKS, 'ko');
-    assert.match(nav, /class="active" href="\/market\/" aria-current="page">마켓<\/a>/);
+    assert.match(nav, /class="active" href="\/market\/" aria-current="page">[\s\S]*?<span>마켓<\/span><\/a>/);
   });
 });
 
@@ -71,7 +70,7 @@ test('EN Market desktop and mobile navigation use category landings and keep Mar
   assert.equal(navs.length, 2);
   navs.forEach(nav => {
     assertDirectCategoryLinks(nav, EN_CATEGORY_LINKS, 'en');
-    assert.match(nav, /class="active" href="\/en\/market\/" aria-current="page">Market<\/a>/);
+    assert.match(nav, /class="active" href="\/en\/market\/" aria-current="page">[\s\S]*?<span>Market<\/span><\/a>/);
   });
 });
 

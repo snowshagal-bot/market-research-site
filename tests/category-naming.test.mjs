@@ -17,7 +17,7 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const LOCALE = globalThis.MARKET_LOCALE;
 const HOMES = { ko: 'index.html', en: 'en/index.html' };
 const ALL_LABEL = { ko: '전체', en: 'All' };
-// The public order of the report categories, everywhere they are listed.
+// Existing archive filter order.
 const ORDER = ['daily', 'weekly', 'research', 'note', 'basics'];
 
 function archiveFilters(html) {
@@ -28,7 +28,7 @@ function archiveFilters(html) {
 
 function navCategories(html, navClass) {
   const block = new RegExp(`<nav class="${navClass}"[^>]*>([\\s\\S]*?)</nav>`).exec(html)?.[1] || '';
-  return [...block.matchAll(/<a data-nav-category="([a-z]+)"[^>]*>([^<]*)<\/a>/g)]
+  return [...block.matchAll(/<a data-nav-category="([a-z]+)"[^>]*>[\s\S]*?<span>([^<]*)<\/span><\/a>/g)]
     .map(([, type, label]) => ({ type, label: label.trim() }))
     .filter(({ type }) => type !== 'all');
 }
@@ -47,12 +47,15 @@ for (const lang of ['ko', 'en']) {
     }
   });
 
-  test(`${lang.toUpperCase()} HOME archive filter and navigation name and order the categories alike`, async () => {
+  test(lang.toUpperCase()+' primary navigation gives the three editorial categories priority', async () => {
     const html = await read(HOMES[lang]);
-    const filters = archiveFilters(html).filter(({ type }) => type !== 'all');
-    for (const navClass of ['main-nav', 'mobile-quick-nav']) {
-      assert.deepEqual(navCategories(html, navClass), filters, `${lang} ${navClass}`);
-    }
+    const names = lang === 'en' ? ['Investment Insights','Research','Market Basics','Daily','Weekly'] : ['투자 인사이트','리서치','시장 입문서','데일리','위클리'];
+    const nav = navCategories(html, 'main-nav');
+    assert.deepEqual(nav.map(item => item.type), ['note', 'research', 'basics', 'daily', 'weekly']);
+    assert.deepEqual(nav.map(item => item.label), names);
+    const mobile = navCategories(html, 'mobile-quick-nav');
+    assert.deepEqual(mobile.map(item => item.type), ['note', 'research', 'basics']);
+    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics'] : ['인사이트','리서치','입문서']);
   });
 }
 

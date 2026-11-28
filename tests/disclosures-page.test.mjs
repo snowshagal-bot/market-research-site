@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Disclosures pages expose canonical SEO, alternates, and 9-item navigation', async () => {
+test('Disclosures pages expose canonical SEO, alternates, and secondary navigation', async () => {
   const [ko, en] = await Promise.all([
     read('disclosures/index.html'),
     read('en/disclosures/index.html')
@@ -24,8 +24,8 @@ test('Disclosures pages expose canonical SEO, alternates, and 9-item navigation'
   assert.match(en, /hreflang="en" href="https:\/\/snowshagal\.com\/en\/disclosures\/"/);
 
   // Active navigation
-  assert.match(ko, /<a class="active" href="\/disclosures\/" aria-current="page">공시<\/a>/);
-  assert.match(en, /<a class="active" href="\/en\/disclosures\/" aria-current="page">Disclosure<\/a>/);
+  assert.match(ko, /<a href="\/disclosures\/" aria-current="page">공시<\/a>/);
+  assert.match(en, /<a href="\/en\/disclosures\/" aria-current="page">Disclosures<\/a>/);
 
   // Script tags
   assert.match(ko, /<script src="\/assets\/disclosures\.js(\?v=[a-f0-9]+)?"><\/script>/);

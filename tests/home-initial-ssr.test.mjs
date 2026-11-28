@@ -1,4 +1,4 @@
-// Homepage initial HTML (functions/_home-initial.js): Latest Research, the
+// Homepage initial HTML (functions/_home-initial.js): the editorial edition, the
 // active notice and the TODAY strip in the HTTP response itself.
 //
 // The server runs the real /api/market/latest and /api/announcements handlers
@@ -13,7 +13,7 @@ import vm from 'node:vm';
 
 import { SqliteD1 } from './helpers/initial-html-fixtures.mjs';
 import { onRequest as middleware } from '../functions/_middleware.js';
-import { buildHomeInitial, homeInitialLang, latestResearchPost, serializeHomeBootstrap } from '../functions/_home-initial.js';
+import { buildHomeInitial, homeInitialLang, serializeHomeBootstrap } from '../functions/_home-initial.js';
 import { applyInitialHtmlToString } from '../functions/_initial-html.js';
 import { marketIndicatorPath } from '../functions/_market-indicators.js';
 import { onRequestGet as marketLatestGet } from '../functions/api/market/latest.js';
@@ -25,8 +25,8 @@ import { NOW, globalLatest0925, latestItem, snapshot0923 } from './helpers/globa
 
 const ORIGIN = 'https://snowshagal.com';
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
-const [KO_SHELL, EN_SHELL, LOCALE_JS, SITE_JS, SUMMARY_JS, MIGRATION, GLOBAL_MIGRATION, EXAMPLE, POSTS_JSON, TAGS_JSON] = await Promise.all([
-  read('index.html'), read('en/index.html'), read('assets/locale.js'), read('assets/site.js'),
+const [KO_SHELL, EN_SHELL, LOCALE_JS, EDITION_JS, SITE_JS, SUMMARY_JS, MIGRATION, GLOBAL_MIGRATION, EXAMPLE, POSTS_JSON, TAGS_JSON] = await Promise.all([
+  read('index.html'), read('en/index.html'), read('assets/locale.js'), read('assets/home-editorial.js'), read('assets/site.js'),
   read('data/market-summary.js'), read('migrations/comments/0001_admin_announcements.sql'), read('migrations/comments/0002_market_global_latest.sql'),
   read('contracts/market_close/market_close.example.v1.2.0.json'), read('data/posts.json'), read('data/tags.json')
 ]);
@@ -133,24 +133,10 @@ function nodeById(html, id) {
 
 /* What a reader sees, per element: the fields site.js writes. */
 const VIEW = {
-  'hero-slide-1': ['aria-label', 'aria-hidden', 'hidden'],
-  'hero-slide-notice': ['aria-label', 'aria-hidden', 'hidden'],
-  'hero-slide-2': ['aria-label', 'aria-hidden', 'hidden'],
-  'carousel-current': ['text'],
-  'carousel-total': ['text'],
-  'hero-carousel-controls': ['hidden'],
-  'hero-carousel-prev': ['disabled', 'aria-disabled'],
-  'hero-carousel-next': ['disabled', 'aria-disabled'],
-  'hero-featured-date': ['text'],
-  'hero-featured-reading': ['text', 'hidden'],
-  'hero-featured-title-link': ['text', 'href'],
-  'hero-featured-snippet': ['text'],
-  'hero-featured-action-btn': ['href'],
-  'hero-featured-img-link': ['href'],
-  'hero-featured-img': ['src', 'srcset', 'sizes', 'alt'],
+  'home-edition': ['html'],
+  'home-notice': ['hidden'],
   'hero-notice-date': ['text'],
   'hero-notice-title': ['text'],
-  'hero-notice-snippet': ['text'],
   'notice-dialog-date': ['text'],
   'notice-dialog-title': ['text'],
   'notice-dialog-content': ['text'],
@@ -194,6 +180,7 @@ function element(id = '', seed = null) {
     disabled: Object.hasOwn(seed?.attrs || {}, 'disabled'),
     textContent: seed ? decode(seed.inner) : '',
     innerHTML: seed ? seed.inner : '',
+    get firstElementChild() { return this.innerHTML ? {} : null; },
     href: seed?.attrs?.href || '',
     src: seed?.attrs?.src || '',
     srcset: seed?.attrs?.srcset || '',
@@ -265,11 +252,6 @@ async function runBrowser({ html, lang = 'ko', db, posts = REAL_POSTS, now }) {
   for (const id of [...Object.keys(VIEW), 'notice-dialog']) nodes[id] = element(id, nodeById(html, id));
   const bootstrap = nodeById(html, 'home-initial-data');
   if (bootstrap) nodes['home-initial-data'] = Object.assign(element('home-initial-data'), { textContent: bootstrap.inner });
-  const hero = element('brand-hero');
-  hero.querySelector = selector => ({
-    '.hero-carousel-controls': nodes['hero-carousel-controls'],
-    '.carousel-total': nodes['carousel-total']
-  }[selector] || element());
   const requests = [];
   const env = { COMMENTS_DB: db };
   const window = { addEventListener() {}, RESEARCH_POSTS: posts };
@@ -305,9 +287,6 @@ async function runBrowser({ html, lang = 'ko', db, posts = REAL_POSTS, now }) {
       createElement: () => element('created'),
       getElementById: id => nodes[id] || (id === 'home-initial-data' ? null : element(id)),
       querySelector: selector => {
-        if (selector === '.brand-hero') return hero;
-        if (selector === '.hero-carousel-controls') return nodes['hero-carousel-controls'];
-        if (selector === '.carousel-total') return nodes['carousel-total'];
         if (selector === '.today-takeaway-row') return nodes['today-takeaway-row'];
         if (selector === '.today-strip') return element('today-strip');
         return element();
@@ -317,8 +296,8 @@ async function runBrowser({ html, lang = 'ko', db, posts = REAL_POSTS, now }) {
   });
   vm.runInContext(SUMMARY_JS.replace(/^﻿/, ''), context);
   vm.runInContext(LOCALE_JS, context);
+  vm.runInContext(EDITION_JS, context);
   vm.runInContext(SITE_JS, context);
-  await window.__heroCarouselTest?.noticeReady;
   for (let i = 0; i < 20; i += 1) await new Promise(resolve => setImmediate(resolve));
   return { view: elementView(nodes), requests };
 }
@@ -365,90 +344,47 @@ function dailyPost(lang, date, takeaway = '') {
 
 /* ================================================================ tests */
 
-test('1. KO Latest Research is the newest KO research, rendered as site.js renders it', async () => {
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const { rendered } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW });
-  const post = latestResearchPost(REAL_POSTS, 'ko');
-  assert.equal(post.lang ?? 'ko', 'ko');
-  assert.equal(rendered['hero-featured-title-link'].text, post.title);
-  assert.equal(rendered['hero-featured-title-link'].href, `/${post.href.replace(/\.html$/, '')}`);
-  assert.equal(rendered['hero-featured-date'].text, post.reportDate);
-  assert.equal(rendered['hero-featured-img'].src, `/${post.coverImage}`);
-  assert.equal(rendered['hero-featured-img'].sizes, '(max-width: 760px) 48px, 78px');
-  assert.equal(rendered['hero-featured-img'].alt, post.title);
-  assert.notEqual(rendered['hero-featured-snippet'].text, '—');
-});
-
-test('2. EN Latest Research is the newest EN research with an extensionless link', async () => {
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const { rendered } = await assertParity({ lang: 'en', db, now: NORMAL_NOW });
-  const post = latestResearchPost(REAL_POSTS, 'en');
-  assert.equal(post.lang, 'en');
-  assert.equal(rendered['hero-featured-title-link'].text, post.title);
-  assert.doesNotMatch(rendered['hero-featured-action-btn'].href, /\.html$/);
-  assert.equal(rendered['hero-featured-reading'].text, `${post.readingMinutes} min read`);
-});
-
-test('initial HTML includes the same-locale Daily, Weekly and Note covers beside Research', async () => {
+test('the lead uses the newest published eligible report in its own locale', async () => {
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   for (const lang of ['ko', 'en']) {
-    const { html } = await serverHome({ lang, db, now: NORMAL_NOW });
-    const cards = nodeById(html, 'hero-report-extra').inner;
-    const localized = globalThis.MARKET_LOCALE.sortPosts(globalThis.MARKET_LOCALE.localePosts(REAL_POSTS, lang));
-    for (const type of ['daily', 'weekly', 'note']) {
-      const post = localized.find(item => item.type === type);
-      assert.ok(cards.includes(post.title.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))), `${lang} ${type} title in SSR`);
-      assert.ok(cards.includes(`/${post.coverThumbnail}`), `${lang} ${type} cover in SSR`);
-    }
+    const path = lang === 'en' ? 'reports/en/' : 'reports/';
+    const post = researchPost(lang, { id:'lead', title:'Lead <A>', href:path+'lead.html', type:'note', registeredAt:'2026-09-21T09:00:00.000Z' });
+    const posts = [post, researchPost(lang), researchPost(lang === 'en' ? 'ko' : 'en', { title:'OTHER', registeredAt:'2026-09-23T00:00:00.000Z' })];
+    const { rendered } = await assertParity({ lang, db, now:NORMAL_NOW, posts });
+    const edition = rendered['home-edition'].html;
+    assert.ok(edition.includes('<h2><a href="/'+path+'lead">Lead &lt;A&gt;</a></h2>'));
+    assert.ok(edition.includes('<time datetime="2026-09-21">2026-09-21</time>'));
+    assert.match(edition, /12 min read|12분 읽기/);
+    assert.match(edition, /Fallback description/);
+    assert.doesNotMatch(edition, /OTHER/);
   }
 });
 
-test('summary → subtitle → description fallback, reading time and cover without thumbnail match site.js', async () => {
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  for (const overrides of [{ summary: 'S', subtitle: 'T' }, { subtitle: ' Sub ' }, { readingMinutes: 0 }, { coverThumbnail: '' }, { coverImage: '' }]) {
-    const posts = [researchPost('ko', overrides), dailyPost('ko', NORMAL_DATE)];
-    await assertParity({ lang: 'ko', db, posts, now: NORMAL_NOW });
-  }
-});
-
-test('3. no research: the slide is hidden and the counter matches (with and without a notice)', async () => {
+test('a homepage with only a Daily still exposes the valid report and keeps notice state', async () => {
   const posts = [dailyPost('ko', NORMAL_DATE)];
-  const plain = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const { rendered, server } = await assertParity({ lang: 'ko', db: plain, posts, now: NORMAL_NOW });
-  assert.equal(rendered['hero-slide-2'].hidden, true);
-  assert.equal(rendered['hero-carousel-controls'].hidden, true);
-  assert.equal(rendered['carousel-total'].text, '01');
-  assert.match(server.html, /id="hero-slide-2"[^>]*\bhidden\b/);
-
-  const withNotice = await database({
-    market: [{ payload: payloadFor(NORMAL_DATE) }],
-    notices: [{ title: '안내', content: '본문', start: '2026-09-20T00:00:00.000Z' }]
-  });
-  const second = await assertParity({ lang: 'ko', db: withNotice, posts, now: NORMAL_NOW });
-  assert.equal(second.rendered['carousel-total'].text, '02');
-  assert.equal(second.rendered['hero-slide-notice'].hidden, false);
+  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
+  const { rendered } = await assertParity({ lang:'ko', db, now:NORMAL_NOW, posts });
+  assert.doesNotMatch(rendered['home-edition'].html, /class="edition-lead"/);
+  assert.match(rendered['home-edition'].html, /href="\/reports\/daily-2026-09-23"/);
+  assert.equal(rendered['home-notice'].hidden, true);
 });
 
-test('4. active notice: slide, dialog and a three-slide carousel in the first HTML (KO and EN, no translation)', async () => {
+test('4. active notice: announcement and dialog in the first HTML (KO and EN, no translation)', async () => {
   const notice = { type: 'major', title: '시스템 점검 안내', content: '9월 30일 02:00~04:00 점검합니다.', start: '2026-09-22T15:30:00.000Z' };
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }], notices: [notice] });
   for (const lang of ['ko', 'en']) {
     const { rendered } = await assertParity({ lang, db, now: NORMAL_NOW });
-    assert.equal(rendered['hero-slide-notice'].hidden, false);
-    assert.equal(rendered['carousel-total'].text, '03');
-    assert.equal(rendered['hero-slide-notice']['aria-label'], lang === 'en' ? '2 of 3: Announcement' : '2 of 3: 공지사항');
+    assert.equal(rendered['home-notice'].hidden, false);
     assert.equal(rendered['hero-notice-title'].text, notice.title);
     assert.equal(rendered['notice-dialog-content'].text, notice.content);
     assert.equal(rendered['hero-notice-date'].text, lang === 'en' ? 'SEP 23, 2026' : '2026.09.23');
   }
 });
 
-test('5. no active notice: the notice slide stays hidden and the carousel has two slides', async () => {
+test('5. no active notice: the notice stays hidden', async () => {
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   const { rendered, server } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW });
-  assert.equal(rendered['hero-slide-notice'].hidden, true);
-  assert.equal(rendered['carousel-total'].text, '02');
-  assert.equal(rendered['hero-slide-2']['aria-label'], '2 of 2: 최신 리포트');
+  assert.equal(rendered['home-notice'].hidden, true);
   assert.deepEqual(JSON.parse(nodeById(server.html, 'home-initial-data').inner).announcement, null);
 });
 
@@ -463,8 +399,8 @@ test('6-7. expired, future, draft and group notices are excluded exactly as by t
     ]
   });
   const { rendered } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW });
-  assert.equal(rendered['hero-slide-notice'].hidden, true);
-  assert.equal(rendered['hero-notice-title'].text, '—');
+  assert.equal(rendered['home-notice'].hidden, true);
+  assert.equal(rendered['hero-notice-title'].text, '');
 });
 
 test('8. notice ordering is the API\'s: major first, then newest exposure start, then newest update', async () => {
@@ -627,12 +563,12 @@ test('15. Market failure: homepage 200, strip left to the script, notice still r
   const response = await middlewareHome('ko', { COMMENTS_DB: broken });
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /id="latest-category-cards"[^>]*>\s*<a /, 'the existing card SSR is kept');
-  assert.match(html, /id="hero-featured-title-link" href="\/reports\//, 'research needs no database');
+  assert.match(html, /id="home-edition"[^>]*><div class="edition-front"/, 'the existing card SSR is kept');
+  assert.match(html, /class="edition-lead"[\s\S]*?<h2><a href="\/reports\//, 'research needs no database');
   assert.doesNotMatch(html, /id="home-initial-data"/);
 });
 
-test('16. Announcement failure: homepage 200, market rendered, notice and counter left to the script', async () => {
+test('16. Announcement failure: homepage 200, market rendered, notice left to the script', async () => {
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   const server = await serverHome({ lang: 'ko', db, now: NORMAL_NOW, readNotice: async () => { throw new Error('notice down'); } });
   const boot = JSON.parse(nodeById(server.html, 'home-initial-data').inner);
@@ -725,8 +661,8 @@ test('the middleware renders / and /en/ from the live handlers and keeps the exi
     assert.ok(html.indexOf('id="home-initial-data"') < html.indexOf('</head>'));
     assert.notEqual(decode(nodeById(html, 'today-strip-date').inner), '—');
     assert.equal(nodeById(html, 'today-market-grid').attrs['aria-busy'], undefined);
-    assert.notEqual(decode(nodeById(html, 'hero-featured-date').inner), '—');
-    assert.match(nodeById(html, 'latest-category-cards').inner, /<a /);
+    assert.match(nodeById(html, 'home-edition').inner, /class="edition-lead"/);
+    assert.match(nodeById(html, 'home-edition').inner, /<a /);
     assert.match(nodeById(html, 'report-list').inner, /<a /);
   }
 });
@@ -741,11 +677,11 @@ test('string fallback preserves dollar amounts in report titles without duplicat
   });
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const id of ['latest-category-cards', 'report-list']) {
+  for (const id of ['home-edition', 'report-list']) {
     assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
     assert.ok(decode(nodeById(html, id).inner).includes(title));
   }
-  assert.equal(decode(nodeById(html, 'hero-featured-date').inner), '2026-09-19');
+  assert.match(nodeById(html, 'home-edition').inner, /<time datetime="2026-09-19">/);
 });
 
 test('string fallback keeps $-patterns in titles and the notice literal on the home pages and category landings', async () => {
@@ -769,7 +705,7 @@ test('string fallback keeps $-patterns in titles and the notice literal on the h
     assert.equal(response.status, 200, path);
     const html = await response.text();
     for (const tag of ['<head>', '</head>', '<body', '</body>', '</html>']) assert.equal(count(html, tag), count(shell, tag), `${path} ${tag}`);
-    const containers = path.endsWith('/daily/') ? ['category-featured-cards', 'category-report-list'] : ['latest-category-cards', 'report-list'];
+    const containers = path.endsWith('/daily/') ? ['category-featured-cards', 'category-report-list'] : ['home-edition', 'report-list'];
     for (const id of containers) {
       assert.equal(count(html, `id="${id}"`), 1, `${path} #${id}`);
       assert.match(decode(nodeById(html, id).inner), /Daily \d \$1 \$2 \$& \$' \$` \$\$ \$1tn/, `${path} #${id}`);
