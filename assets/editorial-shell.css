@@ -367,3 +367,36 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-home-page .today-takeaway-label { flex-shrink: 0; }
   .editorial-home-page .today-takeaway-link { font-size: 12px; }
 }
+
+/* The cover accompanies the article rather than delaying its title. */
+.editorial-category-page .category-landing-hero { padding: clamp(22px, 3vw, 44px) 0 clamp(20px, 2.5vw, 34px); }
+.editorial-category-page .category-landing-lead { margin-top: 11px; }
+.editorial-category-page .category-landing-glossary { margin: 8px 0 0; }
+.editorial-category-page .category-featured-grid { gap: 18px; }
+.editorial-category-page .category-featured-card {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  border: 1px solid var(--ed-rule);
+  border-top: 2px solid var(--ed-accent-line);
+  padding: 18px;
+}
+.editorial-category-page .category-featured-cover-wrap { aspect-ratio: 2 / 3; width: 100%; }
+.editorial-category-page .category-featured-content { height: 100%; padding: 0; }
+.editorial-category-page .category-featured-meta { justify-content: flex-start; flex-wrap: wrap; gap: 3px 9px; letter-spacing: .045em; }
+.editorial-category-page .category-featured-card .category-featured-meta b { color: var(--ed-gold); }
+.editorial-category-page .category-featured-title { margin-top: 7px; overflow-wrap: anywhere; }
+.editorial-category-page .category-featured-summary { margin-top: 7px; -webkit-line-clamp: 2; }
+.editorial-category-page .category-featured-action { padding-top: 10px; }
+.editorial-category-page .category-featured-read { color: var(--ed-gold); }
+@media (max-width: 950px) {
+  .editorial-category-page .category-featured-card { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 13px; }
+}
+@media (max-width: 680px) {
+  .editorial-category-page .category-featured-grid { gap: 12px; }
+  .editorial-category-page .category-featured-card { grid-template-columns: 72px minmax(0, 1fr); }
+  .editorial-category-page .category-featured-card:not(:last-child) { padding-bottom: 13px; }
+  .editorial-category-page .category-featured-meta { font-size: 10px; }
+  .editorial-category-page .category-featured-summary { font-size: 13px; }
+}

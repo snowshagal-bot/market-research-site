@@ -82,18 +82,9 @@
   const featuredPosts = posts.slice(0, 2);
   const archivePosts = posts.slice(2);
 
-  // The featured card paints the cover inside a 16:10 box (16:9 on phones)
-  // with object-fit: contain, so the picture is far narrower than the box:
-  // 123–149px on a phone, 146px at 768, 235px once the grid caps at 1180px.
-  // These `sizes` are those painted widths, kept in step with
-  // CATEGORY_FEATURED_COVER_SIZES in functions/_seo.js, which renders the same
-  // cards on the server. Only a thumbnail the post's metadata records is
-  // offered — a missing srcset candidate is a broken image, not a fallback.
-  // The first card's cover is the page's largest contentful paint, and a lazy
-  // image is only requested after every stylesheet has arrived and laid out;
-  // so the first is eager and the second stays lazy — the same rule the
-  // server applies, so this re-render never turns an eager cover lazy.
-  const CATEGORY_FEATURED_COVER_SIZES = '(max-width: 680px) calc(37.5vw - 10px), (max-width: 1220px) calc(20.8vw - 12px), 235px';
+  // Cover columns in assets/editorial-shell.css. Keep srcset in sync with
+  // the SSR renderer and keep only the first cover eager.
+  const CATEGORY_FEATURED_COVER_SIZES = '(max-width: 680px) 72px, (max-width: 950px) 96px, 128px';
   function coverThumbnailOf(post) {
     const thumbnail = String(post && post.coverThumbnail || '');
     return /-450\.webp$/i.test(thumbnail) ? rootPath(thumbnail) : '';

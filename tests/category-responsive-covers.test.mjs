@@ -29,7 +29,7 @@ test('a featured card whose post records a thumbnail offers 450w and 900w', () =
     assert.ok(img, `${lang}: renders an image`);
     assert.match(img, new RegExp(`^<img src="/${post.coverImage}"`), 'the original stays the src');
     assert.match(img, new RegExp(`srcset="/${post.coverThumbnail} 450w, /${post.coverImage} 900w"`));
-    assert.match(img, /sizes="\(max-width: 680px\) calc\(37\.5vw - 10px\), \(max-width: 1220px\) calc\(20\.8vw - 12px\), 235px"/);
+    assert.match(img, /sizes="\(max-width: 680px\) 72px, \(max-width: 950px\) 96px, 128px"/);
     assert.match(img, /width="900" height="1350"/);
     assert.match(img, /loading="eager"/, 'the first featured cover is the page\'s LCP and is requested at once');
   }
@@ -91,7 +91,7 @@ test('the category sizes describe the painted cover, not the viewport or the box
 
 /* ------------------------------------------------ nothing else moved with it */
 
-test('the homepage, the social images and the report pages are untouched', async () => {
+test('other cover uses and the original report keep their own image policy', async () => {
   const posts = JSON.parse(await read('data/posts.json'));
   for (const img of imgOf(homepageLatestLinks(posts, 'ko'))) {
     assert.match(img, /sizes="\(max-width: 760px\) 30vw, 112px"/, 'the homepage keeps its own sizes');
