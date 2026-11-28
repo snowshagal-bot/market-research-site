@@ -38,7 +38,7 @@ function searchDialog(lang) {
   <div class="search-dialog-backdrop" data-search-close></div>
   <div class="search-dialog-content">
     <div class="search-dialog-header">
-      <div class="search-input-wrap"><svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="global-search-input" type="search" class="search-dialog-input" placeholder="${en ? 'Search reports...' : '검색어를 입력하세요...'}" autocomplete="off"><button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="${en ? 'Clear search' : '검색어 지우기'}" hidden>×</button></div>
+      <div class="search-input-wrap"><svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="global-search-input" type="search" class="search-dialog-input" placeholder="${en ? 'Search reports' : '리포트 검색'}" autocomplete="off"><button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="${en ? 'Clear search' : '검색어 지우기'}" hidden>×</button></div>
       <button type="button" class="search-dialog-close" data-search-close aria-label="${en ? 'Close search' : '검색 닫기'}">ESC</button>
     </div>
     <div class="search-dialog-body"><div class="search-quick-tags" id="search-quick-tags"><span class="search-quick-title">${en ? 'Suggested searches' : '추천 검색어'}</span><div class="search-tag-cloud" id="search-tag-cloud"></div></div><div class="search-results-list" id="search-results-list" role="list"></div><div class="search-empty-state" id="search-empty-state" hidden><p class="search-empty-title">${en ? 'No results found.' : '검색 결과가 없습니다.'}</p><p class="search-empty-desc">${en ? 'Try another keyword or tag.' : '다른 검색어나 태그를 사용해보세요.'}</p></div></div>
@@ -53,7 +53,7 @@ function page(type, lang) {
   const home = en ? '/en/' : '/';
   // Market Basics points to the glossary built from every report's tooltips.
   const glossaryLink = type === 'basics'
-    ? `<p class="category-landing-glossary"><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Market Glossary: every term our reports explain' : '시장 용어 사전: 리포트에 나온 용어 한눈에 보기'} <span aria-hidden="true">→</span></a></p>`
+    ? `<p class="category-landing-glossary"><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Market Glossary' : '시장 용어집 보기'} <span aria-hidden="true">→</span></a></p>`
     : '';
   const guideSection = type === 'basics' ? `<section class="category-data-guides site-wrap" id="data-guides" aria-labelledby="data-guides-heading"><div class="category-landing-list-head"><h2 id="data-guides-heading">${en ? 'Data Guides' : '데이터 길라잡이'}</h2><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Glossary' : '용어집'} →</a></div><div id="category-data-guide-list"></div></section>` : '';
   const featuredHeading = FEATURED_HEADINGS[type]?.[lang] || (en ? 'Latest Reports' : '최신 리포트');
@@ -80,7 +80,7 @@ ${editorialHeader(lang, canonicalPath, type)}
 <main><section class="category-landing-hero"><div class="site-wrap"><p class="category-landing-eyebrow">${eyebrow}</p><h1>${escapeHtml(text.heading)}</h1><p class="category-landing-lead">${escapeHtml(text.lead)}</p>${glossaryLink}</div></section><section class="category-landing-featured-section" id="category-featured-section" aria-labelledby="category-featured-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-featured-heading">${escapeHtml(featuredHeading)}</h2></div><div id="category-featured-cards" class="category-featured-grid" data-category-featured-cards></div></div></section>${guideSection}<section class="category-landing-list-section" id="category-archive-section" aria-labelledby="category-list-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-list-heading">${en ? 'Previous Reports' : '지난 리포트'}</h2><a class="category-landing-home" href="${home}">${en ? 'All reports' : '전체 리포트'} <span aria-hidden="true">→</span></a></div><div id="category-report-list" class="report-list" data-category-report-list data-category="${type}"></div></div></section></main>
 ${siteFooter(lang)}
 ${searchDialog(lang)}
-<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=bb23e734b4"></script><script src="/assets/site.js?v=229573d81c"></script>${type === 'basics' ? '<script src="/assets/home-editorial.js?v=4ff1a3f2fe"></script>' : ''}<script src="/assets/category-landing.js?v=45f19ccd2f"></script>
+<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=bb23e734b4"></script><script src="/assets/site.js?v=229573d81c"></script>${type === 'basics' ? '<script src="/assets/home-editorial.js?v=7ca3795222"></script>' : ''}<script src="/assets/category-landing.js?v=45f19ccd2f"></script>
 </body></html>
 `;
 }

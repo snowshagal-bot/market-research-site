@@ -369,6 +369,15 @@ test('a homepage with only a Daily still exposes the valid report and keeps noti
   assert.equal(rendered['home-notice'].hidden, true);
 });
 
+test('an active announcement renders and hydrates when the only published report is a Daily', async () => {
+  const notice = { title: '공지', content: '안내 본문', start: '2026-09-20T00:00:00.000Z' };
+  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }], notices: [notice] });
+  const { rendered } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW, posts: [dailyPost('ko', NORMAL_DATE)] });
+  assert.doesNotMatch(rendered['home-edition'].html, /class="edition-lead"/);
+  assert.equal(rendered['home-notice'].hidden, false);
+  assert.equal(rendered['notice-dialog-content'].text, notice.content);
+});
+
 test('4. active notice: announcement and dialog in the first HTML (KO and EN, no translation)', async () => {
   const notice = { type: 'major', title: '시스템 점검 안내', content: '9월 30일 02:00~04:00 점검합니다.', start: '2026-09-22T15:30:00.000Z' };
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }], notices: [notice] });

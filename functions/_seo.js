@@ -29,13 +29,13 @@ export const CATEGORY_LANDINGS = Object.freeze({
       title: '한국 주식시장 데일리 리포트 | Snowshagal',
       description: '코스피·코스닥 마감과 외국인·기관 수급, 원/달러 환율과 주요 산업의 움직임을 거래일별로 정리합니다. 당일 시장을 움직인 요인과 다음 거래일에 살펴볼 변수를 Snowshagal 데일리 리포트에서 확인하세요.',
       heading: '한국 주식시장 데일리 리포트',
-      lead: '오늘 시장의 흐름과 수급, 다음 거래일에 살펴볼 변수를 기록합니다.'
+      lead: '한국 증시의 지수와 수급을 정리하고 다음 거래일에 주목할 이슈를 짚습니다.'
     },
     en: {
       title: 'Korean Market Daily Reports | Snowshagal',
       description: 'Review Korean stocks by trading day: KOSPI and KOSDAQ moves, foreign and institutional flows, sector drivers, and signals to watch in the next session.',
       heading: 'Korean Market Daily Reports',
-      lead: 'Daily reviews of market direction, investor flows, and the signals to watch next.'
+      lead: 'Daily coverage of Korean market moves, investor flows, and what to watch next.'
     }
   },
   weekly: {
@@ -43,13 +43,13 @@ export const CATEGORY_LANDINGS = Object.freeze({
       title: '주간 시장 전망 및 위클리 리포트 | Snowshagal',
       description: '한 주의 한국 시장을 복기하고 금리·환율·수급 등 다음 주 핵심 변수를 정리한 위클리 리포트입니다.',
       heading: '주간 시장 전망 및 위클리 리포트',
-      lead: '한 주의 시장을 복기하고 다음 흐름을 좌우할 변수를 살핍니다.'
+      lead: '한 주간의 시장 흐름을 돌아보고 다음 주 주요 일정과 이슈를 짚습니다.'
     },
     en: {
       title: 'Korean Market Weekly Outlooks | Snowshagal',
       description: 'Weekly reviews and outlooks covering Korean market moves, rates, currencies, flows, and the variables ahead.',
       heading: 'Korean Market Weekly Outlooks',
-      lead: 'Weekly reviews of market moves and the variables likely to shape the week ahead.'
+      lead: 'Korean markets this week and what to watch next.'
     }
   },
   research: {
@@ -57,13 +57,13 @@ export const CATEGORY_LANDINGS = Object.freeze({
       title: '한국 시장 심층 리서치 | Snowshagal',
       description: '산업·기업·정책과 주요 경제·시장 이슈의 구조적 변화를 깊이 살펴보는 Snowshagal 리서치 아카이브입니다.',
       heading: '한국 시장 심층 리서치',
-      lead: '산업·기업·정책과 시장의 구조적 변화를 한 걸음 더 깊이 읽습니다.'
+      lead: '산업·기업·정책의 변화가 시장에 미치는 영향을 분석합니다.'
     },
     en: {
       title: 'Korean Market Research | Snowshagal',
       description: 'In-depth Snowshagal research on structural shifts across industries, companies, policy, and major market issues.',
       heading: 'Korean Market Research',
-      lead: 'Deeper research into structural shifts across industries, companies, policy, and markets.'
+      lead: 'In-depth analysis of Korean industries, companies, and policy.'
     }
   },
   basics: {
@@ -71,13 +71,13 @@ export const CATEGORY_LANDINGS = Object.freeze({
       title: '경제·주식시장 기초 설명 | Snowshagal 시장 입문',
       description: '주가지수와 거래시간, 주문 체결과 투자자 수급 등 한국 주식시장의 기본 개념을 설명합니다. 시장 입문 글과 용어 사전을 통해 경제지표와 시장 데이터를 읽는 데 필요한 배경을 주제별로 찾아볼 수 있습니다.',
       heading: '시장 입문',
-      lead: '시장을 처음 읽는 독자를 위해 경제·주식시장의 기본 개념과 투자에 필요한 배경을 차근차근 설명합니다.'
+      lead: '경제와 주식시장의 기본 개념을 사례와 함께 설명합니다.'
     },
     en: {
       title: 'Market Basics | Snowshagal',
       description: 'Learn how Korean stock markets work, from indices and trading hours to order execution and investor flows. Browse beginner guides and the market glossary.',
       heading: 'Market Basics',
-      lead: 'A clear introduction to the concepts and background needed to start reading markets with confidence.'
+      lead: 'A guide to how markets work, from trading to economic data.'
     }
   },
   note: {
@@ -85,13 +85,13 @@ export const CATEGORY_LANDINGS = Object.freeze({
       title: '시장·투자 아이디어와 관찰 | Snowshagal 투자 인사이트',
       description: '기업과 산업의 변화, 환율·금리와 자금 흐름을 주제로 한 Snowshagal의 투자 인사이트입니다. 공개 자료를 바탕으로 시장의 배경과 확인할 지표를 정리한 글을 주제별로 찾아 읽을 수 있습니다.',
       heading: '투자 인사이트',
-      lead: '데일리·위클리·리서치에 담기 애매하지만 놓치기 아까운 시장 변수와 투자 아이디어를 기록합니다.'
+      lead: '시장 이슈와 데이터를 투자 관점에서 해석합니다.'
     },
     en: {
       title: 'Investment Insights | Snowshagal',
       description: 'Explore Korean companies, industries, currencies and capital flows through focused investment notes, with public sources and indicators to follow.',
       heading: 'Investment Insights',
-      lead: 'Timely observations, market variables, and investment ideas that sit between daily coverage and full-length research.'
+      lead: 'What market developments and new data mean for investors.'
     }
   }
 });

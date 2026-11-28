@@ -264,3 +264,13 @@ test('header navigation labels stay on one line, on every page with the header',
     assert.match(await read(page), /<link rel="stylesheet" href="\/assets\/brand\.css\?v=[a-z0-9]+">/, page);
   }
 });
+
+test('archive read labels remain on one line in the home and category report rows', async () => {
+  const [site, home, category] = await Promise.all([
+    read('assets/site.css'), read('assets/home-v2.css'), read('assets/category-landing.css')
+  ]);
+  assert.match(site, /\.report-item\{[^}]*grid-template-columns:130px minmax\(0,1fr\) max-content/);
+  for (const stylesheet of [site, home, category]) {
+    assert.match(stylesheet, /\.report-read-label\s*\{[^}]*white-space:\s*nowrap/);
+  }
+});

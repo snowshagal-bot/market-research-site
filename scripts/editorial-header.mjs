@@ -32,7 +32,7 @@ export function editorialHeader(lang, pathname, current) {
     return '<a'+category+state+' href="'+destination(key)+'"'+selected+'>'+ (mobile ? icon(icons[key]) : '') +'<span>'+label+'</span></a>';
   }).join('\n      ');
   const tools = [
-    ['/market/', en ? 'Market intelligence' : '마켓 인텔리전스'], ['/disclosures/', en ? 'Disclosures' : '공시'],
+    ['/market/', en ? 'Market overview' : '마켓 요약'], ['/disclosures/', en ? 'Disclosures' : '공시'],
     ['/calendar/', en ? 'Economic calendar' : '경제 캘린더'], ['/basics/glossary/', en ? 'Glossary' : '용어집'],
     ['/basics/#data-guides', en ? 'Data guides' : '데이터 길라잡이'], ['/market/investor-flows/', en ? 'Investor flows' : '투자자별 수급'],
     ['/market/sectors/', en ? 'Sectors and themes' : '업종·테마'], ['/about/', en ? 'About' : '소개']
@@ -45,14 +45,14 @@ export function editorialHeader(lang, pathname, current) {
       <a class="language-pill" data-language-choice="${en ? 'ko' : 'en'}" href="${alternate}" aria-label="${en ? '한국어로 보기' : 'Read in English'}">${en ? 'KO' : 'EN'}</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="${en ? 'Toggle color theme' : '라이트·다크모드 전환'}">◐</button>
       <details class="editorial-more">
-        <summary aria-label="${en ? 'More navigation' : '더보기 메뉴'}">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}<span>${en ? 'More' : '더보기'}</span></summary>
-        <div class="editorial-more-menu"><nav aria-label="${en ? 'More destinations' : '보조 탐색'}">
+        <summary aria-label="${en ? 'More options' : '더보기'}">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}<span>${en ? 'More' : '더보기'}</span></summary>
+        <div class="editorial-more-menu"><nav aria-label="${en ? 'More links' : '더보기 링크'}">
           <a href="${destination('daily')}">${labels[lang][4]}</a><a href="${destination('weekly')}">${labels[lang][5]}</a>
           ${tools.map(([href, text]) => {
             const state = pathname === base+href ? ' aria-current="page"' : '';
             return '<a href="'+base+href+'"'+state+'>'+text+'</a>';
           }).join('\n          ')}
-        </nav><p class="editorial-more-pending">${en ? 'Saved reports · coming later' : '저장한 리포트 · 추후 제공'}</p></div>
+        </nav><p class="editorial-more-pending">${en ? 'Saved reports (not yet available)' : '저장한 리포트 · 추후 제공'}</p></div>
       </details>
     </div>
   </div></div>
