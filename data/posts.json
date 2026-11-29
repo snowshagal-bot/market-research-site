@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-11-29-basics-1ridnui",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-11-29",
+    "reportDate": "2026-11-29",
+    "registeredDate": "2026-11-29",
+    "registeredAt": "2026-11-29T10:35:24.303Z",
+    "legacyImport": false,
+    "title": "Where Do Korea's Forced-Sale Figures Come From, and How Late Are They?",
+    "seoTitle": "Where to Find Korea's Forced-Sale Figures, and Why They Run Three Days Late",
+    "subtitle": "",
+    "description": "Korea's daily forced-sale (bandaemaemae) total, unsettled purchase (misu) balance and margin loan balance: where KOFIA publishes them, how to read the million-won units, why a misu forced sale is dated three trading days after the purchase, what the ratio divides by, and why margin-loan liquidations are not in the data. Explained with November 2026 figures.",
+    "tags": [
+      "market-basic",
+      "volatility",
+      "korea"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/en/basics-data-guide-04-margin-call-stats_EN.html",
+    "translationGroup": "2026-11-29-basics-1jq8e8o",
+    "coverImage": "covers/2026-11-29-basics-1ridnui.webp",
+    "shareCardImage": "covers/share/2026-11-29-basics-1ridnui.jpg",
+    "coverThumbnail": "covers/2026-11-29-basics-1ridnui-450.webp"
+  },
+  {
     "id": "2026-11-29-basics-1jq8e8o",
     "type": "basics",
     "typeLabel": "시장 입문",
