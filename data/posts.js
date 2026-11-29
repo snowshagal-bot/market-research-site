@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-11-29-note-1u1zads",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-11-29",
+    "reportDate": "2026-11-29",
+    "registeredDate": "2026-11-29",
+    "registeredAt": "2026-11-29T10:01:25.366Z",
+    "legacyImport": false,
+    "title": "Korea's KRW 10tn backstop 0.25% of market cap: What can it really do?",
+    "seoTitle": "Korea's Stock Market Stabilization Fund: What KRW 10tn Can Do",
+    "subtitle": "",
+    "description": "Money Today reported on Nov. 29 that the Investment Management Committee had revised the fund's activation criteria for the first time in four years. KRW 10.76 trillion in commitments equals 0.25% of combined KOSPI and KOSDAQ market capitalization. Six precedents since 1990 show why the fund's size, eligible assets and accompanying measures matter.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "policy",
+      "korea"
+    ],
+    "readingMinutes": 25,
+    "href": "reports/en/20261129_Investment_Insight_Stabilization_Fund_EN_Revised.html",
+    "translationGroup": "2026-11-29-note-pvuin9",
+    "coverImage": "covers/2026-11-29-note-1u1zads.webp",
+    "shareCardImage": "covers/share/2026-11-29-note-1u1zads.jpg",
+    "coverThumbnail": "covers/2026-11-29-note-1u1zads-450.webp"
+  },
+  {
     "id": "2026-11-29-note-pvuin9",
     "type": "note",
     "typeLabel": "투자 인사이트",
