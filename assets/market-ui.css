@@ -12,6 +12,8 @@
 }
 .market-close-page {
   --market-ink: var(--ed-ink);
+  --market-blue: #285d99;
+  --market-red: #b93941;
   --market-card: var(--ed-surface);
   --mk-card: var(--ed-surface);
   --mk-soft: var(--ed-tint);
@@ -127,16 +129,20 @@ html[data-theme="dark"] .market-close-page {
 .market-opening {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: clamp(14px, 2.2vw, 28px);
+  grid-template-areas: "indices quotes" "summary net";
+  gap: 12px clamp(14px, 2.2vw, 28px);
   align-items: start;
 }
-.market-opening .mk-top, .market-opening-side {
+.market-opening .mk-top {
   min-width: 0;
   display: grid;
   gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-area: indices;
 }
-.market-opening .mk-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.market-opening .mk-summary { grid-column: 1 / -1; }
+.market-opening .market-tape { grid-area: quotes; }
+.market-opening .market-net-brief { grid-area: net; }
+.market-opening .mk-summary { grid-area: summary; border-radius: 0; }
 .market-opening .mk-index {
   border-top: 2px solid var(--ed-accent-line);
   padding: clamp(10px, 1.7vw, 20px);
@@ -262,19 +268,37 @@ html[data-theme="dark"] .market-close-page {
 .glossary-page .glossary-index a { min-height: 44px; min-width: 44px; border-radius: 0; }
 
 @media (max-width: 860px) {
-  .market-flows-pair, .market-pair-tables, .market-opening { grid-template-columns: minmax(0,1fr); }
+  .market-flows-pair, .market-pair-tables { grid-template-columns: minmax(0,1fr); }
+  .market-opening {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "indices" "quotes" "net" "summary";
+  }
   .market-close-page .mk-close-line { margin-block: 8px; }
   .market-close-page .mk-datebar .market-history-modes { padding: 0; }
 }
 @media (max-width: 600px) {
   .market-wrap { width: calc(100% - 24px); }
   .market-section-nav-inner {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-inline: 4px;
-    gap: 0 14px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 3px;
   }
-  .market-section-nav a { flex: 0 0 auto; font-size: .75rem; }
+  .market-section-nav a {
+    justify-content: center;
+    font-size: .72rem;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #market-close-root:has(.market-opening) .mk-lead { display: none; }
+  #market-close-root .mk-datebar-label,
+  #market-close-root .mk-datebar-links,
+  #market-close-root .mk-datebar-modes > .mk-archive-link { display: none; }
+  #market-close-root .mk-datebar.market-history-strip { margin-top: 8px; padding-block: 6px; gap: 3px; }
+  #market-close-root .mk-datebar .market-mode-btn { min-height: 44px; }
+  #market-close-root .mk-notices { margin-top: 7px; gap: 4px; }
+  #market-close-root .mk-notices :is(.market-session,.market-availability,.market-integrity) { margin: 0; padding-block: 4px; }
+  #market-close-root .mk-close-line .market-report-cta { font-size: .78rem; }
   .market-period-links { gap: 0 12px; }
   .market-period-links a { font-size: .76rem; min-height: 40px; }
   .market-opening :is(.mk-index,.mk-summary) { padding: 8px 10px; }

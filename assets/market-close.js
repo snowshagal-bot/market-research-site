@@ -20,7 +20,7 @@
     shortSummary: '시장별 공매도', shortValue: '공매도 거래대금 TOP5', shortRatio: '공매도 비중 TOP5', valueRatio: '거래대금 비중', shortAmount: '공매도 거래대금', shortRatioScope: '거래대금 비중은 KRX+NXT 합산 정규시장 거래대금 대비입니다.',
     rank: '순위', stock: '종목명', price: '종가', change: '등락률', marketCap: '시가총액', source: '데이터 출처', generated: '데이터 갱신',
     sessionPage: '이 거래일 마감 기록', archivePage: '날짜별 마감 기록 전체', sectorsPage: '업종·테마 등락률 순위', flowsPage: '투자자별 수급 · 월간 누적', indicatorsPage: '지표별 일별 기록',
-    latestReport: '오늘의 리포트 보기', historyReport: '이날의 데일리 리포트 보기', noDailyReport: '이날 발행된 데일리 리포트가 없습니다.',
+    historyReport: '이날의 데일리 리포트 보기', noDailyReport: '이날 발행된 데일리 리포트가 없습니다.',
     noteTitle: '숫자 너머의 의미를 해석합니다.', noteBody: '시장 전체 흐름과 한국시장 내부 구조를 한눈에 정리하고, 더 깊은 해설은 Snowshagal 리포트에서 이어갑니다.',
     previewFixture: 'PREVIEW FIXTURE · 실제 게시 데이터가 아닙니다.', emptyTitle: '첫 마감 데이터를 준비하고 있습니다.', emptyBody: '데이터가 게시되면 이곳에서 최신 한국 시장 마감을 확인할 수 있습니다.',
     dateNotFoundTitle: '해당 날짜의 Market Close 데이터가 없습니다.', returnToLatest: '최신 시장으로 돌아가기',
@@ -76,7 +76,7 @@
     shortSummary: 'Market Short Selling', shortValue: 'Top 5 by Short Value', shortRatio: 'Top 5 by Short Ratio', valueRatio: 'Value ratio', shortAmount: 'Short value', shortRatioScope: 'Value ratio is against KRX+NXT combined regular-session turnover.',
     rank: 'Rank', stock: 'Company', price: 'Close', change: 'Change', marketCap: 'Market cap', source: 'Sources', generated: 'Data updated',
     sessionPage: 'This session’s record', archivePage: 'All sessions by date', sectorsPage: 'Sector & theme rankings', flowsPage: 'Investor flows by month', indicatorsPage: 'Daily history by indicator',
-    latestReport: 'Read today’s report', historyReport: 'Read this day’s Daily report', noDailyReport: 'No Daily report was published for this date.',
+    historyReport: 'Read this day’s Daily report', noDailyReport: 'No Daily report was published for this date.',
     noteTitle: 'We interpret the meaning beyond the numbers.', noteBody: 'See the market’s broad direction and internal Korean-market structure at a glance, then continue with deeper context in Snowshagal reports.',
     previewFixture: 'PREVIEW FIXTURE · Not published market data.', emptyTitle: 'The first market close is being prepared.', emptyBody: 'The latest Korean market close will appear here once it is published.',
     dateNotFoundTitle: 'No market close data for this date.', returnToLatest: 'Return to latest market',
@@ -674,7 +674,7 @@
       const matchesDate = postDate === marketDate;
       const postLang = post?.lang || 'ko';
       const matchesLang = postLang === locale;
-      return isDaily && matchesDate && matchesLang;
+      return isDaily && matchesDate && matchesLang && typeof post.href === 'string' && post.href.length > 0;
     }) || null;
   }
 
@@ -1054,10 +1054,8 @@
     const exactDaily = findExactDaily(marketDate);
     let reportCtaHtml = '';
     if (exactDaily) {
-      const cleanHref = exactDaily.href
-        ? `https://snowshagal.com/${String(exactDaily.href).replace(/^\/+/, '').replace(/\.html?$/i, '')}`
-        : '#';
-      reportCtaHtml = `<a class="market-report-cta" href="${html(cleanHref)}">${html(isHistory ? copy.historyReport : copy.latestReport)} <span aria-hidden="true">↗</span></a>`;
+      const cleanHref = '/'+exactDaily.href.replace(/^\/+/, '').replace(/\.html?$/i, '');
+      reportCtaHtml = `<a class="market-report-cta" href="${html(cleanHref)}">${html(copy.historyReport)} <span aria-hidden="true">↗</span></a>`;
     } else if (isHistory) {
       reportCtaHtml = `<p class="market-report-unavailable">${copy.noDailyReport}</p>`;
     }
@@ -1083,8 +1081,7 @@
         <div class="market-opening"><div class="mk-top">
           ${indexCard('KOSPI', indices.KOSPI, viewOf('KOSPI'))}
           ${indexCard('KOSDAQ', indices.KOSDAQ, viewOf('KOSDAQ'))}
-          ${summary}
-        </div><div class="market-opening-side">${tape}${net}</div></div>
+        </div>${tape}${net}${summary}</div>
         <section class="mk-section" aria-labelledby="mk-kr-title">
           <div class="mk-section-head"><h2 id="mk-kr-title">${copy.krTitle}</h2><span>${copy.krCaption}</span></div>
           <div class="mk-grid mk-grid-kr">${flowsCard}${breadthCardHtml}</div>

@@ -931,8 +931,7 @@ export function renderMarketDateMain(payload, lang, context = {}) {
     <div class="market-opening"><div class="mk-top">
       ${k ? indexCard('KOSPI', k, f, copy, pc, lang, date, trend) : ''}
       ${q ? indexCard('KOSDAQ', q, f, copy, pc, lang, date, trend) : ''}
-      ${summaryCard}
-    </div><div class="market-opening-side">${tape}${net}</div></div>
+    </div>${tape}${net}${summaryCard}</div>
     <section class="mk-section" aria-labelledby="mk-kr-title">
       <div class="mk-section-head"><h2 id="mk-kr-title">${html(pc.krTitle)}</h2><span>${html(pc.krCaption)}</span></div>
       <div class="mk-grid mk-grid-kr">${flowsCard}${breadthCardHtml}</div>
@@ -1104,6 +1103,9 @@ export function applyMarketShell(shell, page) {
   // The dashboard script uses this list for its Daily-report links. These
   // server-rendered pages already have their links.
   out = out.replace(/<script src="\/data\/posts\.js"><\/script>\n?/, '');
+  if (active !== 'indicator') {
+    out = out.replace(/<script src="\/assets\/market-ui\.js(?:\?v=[^"]*)?"><\/script>\n?/, '');
+  }
   // A page with a picture of its own (the session's card) shares that instead
   // of the dashboard's standard image. The shell's 1200×630 size tags fit both.
   if (page.image) {
@@ -1261,6 +1263,20 @@ export function dailyReportFor(posts, date, lang) {
 /* ------------------------------------------------------------- the route */
 
 const PAGE_CACHE_CONTROL = 'public, max-age=300';
+const archiveDailyPosts = new WeakMap();
+
+// Report metadata is a static asset bound to this deployment. Keep only Daily
+// link fields on a warm instance. Avoid sharing a pending asset fetch between
+// requests, and never cache a failed or timed-out read.
+async function loadArchiveDailyPosts(request, env, loadPostsFn, budgetMs) {
+  const assets = loadPostsFn ? null : env.ASSETS;
+  if (assets && archiveDailyPosts.has(assets)) return archiveDailyPosts.get(assets);
+  const posts = await withinBudget(Promise.resolve().then(() => (loadPostsFn || loadPosts)(request, env)), budgetMs);
+  const daily = posts.filter(post => post?.type === 'daily' && typeof post.href === 'string' && post.href)
+    .map(({ type, href, reportDate, date, lang }) => ({ type, href, reportDate, date, lang }));
+  if (assets) archiveDailyPosts.set(assets, daily);
+  return daily;
+}
 
 function htmlResponse(body, status = 200, headers = {}) {
   return new Response(body, {
@@ -1350,7 +1366,7 @@ export async function onMarketPageRequest(context, { loadPostsFn, budgetMs = MAR
       return htmlResponse(marketSectorsPageHtml(shell, view, route.lang));
     }
     if (route.archive) {
-      const postsPromise = withinBudget(Promise.resolve().then(() => (loadPostsFn || loadPosts)(request, env)), Math.min(budgetMs, trendBudgetMs)).catch(() => []);
+      const postsPromise = loadArchiveDailyPosts(request, env, loadPostsFn, Math.min(budgetMs, trendBudgetMs)).catch(() => []);
       const [rows, shell, rateCodes, posts] = await Promise.all([loadMarketArchive(env, { budgetMs }), loadShell(env, url, route.lang), rateCodesWithin(env, budgetMs), postsPromise]);
       if (!rows.length) return notFound(env, url);
       return htmlResponse(marketArchivePageHtml(shell, rows, route.lang, rateCodes, posts));
