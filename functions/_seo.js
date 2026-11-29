@@ -1139,6 +1139,11 @@ export function sitemapXml(posts, { marketSessions = [], rateCodes = [], indicat
     { lang: 'en', href: `${PRODUCTION_ORIGIN}/en/basics/glossary/` },
     { lang: 'x-default', href: `${PRODUCTION_ORIGIN}/basics/glossary/` }
   ];
+  const toolAlternates = [
+    { lang: 'ko', href: `${PRODUCTION_ORIGIN}/tools/krw-usd-return/` },
+    { lang: 'en', href: `${PRODUCTION_ORIGIN}/en/tools/krw-usd-return/` },
+    { lang: 'x-default', href: `${PRODUCTION_ORIGIN}/tools/krw-usd-return/` }
+  ];
   const urlEntry = (loc, lastmod, alternates = [], preserveTimestamp = false) => {
     const alternateTags = alternates.map((entry) => (
       `<xhtml:link rel="alternate" hreflang="${entry.lang}" href="${escapeHtml(entry.href)}"/>`
@@ -1171,6 +1176,7 @@ export function sitemapXml(posts, { marketSessions = [], rateCodes = [], indicat
     urlEntry(`${PRODUCTION_ORIGIN}/en/calendar/`, '', calendarAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/basics/glossary/`, '', glossaryAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/en/basics/glossary/`, '', glossaryAlternates),
+    ...toolAlternates.slice(0, 2).map(({ href }) => urlEntry(href, '', toolAlternates)),
     ...categoryEntries,
     ...marketSessionEntries(marketSessions, urlEntry, rateCodes, indicatorLastmods),
     ...validPosts.map((post) => urlEntry(

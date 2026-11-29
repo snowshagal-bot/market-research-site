@@ -35,7 +35,8 @@ export function editorialHeader(lang, pathname, current) {
     ['/market/', en ? 'Market overview' : '마켓 요약'], ['/disclosures/', en ? 'Disclosures' : '공시'],
     ['/calendar/', en ? 'Economic calendar' : '경제 캘린더'], ['/basics/glossary/', en ? 'Glossary' : '용어집'],
     ['/basics/#data-guides', en ? 'Data guides' : '데이터 길라잡이'], ['/market/investor-flows/', en ? 'Investor flows' : '투자자별 수급'],
-    ['/market/sectors/', en ? 'Sectors and themes' : '업종·테마'], ['/about/', en ? 'About' : '소개']
+    ['/market/sectors/', en ? 'Sectors and themes' : '업종·테마'], ['/about/', en ? 'About' : '소개'],
+    ['/tools/krw-usd-return/', en ? 'Research Tools' : '리서치 도구']
   ];
   return `<header class="site-header editorial-header">
   <div class="editorial-utility"><div class="site-wrap editorial-utility-inner">

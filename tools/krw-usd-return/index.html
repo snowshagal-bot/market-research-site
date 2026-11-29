@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>원화 자산의 달러 수익률 계산기 | Snowshagal</title>
+  <meta name="description" content="원화 자산의 보유기간 수익률을 달러로 환산하고 환율 효과, 손익분기 환율과 세 가지 가정의 차이를 비교합니다.">
+  <link rel="canonical" href="https://snowshagal.com/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="ko" href="https://snowshagal.com/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="en" href="https://snowshagal.com/en/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="x-default" href="https://snowshagal.com/tools/krw-usd-return/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/assets/currency-return-theme.js"></script>
+  <link rel="stylesheet" href="/assets/editorial-shell.css?v=69973074f4">
+  <link rel="stylesheet" href="/assets/currency-return.css">
+  <script type="module" src="/assets/currency-return-page.mjs"></script>
+</head>
+<body class="editorial-shell-page currency-return">
+  <header class="fx-header"><div class="fx-wrap fx-mast">
+    <a href="/" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
+    <nav aria-label="화면 설정">
+      <a id="tool-language" href="/en/tools/krw-usd-return/" lang="en">English</a>
+      <button id="tool-theme" type="button" aria-pressed="false" hidden>다크 모드</button>
+    </nav>
+  </div></header>
+  <main class="fx-wrap">
+    <section class="fx-intro">
+      <p class="fx-kicker">리서치 도구</p>
+      <h1>원화 자산의 달러 수익률 계산기</h1>
+      <p>원화로 오른 자산은 달러로도 올랐을까요? 자산 성과와 환율 효과를 나눠 보고, 달러 원금을 회복할 수 있는 종료 환율을 확인합니다.</p>
+    </section>
+    <div class="fx-spread">
+      <section aria-labelledby="input-title">
+        <h2 id="input-title">투자 가정</h2>
+        <p class="fx-muted">달러당 원화 금액을 입력하세요. 숫자가 커질수록 원화는 약해집니다.</p>
+        <form id="assumptions" novalidate>
+          <div class="fx-field"><label for="r">원화 보유기간 가격수익률 <small>%</small></label><input id="r" name="r" value="12" inputmode="decimal" aria-describedby="error-r" required disabled><small id="error-r" class="fx-error"></small></div>
+          <div class="fx-field"><label for="s0">시작 환율 <small>원/달러</small></label><input id="s0" name="s0" value="1,300" inputmode="decimal" aria-describedby="error-s0" required disabled><small id="error-s0" class="fx-error"></small></div>
+          <div class="fx-field"><label for="s1">종료 환율 <small>원/달러</small></label><input id="s1" name="s1" value="1,400" inputmode="decimal" aria-describedby="error-s1" required disabled><small id="error-s1" class="fx-error"></small></div>
+          <details class="fx-options">
+            <summary>비교 환율 두 개 · 선택</summary>
+            <div class="fx-field"><label for="a">비교 종료 환율 1 <small>원/달러</small></label><input id="a" name="a" value="1,250" inputmode="decimal" aria-describedby="error-a" disabled><small id="error-a" class="fx-error"></small></div>
+            <div class="fx-field"><label for="b">비교 종료 환율 2 <small>원/달러</small></label><input id="b" name="b" value="1,500" inputmode="decimal" aria-describedby="error-b" disabled><small id="error-b" class="fx-error"></small></div>
+          </details>
+          <button class="fx-calculate" type="submit" disabled>계산</button>
+        </form>
+        <p id="calculation-status" class="fx-muted" role="status">예시 가정을 표시하고 있습니다.</p>
+        <noscript><p class="fx-muted">가정값을 바꿔 계산하려면 JavaScript가 필요합니다.</p></noscript>
+      </section>
+      <section class="fx-result" data-results aria-labelledby="result-title">
+        <h2 id="result-title">달러 기준 수익률</h2>
+        <p class="fx-big" data-value="usd-return">+4.00%</p>
+        <p class="fx-outcome" data-value="direction">달러 이익</p>
+        <dl class="fx-ledger">
+          <div><dt>원화 기준 수익률</dt><dd data-value="krw-return">+12.00%</dd></div>
+          <div><dt>환율 효과(원화 수익률 대비)</dt><dd data-value="impact">−8.00 %p</dd></div>
+          <div><dt>달러 손익분기 종료 환율</dt><dd data-value="break-even">1,456 원/달러</dd></div>
+        </dl>
+        <button class="fx-share" id="share" type="button" disabled>가정 링크 복사</button>
+        <div id="share-fallback" hidden><label for="share-link">공유 링크</label><input id="share-link" readonly></div>
+        <p id="share-status" class="fx-muted" role="status"></p>
+      </section>
+    </div>
+    <section class="fx-scenarios" data-results aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">종료 환율을 달리하면</h2>
+      <p class="fx-muted">시작 환율과 원화 수익률은 같습니다. 중앙 눈금은 달러 수익률 0%입니다.</p>
+      <table aria-labelledby="scenarios-title">
+        <thead><tr><th scope="col">종료 환율<small>원/달러</small></th><th scope="col" class="fx-scale" aria-label="달러 수익률 막대"></th><th scope="col">달러 수익률</th><th scope="col">환율 효과<small>%p</small></th></tr></thead>
+        <tbody id="scenario-rows">
+          <tr><th scope="row">1,250</th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-a"></span></div></td><td><span class="fx-table-return">+16.48%</span><small class="fx-direction">달러 이익</small></td><td class="fx-table-impact">+4.48</td></tr>
+          <tr><th scope="row">1,400<small>기준 가정</small></th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-base"></span></div></td><td><span class="fx-table-return">+4.00%</span><small class="fx-direction">달러 이익</small></td><td class="fx-table-impact">−8.00</td></tr>
+          <tr><th scope="row">1,500</th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-b loss"></span></div></td><td><span class="fx-table-return">−2.93%</span><small class="fx-direction">달러 손실</small></td><td class="fx-table-impact">−14.93</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="fx-reading">
+      <section>
+        <div data-results>
+          <h2>100달러를 투자하면</h2>
+          <p>처음 환전 <strong><span data-value="start-krw">130,000</span> 원</strong> → 보유기간 종료 <strong><span data-value="end-krw">145,600</span> 원</strong> → 달러로 재환전 <strong><span data-value="end-usd">104.00</span> USD</strong></p>
+          <p data-value="interpretation">정확한 손익분기 환율보다 종료 환율이 낮으면 달러 이익, 높으면 달러 손실입니다.</p>
+        </div>
+        <details class="fx-method" id="method">
+          <summary>계산 원리와 적용 범위</summary>
+          <p>달러 수익률 = (1 + 원화 수익률) × 시작 환율 ÷ 종료 환율 − 1. 수익률은 소수로 계산합니다.</p>
+          <p>환율 효과는 달러 수익률에서 원화 수익률을 뺀 값입니다. 원화 자체의 달러 수익률과 자산·통화 수익률의 교차항을 합한 값입니다.</p>
+          <dl class="fx-ledger" data-results>
+            <div><dt>USD/KRW 호가 변동률</dt><dd data-value="quote-change">+7.69%</dd></div>
+            <div><dt>원화 보유 자체의 달러 수익률</dt><dd data-value="currency-return">−7.14%</dd></div>
+          </dl>
+          <p>손익분기 환율과 결과는 소수 둘째 자리까지 표시합니다. 표시 환율을 다시 입력하면 미세한 손익이 생길 수 있고, 각각 반올림한 수치의 합계는 0.01%p 차이가 날 수 있습니다.</p>
+          <p>무헤지·무차입 매수(롱) 포지션의 단일 보유기간 가격수익률을 가정합니다. 배당, 중간 현금흐름, 세금, 거래비용과 환헤지 비용은 제외합니다. 시작·종료 환율은 같은 산정 기준을 사용하세요.</p>
+        </details>
+      </section>
+      <section class="fx-related">
+        <h2>이어서 읽기</h2>
+        <ul>
+          <li><a href="/reports/basics-data-guide-03-usdkrw-closing-rate">데이터 길라잡이 · 원달러 환율의 종가 시각</a></li>
+          <li><a href="/reports/20261009_Investment_Note_Won_Strength_Bill">투자 인사이트 · 원화 강세의 청구서</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="fx-footer"><div class="fx-wrap">Snowshagal · Independent Macro &amp; Market Research</div></footer>
+  <template id="scenario-row"><tr><th scope="row"></th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar "></span></div></td><td><span class="fx-table-return"></span><small class="fx-direction"></small></td><td class="fx-table-impact"></td></tr></template>
+</body>
+</html>

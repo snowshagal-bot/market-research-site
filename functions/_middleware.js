@@ -367,6 +367,14 @@ export async function onRequest(context) {
 
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
+  if (/^\/(?:en\/)?tools\/krw-usd-return(?:\/|\/index(?:\.html)?|\.html)?$/.test(url.pathname)) {
+    // Shared assumptions live in location.hash. Keep this document free of
+    // analytics injectors (including edge-inserted third-party scripts).
+    const headers = new Headers(response.headers);
+    headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'");
+    headers.set('Referrer-Policy', 'no-referrer');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
   const ga4 = ga4Tag(url);
   const engagement = isProduction && !/^\/(?:admin|api|cdn-cgi)(?:\/|$)/i.test(url.pathname)
     ? '<script src="/assets/engagement.js?v=463f068b0c" defer></script>'
@@ -559,7 +567,7 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=894086cd01" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=513d7be848"${translationAttr}></script>${engagement}`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=6fbf576fd5" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=513d7be848"${translationAttr}></script>${engagement}`;
   const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the
