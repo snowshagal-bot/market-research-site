@@ -35,7 +35,7 @@ test('search index has integrity, required fields, and valid report URLs without
   assert.ok(metaJs.length < 200 * 1024, `metadata tier is ${Math.round(metaJs.length / 1024)}KB`);
 
   const parseBodies = (source) => {
-    const map = source.match(/Object\.assign\(window\.SEARCH_INDEX_BODY \|\| \{\}, ([\s\S]*)\);\s*$/);
+    const map = source.split('\n', 1)[0].match(/Object\.assign\(window\.SEARCH_INDEX_BODY \|\| \{\}, ([\s\S]*)\);$/);
     assert.ok(map, 'body shard must be a single Object.assign merge');
     return JSON.parse(map[1]);
   };

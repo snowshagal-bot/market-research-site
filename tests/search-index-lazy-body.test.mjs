@@ -77,7 +77,7 @@ test('a body-only match appears once the body arrives', async () => {
     await search.settle(META_SRC);
     await search.type(query);
     assert.deepEqual(search.resultIds(), [], `${lang}: nothing from metadata`);
-    assert.equal(search.empty.hidden, false, `${lang}: empty state while the body loads`);
+    assert.equal(search.empty.hidden, true, `${lang}: no definitive empty state while the body loads`);
     await search.settle(bodySrc(lang));
     assert.ok(search.resultIds().length > 0, `${lang}: body matches added`);
     assert.equal(search.empty.hidden, true);

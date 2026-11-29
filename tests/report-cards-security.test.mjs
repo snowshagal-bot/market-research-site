@@ -177,7 +177,8 @@ test('notes category is a core category and visible across navigation', async ()
 
   assert.match(site, /const coreTypes = \['daily', 'weekly', 'research', 'note', 'basics'\];/);
   assert.match(site, /const validTypes = \['all', \.\.\.coreTypes\];/);
-  assert.match(shell, /href="\$\{categoryPath\('note'\)\}">\$\{copy\.note\}<\/a>/);
+  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
+  assert.match(shell, /href="\$\{categoryPath\(type\)\}">\$\{copy\[type\]\}/);
 });
 
 test('notes category is activated and promoted to core categories', async () => {
@@ -206,9 +207,9 @@ test('no note posts state exposes Investment Insights in KO and EN navs and in r
     }
   }
 
-  // Report shell nav order: research -> note -> basics
-  assert.ok(shell.indexOf("categoryPath('research')") < shell.indexOf("categoryPath('note')"));
-  assert.ok(shell.indexOf("categoryPath('note')") < shell.indexOf("categoryPath('basics')"));
+  // Core content stays accessible through the direct or secondary category link.
+  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
+  assert.match(shell, /types\.includes\(active\) \? active : null/);
 
   // Dead gating removal check: no hasNotes or data-notes attribute in report-shell or middleware
   assert.doesNotMatch(shell, /hasNotes/);

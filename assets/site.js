@@ -1,13 +1,15 @@
 (function(){
+  const reportSearchOnly = document.currentScript?.dataset?.reportSearch === 'true';
   const localeApi = window.MARKET_LOCALE;
   const html = document.documentElement;
   const body = document.body;
-  const locale = localeApi?.siteLanguage(document) || (html.lang === 'en' ? 'en' : 'ko');
+  const locale = (reportSearchOnly ? document.currentScript.dataset.lang : null)
+    || localeApi?.siteLanguage(document) || (html.lang === 'en' ? 'en' : 'ko');
   const messages = localeApi?.copy?.[locale] || localeApi?.copy?.ko;
   let savedLanguage = '';
   try { savedLanguage = localStorage.getItem('site-language') || ''; } catch (_) {}
   const preferredHomepage = localeApi?.preferredHomepageRedirect(locale, location.pathname, location.search, savedLanguage) || '';
-  if(preferredHomepage){
+  if(!reportSearchOnly && preferredHomepage){
     location.replace(preferredHomepage);
     return;
   }
@@ -30,6 +32,7 @@
   const languageLinks = Array.from(document.querySelectorAll('[data-language-choice]'));
   const navLinks = Array.from(document.querySelectorAll('[data-nav-category]'));
   const listedTypes = [...coreTypes];
+  const postPublicationDate = post => String(post.registeredDate || post.registeredAt || '').slice(0, 10);
 
   function esc(value){
     return String(value ?? '').replace(/[&<>"']/g,character=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[character]));
@@ -89,7 +92,8 @@
       themeBtn.textContent = actual === 'dark' ? '☀' : '◐';
     }
   }
-  applyTheme(savedTheme());
+  if (!reportSearchOnly) {
+    applyTheme(savedTheme());
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{
     if(savedTheme() === 'system') applyTheme('system');
   });
@@ -121,20 +125,327 @@
     });
   });
 
-  scrollActiveMobileNavIntoView();
+    scrollActiveMobileNavIntoView();
+  }
 
   /* ==========================================================================
      Global Search Dialog & Engine
      ========================================================================== */
+  const SEARCH_UI_CSS = `
+.search-edition {
+  --search-paper: #faf7f0;
+  --search-surface: #fffdf8;
+  --search-tint: #f0ebe1;
+  --search-ink: #172b41;
+  --search-body: #333b43;
+  --search-muted: #59616a;
+  --search-accent: #785b32;
+  --search-rule: #d9d2c5;
+  position: fixed;
+  inset: var(--search-visible-top, 0px) 0 auto;
+  width: 100%;
+  max-width: 100%;
+  height: var(--search-visible-height, 100dvh);
+  max-height: var(--search-visible-height, 100dvh);
+  margin: 0;
+  padding: min(8vh, 76px) 16px 16px;
+  border: 0;
+  background: transparent;
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  z-index: 2147483647;
+  color: var(--search-ink);
+  font: 14px/1.4 system-ui, 'Noto Sans KR', sans-serif;
+  letter-spacing: normal;
+  color-scheme: light;
+}
+.search-edition[data-theme="dark"] {
+  --search-paper: #121c28;
+  --search-surface: #182431;
+  --search-tint: #202e3d;
+  --search-ink: #f2eee3;
+  --search-body: #d1d7dd;
+  --search-muted: #adb7bf;
+  --search-accent: #d6bd91;
+  --search-rule: #354452;
+  color-scheme: dark;
+}
+.search-edition[open] { display: flex; }
+.search-edition::backdrop { background: transparent; }
+.search-edition *, .search-edition *::before { box-sizing: border-box; }
+.search-edition [hidden] { display: none !important; }
+.search-edition .search-dialog-backdrop { position: fixed; inset: 0; background: rgb(16 23 34 / 58%); }
+.search-edition .search-dialog-content {
+  position: relative;
+  width: min(780px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  background: var(--search-paper);
+  border: 1px solid var(--search-rule);
+  border-top: 3px solid var(--search-accent);
+  display: flex;
+  flex-direction: column;
+}
+.search-edition .search-dialog-header {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--search-rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-edition .search-input-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 0 0 0 9px;
+  border: 1px solid var(--search-rule);
+  background: var(--search-surface);
+  border-radius: 0;
+}
+.search-edition .search-input-icon { flex: none; color: var(--search-muted); }
+.search-edition .search-dialog-input {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--search-ink);
+}
+.search-edition .search-dialog-input::placeholder { color: var(--search-muted); }
+.search-edition .search-dialog-input::-webkit-search-cancel-button { display: none; }
+.search-edition :is(button,select) {
+  font: inherit;
+  color: var(--search-ink);
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.search-edition :is(.search-clear-btn,.search-dialog-close) { flex: 0 0 auto; padding: 0 8px; }
+.search-edition .search-clear-btn { font-size: 22px; }
+.search-edition .search-dialog-close { font-size: 12px; font-weight: 700; max-width: 83px; line-height: 1.15; }
+.search-edition :is(button,a,select,input):focus-visible { outline: 2px solid var(--search-accent); outline-offset: -2px; }
+.search-edition :is(button,a):hover { background: var(--search-tint); }
+.search-edition-filters { display: flex; flex-wrap: wrap; padding: 0 16px; gap: 0 6px; border-bottom: 1px solid var(--search-rule); }
+.search-edition-filters button { padding: 0 7px; font-size: 13px; border-bottom: 2px solid transparent; }
+.search-edition-filters button[aria-pressed="true"] { color: var(--search-accent); font-weight: 750; border-color: currentColor; }
+.search-edition-select { display: none; }
+.search-edition-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
+  font-size: 12px;
+  color: var(--search-muted);
+}
+.search-edition-state:has(span:empty) { display: none; }
+.search-edition-state.status-empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.search-edition-state span { padding: 6px 0; }
+.search-edition-state button { color: var(--search-accent); text-decoration: underline; }
+.search-edition .search-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 16px 18px; }
+.search-edition .search-results-list { margin: 0; }
+.search-edition .search-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding: 11px 3px;
+  border-bottom: 1px solid var(--search-rule);
+  border-radius: 0;
+  text-decoration: none;
+  color: var(--search-ink);
+}
+.search-edition .search-result-title {
+  font: 600 clamp(16px, 2.4vw, 20px)/1.35 Georgia, 'Noto Serif KR', Batang, serif;
+  overflow-wrap: anywhere;
+}
+.search-edition .search-result-summary {
+  color: var(--search-body);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.search-edition .search-result-summary:empty { display: none; }
+.search-edition .search-result-meta { order: -1; display: flex; flex-wrap: wrap; gap: 4px 9px; color: var(--search-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.search-edition .search-result-type { color: var(--search-accent); font-weight: 700; }
+.search-edition .search-result-tags { color: var(--search-muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.search-edition .search-highlight { font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+.search-edition .search-quick-tags { padding-top: 15px; }
+.search-edition .search-quick-title { display: block; margin: 0 0 5px; font-weight: 700; }
+.search-edition .search-tag-cloud { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.search-edition .search-tag-chip { border-bottom: 1px solid var(--search-rule); padding: 0 5px; }
+.search-edition .search-empty-state { padding: 22px 0; color: var(--search-muted); }
+@media (max-width: 760px) {
+  .search-edition { padding: 0; }
+  .search-edition .search-dialog-content { width: 100%; height: 100%; border-inline: 0; border-bottom: 0; }
+  .search-edition .search-dialog-header { padding: max(8px, env(safe-area-inset-top, 0px)) 10px 8px; gap: 4px; }
+  .search-edition-filters { display: none; }
+  .search-edition-select {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--search-rule);
+    padding: 0 10px;
+    color: var(--search-muted);
+    font-size: 12px;
+  }
+  .search-edition-select select { flex: 1; min-width: 0; padding: 0 5px; font-size: 14px; }
+  .search-edition-state, .search-edition .search-dialog-body { padding-inline: 12px; }
+  .search-edition .search-dialog-body { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); flex: 1 1 auto; }
+}
+`;
+  const en = locale === 'en';
+  const searchCopy = en ? {
+    search: 'Search Snowshagal', field: 'Search for a topic, title or ticker', close: 'Close search', clear: 'Clear search',
+    filters: 'Content type', all: 'All', guides: 'Data Guides', glossary: 'Glossary', market: 'Market Data',
+    tags: 'Suggested searches', loading: 'Searching…', more: 'Searching report text…', empty: 'No matching results.',
+    error: 'Some results could not load.', retry: 'Try again', count: n => n+' results'
+  } : {
+    search: '통합 검색', field: '주제, 제목, 종목명 검색', close: '검색 닫기', clear: '검색어 지우기',
+    filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어집', market: '시장 데이터',
+    tags: '추천 검색어', loading: '검색 중…', more: '리포트 본문 검색 중…', empty: '검색 결과가 없습니다.',
+    error: '일부 검색 결과를 불러오지 못했습니다.', retry: '다시 시도', count: n => '검색 결과 '+n+'개'
+  };
+  const glossaryHub = { id: 'glossary:hub', lang: locale, category: 'glossary', title: en ? 'Market Glossary' : '시장 용어 사전',
+    url: (en ? '/en' : '')+'/basics/glossary/' };
+  const searchTypes = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'guides', 'glossary', 'market'];
+  const searchTypeLabel = type => searchCopy[type] || (type === 'basics' ? (en ? 'Market Basics' : '시장 입문서') : categoryInfo(type).label);
+  const searchType = item => {
+    const type = item.category || item.type;
+    return type === 'basics' && /\/(?:en-)?basics-data-guide-/.test(cleanReportUrl(item.url || item.href)) ? 'guides' : type;
+  };
+  const marketEntries = [
+    ['', '한국 증시 최근 마감', 'Latest Korea market close', '장 마감 지수 종가 market close'],
+    ['archive/', '날짜별 마감 기록', 'Market Close Archive', '거래일 날짜 날짜별 trading day session history'],
+    ['investor-flows/', '투자자별 수급', 'Investor Flows', '외국인 기관 개인 순매수 net buying'],
+    ['sectors/', '업종·테마', 'Sectors & Themes', 'sector industry rankings 업종별 등락'],
+    ['kospi/', '코스피', 'KOSPI', 'KOSPI 코스피 종합주가지수'],
+    ['kosdaq/', '코스닥', 'KOSDAQ', 'KOSDAQ 코스닥'],
+    ['usdkrw/', '원·달러 환율', 'USD/KRW Exchange Rate', 'USDKRW 원달러 환율 foreign exchange'],
+    ['vkospi/', '코스피200 변동성지수', 'KOSPI 200 Volatility Index', 'VKOSPI 변동성'],
+    ['deposits/', '투자자예탁금', 'Investor Deposits', '증시 대기 자금 cash balances'],
+    ['margin-loans/', '신용융자 잔고', 'Outstanding Margin Loans', '신용잔고 margin debt credit'],
+    ['forced-selling/', '반대매매 금액', 'Forced Selling', '반대매매 강제청산 liquidation'],
+    ['nasdaq/', '나스닥 종합지수', 'NASDAQ Composite', 'NASDAQ 나스닥'],
+    ['sp500/', 'S&P 500', 'S&P 500', 'SP500 equity index'],
+    ['sox/', '필라델피아 반도체지수', 'PHLX Semiconductor Index', 'SOX semiconductor 반도체'],
+    ['vix/', '미국 변동성지수', 'Cboe Volatility Index', 'VIX volatility'],
+    ['us10y/', '미국 국채 10년물', 'US 10-Year Treasury Yield', 'US10Y 미국채 금리 treasury yields'],
+    ['dxy/', '달러 인덱스', 'US Dollar Index', 'DXY currency'],
+    ['gold/', '금 선물', 'Gold', 'gold futures 귀금속'],
+    ['bitcoin/', '비트코인', 'Bitcoin', 'BTC 암호화폐 cryptocurrency']
+  ].map(([path, ko, english, subtitle]) => ({
+    id: 'market:'+path, lang: locale, category:'market', title: en ? english : ko,
+    subtitle, url:(en ? '/en' : '')+'/market/'+path
+  }));
+  const searchHost = reportSearchOnly ? document.getElementById('mrs-search-host') : null;
+  const searchRoot = searchHost?.shadowRoot || document;
+  if (searchHost) searchRoot.innerHTML = `
+    <dialog id="search-dialog" class="search-dialog" aria-label="${searchCopy.search}">
+      <div class="search-dialog-backdrop" data-search-close></div>
+      <div class="search-dialog-content">
+        <div class="search-dialog-header">
+          <div class="search-input-wrap"><input id="global-search-input" type="search" class="search-dialog-input" autocomplete="off">
+            <button id="search-clear-btn" class="search-clear-btn" type="button" hidden>×</button>
+          </div>
+          <button type="button" class="search-dialog-close" data-search-close>${searchCopy.close}</button>
+        </div>
+        <div class="search-dialog-body">
+          <section class="search-quick-tags" id="search-quick-tags">
+            <span class="search-quick-title">${searchCopy.tags}</span><div class="search-tag-cloud" id="search-tag-cloud"></div>
+          </section>
+          <div class="search-empty-state" id="search-empty-state" hidden></div>
+          <div class="search-results-list" id="search-results-list"></div>
+        </div>
+      </div>
+    </dialog>`;
   const searchTriggers = Array.from(document.querySelectorAll('[data-search-trigger]'));
-  const searchDialog = document.getElementById('search-dialog');
-  const globalSearchInput = document.getElementById('global-search-input');
-  const searchClearBtn = document.getElementById('search-clear-btn');
-  const searchResultsList = document.getElementById('search-results-list');
-  const searchEmptyState = document.getElementById('search-empty-state');
-  const searchQuickTags = document.getElementById('search-quick-tags');
-  const searchTagCloud = document.getElementById('search-tag-cloud');
+  const searchDialog = searchRoot.getElementById('search-dialog');
+  const globalSearchInput = searchRoot.getElementById('global-search-input');
+  const searchClearBtn = searchRoot.getElementById('search-clear-btn');
+  const searchResultsList = searchRoot.getElementById('search-results-list');
+  const searchEmptyState = searchRoot.getElementById('search-empty-state');
+  const searchQuickTags = searchRoot.getElementById('search-quick-tags');
+  const searchTagCloud = searchRoot.getElementById('search-tag-cloud');
   let lastActiveTrigger = null;
+  let typeFilter = 'all';
+  let searchUiMounted = false;
+  let stopViewportSync = null;
+  let searchStatus, searchRetry, filterSelect, filterButtons;
+
+  function prepareSearchUI(){
+    if (searchUiMounted) return;
+    searchUiMounted = true;
+    searchDialog.classList?.add('search-edition');
+    searchDialog.setAttribute('aria-label', searchCopy.search);
+    globalSearchInput?.setAttribute('aria-label', searchCopy.field);
+    globalSearchInput?.setAttribute('placeholder', searchCopy.field);
+    searchClearBtn?.setAttribute('aria-label', searchCopy.clear);
+    const header = searchDialog.querySelector('.search-dialog-header');
+    if (!header?.insertAdjacentHTML) return;
+    const buttonList = searchTypes.map(type => `<button type="button" data-search-type="${type}" aria-pressed="${type === 'all'}">${esc(searchTypeLabel(type))}</button>`).join('');
+    const options = searchTypes.map(type => `<option value="${type}">${esc(searchTypeLabel(type))}</option>`).join('');
+    header.insertAdjacentHTML('afterend', `
+      <div class="search-edition-filters" role="group" aria-label="${searchCopy.filters}">${buttonList}</div>
+      <label class="search-edition-select" for="search-type-select">${searchCopy.filters}<select id="search-type-select">${options}</select></label>
+      <div class="search-edition-state"><span id="search-status" role="status" aria-atomic="true"></span><button type="button" id="search-retry" hidden>${searchCopy.retry}</button></div>`);
+    searchDialog.insertAdjacentHTML('afterbegin', '<style>'+SEARCH_UI_CSS+'</style>');
+    searchStatus = searchRoot.getElementById('search-status');
+    searchRetry = searchRoot.getElementById('search-retry');
+    filterSelect = searchRoot.getElementById('search-type-select');
+    filterButtons = Array.from(searchDialog.querySelectorAll('[data-search-type]'));
+    filterButtons.forEach(button => button.addEventListener('click', () => setSearchType(button.dataset.searchType)));
+    filterSelect.addEventListener('change', () => setSearchType(filterSelect.value));
+    searchRetry.addEventListener('click', () => {
+      if (searchMetaState === 'fallback') searchMetaState = '';
+      if (searchBodyState === 'failed') searchBodyState = '';
+      loadSearchMeta(() => {
+        renderSearchTagCloud();
+        runSearch(globalSearchInput?.value || '');
+      });
+      runSearch(globalSearchInput?.value || '');
+    });
+    searchEmptyState.textContent = searchCopy.empty;
+  }
+
+  function setSearchType(type){
+    if (!searchTypes.includes(type)) return;
+    typeFilter = type;
+    if (filterSelect) filterSelect.value = type;
+    filterButtons?.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.searchType === type)));
+    performSearch(globalSearchInput?.value || '');
+    searchResultsList?.closest('.search-dialog-body')?.scrollTo?.(0, 0);
+  }
+
+  function showSearchStatus(count, searched = false){
+    if (!searchStatus) return;
+    const loading = searchMetaState === 'loading' || searchBodyState === 'loading';
+    const failed = searchMetaState === 'fallback' || searchBodyState === 'failed';
+    const status = failed ? searchCopy.error : loading
+      ? (count ? searchCopy.count(count)+' · '+searchCopy.more : searchCopy.loading)
+      : count ? searchCopy.count(count) : searched ? searchCopy.empty : '';
+    searchStatus.parentElement.classList.toggle('status-empty', !loading && !failed && searched && !count);
+    if (searchStatus.textContent !== status) searchStatus.textContent = status;
+    searchRetry.hidden = !failed;
+  }
+
 
   /* Search index ------------------------------------------------------------
      Two tiers. The metadata file (~45KB) answers title, tag and summary
@@ -167,6 +478,7 @@
       ...post,
       category: post.type,
       date: post.reportDate || post.date,
+      publicationDate: postPublicationDate(post),
       summary: post.summary || post.description || '',
       tags: post.tags || [],
       url: post.href ? cleanReportUrl(post.href) : ''
@@ -174,37 +486,38 @@
   }
 
   function loadSearchMeta(onReady){
-    if (searchMetaState === 'ready') { onReady(); return; }
+    if (searchMetaState === 'ready' || searchMetaState === 'fallback') { onReady(); return; }
     if (searchMetaState === 'loading') return;
     searchMetaState = 'loading';
     loadScriptOnce(SEARCH_META_SRC)
-      .catch(() => {})
-      .then(async () => {
-        if (!Array.isArray(window.SEARCH_INDEX_META)) {
-          if (!Array.isArray(window.RESEARCH_POSTS)) await loadScriptOnce('/data/posts.js').catch(() => {});
-          window.SEARCH_INDEX_META = searchMetaFallback();
-        }
+      .then(() => {
+        if (!Array.isArray(window.SEARCH_INDEX_META)) throw new Error('Search metadata unavailable');
         searchMetaState = 'ready';
-        onReady();
-      });
+      })
+      .catch(async () => {
+        if (!Array.isArray(window.RESEARCH_POSTS)) await loadScriptOnce('/data/posts.js').catch(() => {});
+        searchMetaState = 'fallback';
+      })
+      .then(onReady);
   }
 
   // Fetched for its own sake, not awaited: results are already on screen.
   function loadSearchBodies(onReady){
-    if (searchBodyState === 'ready' || searchBodyState === 'loading') return;
+    if (searchBodyState) return;
     searchBodyState = 'loading';
     loadScriptOnce(SEARCH_BODY_SRC)
-      .catch(() => { window.SEARCH_INDEX_BODY = window.SEARCH_INDEX_BODY || {}; })
-      .then(() => {
-        window.SEARCH_INDEX_BODY = window.SEARCH_INDEX_BODY || {};
-        searchBodyState = 'ready';
-        onReady();
-      });
+      .then(() => { searchBodyState = window.SEARCH_INDEX_BODY ? 'ready' : 'failed'; })
+      .catch(() => { searchBodyState = 'failed'; })
+      .then(onReady);
   }
 
   function searchEntries(){
     const entries = Array.isArray(window.SEARCH_INDEX_META) ? window.SEARCH_INDEX_META : searchMetaFallback();
-    return entries.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === locale);
+    return entries.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === locale).concat(marketEntries, glossaryHub, window.SEARCH_DETAILS?.[locale]?.glossary || []);
+  }
+
+  function publicationDate(entry){
+    return window.SEARCH_DETAILS?.[locale]?.published?.[entry.id] || entry.publicationDate;
   }
 
   function searchBodyText(entry){
@@ -228,12 +541,14 @@
   }
 
   function runSearch(queryStr){
-    performSearch(queryStr);
     ensureSearchBodies(queryStr);
+    performSearch(queryStr);
   }
 
-  function openSearchDialog(trigger){
-    if (!searchDialog) return;
+  function openSearchDialog(trigger, theme){
+    if (!searchDialog || searchDialogIsOpen()) return;
+    prepareSearchUI();
+    searchDialog.setAttribute('data-theme', theme || html.dataset.theme || 'light');
     lastActiveTrigger = trigger || null;
     loadSearchMeta(() => {
       renderSearchTagCloud();
@@ -245,7 +560,22 @@
       searchDialog.setAttribute('open', '');
     }
     renderSearchTagCloud();
-    setTimeout(() => globalSearchInput?.focus(), 50);
+    globalSearchInput?.focus();
+    const viewport = window.visualViewport;
+    if (viewport) {
+      const sync = () => {
+        searchDialog.style.setProperty('--search-visible-height', viewport.height+'px');
+        searchDialog.style.setProperty('--search-visible-top', viewport.offsetTop+'px');
+      };
+      sync();
+      viewport.addEventListener('resize', sync);
+      viewport.addEventListener('scroll', sync);
+      stopViewportSync = () => {
+        viewport.removeEventListener('resize', sync);
+        viewport.removeEventListener('scroll', sync);
+      };
+    }
+    showSearchStatus(searchResultsList?.children?.length || 0);
   }
 
   function closeSearchDialog(){
@@ -255,6 +585,8 @@
     } else {
       searchDialog.removeAttribute('open');
     }
+    stopViewportSync?.();
+    stopViewportSync = null;
     if (lastActiveTrigger && typeof lastActiveTrigger.focus === 'function') {
       lastActiveTrigger.focus();
     }
@@ -278,7 +610,8 @@
     const escapedWords = queryWords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean);
     if (!escapedWords.length) return esc(text);
     const regex = new RegExp(`(${escapedWords.join('|')})`, 'gi');
-    return esc(text).replace(regex, '<span class="search-highlight">$1</span>');
+    return String(text).split(regex).map((part, index) => index % 2
+      ? '<span class="search-highlight">'+esc(part)+'</span>' : esc(part)).join('');
   }
 
   function extractBodySnippet(bodyText, queryWords, snippetLength = 140) {
@@ -340,21 +673,22 @@
     const query = (queryStr || '').trim().toLowerCase();
     if (searchClearBtn) searchClearBtn.hidden = !query;
 
-    if (!query) {
+    if (!query && typeFilter === 'all') {
       searchResultsList.innerHTML = '';
       if (searchQuickTags) searchQuickTags.hidden = false;
       if (searchEmptyState) searchEmptyState.hidden = true;
+      showSearchStatus(0);
       return;
     }
 
     if (searchQuickTags) searchQuickTags.hidden = true;
 
-    const indexData = searchEntries();
+    const indexData = searchEntries().filter(item => typeFilter === 'all' || searchType(item) === typeFilter);
     const queryWords = query.split(/\s+/).filter(Boolean);
 
     const scored = [];
     indexData.forEach(item => {
-      let score = 0;
+      let score = queryWords.length ? 0 : 1;
       let titleMatched = false;
       let tagMatched = false;
       let summaryMatched = false;
@@ -380,6 +714,8 @@
         if (body.includes(word)) { score += 2; bodyMatched = true; }
       });
 
+      if (/^\d{4}[-/.]\d{2}[-/.]\d{2}$/.test(query) && [item.date, publicationDate(item)].includes(query.replace(/[/.]/g,'-'))) score += 10;
+
       if (score > 0) {
         scored.push({
           item,
@@ -396,15 +732,16 @@
       return db.localeCompare(da);
     });
 
+    showSearchStatus(scored.length, true);
     if (!scored.length) {
       searchResultsList.innerHTML = '';
-      if (searchEmptyState) searchEmptyState.hidden = false;
+      if (searchEmptyState) searchEmptyState.hidden = searchMetaState === 'loading' || searchBodyState === 'loading' || searchMetaState === 'fallback' || searchBodyState === 'failed';
       return;
     }
 
     if (searchEmptyState) searchEmptyState.hidden = true;
     searchResultsList.innerHTML = scored.map(({ item, isBodyOnlyMatch }) => {
-      const info = categoryInfo(item.category || item.type);
+      const label = searchTypeLabel(searchType(item));
       const highlightedTitle = highlightMatches(item.title, queryWords);
       let summaryContent = '';
       const itemBody = searchBodyText(item);
@@ -415,6 +752,7 @@
         summaryContent = highlightMatches(item.summary || item.description, queryWords);
       }
       const targetUrl = cleanReportUrl(item.url || item.href);
+      const displayDate = publicationDate(item) || item.date;
       const readingTimeStr = formatReadingTime(item.readingMinutes, locale);
       const tagsStr = formatTags(item.tags, locale);
       const tagsHtml = tagsStr ? `<div class="search-result-tags">${esc(tagsStr)}</div>` : '';
@@ -425,11 +763,9 @@
           <div class="search-result-summary">${summaryContent}</div>
           ${tagsHtml}
           <div class="search-result-meta">
-            <span class="search-result-type">${esc(info.label)}</span>
-            <span>·</span>
-            <time datetime="${esc(item.date)}">${esc(item.date)}</time>
-            <span>·</span>
-            <span>${esc(readingTimeStr)}</span>
+            <span class="search-result-type">${esc(label)}</span>
+            ${displayDate ? `<time datetime="${esc(displayDate)}">${esc(displayDate)}</time>` : ''}
+            ${readingTimeStr ? `<span>${esc(readingTimeStr)}</span>` : ''}
           </div>
         </a>
       `;
@@ -447,6 +783,11 @@
       globalSearchInput.focus();
     }
   });
+
+  if (reportSearchOnly) {
+    if (searchHost) searchHost.openSearch = openSearchDialog;
+    return;
+  }
 
   /* ==========================================================================
      Homepage Archive & Calendar View Engine

@@ -44,7 +44,8 @@ test('shared report shell reuses site theme and exposes accessible comment field
   const script = await read('assets/report-shell.js');
   assert.match(script, /localStorage\.getItem\('site-theme'\)/);
   assert.match(script, /host\.dataset\.theme = theme/);
-  assert.equal((script.match(/aria-current=\"true\"/g) || []).length, 5);
+  assert.match(script, /href="\$\{categoryPath\(currentType\)\}" aria-current="true"/);
+  assert.equal((script.match(/aria-current="true"/g) || []).length, 1);
   assert.match(script, /nickname: '닉네임'/);
   assert.match(script, /password: '삭제용 비밀번호'/);
   assert.match(script, /body: '댓글을 입력하세요\.'/);

@@ -1,4 +1,4 @@
-import { GLOSSARY_PATH, serializeGlossary } from '../_glossary.js';
+import { GLOSSARY_PATH, glossaryEntries, glossaryTermHref, serializeGlossary } from '../_glossary.js';
 
 // Browser-facing search index artifacts.
 //
@@ -41,9 +41,27 @@ export function searchMetaEntry(item) {
   return entry;
 }
 
-function bodyScript(bodies) {
+// The same definitions and fragments as the public glossary. Keep this
+// projection in the existing locale-specific lazy index.
+function glossarySearchEntries(entries, lang) {
+  const localized = entries.filter(entry => searchEntryLanguage(entry) === lang && entry?.glossaryTerms?.length);
+  const posts = localized.map(({ id, lang, category, title, date, url }) => ({ id, lang, type: category, title, date, href: url }));
+  const terms = Object.fromEntries(localized.map(entry => [entry.id, entry.glossaryTerms]));
+  return glossaryEntries(posts, terms, lang).map(({term, definition}) => {
+    const url = glossaryTermHref(term, lang);
+    return { id: 'glossary:'+url, lang, category: 'glossary', title: term, summary: definition, url };
+  });
+}
+
+function bodyScript(bodies, entries, lang) {
+  const local = entries.filter(entry => searchEntryLanguage(entry) === lang);
+  const published = Object.fromEntries(local.flatMap(entry => {
+    const stamp = Date.parse(entry.registeredAt);
+    return Number.isFinite(stamp) ? [[entry.id, new Date(stamp + 9 * 3600000).toISOString().slice(0, 10)]] : [];
+  }));
+  const details = { [lang]: { glossary: glossarySearchEntries(local, lang), published } };
   // Merge rather than assign: both locale shards may be present at once.
-  return `window.SEARCH_INDEX_BODY = Object.assign(window.SEARCH_INDEX_BODY || {}, ${JSON.stringify(bodies)});\n`;
+  return `window.SEARCH_INDEX_BODY = Object.assign(window.SEARCH_INDEX_BODY || {}, ${JSON.stringify(bodies)});\nwindow.SEARCH_DETAILS = Object.assign(window.SEARCH_DETAILS || {}, ${JSON.stringify(details)});\n`;
 }
 
 /**
@@ -72,8 +90,8 @@ export function searchIndexArtifactWriters(searchIndex) {
   return [
     { path: SEARCH_INDEX_PATH, build: () => `${JSON.stringify(entries, null, 2)}\n` },
     { path: SEARCH_META_PATH, build: () => `window.SEARCH_INDEX_META = ${JSON.stringify(entries.map(searchMetaEntry))};\n` },
-    { path: SEARCH_BODY_PATHS.ko, build: () => bodyScript(bodies.ko) },
-    { path: SEARCH_BODY_PATHS.en, build: () => bodyScript(bodies.en) },
+    { path: SEARCH_BODY_PATHS.ko, build: () => bodyScript(bodies.ko, entries, 'ko') },
+    { path: SEARCH_BODY_PATHS.en, build: () => bodyScript(bodies.en, entries, 'en') },
     // The glossary page reads each report's tooltip terms from here
     // (functions/_glossary.js); search-index.json stays their source.
     { path: GLOSSARY_PATH, build: () => serializeGlossary(entries) }

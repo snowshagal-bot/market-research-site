@@ -5,15 +5,15 @@
   const targetLocale = locale === 'en' ? 'ko' : 'en';
   const localeApi = window.MARKET_LOCALE;
   const copy = locale === 'en' ? {
-    navLabel: 'Report site menu', home: '← Home', market: 'Market', disclosures: 'Disclosure', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics', switchLabel: 'Read in Korean', switchText: 'KO',
+    navLabel: 'Report site menu', search: 'Search', more: 'More', searchFailed: 'Search unavailable. Try again.', home: '← Home', market: 'Market', disclosures: 'Disclosure', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics', switchLabel: 'Read in Korean', switchText: 'KO',
     comments: 'Comments', write: 'Write a comment', close: 'Close', nickname: 'Nickname', password: 'Deletion password', body: 'Write a comment.', website: 'Website', noteText: 'No account required · The password is used only for deletion.', submit: 'Post comment', loading: 'Loading comments…', empty: 'No comments yet.', delete: 'Delete',
     loadError: 'Could not load comments.', dbTitle: 'Comments are being prepared', dbText: 'Comments will be available after the database is connected.', retry: 'Please try again later.', posting: 'Posting…', postError: 'Could not post the comment.', posted: 'Comment posted.', deletePrompt: 'Enter the deletion password.', deleteError: 'Could not delete the comment.',
     shareHeading: 'Share', sharePrompt: 'Share this report', shareAction: 'Share', shareCopy: 'Copy link',
     shareCopied: 'Link copied', shareCopyManual: 'Copy this link:', shareFailed: 'Could not share this report.',
     shareAppsHint: 'Use your device share menu for Instagram and other apps',
-    prevLabel: 'PREVIOUS', nextLabel: 'NEXT', relatedHeading: 'RELATED READING', readMinSuffix: 'min read'
+    prevLabel: 'Previous', nextLabel: 'Next', relatedHeading: 'Related Reading', readMinSuffix: 'min read'
   } : {
-    navLabel: '리포트 사이트 메뉴', home: '← 홈', market: '마켓', disclosures: '공시', calendar: '캘린더', daily: '데일리', weekly: '위클리', research: '리서치', note: '투자 인사이트', basics: '시장 입문', switchLabel: '영어로 읽기', switchText: 'EN',
+    navLabel: '리포트 사이트 메뉴', search: '검색', more: '더보기', searchFailed: '검색을 열지 못했습니다. 다시 시도하세요.', home: '← 홈', market: '마켓', disclosures: '공시', calendar: '캘린더', daily: '데일리', weekly: '위클리', research: '리서치', note: '투자 인사이트', basics: '시장 입문', switchLabel: '영어로 읽기', switchText: 'EN',
     comments: '댓글', write: '댓글 쓰기', close: '닫기', nickname: '닉네임', password: '삭제용 비밀번호', body: '댓글을 입력하세요.', website: '웹사이트', noteText: '회원가입 없이 작성 · 비밀번호는 삭제할 때만 사용됩니다.', submit: '댓글 등록', loading: '댓글을 불러오는 중…', empty: '아직 댓글이 없습니다.', delete: '삭제',
     loadError: '댓글을 불러오지 못했습니다.', dbTitle: '댓글 기능 준비 중', dbText: '데이터베이스 연결 후 사용할 수 있습니다.', retry: '잠시 후 다시 시도해주세요.', posting: '등록 중…', postError: '댓글을 등록하지 못했습니다.', posted: '댓글이 등록되었습니다.', deletePrompt: '댓글 삭제 비밀번호를 입력하세요.', deleteError: '댓글을 삭제하지 못했습니다.',
     shareHeading: '공유', sharePrompt: '이 리포트를 공유하기', shareAction: '공유하기', shareCopy: '링크 복사',
@@ -94,42 +94,112 @@
     shellHosts.push(host);
     applyShellTheme();
     const hostStyles = {
-      all: 'initial', position: 'fixed', top: '0', left: '0', right: '0', width: '100vw',
-      height: BAR_H + 'px', zIndex: '2147483647', display: 'block', pointerEvents: 'auto',
-      transform: 'none', zoom: '1'
+      all: 'initial', position: 'relative', display: 'block', width: '100%',
+      height: BAR_H + 'px', margin: '0', padding: '0', border: '0'
     };
     for (const [key, value] of Object.entries(hostStyles)) host.style.setProperty(key, value, 'important');
 
-    document.documentElement.appendChild(host);
+    spacer.removeAttribute('aria-hidden');
+    spacer.appendChild(host);
     const root = host.attachShadow({ mode: 'open' });
+    const types = ['note', 'research', 'basics', 'daily', 'weekly'];
+    const currentType = types.includes(active) ? active : null;
     root.innerHTML = `
       <style>
-        :host{all:initial}*{box-sizing:border-box}.bar{width:100%;height:52px;background:rgba(247,243,235,.97);border-bottom:1px solid #d8d0c2;box-shadow:0 1px 8px rgba(20,24,21,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:Inter,Pretendard,'Noto Sans KR','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif}.inner{width:min(1180px,100%);height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.inner::-webkit-scrollbar{display:none}a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;color:#535850;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1;font-weight:700;letter-spacing:-.015em;border:1px solid transparent;transition:background .15s ease,color .15s ease,border-color .15s ease;cursor:pointer}a:hover{background:#ebe5da;color:#1f2420}.home{color:#1f2420;font-weight:850}.language{font-size:11px;font-weight:850;letter-spacing:.06em}.active{background:#222622;color:#fff;border-color:#222622}.active:hover{background:#222622;color:#fff}.divider{width:1px;height:20px;background:#d8d0c2;flex:0 0 auto;margin:0 3px}.brand{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:0 4px;font-size:10px;font-weight:800;letter-spacing:.1em;color:#8a877f;white-space:nowrap}.brand img{display:block;width:24px;height:auto;flex:0 0 auto}@media(max-width:680px){.inner{width:100%;margin:0;padding:0 8px;gap:2px}a{min-height:32px;padding:0 10px;font-size:12px}.divider{margin:0 1px}.brand{display:none}}
-      </style>
-      <style>
-        :host{--shell-bg:rgba(247,243,235,.97);--shell-panel:#ebe5da;--shell-text:#1f2420;--shell-text-2:#535850;--shell-muted:#666c67;--shell-line:#d8d0c2;--shell-active:#222622;--shell-active-text:#fff;--shell-focus:#344b40}
-        :host([data-theme="dark"]){--shell-bg:rgba(28,31,28,.97);--shell-panel:#222622;--shell-text:#edf0ec;--shell-text-2:#b9c0ba;--shell-muted:#aab1aa;--shell-line:#3b423c;--shell-active:#edf0ec;--shell-active-text:#161816;--shell-focus:#a8c1b1}
-        .bar{background:var(--shell-bg);border-bottom-color:var(--shell-line)}a{color:var(--shell-text-2)}a:hover{background:var(--shell-panel);color:var(--shell-text)}.home{color:var(--shell-text)}.active,.active:hover{background:var(--shell-active);color:var(--shell-active-text);border-color:var(--shell-active)}.divider{background:var(--shell-line)}.brand{color:var(--shell-muted)}:host([data-theme="dark"]) .brand img{filter:drop-shadow(0 1px 5px rgba(151,183,225,.16))}a:focus-visible{outline:2px solid var(--shell-focus);outline-offset:2px}
+        :host{all:initial;--shell-paper:#faf7f0;--shell-tint:#f0ebe1;--shell-ink:#172b41;--shell-muted:#59616a;--shell-line:#d9d2c5;--shell-gold:#785b32}
+        :host([data-theme="dark"]){--shell-paper:#121c28;--shell-tint:#202e3d;--shell-ink:#f2eee3;--shell-muted:#adb7bf;--shell-line:#354452;--shell-gold:#d6bd91}
+        *{box-sizing:border-box}
+        .bar{height:52px;width:100%;background:var(--shell-paper);border-bottom:1px solid var(--shell-line);font:14px/1.25 system-ui,'Noto Sans KR',sans-serif;color:var(--shell-ink)}
+        .inner{width:min(1180px,100%);height:100%;margin:auto;padding:0 14px;display:flex;gap:9px;align-items:center;min-width:0}
+        a,button,summary{padding:0 8px;min-height:44px;display:inline-flex;align-items:center;color:inherit;border:0;text-decoration:none;background:none;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+        a:hover,button:hover,summary:hover{background:var(--shell-tint)}
+        a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--shell-gold);outline-offset:-2px}
+        .home{font:700 19px/1 Georgia,serif;letter-spacing:-.02em}
+        .home-small{display:none}
+        .category{min-width:0;color:var(--shell-gold);border-left:1px solid var(--shell-line)}
+        .category span{overflow:hidden;text-overflow:ellipsis}
+        .utilities{margin-left:auto;display:flex;gap:3px;align-items:center;flex:0 0 auto}
+        .language{font-size:12px}
+        .search{gap:6px}
+        details{position:relative}
+        details>summary{list-style:none}
+        details>summary::-webkit-details-marker{display:none}
+        .other-links{position:absolute;z-index:2;right:0;top:100%;width:max-content;max-width:min(250px,90vw);padding:4px 6px;background:var(--shell-paper);border:1px solid var(--shell-line);display:grid}
+        .other-links a{white-space:normal}
+        @media(max-width:600px){
+          .inner{gap:3px;padding:0 5px}
+          a,button,summary{padding-inline:5px;font-size:12px}
+          .home{font:650 12px/1.2 system-ui,sans-serif}
+          .home-wide{display:none}.home-small{display:inline}
+          .utilities{gap:0}
+          .search svg{display:none}
+        }
       </style>
       <nav class="bar" aria-label="${copy.navLabel}"><div class="inner">
-        <a class="home" href="${homePath}">${copy.home}</a><span class="divider" aria-hidden="true"></span>
-        <a href="${marketPath}">${copy.market}</a>
-        <a href="${disclosuresPath}">${copy.disclosures}</a>
-        <a href="${calendarPath}">${copy.calendar}</a>
-        <a class="${active === 'daily' ? 'active' : ''}" ${active === 'daily' ? 'aria-current="true"' : ''} href="${categoryPath('daily')}">${copy.daily}</a>
-        <a class="${active === 'weekly' ? 'active' : ''}" ${active === 'weekly' ? 'aria-current="true"' : ''} href="${categoryPath('weekly')}">${copy.weekly}</a>
-        <a class="${active === 'research' ? 'active' : ''}" ${active === 'research' ? 'aria-current="true"' : ''} href="${categoryPath('research')}">${copy.research}</a>
-        <a class="${active === 'note' ? 'active' : ''}" ${active === 'note' ? 'aria-current="true"' : ''} href="${categoryPath('note')}">${copy.note}</a>
-        <a class="${active === 'basics' ? 'active' : ''}" ${active === 'basics' ? 'aria-current="true"' : ''} href="${categoryPath('basics')}">${copy.basics}</a>
-        <a class="language" id="report-language-switch" href="${targetLocale === 'en' ? '/en/' : '/'}" aria-label="${copy.switchLabel}">${copy.switchText}</a>
-        <a class="brand" href="${homePath}" aria-label="Snowshagal Market Research"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256" aria-hidden="true"><span>SNOWSHAGAL</span></a>
+        <a class="home" href="${homePath}" aria-label="${copy.home}"><span class="home-wide">Snowshagal</span><span class="home-small">${copy.home}</span></a>
+        ${currentType ? `<a class="category" href="${categoryPath(currentType)}" aria-current="true"><span>${copy[currentType]}</span></a>` : ''}
+        <div class="utilities">
+          <button class="search" id="report-search-trigger" type="button" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>${copy.search}</span></button>
+          <a class="language" id="report-language-switch" href="${targetLocale === 'en' ? '/en/' : '/'}" aria-label="${copy.switchLabel}">${copy.switchText}</a>
+          <details><summary>${copy.more}</summary>
+            <div class="other-links">
+              ${types.filter(type => type !== currentType).map(type => `<a href="${categoryPath(type)}">${copy[type]}</a>`).join('')}
+              <a href="${marketPath}">${copy.market}</a><a href="${disclosuresPath}">${copy.disclosures}</a><a href="${calendarPath}">${copy.calendar}</a>
+            </div>
+          </details>
+        </div>
       </div></nav>`;
+
+    const searchTrigger = root.getElementById('report-search-trigger');
+    searchTrigger?.addEventListener('click', () => {
+      searchTrigger.focus({ preventScroll: true });
+      openReportSearch(searchTrigger);
+    });
+    const menu = root.querySelector('details');
+    menu?.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
 
     const languageLink = root.getElementById('report-language-switch');
     languageLink?.addEventListener('click', () => {
       try { localStorage.setItem('site-language', targetLocale); } catch (_) {}
     });
     void resolveReportLanguageLink(languageLink);
+  }
+
+  function openReportSearch(trigger) {
+    let host = document.getElementById('mrs-search-host');
+    if (host?.openSearch) {
+      host.openSearch(trigger, resolvedTheme());
+      return;
+    }
+    if (host || !scriptEl?.dataset.searchScript) return;
+    host = document.createElement('div');
+    host.id = 'mrs-search-host';
+    host.attachShadow({ mode: 'open' });
+    document.body.appendChild(host);
+    const script = document.createElement('script');
+    script.src = scriptEl.dataset.searchScript;
+    script.dataset.reportSearch = 'true';
+    script.dataset.lang = locale;
+    trigger.setAttribute('aria-busy', 'true');
+    const fail = () => {
+      host.remove();
+      script.remove();
+      trigger.removeAttribute('aria-busy');
+      trigger.setAttribute('aria-label', copy.searchFailed);
+    };
+    script.onerror = fail;
+    script.onload = () => {
+      if (!host.openSearch) { fail(); return; }
+      trigger.removeAttribute('aria-busy');
+      trigger.removeAttribute('aria-label');
+      if (trigger.getRootNode().activeElement === trigger) host.openSearch(trigger, resolvedTheme());
+    };
+    document.head.appendChild(script);
   }
 
   async function resolveReportLanguageLink(link) {
@@ -631,10 +701,12 @@
         .related-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
         .related-heading{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7d7d75}
         .related-list{display:flex;flex-direction:column}
-        .related-item{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid #e0d9ce;text-decoration:none;color:inherit;transition:background .15s ease}
+        .related-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid #e0d9ce;text-decoration:none;color:inherit;transition:background .15s ease}
         .related-item:last-child{border-bottom:0}
         .related-item:hover .related-title{color:#000;text-decoration:underline;text-underline-offset:3px}
-        .related-num{font-family:Georgia,serif;font-size:15px;font-weight:600;color:#949088;letter-spacing:.05em}
+        .related-cover{display:block;width:48px;height:68px;object-fit:cover;border:1px solid var(--disc-border)}
+        .related-item.no-cover{grid-template-columns:minmax(0,1fr)}
+        .related-meta time{font-variant-numeric:tabular-nums}
         .related-content{min-width:0;display:flex;flex-direction:column;gap:5px}
         .related-title{font-family:Georgia,'Noto Serif KR',serif;font-size:17px;font-weight:600;line-height:1.35;color:#22241f;word-break:keep-all;overflow-wrap:anywhere}
         .related-summary{margin:0;font-size:13px;color:#535850;line-height:1.5;overflow-wrap:anywhere}
@@ -651,18 +723,19 @@
           .nav-title{font-size:15.5px}
           .market-session{padding-bottom:22px;margin-bottom:24px}
           .related{padding-top:30px}
-          .related-item{grid-template-columns:28px 1fr;gap:12px;padding:16px 0}
+          .related-item{gap:12px;padding:16px 0}
           .related-title{font-size:15.5px}
         }
       </style>
       <style>
-        :host{--disc-bg:#f7f3eb;--disc-text:#22241f;--disc-text-2:#535850;--disc-muted:#7d7d75;--disc-line:#d8d0c2;--disc-border:#e0d9ce;--disc-focus:#344b40}
-        :host([data-theme="dark"]){--disc-bg:#1c1f1c;--disc-text:#edf0ec;--disc-text-2:#b9c0ba;--disc-muted:#8f968f;--disc-line:#3b423c;--disc-border:#2e342f;--disc-focus:#a8c1b1}
+        :host{--disc-bg:#faf7f0;--disc-text:#172b41;--disc-text-2:#333b43;--disc-muted:#59616a;--disc-line:#d9d2c5;--disc-border:#d9d2c5;--disc-focus:#785b32}
+        :host([data-theme="dark"]){--disc-bg:#121c28;--disc-text:#f2eee3;--disc-text-2:#d1d7dd;--disc-muted:#adb7bf;--disc-line:#354452;--disc-border:#354452;--disc-focus:#d6bd91}
         .wrap{background:var(--disc-bg);color:var(--disc-text);border-top-color:var(--disc-line)}
         .prevnext,.market-session{border-bottom-color:var(--disc-line)}
         .nav-col.col-prev-wrap{border-right-color:var(--disc-border)}
         .nav-title{color:var(--disc-text)}
-        .nav-dir,.nav-meta,.related-heading,.related-num{color:var(--disc-muted)}
+        .nav-dir,.nav-meta{color:var(--disc-muted)}
+        .related-heading{color:var(--disc-text);font:600 26px/1.2 Georgia,serif;text-transform:none;letter-spacing:0}
         .related-item{border-bottom-color:var(--disc-border)}
         .related-title{color:var(--disc-text)}
         .related-summary,.related-tags{color:var(--disc-text-2)}
@@ -732,21 +805,24 @@
       // Render Related Reading
       const related = rankRelatedReports(allPosts, current, locale, 3);
       if (related && related.length) {
-        const itemsHtml = related.map((item, idx) => {
-          const num = String(idx + 1).padStart(2, '0');
+        const itemsHtml = related.map(item => {
+          const coverPath = '/'+String(item.coverThumbnail || item.coverImage || '').replace(/^\/+/, '');
+          const cover = coverPath.startsWith('/covers/') ? coverPath : '';
+          const date = String(item.registeredDate || item.registeredAt || item.reportDate || item.date || '').slice(0, 10);
           // Summary, else description, else nothing (assets/locale.js).
           const summary = localeApi?.editorialBlurb?.(item) || '';
           const readTime = formatReadingTime(item.readingMinutes, locale);
           const tags = formatTags(item.tags, locale);
-          const metaParts = [item.reportDate || item.date, readTime, tags].filter(Boolean);
+          const metaParts = [readTime, tags].filter(Boolean);
           return `
-            <a class="related-item" href="${cleanReportUrl(item.href)}">
-              <span class="related-num">${num}</span>
+            <a class="related-item${cover ? '' : ' no-cover'}" href="${escapeHtml(cleanReportUrl(item.href))}">
+              ${cover ? `<img class="related-cover" src="${escapeHtml(cover)}" alt="" width="48" height="68" loading="lazy" decoding="async">` : ''}
               <div class="related-content">
                 <strong class="related-title">${escapeHtml(item.title)}</strong>
                 ${summary ? `<p class="related-summary">${escapeHtml(summary)}</p>` : ''}
                 <div class="related-meta">
-                  <span>${escapeHtml(metaParts.join(' · '))}</span>
+                  ${date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : ''}
+                  ${metaParts.length ? `<span>${escapeHtml(metaParts.join(' · '))}</span>` : ''}
                 </div>
               </div>
             </a>

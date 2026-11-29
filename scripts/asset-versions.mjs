@@ -191,7 +191,7 @@ export function stampAssetVersionsInContent(content, versionMap) {
   // 1. Stamp tracked assets with content hashes
   for (const [relPath, hash] of Object.entries(versionMap)) {
     const escapedPath = relPath.replace(/[.*+?^$${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp('((?:href|src)=["\'])(?:\\/|\\.\\.\\/)*(' + escapedPath + ')(?:\\?[^"\']*)?(["\'])', 'g');
+    const regex = new RegExp('((?:href|src|data-search-script)=["\'])(?:\\/|\\.\\.\\/)*(' + escapedPath + ')(?:\\?[^"\']*)?(["\'])', 'g');
     updated = updated.replace(regex, (match, prefix, assetPath, suffix) => {
       const hasRootSlash = match.includes('/' + assetPath);
       const leading = hasRootSlash ? '/' : '';

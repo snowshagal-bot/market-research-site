@@ -60,7 +60,7 @@ test('metadata carries the fields the search dialog reads, and never the report 
 
 test('report bodies are split by locale and a missing lang counts as Korean', () => {
   const [, , koShard, enShard] = searchIndexArtifacts(SAMPLE);
-  const parse = source => JSON.parse(source.match(/\|\| \{\}, ([\s\S]*)\);\s*$/)[1]);
+  const parse = source => JSON.parse(source.split('\n', 1)[0].match(/\|\| \{\}, ([\s\S]*)\);$/)[1]);
 
   const ko = parse(koShard.content);
   const en = parse(enShard.content);
@@ -189,4 +189,22 @@ test('the publisher and the post manager emit the same artifact set', async () =
   }
   assert.match(publish, /searchIndexArtifactWriters\(searchIndex\)/);
   assert.match(manage, /searchIndexArtifactWriters\(searchIndex\)/);
+});
+
+test('lazy search details preserve locale, glossary fragments and the Korean publication date', () => {
+  const rows = [
+    { ...SAMPLE[0], category:'basics', registeredAt:'2026-11-28T16:00:00.000Z',
+      glossaryTerms:[{term:'기준가',tip:'시장 거래에 적용되는 기준이 되는 가격입니다.'}] },
+    { ...SAMPLE[1], category:'basics',
+      glossaryTerms:[{term:'Reference Price',tip:'The price used as the benchmark for market transactions.'}] }
+  ];
+  const [, , ko, en] = searchIndexArtifacts(rows);
+  const scope = {};
+  new Function('window',ko.content)(scope);
+  assert.deepEqual(Object.keys(scope.SEARCH_DETAILS),['ko']);
+  assert.equal(scope.SEARCH_DETAILS.ko.published[rows[0].id],'2026-11-29');
+  assert.equal(scope.SEARCH_DETAILS.ko.glossary[0].url,'/basics/glossary/#term-기준가');
+  new Function('window',en.content)(scope);
+  assert.equal(scope.SEARCH_DETAILS.en.glossary[0].url,'/en/basics/glossary/#term-reference-price');
+  assert.deepEqual(Object.keys(scope.SEARCH_DETAILS).sort(),['en','ko']);
 });

@@ -106,11 +106,10 @@ test('Report Shell uses locale category paths while preserving active state', as
   assert.match(shell, /const calendarPath = locale === 'en' \? '\/en\/calendar\/' : '\/calendar\/'/);
   assert.match(shell, /href="\$\{disclosuresPath\}"/);
   assert.match(shell, /href="\$\{calendarPath\}"/);
-  for (const type of ['daily', 'weekly', 'research', 'basics', 'note']) {
-    assert.match(shell, new RegExp(`href="\\$\\{categoryPath\\('${type}'\\)\\}"`));
-  }
-  assert.match(shell, /active === 'daily' \? 'active' : ''/);
-  assert.match(shell, /active === 'note' \? 'aria-current="true"' : ''/);
+  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
+  assert.match(shell, /href="\$\{categoryPath\(currentType\)\}" aria-current="true"/);
+  assert.match(shell, /types\.filter\(type => type !== currentType\)\.map/);
+  assert.match(shell, /href="\$\{categoryPath\(type\)\}"/);
   assert.doesNotMatch(shell, /href="\$\{homePath\}\?category=/);
 });
 

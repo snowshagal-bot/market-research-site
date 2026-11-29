@@ -248,7 +248,8 @@ test('N. cancelling a share is not surfaced as an error', async () => {
 /* --------------------------------------------- popover keyboard and focus */
 
 test('the desktop popover is wired for expansion, escape, outside click and focus', async () => {
-  const shell = await read('assets/report-shell.js');
+  const source = await read('assets/report-shell.js');
+  const shell = source.slice(source.indexOf('function mountShare()'), source.indexOf('function mount()'));
   assert.match(shell, /id="share-trigger" aria-expanded="false" aria-controls="share-popover"/);
   // The popover is a role="group", not a menu widget, so aria-haspopup does not apply
   // and the roles stay group/button rather than menu/menuitem.
