@@ -112,7 +112,8 @@ function markError(input, error) {
 }
 
 function update(source, focus = false) {
-  const { values, errors } = validateAssumptions(Object.fromEntries(new FormData(form)));
+  const entered = Object.fromEntries(inputs.map(input => [input.name, input.value]));
+  const { values, errors } = validateAssumptions(entered);
   for (const input of inputs) markError(input, errors[input.name]);
   const invalid = inputs.find(input => errors[input.name] && input.required);
   if (invalid) {
