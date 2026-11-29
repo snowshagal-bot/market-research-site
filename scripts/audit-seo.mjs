@@ -48,7 +48,8 @@ const STATIC_PAGES = [
   { key: 'market', ko: '/market/', en: '/en/market/' },
   { key: 'disclosures', ko: '/disclosures/', en: '/en/disclosures/' },
   { key: 'calendar', ko: '/calendar/', en: '/en/calendar/' },
-  { key: 'glossary', ko: '/basics/glossary/', en: '/en/basics/glossary/' }
+  { key: 'glossary', ko: '/basics/glossary/', en: '/en/basics/glossary/' },
+  { key: 'currency-return', ko: '/tools/krw-usd-return/', en: '/en/tools/krw-usd-return/' }
 ];
 
 // Advisory only: length never fails the audit.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-site-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>KRW to USD Investment Return Calculator | Snowshagal</title>
+  <meta name="description" content="Calculate the dollar return on an unhedged Korean investment, separate the FX impact, and compare three closing-rate assumptions.">
+  <link rel="canonical" href="https://snowshagal.com/en/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="ko" href="https://snowshagal.com/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="en" href="https://snowshagal.com/en/tools/krw-usd-return/">
+  <link rel="alternate" hreflang="x-default" href="https://snowshagal.com/tools/krw-usd-return/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/assets/currency-return-theme.js"></script>
+  <link rel="stylesheet" href="/assets/editorial-shell.css?v=69973074f4">
+  <link rel="stylesheet" href="/assets/currency-return.css">
+  <script type="module" src="/assets/currency-return-page.mjs"></script>
+</head>
+<body class="editorial-shell-page currency-return">
+  <header class="fx-header"><div class="fx-wrap fx-mast">
+    <a href="/en/" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
+    <nav aria-label="Display settings">
+      <a id="tool-language" href="/tools/krw-usd-return/" lang="ko">한국어</a>
+      <button id="tool-theme" type="button" aria-pressed="false" hidden>Dark mode</button>
+    </nav>
+  </div></header>
+  <main class="fx-wrap">
+    <section class="fx-intro">
+      <p class="fx-kicker">Research Tools</p>
+      <h1>KRW to USD Investment Return Calculator</h1>
+      <p>Did your Korean investment gain as much in dollars as it did in won? See how the exchange rate affected your return and find the rate that would preserve your starting dollars.</p>
+    </section>
+    <div class="fx-spread">
+      <section aria-labelledby="input-title">
+        <h2 id="input-title">Investment assumptions</h2>
+        <p class="fx-muted">Enter won per US dollar. A higher quote means a weaker won.</p>
+        <form id="assumptions" novalidate>
+          <div class="fx-field"><label for="r">Holding-period price return in won <small>%</small></label><input id="r" name="r" value="12" inputmode="decimal" aria-describedby="error-r" required disabled><small id="error-r" class="fx-error"></small></div>
+          <div class="fx-field"><label for="s0">Opening exchange rate <small>KRW/USD</small></label><input id="s0" name="s0" value="1,300" inputmode="decimal" aria-describedby="error-s0" required disabled><small id="error-s0" class="fx-error"></small></div>
+          <div class="fx-field"><label for="s1">Closing exchange rate <small>KRW/USD</small></label><input id="s1" name="s1" value="1,400" inputmode="decimal" aria-describedby="error-s1" required disabled><small id="error-s1" class="fx-error"></small></div>
+          <details class="fx-options">
+            <summary>Two comparison rates · optional</summary>
+            <div class="fx-field"><label for="a">Alternative closing rate 1 <small>KRW/USD</small></label><input id="a" name="a" value="1,250" inputmode="decimal" aria-describedby="error-a" disabled><small id="error-a" class="fx-error"></small></div>
+            <div class="fx-field"><label for="b">Alternative closing rate 2 <small>KRW/USD</small></label><input id="b" name="b" value="1,500" inputmode="decimal" aria-describedby="error-b" disabled><small id="error-b" class="fx-error"></small></div>
+          </details>
+          <button class="fx-calculate" type="submit" disabled>Calculate</button>
+        </form>
+        <p id="calculation-status" class="fx-muted" role="status">Showing illustrative assumptions.</p>
+        <noscript><p class="fx-muted">Enable JavaScript to calculate with your own assumptions.</p></noscript>
+      </section>
+      <section class="fx-result" data-results aria-labelledby="result-title">
+        <h2 id="result-title">Return in US dollars</h2>
+        <p class="fx-big" data-value="usd-return">+4.00%</p>
+        <p class="fx-outcome" data-value="direction">USD gain</p>
+        <dl class="fx-ledger">
+          <div><dt>Return in won</dt><dd data-value="krw-return">+12.00%</dd></div>
+          <div><dt>FX impact vs. KRW return</dt><dd data-value="impact">−8.00 pp</dd></div>
+          <div><dt>Break-even closing rate</dt><dd data-value="break-even">1,456 KRW/USD</dd></div>
+        </dl>
+        <button class="fx-share" id="share" type="button" disabled>Copy assumption link</button>
+        <div id="share-fallback" hidden><label for="share-link">Share link</label><input id="share-link" readonly></div>
+        <p id="share-status" class="fx-muted" role="status"></p>
+      </section>
+    </div>
+    <section class="fx-scenarios" data-results aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">Compare closing-rate scenarios</h2>
+      <p class="fx-muted">The opening rate and won return stay fixed. The center line marks a 0% dollar return.</p>
+      <table aria-labelledby="scenarios-title">
+        <thead><tr><th scope="col">Closing rate<small>KRW/USD</small></th><th scope="col" class="fx-scale" aria-label="Dollar return bar"></th><th scope="col">USD return</th><th scope="col">FX impact<small>pp</small></th></tr></thead>
+        <tbody id="scenario-rows">
+          <tr><th scope="row">1,250</th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-a"></span></div></td><td><span class="fx-table-return">+16.48%</span><small class="fx-direction">USD gain</small></td><td class="fx-table-impact">+4.48</td></tr>
+          <tr><th scope="row">1,400<small>Base case</small></th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-base"></span></div></td><td><span class="fx-table-return">+4.00%</span><small class="fx-direction">USD gain</small></td><td class="fx-table-impact">−8.00</td></tr>
+          <tr><th scope="row">1,500</th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar fx-example-b loss"></span></div></td><td><span class="fx-table-return">−2.93%</span><small class="fx-direction">USD loss</small></td><td class="fx-table-impact">−14.93</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="fx-reading">
+      <section>
+        <div data-results>
+          <h2>Follow an initial USD 100</h2>
+          <p>After converting to won <strong><span data-value="start-krw">130,000</span> KRW</strong> → After the investment <strong><span data-value="end-krw">145,600</span> KRW</strong> → Back in dollars <strong><span data-value="end-usd">104.00</span> USD</strong></p>
+          <p data-value="interpretation">A closing rate below the exact break-even rate gives a dollar gain. A rate above it gives a dollar loss.</p>
+        </div>
+        <details class="fx-method" id="method">
+          <summary>Method and assumptions</summary>
+          <p>USD return = (1 + won return) × opening rate ÷ closing rate − 1. Returns in this formula are decimals.</p>
+          <p>FX impact is the USD return minus the KRW return. It includes the return on holding won alone and the interaction between asset and currency returns.</p>
+          <dl class="fx-ledger" data-results>
+            <div><dt>USD/KRW quote change</dt><dd data-value="quote-change">+7.69%</dd></div>
+            <div><dt>USD return on holding won alone</dt><dd data-value="currency-return">−7.14%</dd></div>
+          </dl>
+          <p>The displayed break-even rate and returns are rounded to two decimals. Re-entering the displayed rate can produce a slight gain or loss. Individually rounded figures may differ from their total by 0.01 pp.</p>
+          <p>This single holding-period model uses the price return of a long, unleveraged and unhedged position. It excludes dividends, interim cash flows, taxes, transaction costs and hedging costs. Use the same rate convention at both endpoints.</p>
+        </details>
+      </section>
+      <section class="fx-related">
+        <h2>Related research</h2>
+        <ul>
+          <li><a href="/reports/en/basics-data-guide-03-usdkrw-closing-rate_EN">Data guide · Which won-dollar close?</a></li>
+          <li><a href="/reports/en/Snowshagal_Investment_Note_10_Stronger_Won_EN">Investment Insights · The Cost of a Stronger Won</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="fx-footer"><div class="fx-wrap">Snowshagal · Independent Macro &amp; Market Research</div></footer>
+  <template id="scenario-row"><tr><th scope="row"></th><td class="fx-scale"><div class="fx-axis" aria-hidden="true"><span class="fx-bar "></span></div></td><td><span class="fx-table-return"></span><small class="fx-direction"></small></td><td class="fx-table-impact"></td></tr></template>
+</body>
+</html>
