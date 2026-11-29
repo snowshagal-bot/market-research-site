@@ -36,7 +36,8 @@ export function searchEntryLanguage(item) {
 export function searchMetaEntry(item) {
   const entry = {};
   for (const field of SEARCH_META_FIELDS) {
-    if (item?.[field] !== undefined) entry[field] = item[field];
+    const value = item?.[field];
+    if (value !== undefined && !(field === 'subtitle' && value === '')) entry[field] = value;
   }
   return entry;
 }
