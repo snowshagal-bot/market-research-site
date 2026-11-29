@@ -10,7 +10,8 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
-- **Phase 3D**. The approved content-type search, report reading controls and brand copy are ready for Production verification. Each language's report-body search shard is about 2 MB in compressed transfer. Review search index scaling and smaller downloads under a separate approval.
+- **Phase 3E**. My Library is a browser-only feature delivered through the existing locale asset. Preview is the approval point for Production. Follow-ups remain the native iOS/Android checks, cover thumbnails, No.10's original contents rail and long-term Worker CPU/TTFB.
+- **Phase 3D**. Content-type search, report reading controls and brand copy are running in Production. Each language's report-body search shard is about 2 MB in compressed transfer. Review search index scaling and smaller downloads under a separate approval.
 - **Phase 3C**. Market and supporting data pages are running in Production.
 - **Phase 3A and 3B**. Running in Production at `6b51b5982092caf11b976dee0ae0a125126b93e2`. Follow-up cover work includes responsive thumbnails, `srcset` and `sizes`, generation at publish or build time, and slow-network and Safari verification.
 - **SEO Phase 2C SSR, crawling and engagement**. Deployed to Production at `a2ef3b7edc233d2c873a79b4826653e643c03af4`. See [the verification report](SEO_REMEDIATION_PHASE_2C.md).

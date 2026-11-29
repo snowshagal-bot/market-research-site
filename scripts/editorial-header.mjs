@@ -52,7 +52,7 @@ export function editorialHeader(lang, pathname, current) {
             const state = pathname === base+href ? ' aria-current="page"' : '';
             return '<a href="'+base+href+'"'+state+'>'+text+'</a>';
           }).join('\n          ')}
-        </nav><p class="editorial-more-pending">${en ? 'Saved reports (not yet available)' : '저장한 리포트 · 추후 제공'}</p></div>
+        </nav><a class="editorial-library-link" data-library-open href="${home}#my-library" aria-haspopup="dialog">${en ? 'My Library' : '나의 서가'}</a></div>
       </details>
     </div>
   </div></div>

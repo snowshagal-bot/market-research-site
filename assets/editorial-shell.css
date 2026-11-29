@@ -87,7 +87,7 @@ html[data-theme="dark"] .editorial-shell-page {
 }
 .editorial-more-menu nav { display: grid; grid-template-columns: 1fr 1fr; }
 .editorial-header .editorial-more-menu a { justify-content: flex-start; white-space: normal; min-height: 44px; }
-.editorial-more-pending { margin: 0; padding: 10px 8px 5px; border-top: 1px solid var(--ed-rule); color: var(--ed-muted); font-size: 11px; }
+.editorial-header .editorial-library-link { padding: 0 8px; border-top: 1px solid var(--ed-rule); color: var(--ed-gold); font-size: 13px; }
 .editorial-masthead { display: flex; justify-content: center; padding: 15px 0 17px; }
 .editorial-wordmark { display: inline-flex; align-items: center; gap: 10px; }
 .editorial-wordmark img { width: 32px; height: 35px; object-fit: contain; }

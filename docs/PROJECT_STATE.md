@@ -8,6 +8,15 @@ Updated: 2026-09-29
 
 ## Current stack
 
+My Library is a browser-only dialog reached from More. Supported pages reuse their
+loaded posts data. Report pages share the discovery request for posts.json.
+Local storage holds up to 200 saved reports and 30 recently viewed report URLs.
+Saved entries keep their selected language and reconcile by stable post ID.
+A translation option needs an unambiguous pair in the current registry.
+Readers can pause or clear their history. The site never sends library records
+to the server. Clearing site data or switching browser profiles removes access
+to those records.
+
 Report discovery (2026-11-14): report middleware emits visible previous/next
 anchors in the initial HTML, in the report's own category and language, ordered
 by reportDate then registeredAt. The existing Shadow DOM discovery component

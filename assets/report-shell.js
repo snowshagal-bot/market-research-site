@@ -120,6 +120,7 @@
         .category span{overflow:hidden;text-overflow:ellipsis}
         .utilities{margin-left:auto;display:flex;gap:3px;align-items:center;flex:0 0 auto}
         .language{font-size:12px}
+        button[hidden]{display:none}
         .search{gap:6px}
         details{position:relative}
         details>summary{list-style:none}
@@ -139,12 +140,14 @@
         <a class="home" href="${homePath}" aria-label="${copy.home}"><span class="home-wide">Snowshagal</span><span class="home-small">${copy.home}</span></a>
         ${currentType ? `<a class="category" href="${categoryPath(currentType)}" aria-current="true"><span>${copy[currentType]}</span></a>` : ''}
         <div class="utilities">
+          <button type="button" data-library-current hidden></button>
           <button class="search" id="report-search-trigger" type="button" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>${copy.search}</span></button>
           <a class="language" id="report-language-switch" href="${targetLocale === 'en' ? '/en/' : '/'}" aria-label="${copy.switchLabel}">${copy.switchText}</a>
           <details><summary>${copy.more}</summary>
             <div class="other-links">
               ${types.filter(type => type !== currentType).map(type => `<a href="${categoryPath(type)}">${copy[type]}</a>`).join('')}
               <a href="${marketPath}">${copy.market}</a><a href="${disclosuresPath}">${copy.disclosures}</a><a href="${calendarPath}">${copy.calendar}</a>
+              <a href="${homePath}#my-library" data-library-open aria-haspopup="dialog">${locale === 'en' ? 'My Library' : '나의 서가'}</a>
             </div>
           </details>
         </div>
@@ -168,6 +171,7 @@
       try { localStorage.setItem('site-language', targetLocale); } catch (_) {}
     });
     void resolveReportLanguageLink(languageLink);
+    window.READER_LIBRARY?.connectReport(root, fetchAllPosts());
   }
 
   function openReportSearch(trigger) {
@@ -837,6 +841,7 @@
             ${itemsHtml}
           </div>
         `;
+        window.READER_LIBRARY?.watch(relatedContainer.querySelector('.related-list'), '.related-item');
       } else {
         relatedContainer.hidden = true;
       }

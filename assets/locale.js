@@ -965,3 +965,491 @@
     marketFundsCard
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* Reader Library shares this browser asset with the locale helpers so report
+ * and archive pages can use it without an additional request. */
+(function () {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+  const locale = window.MARKET_LOCALE;
+  const lang = locale.siteLanguage(document);
+  const en = lang === 'en';
+  const key = 'snowshagal.readerLibrary';
+  const libraryHash = '#my-library';
+  const limits = { saved: 200, recent: 30 };
+  const text = en ? {
+    title: 'My Library', saved: 'Saved Reports', recent: 'Recently Viewed', close: 'Close',
+    privacy: 'Your saved reports and reading history stay in this browser.',
+    save: 'Save report', removeSaved: 'Unsave report', removeRecent: 'Remove from history',
+    emptySaved: 'No saved reports yet.', emptyRecent: 'No reports viewed yet.',
+    record: 'Keep a list of recently viewed reports', clearSaved: 'Clear saved reports', clearRecent: 'Clear reading history',
+    confirmSaved: 'Remove all saved reports from this browser?', confirmRecent: 'Clear all reading history in this browser?',
+    confirm: 'Clear all', cancel: 'Cancel', korean: 'Open in Korean', english: 'Open in English',
+    unavailable: 'This report is no longer in the published list.', catalogError: 'The report list could not be loaded. Reload to try again.',
+    loading: 'Loading reports…', storage: 'Browser storage is unavailable.', damaged: 'Some saved data could not be read.',
+    version: 'This browser has data from a newer version of My Library.', writeError: 'Changes could not be saved in this browser.',
+    limit: 'Your library is full. Remove a saved report to add another.', savedOK: 'Report saved.', removedOK: 'Report removed.'
+  } : {
+    title: '나의 서가', saved: '저장한 리포트', recent: '최근 본 리포트', close: '닫기',
+    privacy: '저장한 리포트와 열람 기록은 현재 브라우저에만 보관됩니다.',
+    save: '리포트 저장', removeSaved: '저장 해제', removeRecent: '열람 기록에서 삭제',
+    emptySaved: '저장한 리포트가 없습니다.', emptyRecent: '최근 본 리포트가 없습니다.',
+    record: '최근 본 리포트 기록하기', clearSaved: '저장 목록 비우기', clearRecent: '열람 기록 지우기',
+    confirmSaved: '이 브라우저의 저장 목록을 모두 비울까요?', confirmRecent: '이 브라우저의 열람 기록을 모두 지울까요?',
+    confirm: '모두 삭제', cancel: '취소', korean: '한국어로 읽기', english: '영어로 읽기',
+    unavailable: '현재 공개 게시 목록에 없는 리포트입니다.', catalogError: '리포트 목록을 불러오지 못했습니다. 새로고침해 주세요.',
+    loading: '리포트를 불러오는 중입니다…', storage: '브라우저 저장소를 사용할 수 없습니다.', damaged: '일부 저장 데이터를 읽을 수 없습니다.',
+    version: '이 브라우저에 더 최신 버전의 서가 데이터가 있습니다.', writeError: '이 브라우저에 변경 사항을 저장하지 못했습니다.',
+    limit: '저장 목록이 가득 찼습니다. 리포트 하나를 해제한 뒤 저장해 주세요.', savedOK: '리포트를 저장했습니다.', removedOK: '리포트를 삭제했습니다.'
+  };
+
+  // Compare decoded canonical paths. Only a single report filename under the
+  // known root is eligible, even when browser storage has been modified.
+  function reportPath(value) {
+    if (typeof value !== 'string' || value.length > 900) return '';
+    const path = locale.normalizeReportPath(value);
+    if (!/^reports\/(?:en\/)?[^/\\?#\u0000-\u001f]+$/u.test(path) || /\/\.{1,2}$/.test(path)) return '';
+    try { return '/' + path.split('/').map(encodeURIComponent).join('/'); }
+    catch (_) { return ''; }
+  }
+
+  function reference(value) {
+    if (!value || typeof value.id !== 'string' || !value.id || value.id.length > 180 || /[\u0000-\u001f]/.test(value.id)) return null;
+    const path = reportPath(value.path);
+    if (!path) return null;
+    const title = typeof value.title === 'string' ? value.title.slice(0, 350) : '';
+    return { id: value.id, path, title };
+  }
+
+  const empty = () => ({ version: 1, saved: [], recent: [], recordVisits: true });
+  function read() {
+    const state = empty();
+    let raw;
+    try { raw = localStorage.getItem(key); }
+    catch (_) { return { state, warning: text.storage, writable: false }; }
+    if (raw === null) return { state, writable: true };
+    let value;
+    try { value = JSON.parse(raw); } catch (_) {}
+    if (Number.isInteger(value?.version) && value.version > state.version) {
+      return { state, warning: text.version, writable: false };
+    }
+    const shape = value?.version === 1 && Array.isArray(value.saved) && Array.isArray(value.recent);
+    if (!shape) return { state, warning: text.damaged, writable: true, damaged: true };
+    let damaged = typeof value.recordVisits !== 'boolean';
+    state.recordVisits = value.recordVisits === true;
+    for (const [list, limit] of Object.entries(limits)) {
+      const seen = new Set();
+      for (const entry of value[list].slice(0, limit)) {
+        const item = reference(entry);
+        if (!item || seen.has(item.id)) { damaged = true; continue; }
+        state[list].push(item);
+        seen.add(item.id);
+      }
+      if (value[list].length > limit) damaged = true;
+    }
+    return { state, writable: true, damaged, warning: damaged ? text.damaged : '' };
+  }
+
+  const types = locale.copy[lang].categories;
+  let catalog = null;
+  let catalogFailed = false;
+  const bookmarks = new Map();
+  const byId = new Map();
+  const byPath = new Map();
+  const pairs = new Map();
+
+  function loadCatalog(posts) {
+    if (catalog) return;
+    if (!Array.isArray(posts) || !posts.length) { catalogFailed = true; refresh(); return; }
+    const groups = new Map();
+    for (const post of posts) {
+      const item = reference({ id: post?.id, path: post?.href, title: post?.title });
+      if (!item || !item.title || byId.has(item.id) || byPath.has(item.path)) continue;
+      byId.set(item.id, post);
+      byPath.set(item.path, post);
+      const group = locale.groupKey(post);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(post);
+    }
+    for (const group of groups.values()) {
+      if (group.length !== 2 || !group.some(post => post.translationGroup) ||
+          locale.postLanguage(group[0]) === locale.postLanguage(group[1])) continue;
+      pairs.set(group[0].id, group[1]);
+      pairs.set(group[1].id, group[0]);
+    }
+    catalog = posts;
+    refresh();
+  }
+
+  const itemFor = post => reference({ id: post.id, path: post.href, title: post.title });
+  const savedMatch = (item, post) => item.id === post.id || item.id === pairs.get(post.id)?.id;
+
+  function write(change, { silent = false } = {}) {
+    const { state, writable, damaged, warning } = read();
+    if (!writable || (silent && damaged)) { if (!silent) announce(warning); return false; }
+    const message = change(state);
+    if (message === false) return false;
+    try { localStorage.setItem(key, JSON.stringify(state)); }
+    catch (_) { if (!silent) announce(text.writeError); return false; }
+    refresh();
+    if (message && !silent) announce(message);
+    return true;
+  }
+
+  function toggle(post) {
+    write(state => {
+      if (state.saved.some(entry => savedMatch(entry, post))) {
+        state.saved = state.saved.filter(entry => !savedMatch(entry, post));
+        return text.removedOK;
+      }
+      if (state.saved.length >= limits.saved) { announce(text.limit); return false; }
+      state.saved.unshift(itemFor(post));
+      return text.savedOK;
+    });
+  }
+
+  const bookmarkIcon = '<svg width="17" height="19" viewBox="0 0 18 20" aria-hidden="true"><path d="M4.5 2.5h9v14l-4.5-3-4.5 3z"/></svg>';
+  const bookmarkCss = '.reader-bookmark{box-sizing:border-box;display:inline-grid;place-items:center;min-height:44px;min-width:44px;padding:0;background:transparent;border:0;border-radius:0;color:var(--shell-gold,var(--ed-gold,#785b32));cursor:pointer;vertical-align:middle;flex:0 0 44px}.reader-bookmark:hover{background:var(--shell-tint,var(--ed-tint,rgba(127,117,100,.12)))}.reader-bookmark:focus-visible{outline:2px solid currentColor;outline-offset:-3px}.reader-bookmark svg{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round}.reader-bookmark[aria-pressed=true] svg{fill:currentColor}.reader-bookmark[hidden]{display:none}.reader-bookmark-row{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}.reader-bookmark-row>*{min-width:0}.reader-bookmark-card{display:flex;align-items:stretch;position:relative;min-width:0}.reader-bookmark-card>a{flex:1;min-width:0}.reader-bookmark-card .category-featured-action{padding-inline-end:36px}.reader-bookmark-card>button{position:absolute;inset-inline-end:1px;inset-block-end:1px}.search-edition .reader-bookmark-row .search-result-item{min-width:0}#category-report-list .reader-bookmark-row{border-bottom:1px solid var(--ed-rule,var(--line))}#category-report-list .reader-bookmark-row>.report-item{border-bottom:0}.related-list .reader-bookmark-row{border-bottom:1px solid var(--disc-border)}.related-list .reader-bookmark-row:last-child{border-bottom:0}';
+  const styled = new WeakSet();
+
+  function styleBookmarks(root) {
+    if (styled.has(root)) return;
+    const style = document.createElement('style');
+    style.textContent = bookmarkCss;
+    (root === document ? document.head : root).append(style);
+    styled.add(root);
+  }
+
+  function bindBookmark(button, post) {
+    styleBookmarks(button.getRootNode());
+    button.classList.add('reader-bookmark');
+    button.innerHTML = bookmarkIcon;
+    button.hidden = false;
+    bookmarks.set(button, post);
+    button.addEventListener('click', () => toggle(post));
+  }
+
+  function updateBookmarks(state) {
+    for (const [button, post] of bookmarks) {
+      if (!button.isConnected) { bookmarks.delete(button); continue; }
+      const saved = state.saved.some(item => savedMatch(item, post));
+      const label = (saved ? text.removeSaved : text.save) + ' · ' + post.title;
+      button.setAttribute('aria-pressed', String(saved));
+      button.setAttribute('aria-label', label);
+      button.title = saved ? text.removeSaved : text.save;
+    }
+  }
+
+  function decorate(container, selector, placement = 'row') {
+    if (!catalog || !container) return;
+    for (const link of container.querySelectorAll(selector)) {
+      if (link.dataset.libraryDecorated || link.origin !== location.origin) continue;
+      const post = byPath.get(reportPath(link.pathname));
+      if (!post) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      link.dataset.libraryDecorated = 'true';
+      if (placement === 'inline') link.after(button);
+      else {
+        const wrapper = document.createElement('div');
+        wrapper.className = placement === 'card' ? 'reader-bookmark-card' : 'reader-bookmark-row';
+        link.before(wrapper);
+        wrapper.append(link, button);
+      }
+      bindBookmark(button, post);
+    }
+    updateBookmarks(read().state);
+  }
+
+  let panel, lastTrigger, noticeTimer, active = 'saved';
+  function makePanel() {
+    const host = document.createElement('div');
+    host.id = 'reader-library';
+    const root = host.attachShadow({ mode: 'open' });
+    document.body.append(host);
+    root.innerHTML = PANEL_MARKUP;
+    const find = selector => root.querySelector(selector);
+    const dialog = find('dialog');
+    const close = find('.close');
+    const heading = find('h2');
+    const list = find('ul');
+    const notice = find('.notice');
+    const status = find('.status');
+    const clear = find('.clear');
+    const preference = find('input');
+    const tabs = root.querySelectorAll('[data-list]');
+    const confirmation = find('.confirmation');
+    const cancel = find('.cancel');
+    const confirm = find('.confirm');
+    panel = { host, dialog, close, heading, list, notice, status, clear, preference, tabs, confirmation, cancel, confirm, find };
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      confirmation.hidden = true;
+      if (location.hash === libraryHash) history.replaceState(history.state, '', location.pathname + location.search);
+      if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true });
+    });
+    for (const tab of tabs) tab.addEventListener('click', () => {
+      active = tab.dataset.list;
+      confirmation.hidden = true;
+      renderPanel(read());
+    });
+    preference.addEventListener('change', () => {
+      if (!write(state => { state.recordVisits = preference.checked; })) renderPanel(read(), false);
+    });
+    clear.addEventListener('click', () => {
+      confirmation.hidden = false;
+      find('.question').textContent = active === 'saved' ? text.confirmSaved : text.confirmRecent;
+      cancel.focus();
+    });
+    cancel.addEventListener('click', () => { confirmation.hidden = true; clear.focus(); });
+    confirm.addEventListener('click', () => {
+      if (!write(state => { state[active] = []; })) return;
+      confirmation.hidden = true;
+      heading.focus();
+    });
+    return panel;
+  }
+
+  function announce(message) {
+    const view = panel || makePanel();
+    const target = view.dialog.open ? view.status : view.notice;
+    applyTheme(view);
+    clearTimeout(noticeTimer);
+    target.textContent = message || '';
+    noticeTimer = setTimeout(() => { target.textContent = ''; }, 4200);
+  }
+
+  function applyTheme(view) {
+    const theme = document.documentElement.dataset.theme || document.querySelector('#mrs-nav-host')?.dataset.theme;
+    view.host.dataset.theme = theme || '';
+  }
+
+  function open(trigger) {
+    const view = panel || makePanel();
+    if (view.dialog.open || typeof view.dialog.showModal !== 'function') return;
+    view.notice.textContent = '';
+    view.status.textContent = '';
+    lastTrigger = trigger;
+    active = 'saved';
+    applyTheme(view);
+    renderPanel(read());
+    view.dialog.showModal();
+    view.heading.focus();
+  }
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function reportDate(post) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(post.registeredDate || '')) return post.registeredDate;
+    const timestamp = locale.parseTimestamp(post.registeredAt);
+    return timestamp ? new Date(timestamp.getTime() + 9 * 3600000).toISOString().slice(0, 10) : '';
+  }
+
+  function renderItem(entry, writable) {
+    const li = element('li');
+    const post = byId.get(entry.id);
+    const body = element('div', 'item-copy');
+    if (post) {
+      const cover = post.coverThumbnail || post.coverImage;
+      if (typeof cover === 'string' && /^\/?covers\/[\w.-]+\.(?:webp|png|jpe?g)$/i.test(cover)) {
+        const img = element('img', 'cover');
+        img.src = '/' + cover.replace(/^\/+/, '');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.width = 40;
+        img.height = 56;
+        li.append(img);
+      }
+      const link = element('a', 'report-title', post.title);
+      link.href = reportPath(post.href);
+      const metadata = element('div', 'item-meta', types[post.type]?.label);
+      const date = reportDate(post);
+      if (date) {
+        const dateNode = element('time', '', date);
+        dateNode.dateTime = date;
+        metadata.append(dateNode);
+      }
+      body.append(metadata, link);
+      const other = pairs.get(post.id);
+      if (other && active === 'saved') {
+        const alternate = element('a', 'alternate', locale.postLanguage(other) === 'en' ? text.english : text.korean);
+        alternate.href = reportPath(other.href);
+        alternate.hreflang = locale.postLanguage(other);
+        body.append(alternate);
+      }
+    } else {
+      if (entry.title) body.append(element('strong', 'report-title', entry.title));
+      body.append(element('span', 'item-meta', text.unavailable));
+    }
+    li.append(body);
+    const remove = element('button', 'remove', '×');
+    const removeLabel = active === 'saved' ? text.removeSaved : text.removeRecent;
+    remove.type = 'button';
+    remove.title = removeLabel;
+    remove.setAttribute('aria-label', removeLabel + (entry.title ? ' · ' + entry.title : ''));
+    remove.disabled = !writable;
+    remove.addEventListener('click', () => {
+      const index = [...panel.list.children].indexOf(li);
+      if (write(state => {
+        state[active] = state[active].filter(other => post && active === 'saved' ? !savedMatch(other, post) : other.id !== entry.id);
+        return text.removedOK;
+      })) (panel.list.children[index]?.querySelector('.remove') ||
+        panel.list.lastElementChild?.querySelector('.remove') || panel.heading).focus();
+    });
+    li.append(remove);
+    return li;
+  }
+
+  function renderPanel({ state, writable, warning }, replaceItems = true) {
+    const { tabs, list, preference, clear, find } = panel;
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.list === active));
+    find('.history-setting').hidden = active !== 'recent';
+    preference.checked = state.recordVisits;
+    preference.disabled = !writable;
+    const shown = new Set();
+    const entries = state[active].filter(entry => {
+      if (shown.has(entry.id)) return false;
+      if (active === 'saved' && pairs.has(entry.id)) shown.add(pairs.get(entry.id).id);
+      return true;
+    });
+    clear.textContent = active === 'saved' ? text.clearSaved : text.clearRecent;
+    clear.disabled = !writable || !entries.length;
+    find('.warning').textContent = warning || '';
+    find('.empty').textContent = entries.length && !catalog
+      ? (catalogFailed ? text.catalogError : text.loading)
+      : entries.length ? '' : active === 'saved' ? text.emptySaved : text.emptyRecent;
+    if (replaceItems) {
+      const current = list.getRootNode().activeElement;
+      const focusId = current?.closest('li')?.dataset.id;
+      const focusClass = current?.className;
+      list.replaceChildren(...(catalog ? entries.map(entry => {
+        const row = renderItem(entry, writable);
+        row.dataset.id = entry.id;
+        return row;
+      }) : []));
+      if (focusId) {
+        const match = [...list.children].find(row => row.dataset.id === focusId);
+        (match && [...match.querySelectorAll('a,button')].find(node => node.className === focusClass) || panel.heading).focus();
+      }
+    }
+  }
+
+  function refresh() {
+    const store = read();
+    updateBookmarks(store.state);
+    if (panel?.dialog.open) renderPanel(store);
+  }
+
+  function watch(container, selector, placement) {
+    if (!container) return;
+    const update = () => decorate(container, selector, placement);
+    update();
+    new MutationObserver(update).observe(container, { childList: true });
+  }
+
+  function entryClick(event) {
+    const trigger = event.target.closest?.('[data-library-open]');
+    if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+    event.preventDefault();
+    open(trigger);
+  }
+
+  function initPage() {
+    const posts = window.RESEARCH_POSTS;
+    if (!Array.isArray(posts) || !posts.length || !document.querySelector('.editorial-header')) return;
+    loadCatalog(posts);
+    document.addEventListener('click', entryClick);
+    watch(document.getElementById('home-edition'), '.edition-lead .edition-read', 'inline');
+    watch(document.getElementById('category-featured-cards'), '.category-featured-card', 'card');
+    watch(document.getElementById('category-report-list'), '.report-item');
+    watch(document.getElementById('category-data-guide-list'), '.edition-list-link', 'inline');
+    const fromHash = () => {
+      if (location.hash === libraryHash) open(document.querySelector('.editorial-more summary'));
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
+  function connectReport(root, postsPromise) {
+    root.addEventListener('click', entryClick);
+    Promise.resolve(postsPromise).then(posts => {
+      loadCatalog(posts);
+      const current = byPath.get(reportPath(location.pathname));
+      if (!current) return;
+      const button = root.querySelector('[data-library-current]');
+      if (button) {
+        bindBookmark(button, current);
+        refresh();
+      }
+      const recordIfVisible = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', recordIfVisible);
+        write(state => {
+          if (!state.recordVisits || state.recent[0]?.id === current.id) return false;
+          state.recent = [itemFor(current), ...state.recent.filter(item => item.id !== current.id)].slice(0, limits.recent);
+        }, { silent: true });
+      };
+      const recordOnView = () => {
+        if (document.visibilityState === 'visible') recordIfVisible();
+        else document.addEventListener('visibilitychange', recordIfVisible);
+      };
+      recordOnView();
+      window.addEventListener('pageshow', event => { if (event.persisted) recordOnView(); });
+    }, () => { catalogFailed = true; refresh(); });
+  }
+
+  window.READER_LIBRARY = { connectReport, watch };
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+
+  const PANEL_MARKUP = `
+    <style>
+      :host{all:initial;--paper:#faf7f0;--ink:#172b41;--muted:#59616a;--gold:#785b32;--rule:#d9d2c5;--tint:#f0ebe1}
+      :host([data-theme=dark]){--paper:#121c28;--ink:#f2eee3;--muted:#adb7bf;--gold:#d6bd91;--rule:#354452;--tint:#202e3d}
+      *{box-sizing:border-box}[hidden]{display:none!important}
+      dialog,.notice{color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif;border:1px solid var(--rule)}
+      dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 24px),650px);max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+      dialog::backdrop{background:rgba(14,23,32,.62)}
+      header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--rule);padding:12px 22px}
+      h2{font:700 clamp(23px,5vw,30px)/1.25 Georgia,'Noto Serif KR',serif;margin:0}
+      button{color:inherit;background:transparent;font:inherit;border:0;cursor:pointer;min-height:44px;padding:0 10px}
+      button:hover:not(:disabled){background:var(--tint)}button:disabled{opacity:.55;cursor:default}
+      button:focus-visible,a:focus-visible,input:focus-visible,h2:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+      .close,.remove{min-width:44px;font-size:25px;line-height:1;padding:0}
+      .content{padding:12px 22px 18px}.privacy,.warning,.empty,.status{color:var(--muted);font-size:13px;margin:4px 0 12px;overflow-wrap:anywhere}.warning:empty,.status:empty,.empty:empty{display:none}
+      .tabs{display:flex;gap:8px;border-bottom:1px solid var(--rule)}
+      .tabs button{flex:1;font-size:14px;line-height:1.2;padding:4px 8px;border-bottom:2px solid transparent}.tabs button[aria-pressed=true]{border-bottom-color:var(--gold);font-weight:750;color:var(--gold)}
+      .tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;padding-top:4px}.clear{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+      .history-setting{display:flex;align-items:center;gap:7px;min-height:44px;font-size:13px}.history-setting input{accent-color:var(--gold)}
+      ul{display:grid;gap:0;margin:0;padding:0;list-style:none}
+      li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+      .cover{width:40px;height:56px;object-fit:cover;flex:none}.item-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+      .item-meta{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+      .report-title{display:block;font-weight:700;color:inherit;text-decoration:none;padding-block:3px}.report-title:hover{text-decoration:underline;text-underline-offset:3px}
+      .alternate{display:inline-flex;min-height:44px;align-items:center;color:var(--gold);font-size:12px;text-underline-offset:3px}
+      .confirmation{padding:8px 12px;margin:6px 0 10px;border:1px solid var(--rule)}.question{margin:0}.confirm{font-weight:700;color:var(--gold)}
+      .notice{position:fixed;z-index:2147483000;inset:auto 12px calc(76px + env(safe-area-inset-bottom,0px)) auto;padding:10px 14px;max-width:min(350px,calc(100vw - 24px))}
+      .notice:empty{border:0;padding:0}
+      @media(max-width:430px){header,.content{padding-inline:12px}}
+    </style>
+    <dialog aria-labelledby="library-heading" aria-describedby="library-privacy">
+      <header><h2 id="library-heading" tabindex="-1">${text.title}</h2><button class="close" type="button" aria-label="${text.close}">×</button></header>
+      <div class="content">
+        <p class="privacy" id="library-privacy">${text.privacy}</p>
+        <div class="tabs" role="group" aria-label="${text.title}"><button type="button" data-list="saved">${text.saved}</button><button type="button" data-list="recent">${text.recent}</button></div>
+        <div class="tools"><label class="history-setting" hidden><input type="checkbox">${text.record}</label><button type="button" class="clear"></button></div>
+        <div class="confirmation" hidden><p class="question"></p><button type="button" class="cancel">${text.cancel}</button><button type="button" class="confirm">${text.confirm}</button></div>
+        <p class="warning" role="status"></p><p class="status" role="status"></p><p class="empty"></p><ul></ul>
+      </div>
+    </dialog><div class="notice" role="status"></div>`;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPage, { once: true });
+  else initPage();
+})();

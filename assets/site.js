@@ -383,6 +383,7 @@
   const globalSearchInput = searchRoot.getElementById('global-search-input');
   const searchClearBtn = searchRoot.getElementById('search-clear-btn');
   const searchResultsList = searchRoot.getElementById('search-results-list');
+  window.READER_LIBRARY?.watch(searchResultsList, '.search-result-item');
   const searchEmptyState = searchRoot.getElementById('search-empty-state');
   const searchQuickTags = searchRoot.getElementById('search-quick-tags');
   const searchTagCloud = searchRoot.getElementById('search-tag-cloud');
