@@ -313,12 +313,12 @@
 `;
   const en = locale === 'en';
   const searchCopy = en ? {
-    search: 'Search Snowshagal', field: 'Search for a topic, title or ticker', close: 'Close search', clear: 'Clear search',
+    search: 'Search Snowshagal', field: 'Search for a topic, title or ticker', close: 'Close search', exit: 'Close', clear: 'Clear search',
     filters: 'Content type', all: 'All', guides: 'Data Guides', glossary: 'Glossary', market: 'Market Data',
     tags: 'Suggested searches', loading: 'Searching…', more: 'Searching report text…', empty: 'No matching results.',
     error: 'Some results could not load.', retry: 'Try again', count: n => n+' results'
   } : {
-    search: '통합 검색', field: '주제, 제목, 종목명 검색', close: '검색 닫기', clear: '검색어 지우기',
+    search: '통합 검색', field: '주제, 제목, 종목명 검색', close: '검색 닫기', exit: '닫기', clear: '검색어 지우기',
     filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어집', market: '시장 데이터',
     tags: '추천 검색어', loading: '검색 중…', more: '리포트 본문 검색 중…', empty: '검색 결과가 없습니다.',
     error: '일부 검색 결과를 불러오지 못했습니다.', retry: '다시 시도', count: n => '검색 결과 '+n+'개'
@@ -398,6 +398,8 @@
     globalSearchInput?.setAttribute('aria-label', searchCopy.field);
     globalSearchInput?.setAttribute('placeholder', searchCopy.field);
     searchClearBtn?.setAttribute('aria-label', searchCopy.clear);
+    const closeButton = searchDialog.querySelector('.search-dialog-close');
+    if (closeButton) closeButton.textContent = searchCopy.exit;
     const header = searchDialog.querySelector('.search-dialog-header');
     if (!header?.insertAdjacentHTML) return;
     const buttonList = searchTypes.map(type => `<button type="button" data-search-type="${type}" aria-pressed="${type === 'all'}">${esc(searchTypeLabel(type))}</button>`).join('');
@@ -588,7 +590,7 @@
     stopViewportSync?.();
     stopViewportSync = null;
     if (lastActiveTrigger && typeof lastActiveTrigger.focus === 'function') {
-      lastActiveTrigger.focus();
+      lastActiveTrigger.focus({ preventScroll: true });
     }
   }
 
@@ -600,6 +602,12 @@
     btn.addEventListener('click', closeSearchDialog);
   });
 
+  searchDialog?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeSearchDialog();
+  });
   searchDialog?.addEventListener('cancel', (e) => {
     e.preventDefault();
     closeSearchDialog();
