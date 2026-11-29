@@ -6187,7 +6187,8 @@ window.RESEARCH_POSTS = [
     "href": "reports/20261009_Investment_Note_Won_Strength_Bill.html",
     "coverImage": "covers/2026-10-09-note-1a56yum.png",
     "shareCardImage": "covers/share/2026-10-09-note-1a56yum.jpg",
-    "coverThumbnail": "covers/2026-10-09-note-1a56yum-450.webp"
+    "coverThumbnail": "covers/2026-10-09-note-1a56yum-450.webp",
+    "updatedAt": "2026-11-29T22:48:19.199Z"
   },
   {
     "id": "2026-10-08-note-6z0z0h",
