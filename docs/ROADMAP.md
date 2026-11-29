@@ -307,6 +307,22 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Open follow-ups
 
+- **Search asset capacity** — The Phase 3 audit measured the source search index at
+  13,412,010 bytes against the Pages single-asset limit of 26,214,400 bytes. Review
+  capacity around 500 reports or when the source reaches 20 MiB, whichever comes
+  first. Evaluate keeping the Git source outside the deployed assets while
+  preserving publishing, corrections, search regeneration and rollback.
+- **Sitemap growth** — Re-measure the cost of repeated translation-group lookups
+  around 500 reports. Bring the review forward if resource failures recur and
+  request-level evidence links them to sitemap generation.
+- **Schema initialization** — Keep existing production migrations on their usual
+  schedule. New analytics endpoints should read already-migrated tables and leave
+  schema creation and alteration to migrations.
+- **Worker headroom** — The audit counted 392 resource-limit outcomes in the
+  preceding 24 hours, all before the final Phase 3 deployment. The 15-minute
+  post-deploy sample recorded 543 successes, two disconnects and zero Worker
+  errors. Continue monitoring live request outcomes, CPU and TTFB by route and
+  deployment to see whether the earlier failures recur.
 - **D — SEO `<title>` format**: observation pending (Next action 2).
 - **#150** — discoverability of horizontally scrolling UI on mobile (one common rule, not shorter labels).
 - **#152** — authenticated Preview Admin environment (Preview `AUTH_PEPPER` and admin account).
