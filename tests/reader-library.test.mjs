@@ -275,4 +275,3 @@ test('the 201st bookmark is rejected without dropping existing entries while his
   assert.deepEqual(updated.saved, saved);
   assert.deepEqual(updated.recent, [ref(extra), ...recent.slice(0, 29)]);
 });
-
