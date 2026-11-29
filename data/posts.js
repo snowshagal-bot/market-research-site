@@ -1,5 +1,30 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-11-29-basics-1jq8e8o",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-11-29",
+    "reportDate": "2026-11-29",
+    "registeredDate": "2026-11-29",
+    "registeredAt": "2026-11-29T10:27:00.325Z",
+    "legacyImport": false,
+    "title": "반대매매 금액은 어디서, 며칠 늦게 나오나",
+    "seoTitle": "반대매매 금액·신용잔고 조회 방법: 금융투자협회 통계 보는 법과 날짜 읽기",
+    "subtitle": "",
+    "description": "반대매매 금액, 위탁매매 미수금, 신용융자 잔고는 어디서 보고 며칠 치 숫자인가. 금융투자협회 종합통계 증시자금추이·신용공여 잔고 추이 보는 법, 단위 백만 원 읽기, 미수 반대매매가 거래일로 사흘 뒤에 잡히는 이유, 비중의 분모, 신용 반대매매가 통계에 없는 이유를 11월 실제 숫자로 정리했다.",
+    "tags": [
+      "market-basic",
+      "volatility",
+      "korea"
+    ],
+    "readingMinutes": 7,
+    "href": "reports/basics-data-guide-04-margin-call-stats.html",
+    "coverImage": "covers/2026-11-29-basics-1jq8e8o.webp",
+    "shareCardImage": "covers/share/2026-11-29-basics-1jq8e8o.jpg",
+    "coverThumbnail": "covers/2026-11-29-basics-1jq8e8o-450.webp"
+  },
+  {
     "id": "2026-11-29-note-1u1zads",
     "type": "note",
     "typeLabel": "Investment Insights",
