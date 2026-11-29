@@ -28,7 +28,7 @@ export async function onRequestGet({ request, env }) {
 
     if (end) {
       const result = await db.prepare(
-        `SELECT market_date, payload_json FROM ${TABLE_NAME} WHERE market_date <= ? ORDER BY market_date DESC LIMIT ?`
+        `SELECT market_date, generated_at, published_at, payload_json FROM ${TABLE_NAME} WHERE market_date <= ? ORDER BY market_date DESC LIMIT ?`
       ).bind(end, requiredSessions).all();
       rows = Array.isArray(result?.results) ? result.results : [];
 
@@ -37,7 +37,7 @@ export async function onRequestGet({ request, env }) {
       }
     } else {
       const result = await db.prepare(
-        `SELECT market_date, payload_json FROM ${TABLE_NAME} ORDER BY market_date DESC LIMIT ?`
+        `SELECT market_date, generated_at, published_at, payload_json FROM ${TABLE_NAME} ORDER BY market_date DESC LIMIT ?`
       ).bind(requiredSessions).all();
       rows = Array.isArray(result?.results) ? result.results : [];
 
@@ -70,10 +70,12 @@ export async function onRequestGet({ request, env }) {
     }
     const aggregation = computeMarketRange(snapshots, period, requiredSessions);
 
-    // Hash the same representation we return. An FX correction can change
-    // the baseline and return without changing any of the session closes.
+    // Keep invalidation on snapshot republication and include the response:
+    // the FX baseline can change without a snapshot update or a new close.
     const body = JSON.stringify(aggregation);
-    const etag = `W/"market-range-${period}-${aggregation.window.start_date || 'none'}-${aggregation.window.end_date || 'none'}-${fingerprint(body)}"`;
+    const revisions = chronologicalRows.map(row => [row.market_date, row.generated_at, row.published_at]);
+    const stamp = `${JSON.stringify(revisions)}|${body}`;
+    const etag = `W/"market-range-${period}-${aggregation.window.start_date || 'none'}-${aggregation.window.end_date || 'none'}-${fingerprint(stamp)}"`;
     const headers = { etag, 'cache-control': CACHE_CONTROL };
 
     if (request.headers.get('if-none-match') === etag) {
