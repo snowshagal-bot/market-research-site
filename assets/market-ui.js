@@ -77,7 +77,9 @@
       if (rect.width) select(first + Math.round((pointer.clientX - rect.left) * (last - first) / rect.width));
     }
     plot.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') near(event); });
-    plot.addEventListener('pointerup', event => { if (event.pointerType === 'touch' || event.pointerType === 'pen') near(event); });
+    plot.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') near(event);
+    });
     plot.addEventListener('click', near);
     input.addEventListener('input', () => select(Number(input.value)));
     const buttons = [...controls.querySelectorAll('[data-chart-window]')];

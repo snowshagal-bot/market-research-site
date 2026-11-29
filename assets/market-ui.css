@@ -291,6 +291,7 @@ html[data-theme="dark"] .market-close-page {
     overflow-wrap: anywhere;
   }
   #market-close-root:has(.market-opening) .mk-lead { display: none; }
+  #market-close-root .mk-head .market-overseas { max-width: none; }
   #market-close-root .mk-datebar-label,
   #market-close-root .mk-datebar-links,
   #market-close-root .mk-datebar-modes > .mk-archive-link { display: none; }
@@ -304,7 +305,8 @@ html[data-theme="dark"] .market-close-page {
   .market-opening :is(.mk-index,.mk-summary) { padding: 8px 10px; }
   .market-opening .mk-index-value { font-size: clamp(21px, 7.4vw, 32px); }
   .market-opening .mk-index-change { font-size: .74rem; }
-  .market-opening .mk-index-trend svg { height: 32px; }
+  .market-opening .mk-index-trend { margin-top: 5px; }
+  .market-opening .mk-index-trend svg { height: 25px; }
   .market-close-page .mk-head .mk-meta { gap: 1px 8px; }
   .market-close-page :is(.mk-flow-table,.market-flows-table,.market-flows-months) :is(th, td) { padding-inline: 3px; }
   .market-close-page .mk-flow-value { white-space: normal; font-size: .73rem; }

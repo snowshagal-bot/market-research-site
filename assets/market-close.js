@@ -674,7 +674,7 @@
       const matchesDate = postDate === marketDate;
       const postLang = post?.lang || 'ko';
       const matchesLang = postLang === locale;
-      return isDaily && matchesDate && matchesLang && typeof post.href === 'string' && post.href.length > 0;
+      return isDaily && matchesDate && matchesLang;
     }) || null;
   }
 
@@ -1053,8 +1053,8 @@
     // Exact Daily Report link for the shown session.
     const exactDaily = findExactDaily(marketDate);
     let reportCtaHtml = '';
-    if (exactDaily) {
-      const cleanHref = '/'+exactDaily.href.replace(/^\/+/, '').replace(/\.html?$/i, '');
+    if (exactDaily?.href) {
+      const cleanHref = `https://snowshagal.com/${String(exactDaily.href).replace(/^\/+/, '').replace(/\.html?$/i, '')}`;
       reportCtaHtml = `<a class="market-report-cta" href="${html(cleanHref)}">${html(copy.historyReport)} <span aria-hidden="true">↗</span></a>`;
     } else if (isHistory) {
       reportCtaHtml = `<p class="market-report-unavailable">${copy.noDailyReport}</p>`;
