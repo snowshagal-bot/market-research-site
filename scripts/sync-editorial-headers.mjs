@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STATIC_PUBLIC_PAGES } from './static-public-pages.mjs';
 import { editorialHeader } from './editorial-header.mjs';
+import '../assets/market-ui.js';
 
 export function syncEditorialHeaders(root) {
   for (const { file, lang } of STATIC_PUBLIC_PAGES) {
@@ -14,6 +15,18 @@ export function syncEditorialHeaders(root) {
     let updated = text.replace(headerPattern, () => editorialHeader(lang, location));
     if (!updated.includes('/assets/editorial-shell.css')) {
       updated = updated.replace('</head>', '<link rel="stylesheet" href="/assets/editorial-shell.css">\n</head>');
+    }
+    if (/^(en\/)?(?:market|disclosures|calendar|basics\/glossary)\/index\.html$/.test(file) && !updated.includes('/assets/market-ui.css')) {
+      updated = updated.replace('</head>', '<link rel="stylesheet" href="/assets/market-ui.css">\n</head>');
+    }
+    if (/^(en\/)?market\/index\.html$/.test(file)) {
+      const nav = globalThis.MARKET_UI.navigation(lang);
+      const navPattern = /<nav class="market-section-nav"[^>]*>[\s\S]*?<\/nav>/;
+      updated = navPattern.test(updated) ? updated.replace(navPattern, () => nav)
+        : updated.replace('<main id="market-close-root">', () => nav + '\n<main id="market-close-root">');
+      if (!updated.includes('/assets/market-ui.js')) {
+        updated = updated.replace('<script src="/assets/market-close.js', '<script src="/assets/market-ui.js"></script>\n<script src="/assets/market-close.js');
+      }
     }
     if (!updated.includes('editorial-shell-page')) {
       updated = updated.replace(/<body class="([^"]*)"/, '<body class="$1 editorial-shell-page"');

@@ -18,6 +18,7 @@ export const TRACKED_ASSETS = [
   'assets/editorial-shell.css',
   'assets/category-landing.css',
   'assets/market-close.css',
+  'assets/market-ui.css',
   'assets/disclosures.css',
   'assets/calendar.css',
 
@@ -27,6 +28,7 @@ export const TRACKED_ASSETS = [
   'assets/category-landing.js',
   'assets/locale.js',
   'assets/market-close.js',
+  'assets/market-ui.js',
   'assets/disclosures.js',
   'assets/calendar.js',
   'assets/calendar-view.js',

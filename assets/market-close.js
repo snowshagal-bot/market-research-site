@@ -1062,6 +1062,16 @@
       reportCtaHtml = `<p class="market-report-unavailable">${copy.noDailyReport}</p>`;
     }
 
+    const quotes = ['USDKRW', 'SP500', 'NASDAQ', 'US10Y'].flatMap(code => {
+      const item = rates[code] || indices[code];
+      const view = viewOf(code);
+      if (!item && !view.latest) return [];
+      const quote = instrumentView(code, item, view);
+      return [{ name: quote.name, basis: quote.stateHtml, value: valueUnit(code, quote.display), change: quote.changeContent, movement: quote.movementClass }];
+    });
+    const language = ko ? 'ko' : 'en';
+    const tape = root.MARKET_UI?.tape(language, quotes) || '';
+    const net = root.MARKET_UI?.flowSummary(language, dayRows.slice(0, 2), flow, signClass) || '';
     const notices = `${sessionNotice(marketDate, isHistory)}${availabilityNotice(marketDate, isHistory)}${integrityNotice(marketDate)}`;
     const output = `
       ${pageHead(/^\d{4}-\d{2}-\d{2}$/.test(String(marketDate || '')) ? html(copy.pageTitle(monthDayText(marketDate))) : copy.pageTitleToday, html(copy.pageLead), notices ? `<div class="mk-notices">${notices}</div>` : '')}
@@ -1070,11 +1080,11 @@
       </div>
       <div id="market-dashboard-view" class="market-wrap market-dashboard mk-dashboard" data-global-latest="${Object.keys(latestItems).length}">
         <div class="mk-close-line"><p><b>${html(copy.closeOf(monthDayText(marketDate)))}</b> <span>${copy.regularBasis}</span></p>${reportCtaHtml}</div>
-        <div class="mk-top">
+        <div class="market-opening"><div class="mk-top">
           ${indexCard('KOSPI', indices.KOSPI, viewOf('KOSPI'))}
           ${indexCard('KOSDAQ', indices.KOSDAQ, viewOf('KOSDAQ'))}
           ${summary}
-        </div>
+        </div><div class="market-opening-side">${tape}${net}</div></div>
         <section class="mk-section" aria-labelledby="mk-kr-title">
           <div class="mk-section-head"><h2 id="mk-kr-title">${copy.krTitle}</h2><span>${copy.krCaption}</span></div>
           <div class="mk-grid mk-grid-kr">${flowsCard}${breadthCardHtml}</div>

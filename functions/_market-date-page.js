@@ -27,6 +27,7 @@ import {
   websiteStructuredData
 } from './_seo.js';
 import '../assets/locale.js';
+import '../assets/market-ui.js';
 import { TABLE_NAME, ensureMarketTable, normalizeKrwPairs } from './api/market/_shared.js';
 import { applyFxClose } from './api/market/_fx-merge.js';
 import { temporaryDataPage } from './_temporary-page.js';
@@ -918,12 +919,20 @@ export function renderMarketDateMain(payload, lang, context = {}) {
     : `<p class="market-report-unavailable">${html(copy.noReport)}</p>`;
   const meta = [copy.closeBasis, copy.overseas.replace(/^\*\s*/, '')];
 
+  const quotes = ['USDKRW', 'SP500', 'NASDAQ', 'US10Y'].flatMap(code => {
+    const item = rates[code] || indices[code];
+    if (!item) return [];
+    const quote = instrumentParts(code, item, f, copy, key, date);
+    return [{ name: quote.name, basis: html(quote.state), value: quote.value, change: quote.change, movement: quote.movementClass }];
+  });
+  const tape = globalThis.MARKET_UI.tape(key, quotes);
+  const net = globalThis.MARKET_UI.flowSummary(key, dayRows.slice(0, 2), f.flow, f.signClass);
   const dashboard = `<div class="mk-close-line"><p><b>${html(pc.closeOf(monthDayText(date, lang)))}</b> <span>${html(pc.regularBasis)}</span></p>${report}</div>
-    <div class="mk-top">
+    <div class="market-opening"><div class="mk-top">
       ${k ? indexCard('KOSPI', k, f, copy, pc, lang, date, trend) : ''}
       ${q ? indexCard('KOSDAQ', q, f, copy, pc, lang, date, trend) : ''}
       ${summaryCard}
-    </div>
+    </div><div class="market-opening-side">${tape}${net}</div></div>
     <section class="mk-section" aria-labelledby="mk-kr-title">
       <div class="mk-section-head"><h2 id="mk-kr-title">${html(pc.krTitle)}</h2><span>${html(pc.krCaption)}</span></div>
       <div class="mk-grid mk-grid-kr">${flowsCard}${breadthCardHtml}</div>
@@ -970,10 +979,17 @@ function sessionSource(payload, copy) {
 }
 
 /** The <main> for the list of sessions, newest first, grouped by month. */
-export function renderMarketArchiveMain(rows, lang, rateCodes = []) {
+export function renderMarketArchiveMain(rows, lang, rateCodes = [], posts = []) {
   const copy = COPY[lang === 'en' ? 'en' : 'ko'];
   const f = makeFormat(lang);
   const base = lang === 'en' ? '/en/market/' : '/market/';
+  const reports = new Map();
+  for (const post of posts) {
+    const date = String(post?.reportDate || post?.date || '');
+    if (reports.has(date)) continue;
+    const report = dailyReportFor([post], date, lang);
+    if (report) reports.set(date, report.url);
+  }
   const months = new Map();
   for (const row of rows) {
     const key = row.market_date.slice(0, 7);
@@ -984,11 +1000,15 @@ export function renderMarketArchiveMain(rows, lang, rateCodes = []) {
     ? ['Date', 'KOSPI', 'KOSDAQ', 'Foreign (KOSPI)', 'USD/KRW']
     : ['날짜', '코스피', '코스닥', '외국인(코스피)', '원/달러'];
   const cell = (close, pct) => valid(close) ? `${f.number(close, 2)} <span class="${f.signClass(pct)}">${f.pct(pct)}</span>` : '--';
-  const blocks = [...months].map(([month, items]) => {
+  const monthLabel = month => {
     const [y, m] = month.split('-').map(Number);
-    const title = lang === 'en' ? `${EN_MONTHS[m - 1]} ${y}` : `${y}년 ${m}월`;
+    return lang === 'en' ? `${EN_MONTHS[m - 1]} ${y}` : `${y}년 ${m}월`;
+  };
+  const blocks = [...months].map(([month, items]) => {
+    const title = monthLabel(month);
     const tableRows = items.map(row => [
-      `<a href="${marketDatePath(row.market_date, lang)}">${html(dayLabel(row.market_date, lang))}</a>`,
+      `<a href="${marketDatePath(row.market_date, lang)}">${html(dayLabel(row.market_date, lang))}</a>${reports.has(row.market_date)
+        ? `<a class="archive-daily" href="${html(reports.get(row.market_date))}" aria-label="${html(dayLabel(row.market_date, lang))} ${lang === 'en' ? 'Daily report' : '데일리'}">${lang === 'en' ? 'Daily' : '데일리'} ↗</a>` : ''}`,
       cell(row.kospi_close, row.kospi_pct),
       cell(row.kosdaq_close, row.kosdaq_pct),
       `<span class="${f.signClass(row.foreign_net)}">${f.flow(row.foreign_net)}</span>`,
@@ -1010,6 +1030,13 @@ export function renderMarketArchiveMain(rows, lang, rateCodes = []) {
     meta: [copy.closeBasis]
   })}
   <div class="market-wrap market-dashboard">
+    <div class="archive-navigation">
+      <a href="${base}">${lang === 'en' ? '← Today' : '← 최근 마감'}</a>
+      ${rows.length ? `<a href="${marketDatePath(rows[0].market_date, lang)}">${lang === 'en' ? 'Latest archived session' : '가장 최근 기록'} · ${html(dayLabel(rows[0].market_date, lang))}</a>` : ''}
+      <details><summary>${lang === 'en' ? 'Jump to month' : '월별 이동'}</summary>
+        <nav class="market-period-links" aria-label="${lang === 'en' ? 'Archive months' : '마감 기록 월 선택'}">${[...months.keys()].map(month => `<a href="#archive-${month}">${html(monthLabel(month))}</a>`).join('')}</nav>
+      </details>
+    </div>
 ${blocks}
     <nav class="indicator-links" id="indicators" aria-labelledby="indicators-heading"><h2 id="indicators-heading">${html(lang === 'en' ? 'Daily history by indicator' : '지표별 일별 기록')}</h2><div>${marketIndicatorLinks(lang, availableIndicatorCodes(rows, rateCodes)).map(link => `<a href="${link.href}">${html(link.name)}</a>`).join('')}</div></nav>
     <p class="market-archive-links"><a href="${marketSectorsPath(lang)}">${html(copy.sectorsLink)} →</a><a href="${marketFlowsPath(lang)}">${html(copy.flowsLink)} →</a></p>
@@ -1070,6 +1097,10 @@ export function applyMarketShell(shell, page) {
     if (!pattern.test(out)) throw new Error(`market shell is missing ${key}`);
     out = out.replace(pattern, () => values[key]);
   }
+  const segment = page.canonical.split('/').filter(Boolean).at(-1);
+  const active = segment === 'investor-flows' ? 'flows' : segment === 'sectors' ? 'sectors'
+    : segment === 'archive' || ISO_DATE.test(segment) ? 'archive' : 'indicator';
+  out = out.replace(/<nav class="market-section-nav"[^>]*>[\s\S]*?<\/nav>/, () => globalThis.MARKET_UI.navigation(page.lang, active));
   // The dashboard script uses this list for its Daily-report links. These
   // server-rendered pages already have their links.
   out = out.replace(/<script src="\/data\/posts\.js"><\/script>\n?/, '');
@@ -1116,7 +1147,7 @@ export function marketDatePageHtml(shell, payload, lang, context = {}) {
   });
 }
 
-export function marketArchivePageHtml(shell, rows, lang, rateCodes = []) {
+export function marketArchivePageHtml(shell, rows, lang, rateCodes = [], posts = []) {
   const title = marketArchiveTitle(lang);
   const description = marketArchiveDescription(lang);
   const canonical = `${PRODUCTION_ORIGIN}${marketArchivePath(lang)}`;
@@ -1138,7 +1169,7 @@ export function marketArchivePageHtml(shell, rows, lang, rateCodes = []) {
         { name: copy.archive, url: canonical }
       ]
     }),
-    main: renderMarketArchiveMain(rows, lang, rateCodes)
+    main: renderMarketArchiveMain(rows, lang, rateCodes, posts)
   });
 }
 
@@ -1319,9 +1350,10 @@ export async function onMarketPageRequest(context, { loadPostsFn, budgetMs = MAR
       return htmlResponse(marketSectorsPageHtml(shell, view, route.lang));
     }
     if (route.archive) {
-      const [rows, shell, rateCodes] = await Promise.all([loadMarketArchive(env, { budgetMs }), loadShell(env, url, route.lang), rateCodesWithin(env, budgetMs)]);
+      const postsPromise = withinBudget(Promise.resolve().then(() => (loadPostsFn || loadPosts)(request, env)), Math.min(budgetMs, trendBudgetMs)).catch(() => []);
+      const [rows, shell, rateCodes, posts] = await Promise.all([loadMarketArchive(env, { budgetMs }), loadShell(env, url, route.lang), rateCodesWithin(env, budgetMs), postsPromise]);
       if (!rows.length) return notFound(env, url);
-      return htmlResponse(marketArchivePageHtml(shell, rows, route.lang, rateCodes));
+      return htmlResponse(marketArchivePageHtml(shell, rows, route.lang, rateCodes, posts));
     }
     const postsPromise = Promise.resolve().then(() => (loadPostsFn || loadPosts)(request, env)).catch(() => []);
     // The session's KOFIA yields fail soft: without them the page is as before.
@@ -1481,10 +1513,12 @@ export function renderMarketSectorsMain(view, lang) {
 
   let n = 0;
   const part = (index, body) => body ? section(++n, sc.sections[index], body) : '';
+  const currentSections = [view.sectors.length, view.themes.length, periodBody(view.week), periodBody(view.month)];
+  const sectorLabels = sc.sections.filter((_, index) => currentSections[index]);
   const sectorsPart = part(0, view.sectors.length ? fullTable(view.sectors) : '');
   const themesPart = part(1, view.themes.length ? fullTable(view.themes) : '');
-  const weekPart = part(2, periodBody(view.week));
-  const monthPart = part(3, periodBody(view.month));
+  const weekPart = part(2, currentSections[2]);
+  const monthPart = part(3, currentSections[3]);
   const links = `<p class="market-archive-links"><a href="${marketDatePath(view.date, lang)}">${html(sc.session)} →</a><a href="${marketArchivePath(lang)}">${html(sc.archive)} →</a></p>`;
 
   return `<main id="market-date-root" class="market-date-page market-sectors-page" data-market-date="${html(view.date)}">
@@ -1498,6 +1532,7 @@ export function renderMarketSectorsMain(view, lang) {
   })}
   <div class="market-wrap market-dashboard">
     <p class="market-sectors-lead">${html(sc.lead(view.date))}</p>
+    ${periodLinks(sectorLabels, lang)}
     <div class="market-pair market-pair-tables">${sectorsPart}${themesPart}</div>
 ${[weekPart, monthPart].filter(Boolean).join('\n')}
     ${links}
@@ -1724,6 +1759,10 @@ export function marketFlowsDescription(view, lang) {
   return text;
 }
 
+function periodLinks(labels, lang) {
+  return `<nav class="market-period-links" aria-label="${lang === 'en' ? 'On this page' : '이 페이지에서'}">${labels.map((label, i) => `<a href="#market-section-${i+1}">${html(label)}</a>`).join('')}</nav>`;
+}
+
 export function renderMarketFlowsMain(view, lang, context = {}) {
   const key = lang === 'en' ? 'en' : 'ko';
   const copy = COPY[key];
@@ -1738,7 +1777,21 @@ export function renderMarketFlowsMain(view, lang, context = {}) {
   }).filter(Boolean).join('<span class="market-date-sep" aria-hidden="true"> · </span>');
 
   const dayRows = ['KOSPI', 'KOSDAQ', 'KOSPI200선물'].map(market => ({ name: pc.marketNames[market], values: FLOW_INVESTORS.map(investor => view.day?.[market]?.investors?.[investor]?.net_buy) }));
-  const dayBody = `${flowTable(dayRows, f, copy)}<p class="mk-unit">${html(pc.flowNote)} · <a href="${marketDatePath(view.date, key)}">${html(fc.session)} →</a></p>`;
+  const investorNames = [copy.foreign, copy.institution, copy.individual];
+  const gross = value => f.flow(value).replace('+', '');
+  const grossTables = [...FLOW_STOCK_MARKETS, 'KOSPI200선물'].flatMap(market => {
+    const investors = view.day?.[market]?.investors;
+    if (!FLOW_INVESTORS.some(investor => valid(investors?.[investor]?.buy) || valid(investors?.[investor]?.sell))) return [];
+    const headings = key === 'en' ? ['Investor', 'Buy value', 'Sell value'] : ['투자자', '매수 금액', '매도 금액'];
+    const rows = FLOW_INVESTORS.map((investor, index) => [
+      html(investorNames[index]), gross(investors?.[investor]?.buy), gross(investors?.[investor]?.sell)
+    ]);
+    return [`<div class="market-flows-market"><h3>${html(pc.marketNames[market])}</h3>${dataTable(headings, rows, 'compact market-flows-table')}</div>`];
+  });
+  const grossDetails = grossTables.length
+    ? `<details class="market-flow-extra"><summary>${key === 'en' ? 'Buy and sell totals' : '매수·매도 금액 보기'}</summary><div class="market-flows-pair">${grossTables.join('')}</div></details>`
+    : '';
+  const dayBody = `${flowTable(dayRows, f, copy)}<p class="mk-unit">${html(pc.flowNote)} · <a href="${marketDatePath(view.date, key)}">${html(fc.session)} →</a></p>${grossDetails}`;
 
   const headings = [fc.day, copy.foreign, copy.institution, copy.individual];
   const recentTable = market => {
@@ -1780,6 +1833,7 @@ export function renderMarketFlowsMain(view, lang, context = {}) {
   })}
   <div class="market-wrap market-dashboard">
     <p class="market-sectors-lead">${html(fc.lead(view.date))}</p>
+    ${periodLinks(key === 'en' ? ['Latest session', 'Recent sessions', 'This month', 'Monthly history', 'How to read'] : ['최근 거래일', '최근 수급', '이달 누적', '월별 기록', '읽는 법'], key)}
     ${section(1, fc.sections[0](view.date), dayBody)}
     ${section(2, fc.sections[1](), recentBody)}
     ${section(3, fc.sections[2](fc.monthName(current.month)), monthBody)}
@@ -2191,7 +2245,7 @@ function indicatorChart(series, indicator, fmt, copy, lang) {
     : isMarketFundIndicator(indicator.code) ? fundTick(value, step, lang)
       : new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ko-KR', { minimumFractionDigits: tickDigits, maximumFractionDigits: tickDigits }).format(value));
   const band = W / points.length;
-  const hover = points.map((point, index) => `<rect x="${Math.max(0, x(index) - band / 2).toFixed(1)}" y="0" width="${band.toFixed(1)}" height="${H}"><title>${html(dotDate(point.date, lang))} ${html(stripTags(fmt.value(point.close)))}</title></rect>`).join('');
+  const hover = points.map((point, index) => `<rect data-date="${html(dotDate(point.date, lang))}" x="${Math.max(0, x(index) - band / 2).toFixed(1)}" y="0" width="${band.toFixed(1)}" height="${H}"><title>${html(dotDate(point.date, lang))} ${html(stripTags(fmt.value(point.close)))}</title></rect>`).join('');
   const last = points[points.length - 1];
   const first = points[0];
   const label = copy.chartLabel(INDICATOR_NAMES[lang][indicator.code], dotDate(first.date, lang), dotDate(last.date, lang));
@@ -2204,10 +2258,12 @@ function indicatorChart(series, indicator, fmt, copy, lang) {
           <g class="indicator-chart-hover">${hover}</g>
         </svg>
         ${ticks.map(value => `<span class="indicator-chart-tick" style="top:${pct(value)}">${html(tickText(value))}</span>`).join('')}
+        <span class="market-chart-cursor" hidden aria-hidden="true"></span>
         <span class="indicator-chart-dot" style="top:${pct(last.close)}"></span>
         <span class="indicator-chart-end" style="top:${pct(last.close)}">${fmt.value(last.close)}</span>
       </div>
       <div class="indicator-chart-axis"><span>${dotDate(first.date, lang)}</span><span>${dotDate(last.date, lang)}</span></div>
+      ${globalThis.MARKET_UI.chartControls(lang, points.length)}
       <figcaption class="unit-note">${html(copy.chartNote)}</figcaption>
     </figure>`;
 }

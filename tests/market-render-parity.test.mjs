@@ -15,6 +15,7 @@ import { renderMarketDateMain } from '../functions/_market-date-page.js';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(rootDir, file), 'utf8');
 const LOCALE_JS = read('assets/locale.js');
+const MARKET_UI_JS = read('assets/market-ui.js');
 const MARKET_JS = read('assets/market-close.js');
 const CSS = read('assets/market-close.css');
 const EXAMPLE = JSON.parse(read('contracts/market_close/market_close.example.json'));
@@ -80,6 +81,7 @@ function clientHtml(lang, payload = FIXTURE, trend = TREND, { history = false } 
   const window = {};
   const context = vm.createContext({ window, document, location: { hostname: 'localhost' }, Intl, Date, Set, console });
   vm.runInContext(LOCALE_JS, context);
+  vm.runInContext(MARKET_UI_JS, context);
   vm.runInContext(MARKET_JS, context);
   const target = { innerHTML: '' };
   if (history) {
@@ -275,5 +277,17 @@ test('without a capture time an intraday figure says "장중" and nothing more; 
     const page = rows(serverHtml(lang, payload)).find(row => row.code === 'GOLD');
     assert.equal(history.state, lang === 'ko' ? `2026.08.28 · ${word}` : `Aug 28, 2026 · ${word}`);
     assert.equal(page.state, history.state);
+  }
+});
+
+test('TODAY and the session use the same first-view quotes, basis dates and net flows for the same snapshot', () => {
+  for (const lang of ['ko', 'en']) {
+    const client = clientHtml(lang, FIXTURE, TREND, { history: true });
+    const server = serverHtml(lang);
+    for (const cls of ['market-tape', 'market-net-brief']) {
+      const render = markup => blocks(markup, '<section class="'+cls+'"', '</section>').map(text);
+      assert.equal(render(client).length, 1);
+      assert.deepEqual(render(client), render(server));
+    }
   }
 });

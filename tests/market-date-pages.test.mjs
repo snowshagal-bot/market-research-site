@@ -180,6 +180,15 @@ test('the archive lists every session by month, newest first, each linking to it
   const en = marketArchivePageHtml(SHELLS.en, rows, 'en');
   assert.match(en, /href="\/en\/market\/2026-09-01\/">Tue, Sep 1<\/a>/);
   assert.match(en, /data-language-choice="ko" href="\/market\/archive\/"/);
+  const posts = [
+    { type: 'daily', reportDate: '2026-09-01', lang: 'ko', href: 'reports/daily/ko.html' },
+    { type: 'daily', reportDate: '2026-09-01', lang: 'en', href: 'en/reports/daily/en.html' },
+    { type: 'weekly', reportDate: '2026-08-31', lang: 'en', href: 'en/reports/weekly/unrelated.html' }
+  ];
+  const archive = marketArchivePageHtml(SHELLS.en, rows, 'en', [], posts);
+  assert.match(archive, /href="#archive-2026-08">August 2026<\/a>/);
+  assert.match(archive, /class="archive-daily" href="\/en\/reports\/daily\/en"/);
+  assert.doesNotMatch(archive, /reports\/daily\/ko|weekly\/unrelated/);
 });
 
 test('the session page draws the 20-session trend only when it ends on that session', () => {
