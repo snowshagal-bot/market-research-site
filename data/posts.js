@@ -446,9 +446,9 @@ window.RESEARCH_POSTS = [
     "subtitle": "",
     "description": "Korea's won-dollar market now trades 24 hours on weekdays, so the closing rate depends on the clock. The 3:30 p.m. rate used in the news, the 7 a.m. end-of-day close, the Seoul Money Brokerage base rate, bank posted rates and the offshore NDF: where to find each, how to compare them, which rate overseas stock tax uses, and the January 2027 switch to a 4 p.m. TWAP base rate.",
     "tags": [
-      "market-basic",
+      "fx",
       "korea",
-      "fx"
+      "market-basic"
     ],
     "readingMinutes": 13,
     "href": "reports/en/basics-data-guide-03-usdkrw-closing-rate_EN.html",
@@ -472,15 +472,16 @@ window.RESEARCH_POSTS = [
     "subtitle": "",
     "description": "원·달러 환율 종가는 몇 시 숫자인가. 24시간 외환시장에서 뉴스가 쓰는 오후 3시 30분 기준가, 다음 날 아침 7시(여름엔 6시) 하루 마감 종가, 서울외국환중개 매매기준율, 은행 고시 환율(살 때·팔 때), NDF를 어디서 보고 어떻게 견주는지. 해외주식 세금에 쓰는 환율, 환율 우대 90% 계산, 2027년 1월 매매기준율 오후 4시 TWAP 전환까지.",
     "tags": [
-      "market-basic",
+      "fx",
       "korea",
-      "fx"
+      "market-basic"
     ],
     "readingMinutes": 10,
     "href": "reports/basics-data-guide-03-usdkrw-closing-rate.html",
     "coverImage": "covers/2026-11-27-basics-1k2lszc.webp",
     "shareCardImage": "covers/share/2026-11-27-basics-1k2lszc.jpg",
-    "coverThumbnail": "covers/2026-11-27-basics-1k2lszc-450.webp"
+    "coverThumbnail": "covers/2026-11-27-basics-1k2lszc-450.webp",
+    "updatedAt": "2026-11-29T22:46:25.904Z"
   },
   {
     "id": "2026-11-26-note-1voizqh",
