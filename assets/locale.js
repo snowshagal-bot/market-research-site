@@ -986,7 +986,7 @@
     confirm: 'Clear all', cancel: 'Cancel', korean: 'Open in Korean', english: 'Open in English',
     unavailable: 'This report is no longer in the published list.', catalogError: 'The report list could not be loaded. Reload to try again.',
     loading: 'Loading reports…', storage: 'Browser storage is unavailable.', damaged: 'Some saved data could not be read.',
-    version: 'This browser has data from a newer version of My Library.', writeError: 'Changes could not be saved in this browser.',
+    version: 'This stored version of My Library is unsupported.', writeError: 'Changes could not be saved in this browser.',
     limit: 'Your library is full. Remove a saved report to add another.', savedOK: 'Report saved.', removedOK: 'Report removed.'
   } : {
     title: '나의 서가', saved: '저장한 리포트', recent: '최근 본 리포트', close: '닫기',
@@ -998,7 +998,7 @@
     confirm: '모두 삭제', cancel: '취소', korean: '한국어로 읽기', english: '영어로 읽기',
     unavailable: '현재 공개 게시 목록에 없는 리포트입니다.', catalogError: '리포트 목록을 불러오지 못했습니다. 새로고침해 주세요.',
     loading: '리포트를 불러오는 중입니다…', storage: '브라우저 저장소를 사용할 수 없습니다.', damaged: '일부 저장 데이터를 읽을 수 없습니다.',
-    version: '이 브라우저에 더 최신 버전의 서가 데이터가 있습니다.', writeError: '이 브라우저에 변경 사항을 저장하지 못했습니다.',
+    version: '현재 버전의 서가에서 이 저장 데이터를 열 수 없습니다.', writeError: '이 브라우저에 변경 사항을 저장하지 못했습니다.',
     limit: '저장 목록이 가득 찼습니다. 리포트 하나를 해제한 뒤 저장해 주세요.', savedOK: '리포트를 저장했습니다.', removedOK: '리포트를 삭제했습니다.'
   };
 
@@ -1029,7 +1029,7 @@
     if (raw === null) return { state, writable: true };
     let value;
     try { value = JSON.parse(raw); } catch (_) {}
-    if (Number.isInteger(value?.version) && value.version > state.version) {
+    if (value != null && Object.hasOwn(value, 'version') && value.version !== state.version) {
       return { state, warning: text.version, writable: false };
     }
     const shape = value?.version === 1 && Array.isArray(value.saved) && Array.isArray(value.recent);

@@ -10,7 +10,7 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
-- **Phase 3E**. My Library is a browser-only feature delivered through the existing locale asset. Preview is the approval point for Production. Follow-ups remain the native iOS/Android checks, cover thumbnails, No.10's original contents rail and long-term Worker CPU/TTFB.
+- **Phase 3E**. My Library is a browser-only feature delivered through the existing locale asset. Its storage contracts are covered by the Verification Gate and the standalone browser checks. Follow-ups remain the native iOS/Android checks, cover thumbnails, No.10's original contents rail and long-term Worker CPU/TTFB.
 - **Phase 3D**. Content-type search, report reading controls and brand copy are running in Production. Each language's report-body search shard is about 2 MB in compressed transfer. Review search index scaling and smaller downloads under a separate approval.
 - **Phase 3C**. Market and supporting data pages are running in Production.
 - **Phase 3A and 3B**. Running in Production at `6b51b5982092caf11b976dee0ae0a125126b93e2`. Follow-up cover work includes responsive thumbnails, `srcset` and `sizes`, generation at publish or build time, and slow-network and Safari verification.
