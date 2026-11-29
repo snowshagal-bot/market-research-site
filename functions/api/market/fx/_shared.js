@@ -322,8 +322,8 @@ export async function loadFxCloseDay(env, date) {
   }
 }
 
-/** Every stored day as a Map of market_date to DTO, or undefined when FX Close is unavailable. */
-export async function loadFxCloseDays(env, { strict = false } = {}) {
+/** Stored days (optionally restricted to dates) as a Map of market_date to DTO. */
+export async function loadFxCloseDays(env, { strict = false, dates } = {}) {
   const db = env?.COMMENTS_DB;
   try {
     if (!db || typeof db.prepare !== 'function') {
@@ -331,7 +331,15 @@ export async function loadFxCloseDays(env, { strict = false } = {}) {
       return undefined;
     }
     if (!strict && !(await tableExists(db))) return undefined;
-    const result = await db.prepare(`${SELECT_DAY} ORDER BY market_date DESC`).all();
+    let result;
+    if (dates) {
+      if (!dates.length) return new Map();
+      // Each DTO already carries the previous date and rate used as its baseline.
+      const placeholders = dates.map(() => '?').join(', ');
+      result = await db.prepare(`${SELECT_DAY} WHERE market_date IN (${placeholders})`).bind(...dates).all();
+    } else {
+      result = await db.prepare(`${SELECT_DAY} ORDER BY market_date DESC`).all();
+    }
     const days = (result?.results || []).map(fxCloseDayDto);
     if (strict && (result?.success === false || !Array.isArray(result?.results) || days.some(day => !day))) {
       throw new Error('Invalid FX close result');

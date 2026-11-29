@@ -3,6 +3,8 @@ import { applyFxClose } from './_fx-merge.js';
 import { fxCloseDayOf, loadFxCloseDays } from './fx/_shared.js';
 import { SUPPORTED_PERIODS, computeMarketRange } from './_aggregate.js';
 
+const CACHE_CONTROL = 'public, max-age=30, s-maxage=120, stale-while-revalidate=300';
+
 export async function onRequestGet({ request, env }) {
   try {
     const url = new URL(request.url);
@@ -59,26 +61,28 @@ export async function onRequestGet({ request, env }) {
 
     // USD/KRW reads the ECOS 15:30 rate only when every session in the window has
     // one; otherwise the whole window stays on the bank rate, never a mix of the two.
-    const fxDays = await loadFxCloseDays(env);
-    const fxCovered = fxDays !== undefined && snapshots.length > 0 && snapshots.every(snapshot => fxDays.has(String(snapshot?.meta?.market_date || '')));
+    const dates = snapshots.map(snapshot => String(snapshot?.meta?.market_date || ''));
+    const fxDays = await loadFxCloseDays(env, { dates });
+    const fxCovered = fxDays !== undefined && dates.every(date => fxDays.has(date));
     for (const snapshot of snapshots) {
       normalizeKrwPairs(snapshot);
       if (fxCovered) applyFxClose(snapshot, fxCloseDayOf(fxDays, snapshot.meta.market_date));
     }
     const aggregation = computeMarketRange(snapshots, period, requiredSessions);
 
-    // ETag calculation based on period, dates, generated_at, and published_at
-    const stamp = `range|${period}|fx:${fxCovered ? snapshots.map(snapshot => snapshot.rates_fx_volatility?.USDKRW?.close ?? '').join(',') : 'bank'}|${chronologicalRows.map(r => `${r.market_date}:${r.generated_at}:${r.published_at || ''}`).join('|')}`;
+    // Keep invalidation on snapshot republication and include the response:
+    // the FX baseline can change without a snapshot update or a new close.
+    const body = JSON.stringify(aggregation);
+    const revisions = chronologicalRows.map(row => [row.market_date, row.generated_at, row.published_at]);
+    const stamp = `${JSON.stringify(revisions)}|${body}`;
     const etag = `W/"market-range-${period}-${aggregation.window.start_date || 'none'}-${aggregation.window.end_date || 'none'}-${fingerprint(stamp)}"`;
+    const headers = { etag, 'cache-control': CACHE_CONTROL };
 
     if (request.headers.get('if-none-match') === etag) {
-      return new Response(null, {
-        status: 304,
-        headers: { etag, 'cache-control': 'public, max-age=30, s-maxage=120, stale-while-revalidate=300' }
-      });
+      return new Response(null, { status: 304, headers });
     }
 
-    return json(aggregation, 200, 'public, max-age=30, s-maxage=120, stale-while-revalidate=300', { etag });
+    return new Response(body, { headers: { ...headers, 'content-type': 'application/json; charset=utf-8' } });
   } catch (error) {
     if (error instanceof MarketDbError) return json({ error: error.code, message: error.message }, error.status);
     console.error('market close range aggregation failed', error);
