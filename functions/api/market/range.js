@@ -28,7 +28,7 @@ export async function onRequestGet({ request, env }) {
 
     if (end) {
       const result = await db.prepare(
-        `SELECT market_date, generated_at, published_at, payload_json FROM ${TABLE_NAME} WHERE market_date <= ? ORDER BY market_date DESC LIMIT ?`
+        `SELECT market_date, payload_json FROM ${TABLE_NAME} WHERE market_date <= ? ORDER BY market_date DESC LIMIT ?`
       ).bind(end, requiredSessions).all();
       rows = Array.isArray(result?.results) ? result.results : [];
 
@@ -37,7 +37,7 @@ export async function onRequestGet({ request, env }) {
       }
     } else {
       const result = await db.prepare(
-        `SELECT market_date, generated_at, published_at, payload_json FROM ${TABLE_NAME} ORDER BY market_date DESC LIMIT ?`
+        `SELECT market_date, payload_json FROM ${TABLE_NAME} ORDER BY market_date DESC LIMIT ?`
       ).bind(requiredSessions).all();
       rows = Array.isArray(result?.results) ? result.results : [];
 
@@ -61,8 +61,9 @@ export async function onRequestGet({ request, env }) {
 
     // USD/KRW reads the ECOS 15:30 rate only when every session in the window has
     // one; otherwise the whole window stays on the bank rate, never a mix of the two.
-    const fxDays = await loadFxCloseDays(env);
-    const fxCovered = fxDays !== undefined && snapshots.length > 0 && snapshots.every(snapshot => fxDays.has(String(snapshot?.meta?.market_date || '')));
+    const dates = snapshots.map(snapshot => String(snapshot?.meta?.market_date || ''));
+    const fxDays = await loadFxCloseDays(env, { dates });
+    const fxCovered = fxDays !== undefined && dates.every(date => fxDays.has(date));
     for (const snapshot of snapshots) {
       normalizeKrwPairs(snapshot);
       if (fxCovered) applyFxClose(snapshot, fxCloseDayOf(fxDays, snapshot.meta.market_date));
