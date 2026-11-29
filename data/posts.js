@@ -14,9 +14,9 @@ window.RESEARCH_POSTS = [
     "subtitle": "",
     "description": "Korea's daily forced-sale (bandaemaemae) total, unsettled purchase (misu) balance and margin loan balance: where KOFIA publishes them, how to read the million-won units, why a misu forced sale is dated three trading days after the purchase, what the ratio divides by, and why margin-loan liquidations are not in the data. Explained with November 2026 figures.",
     "tags": [
-      "market-basic",
       "volatility",
-      "korea"
+      "korea",
+      "market-basic"
     ],
     "readingMinutes": 10,
     "href": "reports/en/basics-data-guide-04-margin-call-stats_EN.html",
@@ -40,15 +40,16 @@ window.RESEARCH_POSTS = [
     "subtitle": "",
     "description": "반대매매 금액, 위탁매매 미수금, 신용융자 잔고는 어디서 보고 며칠 치 숫자인가. 금융투자협회 종합통계 증시자금추이·신용공여 잔고 추이 보는 법, 단위 백만 원 읽기, 미수 반대매매가 거래일로 사흘 뒤에 잡히는 이유, 비중의 분모, 신용 반대매매가 통계에 없는 이유를 11월 실제 숫자로 정리했다.",
     "tags": [
-      "market-basic",
       "volatility",
-      "korea"
+      "korea",
+      "market-basic"
     ],
     "readingMinutes": 7,
     "href": "reports/basics-data-guide-04-margin-call-stats.html",
     "coverImage": "covers/2026-11-29-basics-1jq8e8o.webp",
     "shareCardImage": "covers/share/2026-11-29-basics-1jq8e8o.jpg",
-    "coverThumbnail": "covers/2026-11-29-basics-1jq8e8o-450.webp"
+    "coverThumbnail": "covers/2026-11-29-basics-1jq8e8o-450.webp",
+    "updatedAt": "2026-11-29T10:37:00.497Z"
   },
   {
     "id": "2026-11-29-note-1u1zads",
