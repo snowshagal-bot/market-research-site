@@ -228,6 +228,116 @@ test('the API, session page, TODAY labels, archive, history, range, trend, card 
   assert.ok(post23.body.includes('원/달러 1,370.10원 (15:30 기준가)'), post23.body);
 });
 
+for (const [period, count] of [['1w', 5], ['1m', 20]]) {
+  test(`FX range ${period} revalidates the result after corrections and coverage changes`, async t => {
+    const dates = Array.from({ length: 20 }, (_, i) => {
+      const date = new Date(Date.UTC(2026, 10, 2 + i + 2 * Math.floor(i / 5)));
+      return date.toISOString().slice(0, 10);
+    });
+    const window = dates.slice(-count);
+    const first = window[0];
+    const last = window.at(-1);
+    const db = database({ records: dates });
+    t.after(() => db.close());
+    const snapshots = db.database.prepare('SELECT market_date, payload_json FROM market_close_snapshots').all();
+    for (const row of snapshots) {
+      const payload = JSON.parse(row.payload_json);
+      Object.assign(payload.rates_fx_volatility.USDKRW, { close: 1320, previous_close: 1310 });
+      db.database.prepare('UPDATE market_close_snapshots SET payload_json = ? WHERE market_date = ?')
+        .run(JSON.stringify(payload), row.market_date);
+    }
+    const store = db.database.prepare(`INSERT OR REPLACE INTO ${FX_CLOSE_TABLE}
+      (market_date, schema_version, retrieved_at, payload_json, published_at, auth_source)
+      VALUES (?, '1.0.0', ?, ?, ?, 'fixture')`);
+    function saveFx(date, { close = 1340, previous = 1340, source = 'ECOS', hour = '08' } = {}) {
+      const stamp = `${date}T${hour}:00:00Z`;
+      const day = { market_date: date, source, items: [{ code: 'USDKRW', value: close, previous_value: previous }] };
+      store.run(date, stamp, JSON.stringify(day), stamp);
+    }
+    const env = { COMMENTS_DB: db };
+    const request = etag => rangeRequest({
+      request: new Request(`${PROD}/api/market/range?period=${period}&end=${last}`, {
+        headers: etag ? { 'if-none-match': etag } : {}
+      }), env
+    });
+    async function readRange(etag) {
+      const response = await request(etag);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=30, s-maxage=120, stale-while-revalidate=300');
+      assert.equal(response.headers.get('content-type'), 'application/json; charset=utf-8');
+      const tag = response.headers.get('etag');
+      assert.ok(tag);
+      if (etag) assert.notEqual(tag, etag);
+      const body = await response.json();
+      assert.deepEqual(body.window.dates, window);
+      assert.equal(body.window.complete, true);
+      return { tag, fx: body.instruments.rates_fx_volatility.USDKRW };
+    }
+    async function unchanged(tag) {
+      const response = await request(tag);
+      assert.equal(response.status, 304);
+      assert.equal(response.headers.get('etag'), tag);
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=30, s-maxage=120, stale-while-revalidate=300');
+      assert.equal(await response.text(), '');
+    }
+
+    const bank = await readRange();
+    assert.equal(bank.fx.baseline_value, 1310);
+    assert.deepEqual(bank.fx.series, Array(count).fill(1320));
+    for (const date of window.slice(0, -1)) saveFx(date);
+    await unchanged(bank.tag); // Partial ECOS coverage leaves the entire bank window intact.
+
+    saveFx(last);
+    const confirmed = await readRange(bank.tag);
+    assert.equal(confirmed.fx.return_pct, 0);
+    assert.deepEqual(confirmed.fx.series, Array(count).fill(1340));
+    assert.equal(confirmed.fx.start_source_date, first);
+    assert.equal(confirmed.fx.end_source_date, last);
+    await unchanged(confirmed.tag);
+
+    saveFx(first, { previous: 1330, hour: '09' });
+    const corrected = await readRange(confirmed.tag);
+    assert.equal(corrected.fx.baseline_value, 1330);
+    assert.equal(corrected.fx.end_value, 1340);
+    assert.ok(Math.abs(corrected.fx.return_pct - 0.7518796992481258) < 1e-12);
+    await unchanged(corrected.tag);
+
+    // The provider label and publication time alone are not exposed by range.
+    saveFx(first, { previous: 1330, source: 'Updated ECOS label', hour: '10' });
+    await unchanged(corrected.tag);
+
+    saveFx(last, { close: 1350, hour: '09' });
+    const revisedClose = await readRange(corrected.tag);
+    assert.equal(revisedClose.fx.end_value, 1350);
+    assert.equal(revisedClose.fx.series.at(-1), 1350);
+    await unchanged(revisedClose.tag);
+
+    const remove = db.database.prepare(`DELETE FROM ${FX_CLOSE_TABLE} WHERE market_date = ?`);
+    remove.run(last);
+    const missing = await readRange(revisedClose.tag);
+    assert.deepEqual(missing, bank);
+    saveFx(last, { close: 1350, hour: '10' });
+    assert.deepEqual(await readRange(missing.tag), revisedClose);
+  });
+}
+
+test('share card keeps its key for a previous-value-only correction and changes it for the displayed close', () => {
+  const record = JSON.parse(MC_EXAMPLE);
+  record.meta.market_date = '2026-11-26';
+  const original = applyFxClose(structuredClone(record), fxDay('2026-11-26'));
+  const meta = { sourceKey: cardSourceKey(record.meta.generated_at, '', fxCloseStamp(original)) };
+  const correctedPrevious = applyFxClose(structuredClone(record), fxDay('2026-11-26', {
+    items: [{ code: 'USDKRW', value: 1342.7, previous_value: 1340 }]
+  }));
+  assert.notEqual(correctedPrevious.rates_fx_volatility.USDKRW.change, original.rates_fx_volatility.USDKRW.change);
+  assert.equal(marketCardIsStale(meta, correctedPrevious, ''), false);
+
+  const correctedClose = applyFxClose(structuredClone(record), fxDay('2026-11-26', {
+    items: [{ code: 'USDKRW', value: 1340.7, previous_value: 1340 }]
+  }));
+  assert.equal(marketCardIsStale(meta, correctedClose, ''), true);
+});
+
 test('TODAY and the home strip use the same labels; the guide variant links resolve', () => {
   assert.ok(MARKET_JS.includes("if (key === 'USDKRW' && item.basis === 'seoul_1530') return copy.seoulClose;"));
   assert.ok(MARKET_JS.includes("'한국은행 ECOS 원/달러(종가 15:30)': '한국은행 ECOS(원/달러 15:30)'"));
