@@ -239,3 +239,19 @@ test('every writer emits the same five artifacts and the body shards match the i
   for (const source of [publish, manage]) assert.match(source, /searchIndexArtifactWriters\(searchIndex\)/);
   assert.match(build, /searchIndexArtifacts\(searchIndex\)/);
 });
+
+test('market search finds all four public data series in both languages without extra index requests', async () => {
+  const paths = ['vkospi', 'deposits', 'margin-loans', 'forced-selling'];
+  const queries = { ko: ['VKOSPI', '투자자예탁금', '신용융자', '반대매매'], en: ['VKOSPI', 'Investor Deposits', 'Margin Loans', 'Forced Selling'] };
+  for (const lang of ['ko', 'en']) {
+    const search = await bootSearch({ lang, files });
+    await search.open();
+    await search.settle(META_SRC);
+    for (const [index, query] of queries[lang].entries()) {
+      await search.type(query);
+      const origin = 'https://snowshagal.com' + (lang === 'en' ? '/en' : '');
+      assert.ok(search.resultIds().includes(origin + '/market/' + paths[index] + '/'), query);
+    }
+    assert.deepEqual(search.requests, [META_SRC, bodySrc(lang)]);
+  }
+});

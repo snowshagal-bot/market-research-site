@@ -331,6 +331,8 @@
     const type = item.category || item.type;
     return type === 'basics' && /\/(?:en-)?basics-data-guide-/.test(cleanReportUrl(item.url || item.href)) ? 'guides' : type;
   };
+  // Market search links point to the canonical public data pages, including
+  // when an isolated preview has fewer market series than the public site.
   const marketEntries = [
     ['', '한국 증시 최근 마감', 'Latest Korea market close', '장 마감 지수 종가 market close'],
     ['archive/', '날짜별 마감 기록', 'Market Close Archive', '거래일 날짜 날짜별 trading day session history'],
@@ -339,6 +341,10 @@
     ['kospi/', '코스피', 'KOSPI', 'KOSPI 코스피 종합주가지수'],
     ['kosdaq/', '코스닥', 'KOSDAQ', 'KOSDAQ 코스닥'],
     ['usdkrw/', '원·달러 환율', 'USD/KRW Exchange Rate', 'USDKRW 원달러 환율 foreign exchange'],
+    ['vkospi/', '코스피200 변동성지수', 'KOSPI 200 Volatility Index', 'VKOSPI 코스피 변동성 volatility'],
+    ['deposits/', '투자자예탁금', 'Investor Deposits', '증시 대기 자금 cash deposits cash balances'],
+    ['margin-loans/', '신용융자 잔고', 'Outstanding Margin Loans', '신용잔고 신용거래 margin debt credit'],
+    ['forced-selling/', '반대매매 금액', 'Forced Selling', '미수 반대매매 강제청산 margin liquidation'],
     ['nasdaq/', '나스닥 종합지수', 'NASDAQ Composite', 'NASDAQ 나스닥'],
     ['sp500/', 'S&P 500', 'S&P 500', 'SP500 equity index'],
     ['sox/', '필라델피아 반도체지수', 'PHLX Semiconductor Index', 'SOX semiconductor 반도체'],
@@ -755,7 +761,8 @@
       } else {
         summaryContent = highlightMatches(item.summary || item.description, queryWords);
       }
-      const targetUrl = cleanReportUrl(item.url || item.href);
+      const path = cleanReportUrl(item.url || item.href);
+      const targetUrl = item.category === 'market' ? 'https://snowshagal.com' + path : path;
       const displayDate = publicationDate(item) || item.date;
       const readingTimeStr = formatReadingTime(item.readingMinutes, locale);
       const tagsStr = formatTags(item.tags, locale);
