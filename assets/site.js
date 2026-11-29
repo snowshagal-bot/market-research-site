@@ -314,12 +314,12 @@
   const en = locale === 'en';
   const searchCopy = en ? {
     search: 'Search Snowshagal', field: 'Search for a topic, title or ticker', close: 'Close search', exit: 'Close', clear: 'Clear search',
-    filters: 'Content type', all: 'All', guides: 'Data Guides', glossary: 'Glossary', market: 'Market Data',
+    published: 'Published', reportDate: 'Report date', filters: 'Content type', all: 'All', guides: 'Data Guides', glossary: 'Glossary', market: 'Market Data',
     tags: 'Suggested searches', loading: 'Searching…', more: 'Searching report text…', empty: 'No matching results.',
     error: 'Some results could not load.', retry: 'Try again', count: n => n+' results'
   } : {
     search: '통합 검색', field: '주제, 제목, 종목명 검색', close: '검색 닫기', exit: '닫기', clear: '검색어 지우기',
-    filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어집', market: '시장 데이터',
+    published: '발행', reportDate: '기준일', filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어집', market: '시장 데이터',
     tags: '추천 검색어', loading: '검색 중…', more: '리포트 본문 검색 중…', empty: '검색 결과가 없습니다.',
     error: '일부 검색 결과를 불러오지 못했습니다.', retry: '다시 시도', count: n => '검색 결과 '+n+'개'
   };
@@ -763,7 +763,12 @@
       }
       const path = cleanReportUrl(item.url || item.href);
       const targetUrl = item.category === 'market' ? 'https://snowshagal.com' + path : path;
-      const displayDate = publicationDate(item) || item.date;
+      const published = publicationDate(item);
+      const displayDate = published || item.date;
+      const dateLabel = (published ? searchCopy.published : searchCopy.reportDate) + ' ' + displayDate;
+      const dateDetail = published && item.date && item.date !== published
+        ? dateLabel + ' · ' + searchCopy.reportDate + ' ' + item.date
+        : dateLabel;
       const readingTimeStr = formatReadingTime(item.readingMinutes, locale);
       const tagsStr = formatTags(item.tags, locale);
       const tagsHtml = tagsStr ? `<div class="search-result-tags">${esc(tagsStr)}</div>` : '';
@@ -775,7 +780,7 @@
           ${tagsHtml}
           <div class="search-result-meta">
             <span class="search-result-type">${esc(label)}</span>
-            ${displayDate ? `<time datetime="${esc(displayDate)}">${esc(displayDate)}</time>` : ''}
+            ${displayDate ? `<time datetime="${esc(displayDate)}" title="${esc(dateDetail)}" aria-label="${esc(dateDetail)}">${esc(dateLabel)}</time>` : ''}
             ${readingTimeStr ? `<span>${esc(readingTimeStr)}</span>` : ''}
           </div>
         </a>
