@@ -14,17 +14,18 @@ window.RESEARCH_POSTS = [
     "subtitle": "",
     "description": "29일 투자관리위원회가 증안펀드 가동 기준 손질에 나섰다. 약정 10조7,600억원은 코스피·코스닥 시총의 0.25%다. 1990년 이후 여섯 번의 기록과 규모·매입 대상·동반 조치로 볼 것을 정리했다.",
     "tags": [
-      "policy",
       "kospi",
       "kosdaq",
-      "korea",
-      "flows"
+      "flows",
+      "policy",
+      "korea"
     ],
     "readingMinutes": 22,
     "href": "reports/20261129_Investment_Insight_Stabilization_Fund.html",
     "coverImage": "covers/2026-11-29-note-pvuin9.webp",
     "shareCardImage": "covers/share/2026-11-29-note-pvuin9.jpg",
-    "coverThumbnail": "covers/2026-11-29-note-pvuin9-450.webp"
+    "coverThumbnail": "covers/2026-11-29-note-pvuin9-450.webp",
+    "updatedAt": "2026-11-29T09:55:04.192Z"
   },
   {
     "id": "2026-11-29-note-8j30ov",
