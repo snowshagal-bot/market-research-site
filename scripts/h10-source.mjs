@@ -55,6 +55,9 @@ export function combine(series, now, scheduledOn) {
   if (+now < Date.parse(scheduledOn(officialDate))) throw new Error('H.10 release is ahead of its scheduled publication time');
   const maps = series.map(item => new Map(item.rows));
   const dates = [...new Set(maps.flatMap(map => [...map.keys()]))].sort();
+  const releaseWeekday = new Date(officialDate).getUTCDay();
+  const priorFriday = shiftDays(officialDate, -((releaseWeekday + 6) % 7) - 3);
+  if (dates.at(-1) > priorFriday) throw new Error('H.10 rows extend past the official observation week');
   const allDates = new Set(dates);
   for (let day = dates[0]; day < dates.at(-1); day = shiftDays(day, 1)) {
     if (new Date(day).getUTCDay() % 6 !== 0 && !allDates.has(day)) {

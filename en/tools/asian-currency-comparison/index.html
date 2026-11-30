@@ -39,11 +39,14 @@
       <button class="ac-button" type="button" data-period="year" aria-pressed="false" disabled>1 year</button>
       <button class="ac-button" type="button" data-period="all" aria-pressed="false" disabled>All history</button>
     </div>
-    <form class="ac-dates" id="fx-form" novalidate aria-label="Custom dates">
-      <label>Start date<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-13" disabled></label>
-      <label>End date<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-20" disabled></label>
-      <button class="ac-button" id="fx-submit" type="submit" disabled>Apply dates</button>
-    </form>
+    <details id="fx-custom" class="ac-custom">
+      <summary>Custom dates</summary>
+      <form class="ac-dates" id="fx-form" novalidate aria-label="Custom dates">
+        <label>Start date<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-13" disabled></label>
+        <label>End date<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <button class="ac-button" id="fx-submit" type="submit" disabled>Apply dates</button>
+      </form>
+    </details>
     <p class="fx-muted" id="fx-error" role="status"></p>
     <p id="fx-current" hidden><a href="/en/tools/asian-currency-comparison/">Open the current edition</a></p>
     <section id="fx-outputs" aria-label="Comparison results">

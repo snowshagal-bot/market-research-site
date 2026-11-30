@@ -39,11 +39,14 @@
       <button class="ac-button" type="button" data-period="year" aria-pressed="false" disabled>1년</button>
       <button class="ac-button" type="button" data-period="all" aria-pressed="false" disabled>전체 기간</button>
     </div>
-    <form class="ac-dates" id="fx-form" novalidate aria-label="사용자 지정 기간">
-      <label>시작일<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-13" disabled></label>
-      <label>종료일<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-20" disabled></label>
-      <button class="ac-button" id="fx-submit" type="submit" disabled>기간 적용</button>
-    </form>
+    <details id="fx-custom" class="ac-custom">
+      <summary>사용자 지정 기간</summary>
+      <form class="ac-dates" id="fx-form" novalidate aria-label="사용자 지정 기간">
+        <label>시작일<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-13" disabled></label>
+        <label>종료일<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <button class="ac-button" id="fx-submit" type="submit" disabled>기간 적용</button>
+      </form>
+    </details>
     <p class="fx-muted" id="fx-error" role="status"></p>
     <p id="fx-current" hidden><a href="/tools/asian-currency-comparison/">최신판 열기</a></p>
     <section id="fx-outputs" aria-label="비교 결과">

@@ -9,6 +9,8 @@ html[data-theme="dark"] .asian-currency { --won-line: #7fd4be; --yen-line: #ffae
 .ac-cardline > div:first-child dd { color: var(--won-line); }
 .ac-controls, .ac-dates, .ac-actions, .ac-legend, .ac-reading { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
 .ac-controls { border-top: 2px solid var(--ed-ink); padding-top: .85rem; }
+.ac-custom { margin-block: .4rem; }
+.ac-custom summary { width: fit-content; min-height: 2.75rem; padding-block: .45rem; }
 .ac-button, .ac-dates input, #fx-copy-field { border: 1px solid var(--ed-rule); border-radius: .24rem; color: var(--ed-ink); background: var(--ed-paper); padding: .35rem .65rem; min-height: 2.8rem; }
 .ac-button[aria-pressed="true"] { color: var(--ed-paper); background: var(--ed-ink); border-color: var(--ed-ink); }
 .ac-dates { margin: .7rem 0; }
@@ -17,7 +19,7 @@ html[data-theme="dark"] .asian-currency { --won-line: #7fd4be; --yen-line: #ffae
 .ac-dates input { max-width: 100%; min-width: 8rem; }
 #fx-error:not(:empty) { margin-block: .6rem; }
 #fx-span { margin: .8rem 0 .4rem; font-variant-numeric: tabular-nums; }
-#fx-narrative { margin: .6rem 0 1.4rem; max-width: 65ch; }
+#fx-narrative { margin: .6rem 0 1.4rem; max-width: 65ch; word-break: keep-all; }
 .ac-chart { margin: 0; border-bottom: 1px solid var(--ed-rule); padding-bottom: .9rem; }
 .ac-legend { margin-block: .55rem; font-size: .88rem; }
 .ac-legend span::before { content: ""; display: inline-block; width: 1.45rem; margin-right: .35rem; vertical-align: middle; border-top: 3px solid var(--won-line); }

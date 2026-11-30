@@ -159,6 +159,7 @@ function fromUrl() {
     $('fx-current').hidden = false;
     return;
   }
+  if (requested && !history.state?.period) $('fx-custom').open = true;
   select(requested ? history.state?.period ?? 'custom' : 'week', requested);
 }
 

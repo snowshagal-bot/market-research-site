@@ -90,11 +90,14 @@ ${html}
     <div class="ac-controls" aria-label="${t('비교 기간', 'Comparison period')}">
 ${[['week', t('1주', '1 week')], ['month', t('1개월', '1 month')], ['quarter', t('3개월', '3 months')], ['year', t('1년', '1 year')], ['all', t('전체 기간', 'All history')]].map(([key, label]) => `      <button class="ac-button" type="button" data-period="${key}" aria-pressed="${key === 'week'}" disabled>${label}</button>`).join('\n')}
     </div>
-    <form class="ac-dates" id="fx-form" novalidate aria-label="${t('사용자 지정 기간', 'Custom dates')}">
-      <label>${t('시작일', 'Start date')}<input type="date" id="fx-from" aria-describedby="fx-error" value="${initial.from}" disabled></label>
-      <label>${t('종료일', 'End date')}<input type="date" id="fx-to" aria-describedby="fx-error" value="${initial.to}" disabled></label>
-      <button class="ac-button" id="fx-submit" type="submit" disabled>${t('기간 적용', 'Apply dates')}</button>
-    </form>
+    <details id="fx-custom" class="ac-custom">
+      <summary>${t('사용자 지정 기간', 'Custom dates')}</summary>
+      <form class="ac-dates" id="fx-form" novalidate aria-label="${t('사용자 지정 기간', 'Custom dates')}">
+        <label>${t('시작일', 'Start date')}<input type="date" id="fx-from" aria-describedby="fx-error" value="${initial.from}" disabled></label>
+        <label>${t('종료일', 'End date')}<input type="date" id="fx-to" aria-describedby="fx-error" value="${initial.to}" disabled></label>
+        <button class="ac-button" id="fx-submit" type="submit" disabled>${t('기간 적용', 'Apply dates')}</button>
+      </form>
+    </details>
     <p class="fx-muted" id="fx-error" role="status"></p>
     <p id="fx-current" hidden><a href="${comparePath}">${t('최신판 열기', 'Open the current edition')}</a></p>
     <section id="fx-outputs" aria-label="${t('비교 결과', 'Comparison results')}">
