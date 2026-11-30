@@ -346,5 +346,11 @@ window.TAG_REGISTRY = {
     "en": "Korea Treasury Bond",
     "group": "market",
     "custom": true
+  },
+  "corporate-bond": {
+    "ko": "회사채",
+    "en": "corporate bond",
+    "group": "market",
+    "custom": true
   }
 };

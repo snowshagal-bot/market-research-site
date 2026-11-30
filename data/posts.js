@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-01-note-1nkflhd",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-11-30",
+    "registeredAt": "2026-11-30T10:19:43.421Z",
+    "legacyImport": false,
+    "title": "주식은 반토막인데 회사채는 왜 조용한가",
+    "seoTitle": "주식은 반토막인데 회사채는 왜 조용한가",
+    "subtitle": "",
+    "description": "코스피가 6월 고점에서 최대 48.5% 빠지는 동안 한국 우량 회사채 스프레드는 2bp 안팎 움직였다. 미국은 하이일드가 주식보다 먼저 벌어졌다. 숫자가 갈린 이유와, 조용한 가격 뒤에서 줄어든 회사채 발행을 짚었다.",
+    "summary": "코스피가 6월 고점 대비 최대 48.5% 빠지는 동안 한국 회사채 AA- 3년 스프레드는 iM증권 계산으로 2bp 안팎 넓어졌고(11월 27일 66.1bp), 11월 한 달엔 오히려 좁혀졌다. 2022년 11월 말엔 176.6bp까지 벌어졌던 지표다. 미국은 하이일드 OAS가 8월 말 260bp에서 377bp로 주식보다 먼저 벌어졌고, 코스피 고점 이후 투자등급도 25bp 넓어졌다. 한국 우량물이 조용한 이유는 4%대 중반 이자, 채권으로 들어온 돈, 우량 위주 시장, 금리 인상을 국채가 흡수한 점이다. 다만 기업이 내는 금리는 연초보다 0.8%p 남짓 올랐고, 일반회사채는 순상환, 공모 수요예측 모집액·주문액은 1년 전보다 40~50%대 줄었으며 BBB급은 공모에 거의 나오지 않는다. 줄어든 물량이 가격을 받쳤을 가능성도 있다. 스프레드는 조용하지만 기업의 돈줄까지 편안한 건 아니다.",
+    "tags": [
+      "korea",
+      "corporate-bond",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/20261201_Investment_Insight_Credit_Calm_Stock_Crash.html",
+    "coverImage": "covers/2026-12-01-note-1nkflhd.webp",
+    "shareCardImage": "covers/share/2026-12-01-note-1nkflhd.jpg",
+    "coverThumbnail": "covers/2026-12-01-note-1nkflhd-450.webp"
+  },
+  {
     "id": "2026-11-30-daily-rfx1n3",
     "type": "daily",
     "typeLabel": "Daily",
