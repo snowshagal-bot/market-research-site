@@ -5,7 +5,7 @@ import { searchIndexArtifacts } from '../functions/api/_search-index.js';
 import { extractGlossaryTerms } from '../functions/_glossary.js';
 import '../assets/report-metadata.js';
 
-function cleanInlineText(str) {
+function plainInlineText(str) {
   return String(str || '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
@@ -14,9 +14,11 @@ function cleanInlineText(str) {
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
-    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '');
+}
+
+function cleanInlineText(str) {
+  return plainInlineText(str).replace(/\s+/g, ' ').trim();
 }
 
 function countUnits(text, isEn = false) {
@@ -25,7 +27,7 @@ function countUnits(text, isEn = false) {
   return text.replace(/\s+/g, '').length;
 }
 
-export function extractReportText(html) {
+export function extractReportText(html, { editorialCorrection = false } = {}) {
   if (!html) return '';
 
   // 1. Remove non-content blocks and templates (scripts, styles, nav, header, footer, dialog)
@@ -40,6 +42,8 @@ export function extractReportText(html) {
     .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<dialog\b[\s\S]*?<\/dialog>/gi, ' ');
 
+  // The admin editor runs its boilerplate filters on decoded plain text.
+  if (editorialCorrection) clean = plainInlineText(clean);
   const boilerplates = [
     /SNOWSHAGAL/gi,
     /MARKET RESEARCH/gi,
@@ -56,7 +60,7 @@ export function extractReportText(html) {
     clean = clean.replace(bp, ' ');
   }
 
-  return cleanInlineText(clean);
+  return editorialCorrection ? clean.replace(/\s+/g, ' ').trim() : cleanInlineText(clean);
 }
 
 export const extractSearchText = extractReportText;

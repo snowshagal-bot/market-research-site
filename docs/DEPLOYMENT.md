@@ -423,6 +423,14 @@ After a successful update or delete, `/admin/manage/` polls the Production `/dat
 
 Cloudflare Preview validation must not perform real `/api/manage` mutations. The management client treats branch Preview, the former Pages Production hostname, localhost, IP hosts, and unknown hosts as read-only. The API additionally restricts human-admin mutations to the approved Production hosts and exact matching origins. Use local file previews and mocked API tests on Preview.
 
+### Verification after an approved HTML correction
+
+Existing report source edits, deletions and moves fail the ordinary push, PR and local verification. An authorized HTML replacement through the existing admin screen updates one source and synchronizes posts and search in one Git commit. That Git commit does not carry durable evidence of the editor's authorization, so its initial push check may fail.
+
+After reviewing the replacement text and all related data changes, the repository owner can run **Verification Gate** from GitHub Actions on `main`. Enter the full parent commit `editorial_base`, the last correction commit `editorial_head` and the ordered JSON array `editorial_reports`. For each correction supply `{"path":"reports/example.html","before":"<old file SHA-256>","after":"<new file SHA-256>"}`. Hash Git blob bytes, including their original line endings. The commits pin the complete before and after trees, including metadata. Submit one group of consecutive HTML-only correction commits per run.
+
+The dispatch uses the GitHub repository, workflow, branch and owner identity. It verifies each approved transition, report identity and dates, permitted tag synchronization, and the generated posts, search and glossary artifacts. The rest of the checkout still undergoes the ordinary report protection and the full test, syntax and SEO checks. Cover replacements, report deletions and moves, and corrections containing application code remain outside this approval path. The original push run stays in the history. Record both the new dispatch URL and the actual deployed revision in the release evidence.
+
 Search Console should use a Domain property for `snowshagal.com`, verified with its Google-provided DNS TXT record. After verification, submit `sitemap.xml` and inspect the apex homepage. Do not commit a verification token or add it to application secrets.
 
 ### Sitemap recovery
