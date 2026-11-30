@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-01-note-3rek54",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-11-30",
+    "registeredAt": "2026-11-30T10:24:00.128Z",
+    "legacyImport": false,
+    "title": "Stocks nearly halved. Why is credit so calm?",
+    "seoTitle": "Korean Stocks Have Nearly Halved. Why Is Corporate Credit So Calm?",
+    "subtitle": "",
+    "description": "The KOSPI fell as much as 48.5% from its June peak, yet Korean high-grade credit spreads moved only about 2bp. Why did US high yield react sooner, and what does weaker Korean bond issuance reveal?",
+    "summary": "The KOSPI fell up to 48.5% from June's peak, but Korea's 3-year AA- spread widened just 2bp to 66.1bp and narrowed in November. It hit 176.6bp in 2022. US high yield started widening at 260bp before stocks fell, later reaching 377bp; investment grade widened 25bp since June 22. Higher carry, bond demand and high-grade bias helped; government yields absorbed hikes. Yet borrowing costs rose 0.8pp YTD, net issuance turned negative and bookbuilding shrank over 40%. BBB issuance remains scarce.",
+    "tags": [
+      "korea",
+      "corporate-bond",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/en/20261201_Investment_Insight_Credit_Calm_Stock_Crash_EN.html",
+    "translationGroup": "2026-12-01-note-1nkflhd",
+    "coverImage": "covers/2026-12-01-note-3rek54.webp",
+    "shareCardImage": "covers/share/2026-12-01-note-3rek54.jpg",
+    "coverThumbnail": "covers/2026-12-01-note-3rek54-450.webp"
+  },
+  {
     "id": "2026-12-01-note-1nkflhd",
     "type": "note",
     "typeLabel": "투자 인사이트",
