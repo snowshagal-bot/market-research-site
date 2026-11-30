@@ -1,3 +1,4 @@
+import { legacyMetaRows } from './helpers/search-harness.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -249,7 +250,7 @@ test('summary updates are capped at 500 characters and omitted fields preserve e
       const updated = postsFromTree(tree)[0];
       assert.equal(updated.summary, expected);
       const entry = JSON.parse(tree.find(item => item.path === 'data/search-index.json').content)[0];
-      const meta = JSON.parse(tree.find(item => item.path === 'data/search-index-meta.js').content.replace(/^window\.SEARCH_INDEX_META = /, '').replace(/;\s*$/, ''))[0];
+      const meta = legacyMetaRows(tree.find(item => item.path === 'data/search-index-meta.js').content)[0];
       assert.equal(entry.summary, expected || '수정한 설명');
       assert.equal(meta.summary, expected || '수정한 설명');
       assert.equal(tree.some(item => item.path === summarized.href), false, 'a summary edit must not rewrite report HTML');

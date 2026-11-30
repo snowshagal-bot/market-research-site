@@ -3,6 +3,7 @@
 // search index files, which the test resolves or fails on demand.
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { searchMetadataPath } from '../../functions/api/_search-index.js';
 
 const read = (path) => readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -145,27 +146,43 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true 
   };
 }
 
-export const META_SRC = '/data/search-index-meta.js';
+export const metaSrc = (lang, part = 0) => '/' + searchMetadataPath(lang, part);
 export const bodySrc = (lang) => `/data/search-index-body-${lang}.js`;
+
+export function legacyMetaRows(script) {
+  const window = {};
+  new Function('window', script)(window);
+  return window.SEARCH_INDEX_META;
+}
+
+export function localeMetaPart(script, lang, part = 0) {
+  const window = {};
+  new Function('window', script)(window);
+  return window.SEARCH_META_V2[lang + ':' + part];
+}
 
 /** Search index files as the browser would receive them, from the working tree. */
 export async function currentFiles() {
-  const [meta, ko, en] = await Promise.all([
-    read('data/search-index-meta.js'),
-    read('data/search-index-body-ko.js'),
-    read('data/search-index-body-en.js')
-  ]);
-  return { [META_SRC]: meta, [bodySrc('ko')]: ko, [bodySrc('en')]: en };
+  const files = {};
+  for (const lang of ['ko', 'en']) {
+    files[bodySrc(lang)] = await read(bodySrc(lang).slice(1));
+    files[metaSrc(lang)] = await read(searchMetadataPath(lang));
+    const { total } = localeMetaPart(files[metaSrc(lang)], lang);
+    for (let part = 1; part < total; part++) files[metaSrc(lang, part)] = await read(searchMetadataPath(lang, part));
+  }
+  return files;
 }
 
 /**
  * The metadata file as it was before the unused fields were dropped: every
  * field of data/search-index.json except bodyText.
  */
-export async function fullFieldMeta() {
+export async function fullFieldMeta(lang, script) {
   const index = JSON.parse(await read('data/search-index.json'));
-  const entries = index.map(({ bodyText, ...rest }) => rest);
-  return `window.SEARCH_INDEX_META = ${JSON.stringify(entries)};\n`;
+  const rows = index.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === lang)
+    .map(({ bodyText, ...rest }) => rest);
+  const part = { ...localeMetaPart(script, lang), rows };
+  return 'window.SEARCH_META_V2 = ' + JSON.stringify({ [lang + ':0']: part }) + ';\n';
 }
 
 export const QUERY_CORPUS = {

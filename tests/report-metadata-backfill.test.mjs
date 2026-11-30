@@ -122,7 +122,9 @@ test('the tool writes nothing on a dry run, writes and regenerates once, then fi
     const written = snapshot(root);
     assert.equal(written['posts.js'], `window.RESEARCH_POSTS = ${JSON.stringify([post], null, 2)};\n`);
     assert.equal(JSON.parse(written['search-index.json'])[0].summary, 'The hero sentence of the day.');
-    assert.equal(written['search-index-body-en.js'], initial['search-index-body-en.js']);
+    const withoutRevision = body => body.replace(/\nwindow\.SEARCH_BODY_REVISION = [^\n]+\n$/, '\n');
+    assert.equal(withoutRevision(written['search-index-body-en.js']), withoutRevision(initial['search-index-body-en.js']));
+    assert.notEqual(written['search-index-body-en.js'], initial['search-index-body-en.js'], 'metadata edition must advance');
 
     assert.equal(await quietly(() => main(['--write'], root)), 0);
     assert.deepEqual(snapshot(root), written);

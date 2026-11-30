@@ -453,7 +453,7 @@
 
 
   /* Search index ------------------------------------------------------------
-     Two tiers. The metadata file (~45KB) answers title, tag and summary
+     Two tiers. The selected locale's metadata answers title, tag and summary
      queries immediately. Report bodies (~1.7–1.9MB per locale) are fetched only
      once someone actually types or picks a query: opening the dialog to browse
      the tags, or closing it again, costs no body download. The first non-empty
@@ -462,10 +462,14 @@
      box at that moment, so body-only matches join the list. A Korean reader
      never downloads English bodies, and the shard is fetched once per page.
   -------------------------------------------------------------------------- */
-  const SEARCH_META_SRC = '/data/search-index-meta.js';
+  const searchMetaSrc = part => `/data/search-index-meta-v2-${locale}${part ? '-' + part : ''}.js`;
   const SEARCH_BODY_SRC = `/data/search-index-body-${locale}.js`;
+  const searchFields = ['id', 'lang', 'category', 'title', 'subtitle', 'date', 'summary', 'tags', 'readingMinutes', 'url'];
   let searchMetaState = '';
   let searchBodyState = '';
+  let metadataEntries;
+  let metadataRevision;
+  let metadataPending;
 
   function loadScriptOnce(src){
     return new Promise((resolve, reject) => {
@@ -494,11 +498,23 @@
     if (searchMetaState === 'ready' || searchMetaState === 'fallback') { onReady(); return; }
     if (searchMetaState === 'loading') return;
     searchMetaState = 'loading';
-    loadScriptOnce(SEARCH_META_SRC)
-      .then(() => {
-        if (!Array.isArray(window.SEARCH_INDEX_META)) throw new Error('Search metadata unavailable');
+    metadataPending = (async () => {
+        await loadScriptOnce(searchMetaSrc(0));
+        const first = window.SEARCH_META_V2?.[locale + ':0'];
+        if (!first || !Number.isInteger(first.total) || first.total < 1 || first.total > 512
+          || !/^[a-f0-9]{8}-\d+$/.test(first.revision)) throw new Error('Search metadata unavailable');
+        const parts = Array.from({ length: first.total }, (_, i) => i);
+        await Promise.all(parts.slice(1).map(part => loadScriptOnce(searchMetaSrc(part))));
+        const chunks = parts.map(part => window.SEARCH_META_V2?.[locale + ':' + part]);
+        if (chunks.some((chunk, part) => !chunk || chunk.lang !== locale || chunk.part !== part
+          || chunk.total !== first.total || chunk.revision !== first.revision || !Array.isArray(chunk.rows))) {
+          throw new Error('Search metadata editions differ');
+        }
+        metadataEntries = chunks.flatMap(chunk => chunk.rows.map(row =>
+          Object.fromEntries(row.flatMap((value, index) => value?.absent === true ? [] : [[searchFields[index], value]]))));
+        metadataRevision = first.revision;
         searchMetaState = 'ready';
-      })
+      })()
       .catch(async () => {
         if (!Array.isArray(window.RESEARCH_POSTS)) await loadScriptOnce('/data/posts.js').catch(() => {});
         searchMetaState = 'fallback';
@@ -510,23 +526,27 @@
   function loadSearchBodies(onReady){
     if (searchBodyState) return;
     searchBodyState = 'loading';
-    loadScriptOnce(SEARCH_BODY_SRC)
-      .then(() => { searchBodyState = window.SEARCH_INDEX_BODY ? 'ready' : 'failed'; })
+    Promise.all([loadScriptOnce(SEARCH_BODY_SRC), metadataPending])
+      .then(() => {
+        searchBodyState = window.SEARCH_INDEX_BODY && metadataRevision
+          && window.SEARCH_BODY_REVISION?.[locale] === metadataRevision ? 'ready' : 'failed';
+      })
       .catch(() => { searchBodyState = 'failed'; })
       .then(onReady);
   }
 
   function searchEntries(){
-    const entries = Array.isArray(window.SEARCH_INDEX_META) ? window.SEARCH_INDEX_META : searchMetaFallback();
-    return entries.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === locale).concat(marketEntries, glossaryHub, window.SEARCH_DETAILS?.[locale]?.glossary || []);
+    const entries = metadataEntries || searchMetaFallback();
+    return entries.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === locale).concat(marketEntries, glossaryHub,
+      (searchBodyState === 'ready' && window.SEARCH_DETAILS?.[locale]?.glossary) || []);
   }
 
   function publicationDate(entry){
-    return window.SEARCH_DETAILS?.[locale]?.published?.[entry.id] || entry.publicationDate;
+    return (searchBodyState === 'ready' && window.SEARCH_DETAILS?.[locale]?.published?.[entry.id]) || entry.publicationDate;
   }
 
   function searchBodyText(entry){
-    return (window.SEARCH_INDEX_BODY && window.SEARCH_INDEX_BODY[entry.id]) || '';
+    return (searchBodyState === 'ready' && window.SEARCH_INDEX_BODY?.[entry.id]) || '';
   }
 
   function searchDialogIsOpen(){
