@@ -49,7 +49,9 @@ const STATIC_PAGES = [
   { key: 'disclosures', ko: '/disclosures/', en: '/en/disclosures/' },
   { key: 'calendar', ko: '/calendar/', en: '/en/calendar/' },
   { key: 'glossary', ko: '/basics/glossary/', en: '/en/basics/glossary/' },
-  { key: 'currency-return', ko: '/tools/krw-usd-return/', en: '/en/tools/krw-usd-return/' }
+  { key: 'research-tools', ko: '/tools/', en: '/en/tools/' },
+  { key: 'currency-return', ko: '/tools/krw-usd-return/', en: '/en/tools/krw-usd-return/' },
+  { key: 'asian-currency-comparison', ko: '/tools/asian-currency-comparison/', en: '/en/tools/asian-currency-comparison/' }
 ];
 
 // Advisory only: length never fails the audit.

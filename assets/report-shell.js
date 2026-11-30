@@ -147,7 +147,7 @@
             <div class="other-links">
               ${types.filter(type => type !== currentType).map(type => `<a href="${categoryPath(type)}">${copy[type]}</a>`).join('')}
               <a href="${marketPath}">${copy.market}</a><a href="${disclosuresPath}">${copy.disclosures}</a><a href="${calendarPath}">${copy.calendar}</a>
-              <a href="${homePath}tools/krw-usd-return/">${locale === 'en' ? 'Research Tools' : '리서치 도구'}</a>
+              <a href="${homePath}tools/">${locale === 'en' ? 'Research Tools' : '리서치 도구'}</a>
               <a href="${homePath}#my-library" data-library-open aria-haspopup="dialog">${locale === 'en' ? 'My Library' : '나의 서가'}</a>
             </div>
           </details>

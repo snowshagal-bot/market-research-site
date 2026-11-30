@@ -327,8 +327,12 @@ test('the sitemap keeps global locale pages when no category has posts', () => {
     `${PRODUCTION_ORIGIN}/en/calendar/`,
     `${PRODUCTION_ORIGIN}/basics/glossary/`,
     `${PRODUCTION_ORIGIN}/en/basics/glossary/`,
+    `${PRODUCTION_ORIGIN}/tools/`,
+    `${PRODUCTION_ORIGIN}/en/tools/`,
     `${PRODUCTION_ORIGIN}/tools/krw-usd-return/`,
-    `${PRODUCTION_ORIGIN}/en/tools/krw-usd-return/`
+    `${PRODUCTION_ORIGIN}/en/tools/krw-usd-return/`,
+    `${PRODUCTION_ORIGIN}/tools/asian-currency-comparison/`,
+    `${PRODUCTION_ORIGIN}/en/tools/asian-currency-comparison/`
   ]);
   assert.equal(new Set(locations).size, locations.length, 'duplicate sitemap URL');
 
