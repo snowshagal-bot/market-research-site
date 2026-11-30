@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-11-30-daily-rfx1n3",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-11-30",
+    "reportDate": "2026-11-30",
+    "registeredDate": "2026-11-30",
+    "registeredAt": "2026-11-30T08:46:46.034Z",
+    "legacyImport": false,
+    "title": "Korea Agrees to Expand Stabilization Fund; Foreign Net Buying Hits KRW 2.9tn KOSPI Surges 6.2% Back Above 5,200",
+    "subtitle": "",
+    "description": "KOSPI closed at 5,221.17 (+6.21%) on Nov. 30 as stabilization fund contributions began, expansion was agreed and U.S. chips rebounded. Foreign net buying: KRW 2.8696tn. Why stocks rose and what to watch next.",
+    "summary": "Fund contributions begin on existing KRW 10.76tn commitments, expansion agreed; SOX +4.69% on Nov. 27. KOSPI +6.21% to 5,221.17. Foreign net buying of KRW 2.8696tn concentrated in SK hynix and Samsung Electronics, which drove about two-thirds of the gain. Advancers fell from 86.2% to 74.3%. Closing auction added 66 points from 5,155.03 on MSCI rebalance day. Expansion size and stock purchase timing remain undecided. Watch foreign buying and auction gains on Dec. 1.",
+    "takeaway": "Foreign net buying surges as Korea agrees to expand its stabilization fund and U.S. chip stocks rebound",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-11-30_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-11-30-daily-1qmu5lw",
+    "coverImage": "covers/2026-11-30-daily-rfx1n3.webp",
+    "shareCardImage": "covers/share/2026-11-30-daily-rfx1n3.jpg",
+    "coverThumbnail": "covers/2026-11-30-daily-rfx1n3-450.webp"
+  },
+  {
     "id": "2026-11-30-daily-1qmu5lw",
     "type": "daily",
     "typeLabel": "주식 리포트",
