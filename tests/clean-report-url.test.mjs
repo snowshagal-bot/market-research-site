@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { legacyMetaRows } from './helpers/search-harness.mjs';
 import {
   cleanReportHref,
   homepageLatestLinks,
@@ -66,7 +67,7 @@ test('data/search-index-meta.js and search-index.json store clean report URLs', 
   const indexRaw = await read('data/search-index.json');
   const metaRaw = await read('data/search-index-meta.js');
   const index = JSON.parse(indexRaw);
-  const meta = JSON.parse(metaRaw.slice(metaRaw.indexOf('['), metaRaw.lastIndexOf(']') + 1));
+  const meta = legacyMetaRows(metaRaw);
 
   assert.ok(index.length > 0);
   assert.ok(meta.length > 0);

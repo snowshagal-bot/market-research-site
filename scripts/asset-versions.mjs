@@ -63,6 +63,8 @@ export const DYNAMIC_DATA_ASSETS = [
   'data/posts.json',
   'data/market-summary.js',
   'data/search-index-meta.js',
+  'data/search-index-meta-v2-ko.js',
+  'data/search-index-meta-v2-en.js',
   'data/search-index-body-ko.js',
   'data/search-index-body-en.js',
   'data/search-index.json',

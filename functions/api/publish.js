@@ -976,7 +976,7 @@ export async function onRequestPost(context) {
 
     const postsJson = `${JSON.stringify(posts, null, 2)}\n`;
     const postsJs = `window.RESEARCH_POSTS = ${JSON.stringify(posts, null, 2)};\n`;
-    const searchIndexBlobs = searchIndexArtifactWriters(searchIndex)
+    const searchIndexBlobs = searchIndexArtifactWriters(searchIndex, posts)
       .map((artifact) => ({ path: artifact.path, mode: '100644', type: 'blob', build: artifact.build }));
 
     const baseTree = parentCommit.tree.sha;

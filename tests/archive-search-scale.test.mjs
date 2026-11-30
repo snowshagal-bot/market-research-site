@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
+import { localeMetaPart } from './helpers/search-harness.mjs';
 import {
   SEARCH_BODY_PATHS,
   SEARCH_META_PATH,
+  isSearchMetadataPath,
+  searchMetadataPath,
   searchIndexArtifacts,
   searchMetaEntry
 } from '../functions/api/_search-index.js';
@@ -36,7 +40,9 @@ test('the index is published as one canonical file, three browser files and the 
     'data/search-index-meta.js',
     'data/search-index-body-ko.js',
     'data/search-index-body-en.js',
-    'data/glossary.json'
+    'data/glossary.json',
+    searchMetadataPath('ko'),
+    searchMetadataPath('en')
   ]);
   // The full index stays the canonical server-side artifact.
   assert.deepEqual(JSON.parse(artifacts[0].content), SAMPLE);
@@ -87,7 +93,7 @@ test('shards merge rather than overwrite, so both locales can be loaded at once'
 
 test('an empty index still produces every file', () => {
   const artifacts = searchIndexArtifacts([]);
-  assert.equal(artifacts.length, 5);
+  assert.equal(artifacts.length, 7);
   assert.equal(artifacts[4].content, '{}\n');
   assert.match(artifacts[1].content, /^window\.SEARCH_INDEX_META = \[\];/);
   assert.match(artifacts[2].content, /\{\}\);/);
@@ -96,13 +102,17 @@ test('an empty index still produces every file', () => {
 /* ---------------- shipped files ---------------- */
 
 test('the metadata tier a reader downloads first stays small', async () => {
-  const metaBytes = await sizeOf(SEARCH_META_PATH);
   const koBytes = await sizeOf(SEARCH_BODY_PATHS.ko);
   const enBytes = await sizeOf(SEARCH_BODY_PATHS.en);
 
   // Opening the dialog used to cost the whole index; it now costs the metadata.
-  assert.ok(metaBytes < 200 * 1024, `metadata is ${Math.round(metaBytes / 1024)}KB`);
-  assert.ok(metaBytes * 5 < koBytes, 'metadata must be far smaller than a body shard');
+  for (const lang of ['ko', 'en']) {
+    const { total } = localeMetaPart(await read(searchMetadataPath(lang)), lang);
+    const chunks = await Promise.all(Array.from({ length: total }, (_, part) => sizeOf(searchMetadataPath(lang, part))));
+    assert.ok(chunks.every(bytes => bytes < 162 * 1024), lang + ' each metadata response is bounded');
+    assert.ok(chunks.reduce((total, bytes) => total + bytes, 0) * 5 < await sizeOf(SEARCH_BODY_PATHS[lang]),
+      lang + ' total metadata is far smaller than its body');
+  }
   // No reader downloads both locales.
   assert.ok(koBytes > 0 && enBytes > 0);
 });
@@ -113,12 +123,35 @@ test('the superseded single-file index is gone', async () => {
   assert.doesNotMatch(headers, /\/data\/search-index\.js\s/);
 });
 
+test('2,000 rows keep first requests bounded and preserve every locale record and searchable field', async () => {
+  const baseline = JSON.parse(await read('data/search-index.json'));
+  const rows = Array.from({ length: 2000 }, (_, i) => ({ ...baseline[i % baseline.length], id: 'record-' + i,
+    url: '/reports/example-' + i, bodyText: 'word ' + i }));
+  const artifacts = searchIndexArtifacts(rows).filter(file => isSearchMetadataPath(file.path));
+  assert.ok(artifacts.length >= 4);
+  const fields = ['id', 'lang', 'category', 'title', 'subtitle', 'date', 'summary', 'tags', 'readingMinutes', 'url'];
+  for (const lang of ['ko', 'en']) {
+    const originals = rows.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === lang);
+    const parts = artifacts.filter(file => file.path.includes('-v2-' + lang));
+    assert.ok(parts.length > 1);
+    const decoded = parts.flatMap(({ content }, part) => {
+      assert.ok(Buffer.byteLength(content) < 162 * 1024, 'including the JS wrapper');
+      assert.ok(gzipSync(content).length < 75 * 1024, 'compressed response stays bounded');
+      const packet = localeMetaPart(content, lang, part);
+      assert.equal(packet.total, parts.length);
+      return packet.rows.map(row => Object.fromEntries(row.flatMap((value, index) =>
+        value?.absent ? [] : [[fields[index], value]])));
+    });
+    assert.deepEqual(decoded, originals.map(searchMetaEntry));
+  }
+});
+
 /* ---------------- site.js wiring ---------------- */
 
 test('search loads metadata on open and report bodies only for a typed query', async () => {
   const site = await read('assets/site.js');
 
-  assert.match(site, /const SEARCH_META_SRC = '\/data\/search-index-meta\.js/);
+  assert.match(site, /const searchMetaSrc = part => `\/data\/search-index-meta-v2-\$\{locale\}/);
   assert.match(site, /const SEARCH_BODY_SRC = `\/data\/search-index-body-\$\{locale\}\.js/);
 
   // Opening the dialog renders from metadata; a non-empty query asks for the
@@ -187,8 +220,8 @@ test('the publisher and the post manager emit the same artifact set', async () =
     assert.doesNotMatch(source, /window\.SEARCH_INDEX = /);
     assert.doesNotMatch(source, /'data\/search-index\.js'|"data\/search-index\.js"/);
   }
-  assert.match(publish, /searchIndexArtifactWriters\(searchIndex\)/);
-  assert.match(manage, /searchIndexArtifactWriters\(searchIndex\)/);
+  assert.match(publish, /searchIndexArtifactWriters\(searchIndex, posts\)/);
+  assert.match(manage, /searchIndexArtifactWriters\(searchIndex, posts\)/);
 });
 
 test('lazy search details preserve locale, glossary fragments and the Korean publication date', () => {

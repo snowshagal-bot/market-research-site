@@ -407,14 +407,23 @@ export function buildSearchIndex(targetRootDir) {
     };
   });
 
-  for (const artifact of searchIndexArtifacts(searchIndex)) {
+  for (const artifact of searchIndexArtifacts(searchIndex, updatedPosts)) {
     fs.writeFileSync(path.join(root, artifact.path), artifact.content, 'utf8');
   }
   return searchIndex;
 }
 
 if (process.argv[1] && process.argv[1].endsWith('build-search-index.mjs')) {
-  const index = buildSearchIndex();
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const index = process.argv.includes('--artifacts-only')
+    ? JSON.parse(fs.readFileSync(path.join(root, 'data/search-index.json'), 'utf8'))
+    : buildSearchIndex(root);
+  if (process.argv.includes('--artifacts-only')) {
+    const posts = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8'));
+    for (const artifact of searchIndexArtifacts(index, posts)) {
+      fs.writeFileSync(path.join(root, artifact.path), artifact.content, 'utf8');
+    }
+  }
   console.log(`Successfully built search index and synced posts with ${index.length} reports.`);
 }
 

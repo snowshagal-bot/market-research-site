@@ -160,11 +160,13 @@ test('_headers Cache-Control Guard: only public post and split search files allo
   const headersContent = await read('_headers');
   const revalidated = new Set([
     'data/posts.js', 'data/posts.json', 'data/search-index-meta.js',
-    'data/search-index-body-ko.js', 'data/search-index-body-en.js'
+    'data/search-index-body-ko.js', 'data/search-index-body-en.js',
+    'data/search-index-meta-v2-ko.js', 'data/search-index-meta-v2-en.js'
   ]);
 
   for (const asset of DYNAMIC_DATA_ASSETS) {
-    const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rulePath = asset.startsWith('data/search-index-meta-v2-') ? 'data/search-index-meta-v2-*' : asset;
+    const escaped = rulePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const regex = new RegExp(`\\/${escaped}\\s+Cache-Control:\\s+([^\\r\\n]+)`);
     const match = headersContent.match(regex);
     assert.ok(match, `_headers must explicitly declare Cache-Control rule for /${asset}`);
