@@ -34,7 +34,7 @@ function dataFiles(cwd, posts, search) {
   const json = JSON.stringify(posts, null, 2);
   write(cwd, 'data/posts.json', json + '\n');
   write(cwd, 'data/posts.js', 'window.RESEARCH_POSTS = ' + json + ';\n');
-  for (const artifact of searchIndexArtifactWriters(search)) write(cwd, artifact.path, artifact.build());
+  for (const artifact of searchIndexArtifactWriters(search, posts)) write(cwd, artifact.path, artifact.build());
 }
 
 function fixture() {

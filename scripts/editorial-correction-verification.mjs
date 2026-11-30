@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as equal } from 'node:util';
-import { searchIndexArtifactWriters } from '../functions/api/_search-index.js';
+import { SEARCH_INDEX_PATH, isSearchMetadataPath, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 import { extractGlossaryTerms } from '../functions/_glossary.js';
 import { parseAndValidateTags, translationPartners } from '../functions/_tags.js';
 import { calculateReadingMinutes, extractReportText } from './build-search-index.mjs';
@@ -116,7 +116,7 @@ function checkData(read, parent, commit, path, html) {
   requireEditorial(equal(search.get(original.id), expectedSearch), 'search row differs from published metadata or HTML');
   requireEditorial(read(commit, 'data/posts.js') === 'window.RESEARCH_POSTS = ' + JSON.stringify([...posts.values()], null, 2) + ';\n',
     'posts.js differs from posts.json');
-  for (const artifact of searchIndexArtifactWriters(searchRows)) {
+  for (const artifact of searchIndexArtifactWriters(searchRows, [...posts.values()])) {
     requireEditorial(read(commit, artifact.path) === artifact.build(), 'search artifact differs: ' + artifact.path);
   }
 }
@@ -151,9 +151,12 @@ export function verifyEditorialRange({ cwd, base, head, reports }, checkedOutHea
     const changed = git('diff', '--no-renames', '--name-status', '-z', parent, commit, '--').toString('utf8').split('\0');
     changed.pop();
     const paths = new Set();
+    const expectedMetadata = changed.some(isSearchMetadataPath)
+      ? new Set(searchIndexArtifactWriters(JSON.parse(blob(commit, SEARCH_INDEX_PATH).toString('utf8'))).map(entry => entry.path))
+      : new Set();
     for (let i = 0; i < changed.length; i += 2) {
       const [status, path] = changed.slice(i, i + 2);
-      requireEditorial(status === 'M' && (path === record.path || allowedData.has(path)),
+      requireEditorial(status === 'M' && (path === record.path || allowedData.has(path) || expectedMetadata.has(path)),
         'unexpected path, deletion or move: ' + status + ' ' + path);
       paths.add(path);
       if (path !== record.path) blob(parent, path);

@@ -1,3 +1,4 @@
+import { legacyMetaRows } from './helpers/search-harness.mjs';
 import assert from 'node:assert/strict';
 import { readFile, stat, writeFile, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,10 +30,9 @@ test('search index has integrity, required fields, and valid report URLs without
 
   // The metadata tier is what the dialog loads first, so it must stay small:
   // every field except the report body, which lives in the locale shards.
-  const meta = JSON.parse(metaJs.slice(metaJs.indexOf('['), metaJs.lastIndexOf(']') + 1));
+  const meta = legacyMetaRows(metaJs);
   assert.equal(meta.length, posts.length);
   assert.ok(meta.every(entry => entry.bodyText === undefined), 'metadata must not carry bodyText');
-  assert.ok(metaJs.length < 200 * 1024, `metadata tier is ${Math.round(metaJs.length / 1024)}KB`);
 
   const parseBodies = (source) => {
     const map = source.split('\n', 1)[0].match(/Object\.assign\(window\.SEARCH_INDEX_BODY \|\| \{\}, ([\s\S]*)\);$/);

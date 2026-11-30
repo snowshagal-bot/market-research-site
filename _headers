@@ -19,6 +19,9 @@
 /data/search-index-meta.js
   Cache-Control: no-cache, must-revalidate
 
+/data/search-index-meta-v2-*
+  Cache-Control: no-cache, must-revalidate
+
 /data/search-index-body-ko.js
   Cache-Control: no-cache, must-revalidate
 

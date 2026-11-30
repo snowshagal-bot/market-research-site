@@ -248,6 +248,8 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
   const searchIndexFiles = [
     'data/search-index.json',
     'data/search-index-meta.js',
+    'data/search-index-meta-v2-ko.js',
+    'data/search-index-meta-v2-en.js',
     'data/search-index-body-ko.js',
     'data/search-index-body-en.js'
   ];

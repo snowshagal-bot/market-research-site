@@ -301,7 +301,7 @@ function metadataEntries(posts, searchIndex = null) {
   ];
 
   if (Array.isArray(searchIndex)) {
-    entries.push(...searchIndexArtifactWriters(searchIndex).map((artifact) => ({
+    entries.push(...searchIndexArtifactWriters(searchIndex, posts).map((artifact) => ({
       path: artifact.path,
       mode: "100644",
       type: "blob",

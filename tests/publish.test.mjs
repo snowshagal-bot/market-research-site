@@ -1,3 +1,4 @@
+import { legacyMetaRows } from './helpers/search-harness.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -347,6 +348,8 @@ test('unchanged main publishes every artifact in one exact-SHA commit', async ()
         'data/posts.json',
         'data/search-index-body-en.js',
         'data/search-index-body-ko.js',
+        'data/search-index-meta-v2-en.js',
+        'data/search-index-meta-v2-ko.js',
         'data/search-index-meta.js',
         'data/search-index.json',
         'reports/daily-report.html'
@@ -468,8 +471,8 @@ test('publishing without a cover preserves existing records and omits coverImage
     assert.equal(response.status, 200);
     assert.equal(data.coverImage, null);
     const treeCall = calls.find(call => call.path.endsWith('/git/trees'));
-    // report + posts.json + posts.js + the five search index artifacts
-    assert.equal(treeCall.body.tree.length, 8);
+    // report + posts.json + posts.js + the seven search index artifacts
+    assert.equal(treeCall.body.tree.length, 10);
     assert.equal(treeCall.body.tree.some(entry => entry.path.startsWith('covers/')), false);
     assert.ok(treeCall.body.tree.some(entry => entry.path === 'data/search-index.json'));
     assert.ok(treeCall.body.tree.some(entry => entry.path === 'data/search-index-meta.js'));
@@ -529,7 +532,7 @@ test('publishing stores an optional trimmed homepage summary up to 500 character
       const post = JSON.parse(tree.find(entry => entry.path === 'data/posts.json').content).find(item => item.id === data.id);
       assert.equal(post.summary, expected);
       const entry = JSON.parse(tree.find(item => item.path === 'data/search-index.json').content).find(item => item.id === data.id);
-      const meta = JSON.parse(tree.find(item => item.path === 'data/search-index-meta.js').content.replace(/^window\.SEARCH_INDEX_META = /, '').replace(/;\s*$/, '')).find(item => item.id === data.id);
+      const meta = legacyMetaRows(tree.find(item => item.path === 'data/search-index-meta.js').content).find(item => item.id === data.id);
       assert.equal(entry.summary, expected || '테스트 설명');
       assert.equal(meta.summary, expected || '테스트 설명');
     } finally { globalThis.fetch = originalFetch; }
@@ -1049,7 +1052,7 @@ test('publish creates raw physical href in posts.json/posts.js and clean public 
 
     // 4. search-index-meta.js: url must be clean URL without .html
     const searchMetaJsContent = tree.find(entry => entry.path === 'data/search-index-meta.js').content;
-    const searchMeta = JSON.parse(searchMetaJsContent.replace(/^window\.SEARCH_INDEX_META\s*=\s*/, '').replace(/;\s*$/, ''));
+    const searchMeta = legacyMetaRows(searchMetaJsContent);
     const metaItem = searchMeta.find(item => item.id === data.id);
     assert.ok(metaItem);
     assert.equal(metaItem.url, '/reports/daily-report');
@@ -1083,7 +1086,7 @@ test('publish English report creates reports/en/...html in posts.json and /repor
     assert.match(searchItem.url, /^\/reports\/en\//);
     assert.doesNotMatch(searchItem.url, /\.html?($|[?#])/i);
 
-    const searchMeta = JSON.parse(tree.find(entry => entry.path === 'data/search-index-meta.js').content.replace(/^window\.SEARCH_INDEX_META\s*=\s*/, '').replace(/;\s*$/, ''));
+    const searchMeta = legacyMetaRows(tree.find(entry => entry.path === 'data/search-index-meta.js').content);
     const metaItem = searchMeta.find(item => item.id === data.id);
     assert.equal(metaItem.url, searchItem.url);
   } finally {
@@ -1171,8 +1174,8 @@ test('every file is written as its own blob, and the tree carries hashes rather 
 
     const blobCalls = calls.filter(call => call.path.endsWith('/git/blobs') && call.method === 'POST');
     assert.deepEqual([...new Set(blobCalls.map(call => call.body.encoding))], ['utf-8']);
-    // The report, both posts files and all five search index artifacts.
-    assert.equal(blobCalls.length, 8);
+    // The report, both posts files and all seven search index artifacts.
+    assert.equal(blobCalls.length, 10);
 
     const tree = JSON.parse(sent.body).tree;
     for (const entry of tree) {
