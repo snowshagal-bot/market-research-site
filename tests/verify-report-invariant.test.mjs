@@ -59,8 +59,10 @@ const NEW_KO = 'reports/2026-10-02_Snowshagal_Daily.html';
 const NEW_EN = 'reports/en/2026-10-02_KOSPI_Daily_Report_EN_publish.html';
 const EXISTING_KO = 'reports/2026-09-30_Snowshagal_Daily.html';
 
-test('report invariant lists only modified (M) paths under reports/', () => {
-  assert.deepEqual(reportSourceDiffArgs('BASE'), ['diff', '--name-only', '--diff-filter=M', 'BASE', '--', 'reports/']);
+test('report invariant detects protected changes without mistaking publication for a move', () => {
+  assert.deepEqual(reportSourceDiffArgs('BASE', 'HEAD'), [
+    'diff', '--no-renames', '--name-only', '-z', '--diff-filter=MDTUXB', 'BASE', 'HEAD', '--', 'reports/'
+  ]);
 });
 
 test('a newly added report (status A) passes the report invariant', () => {
@@ -79,7 +81,7 @@ test('a modified existing report (status M) fails and names the report', () => {
   assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
 });
 
-test('an uncommitted edit to an existing report is still caught (base compared with the working tree)', () => {
+test('an uncommitted edit to an existing report is still caught', () => {
   const { cwd, base } = baseRepository();
   write(cwd, { [EXISTING_KO]: '<h1>KO 09-30 edited, not committed</h1>\n' });
   assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
@@ -110,15 +112,42 @@ test('a publish-shaped diff (new KO and EN reports plus generated data and cover
   assert.deepEqual(modifiedReportSources(base, { cwd }), []);
 });
 
-test('verify.mjs runs the report invariant through the shared helper with the same failure message', () => {
+test('verify.mjs runs the shared invariant for ordinary and residual editorial changes', () => {
   const content = fs.readFileSync(path.join(rootDir, 'scripts/verify.mjs'), 'utf8');
-  assert.match(content, /import \{ diffCheckProblems, modifiedReportSources \} from '\.\/report-source-invariant\.mjs';/);
+  assert.match(content, /import \{ diffCheckProblems, gitOutput, modifiedReportSources \} from '\.\/report-source-invariant\.mjs';/);
   // Every diff check goes through the report-whitespace filter.
-  assert.equal((content.match(/diffCheckFailure\((?:committedDiff|diffTree|workingTreeDiff|stagedDiff)\)/g) || []).length, 4);
+  assert.equal((content.match(/diffCheckFailure\((?:committedDiff|workingTreeDiff|stagedDiff)\)/g) || []).length, 3);
   assert.doesNotMatch(content, /(?:committedDiff|diffTree|workingTreeDiff|stagedDiff)\.status !== 0/);
-  assert.match(content, /modifiedReportSources\(baseRef, \{ cwd: rootDir \}\)/);
+  assert.match(content, /modifiedReportSources\(approval\?\.head \|\| baseRef, \{ cwd: rootDir \}\)/);
   assert.match(content, /reports\/\*\* source HTML files must not be modified/);
   assert.doesNotMatch(content, /\['diff', '--name-only', baseRef, '--', 'reports\/'\]/);
+});
+
+test('deleting and moving a report preserve the original path in the rejection', () => {
+  const { cwd, base } = baseRepository();
+  git(cwd, 'mv', EXISTING_KO, NEW_KO);
+  assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
+  git(cwd, 'commit', '-qm', 'move');
+  assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
+  fs.unlinkSync(path.join(cwd, NEW_KO));
+  assert(modifiedReportSources(base, { cwd }).includes(NEW_KO));
+});
+
+test('a staged or committed change cannot be hidden by restoring the working tree', () => {
+  const { cwd, base } = baseRepository();
+  const original = fs.readFileSync(path.join(cwd, EXISTING_KO), 'utf8');
+  write(cwd, { [EXISTING_KO]: 'staged change' });
+  git(cwd, 'add', '--', EXISTING_KO);
+  write(cwd, { [EXISTING_KO]: original });
+  assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
+  git(cwd, 'commit', '-qm', 'commit staged report');
+  git(cwd, 'add', '--', EXISTING_KO);
+  assert.deepEqual(modifiedReportSources(base, { cwd }), [EXISTING_KO]);
+});
+
+test('a failed Git comparison fails closed', () => {
+  const { cwd } = baseRepository();
+  assert.throws(() => modifiedReportSources('unresolvable-ref', { cwd }), /git diff .*failed/);
 });
 
 function diffCheck(cwd, base) {

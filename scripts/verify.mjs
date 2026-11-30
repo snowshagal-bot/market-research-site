@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { diffCheckProblems, modifiedReportSources } from './report-source-invariant.mjs';
+import { diffCheckProblems, gitOutput, modifiedReportSources } from './report-source-invariant.mjs';
+import { editorialDispatch, verifyEditorialRange } from './editorial-correction-verification.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -290,72 +291,30 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
     return diffCheckProblems(result.stdout);
   }
 
-  // 1. Resolve base ref for committed diff comparison
-  let baseRef = null;
-  if (process.env.VERIFY_BASE_REF && process.env.VERIFY_BASE_REF !== '0000000000000000000000000000000000000000') {
-    if (getGitOutput(['rev-parse', '--verify', process.env.VERIFY_BASE_REF])) {
-      baseRef = process.env.VERIFY_BASE_REF;
-    }
-  }
+  // An explicit base must resolve. Git errors cannot select another baseline.
+  const git = (...args) => gitOutput(rootDir, ...args).toString('utf8').trim();
+  const head = git('rev-parse', '--verify', 'HEAD');
+  const approval = process.argv.includes('--editorial-dispatch') ? editorialDispatch(process.env) : null;
+  if (approval && process.env.GITHUB_SHA !== head) throw new Error('Editorial correction: checkout differs from the dispatch SHA');
+  const requestedBase = approval?.base || process.env.VERIFY_BASE_REF
+    || (process.env.GITHUB_BASE_REF && `origin/${process.env.GITHUB_BASE_REF}`)
+    || ['origin/main', 'main'].find(ref => getGitOutput(['rev-parse', '--verify', `${ref}^{commit}`]))
+    || 'HEAD^';
+  const base = git('rev-parse', '--verify', '--end-of-options', `${requestedBase}^{commit}`);
+  const fork = git('merge-base', base, head);
+  const baseRef = fork === head && !approval ? git('rev-parse', 'HEAD^') : fork;
+  if (approval && baseRef !== approval.base) throw new Error('Editorial correction: approved base is not an ancestor');
 
-  if (!baseRef && process.env.GITHUB_BASE_REF) {
-    const remoteRef = `origin/${process.env.GITHUB_BASE_REF}`;
-    if (getGitOutput(['rev-parse', '--verify', remoteRef])) {
-      baseRef = remoteRef;
-    } else if (getGitOutput(['rev-parse', '--verify', process.env.GITHUB_BASE_REF])) {
-      baseRef = process.env.GITHUB_BASE_REF;
-    }
-  }
-
-  if (!baseRef) {
-    if (getGitOutput(['rev-parse', '--verify', 'origin/main'])) {
-      baseRef = 'origin/main';
-    } else if (getGitOutput(['rev-parse', '--verify', 'main'])) {
-      baseRef = 'main';
-    } else if (getGitOutput(['rev-parse', '--verify', 'HEAD~1'])) {
-      baseRef = 'HEAD~1';
-    }
-  }
-
-  // 2. Committed changes check
-  if (baseRef) {
-    const headSha = getGitOutput(['rev-parse', 'HEAD']);
-    const baseSha = getGitOutput(['rev-parse', baseRef]);
-    const mergeBase = getGitOutput(['merge-base', baseRef, 'HEAD']);
-
-    let committedRange;
-    if (mergeBase && mergeBase !== headSha) {
-      committedRange = `${baseRef}...HEAD`;
-    } else if (getGitOutput(['rev-parse', '--verify', 'HEAD~1'])) {
-      committedRange = 'HEAD~1...HEAD';
-    } else {
-      committedRange = 'HEAD^!';
-    }
-
-    console.log(`  Running git diff --check on committed changes (${committedRange})...`);
-    const committedDiff = spawnSync('git', ['diff', '--check', committedRange], {
-      cwd: rootDir,
-      encoding: 'utf8'
-    });
-
-    const committedFailure = diffCheckFailure(committedDiff);
-    if (committedFailure) {
-      const err = new Error(`git diff --check detected whitespace or conflict markers in committed changes (${committedRange})`);
-      err.details = committedFailure;
-      throw err;
-    }
-  } else {
-    console.log('  Running git diff-tree --check on HEAD commit...');
-    const diffTree = spawnSync('git', ['diff-tree', '--check', 'HEAD'], {
-      cwd: rootDir,
-      encoding: 'utf8'
-    });
-    const diffTreeFailure = diffCheckFailure(diffTree);
-    if (diffTreeFailure) {
-      const err = new Error('git diff-tree --check detected whitespace/conflict errors in HEAD commit');
-      err.details = diffTreeFailure;
-      throw err;
-    }
+  const committedRange = `${baseRef}...HEAD`;
+  console.log(`  Running git diff --check on committed changes (${committedRange})...`);
+  const committedDiff = spawnSync('git', ['diff', '--check', committedRange], {
+    cwd: rootDir, encoding: 'utf8'
+  });
+  const committedFailure = diffCheckFailure(committedDiff);
+  if (committedFailure) {
+    const err = new Error(`git diff --check detected whitespace or conflict markers in committed changes (${committedRange})`);
+    err.details = committedFailure;
+    throw err;
   }
 
   // 3. Uncommitted working tree check
@@ -385,14 +344,17 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
     throw err;
   }
 
-  // 5. Invariant: existing reports/** source HTML must not be modified (a newly added report is fine)
-  if (baseRef) {
-    const changed = modifiedReportSources(baseRef, { cwd: rootDir });
-    if (changed.length > 0) {
-      const err = new Error(`reports/** source HTML files must not be modified (${changed.length} file(s) changed)`);
-      err.details = changed.join('\n');
-      throw err;
-    }
+  // The approved transitions are checked separately. Every residual change
+  // remains subject to the ordinary committed, staged and worktree rules.
+  if (approval) {
+    const corrections = verifyEditorialRange({ cwd: rootDir, ...approval }, head);
+    console.log(`  Verified ${corrections.length} approved correction commit(s) in ${approval.base}..${approval.head}.`);
+  }
+  const changed = modifiedReportSources(approval?.head || baseRef, { cwd: rootDir });
+  if (changed.length > 0) {
+    const err = new Error(`reports/** source HTML files must not be modified, deleted or moved (${changed.length} file(s) changed)`);
+    err.details = changed.join('\n');
+    throw err;
   }
 });
 
