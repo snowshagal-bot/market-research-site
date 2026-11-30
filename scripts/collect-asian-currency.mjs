@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { common, method, shiftDays } from '../assets/asian-currency-model.mjs';
-import { attemptFor, releaseSchedule, scheduledOn } from '../assets/asian-currency-schedule.mjs';
+import { attemptFor, releaseSchedule, scheduledOn, weekStart } from '../assets/asian-currency-schedule.mjs';
 import { combine, fetchSource, hash, source } from './h10-source.mjs';
 
 const encode = value => JSON.stringify(value) + '\n';
@@ -42,7 +42,35 @@ export function revisions(previous, next) {
   return changes;
 }
 
-export async function collect({ root = defaultRoot, getSource = fetchSource, now = new Date(), write = false, scheduled = false } = {}) {
+async function claimSlot(stateDir, attempt) {
+  if (!stateDir) throw new Error('Scheduled writes require --state-dir outside the publication directory');
+  await mkdir(stateDir, { recursive: true });
+  try {
+    await writeFile(path.join(stateDir, attempt.id.replace('/', '-') + '.json'), encode(attempt), { flag: 'wx' });
+    return true;
+  } catch (error) {
+    if (error.code === 'EEXIST') return false;
+    throw error;
+  }
+}
+
+export async function inspectLock(root) {
+  let owner;
+  try { owner = await readJson(root, '.collector-lock/owner.json'); }
+  catch (error) {
+    if (error instanceof SyntaxError) return { status: 'incomplete-owner-record' };
+    throw error;
+  }
+  if (!owner || !Number.isSafeInteger(owner.pid) || owner.pid <= 0) return { status: 'unknown-owner-or-no-lock' };
+  try {
+    process.kill(owner.pid, 0);
+    return { status: 'owner-running-or-pid-reused', ...owner };
+  } catch (error) {
+    return { status: error.code === 'ESRCH' ? 'owner-process-absent' : 'owner-unverified', ...owner };
+  }
+}
+
+export async function collect({ root = defaultRoot, stateDir, getSource = fetchSource, now = new Date(), write = false, scheduled = false } = {}) {
   const schedule = releaseSchedule(now);
   const attempt = scheduled ? attemptFor(now) : null;
   if (scheduled && !attempt) return { status: 'outside-window', schedule };
@@ -50,15 +78,19 @@ export async function collect({ root = defaultRoot, getSource = fetchSource, now
   const lock = path.join(root, '.collector-lock');
   if (write) await mkdir(lock);
   try {
+    if (write) await writeFile(path.join(lock, 'owner.json'), encode({ pid: process.pid, startedAt: now.toISOString() }), { flag: 'wx' });
     const current = await readJson(root, 'current.json');
     const prior = current && await readJson(root, 'v/' + current.version + '.json');
     if (current && !prior) throw new Error('Current H.10 version is missing');
-    if (scheduled && prior?.officialDate === attempt.date) return { status: 'already-current', schedule };
+    if (scheduled && prior && weekStart(prior.officialDate) === weekStart(attempt.date)) {
+      return { status: 'already-current', schedule };
+    }
+    if (scheduled && write && !await claimSlot(stateDir, attempt)) return { status: 'slot-already-attempted', schedule };
     const data = await getSource();
     const { officialDate, rows, first, last } = combine(data, now, scheduledOn);
     if (prior && officialDate < prior.officialDate) throw new Error('H.10 official release moved backwards');
-    if (officialDate > schedule.due) throw new Error('Unexpected H.10 publication date');
-    if (prior && officialDate < schedule.due && prior.officialDate < schedule.due) {
+    if (weekStart(officialDate) > weekStart(schedule.due)) throw new Error('H.10 source is ahead of the expected publication week');
+    if (prior && weekStart(officialDate) < weekStart(schedule.due) && weekStart(prior.officialDate) < weekStart(schedule.due)) {
       return { status: 'awaiting-release', schedule, officialDate };
     }
     const valuesHash = hash(encode(rows));
@@ -121,20 +153,30 @@ export async function collect({ root = defaultRoot, getSource = fetchSource, now
     }
     return { status: write ? 'written' : 'validated', schedule, version, manifest };
   } finally {
-    if (write) await rmdir(lock);
+    if (write) {
+      await unlink(path.join(lock, 'owner.json')).catch(error => { if (error.code !== 'ENOENT') throw error; });
+      await rmdir(lock);
+    }
   }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const option = args.indexOf('--output');
+  const state = args.indexOf('--state-dir');
   const output = option < 0 ? defaultRoot : path.resolve(args[option + 1]);
+  const stateDir = state < 0 ? undefined : path.resolve(args[state + 1]);
   if (args.includes('--schedule-plan')) console.log(JSON.stringify(releaseSchedule(new Date()), null, 2));
+  else if (args.includes('--inspect-lock')) console.log(JSON.stringify(await inspectLock(output), null, 2));
   else {
     const write = args.includes('--write');
     if (write && option < 0) throw new Error('--write requires an explicit --output directory');
     try {
-      const result = await collect({ root: output, write, scheduled: args.includes('--scheduled') });
+      const relativeState = stateDir && path.relative(output, stateDir);
+      if (stateDir && !relativeState.startsWith('..' + path.sep) && !path.isAbsolute(relativeState)) {
+        throw new Error('--state-dir must be outside --output');
+      }
+      const result = await collect({ root: output, stateDir, write, scheduled: args.includes('--scheduled') });
       console.log(JSON.stringify(result, null, 2));
     } catch (error) { console.error(error.message); process.exitCode = 1; }
   }

@@ -6,6 +6,14 @@ const eastern = new Intl.DateTimeFormat('en-CA', {
 });
 const utcDate = date => date.toISOString().slice(0, 10);
 const weekday = date => new Date(date).getUTCDay();
+export const weekStart = date => shiftDays(date, -((weekday(date) + 6) % 7));
+
+// The Board's weekly table gives the previous Monday–Friday as columns,
+// including explicit ND on holidays. A deferred release keeps that same week.
+export function observationWeek(releaseDate) {
+  const monday = weekStart(releaseDate);
+  return Array.from({ length: 5 }, (_, index) => shiftDays(monday, index - 7));
+}
 
 function holidays(year) {
   const fixed = ['01-01', '06-19', '07-04', '11-11', '12-25'].filter(day => year >= 2021 || day !== '06-19');
@@ -42,7 +50,7 @@ function easternTime(date, hour, minute) {
 
 export function releaseSchedule(now = new Date()) {
   const [localDate] = eastern.format(now).split(',');
-  const monday = shiftDays(localDate, -(weekday(localDate) + 6) % 7);
+  const monday = weekStart(localDate);
   const date = onOrAfter(monday);
   const nextDay = onOrAfter(shiftDays(date, 1));
   const attempts = [easternTime(date, 16, 15), easternTime(date, 16, 45), easternTime(nextDay, 16, 15)];

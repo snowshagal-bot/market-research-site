@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { compare, common, linkHash, narrative, readLink, selectDates, shiftDays, signed } from '../assets/asian-currency-model.mjs';
-import { attemptFor, releaseSchedule, scheduledOn } from '../assets/asian-currency-schedule.mjs';
+import { attemptFor, observationWeek, releaseSchedule, scheduledOn } from '../assets/asian-currency-schedule.mjs';
 import { combine, hash, parseCountry, source } from '../scripts/h10-source.mjs';
-import { collect, revisions } from '../scripts/collect-asian-currency.mjs';
+import { collect, inspectLock, revisions } from '../scripts/collect-asian-currency.mjs';
 import { onRequest } from '../functions/_middleware.js';
 
 const root = new URL('../data/asian-currency-comparison/', import.meta.url);
@@ -97,6 +99,7 @@ test('release is scheduled in New York, shifts for holidays, and has two bounded
   assert.equal(releaseSchedule(new Date('2026-09-08T20:14Z')).due, '2026-08-31');
   assert.equal(attemptFor(new Date('2026-09-08T20:31Z')), null);
   assert.equal(attemptFor(new Date('2026-09-08T20:45Z')).id, '2026-09-08/2');
+  assert.deepEqual(observationWeek('2026-09-08'), ['2026-08-31','2026-09-01','2026-09-02','2026-09-03','2026-09-04']);
 });
 
 const fixture = (markup, name = 'South Korean Won', unit = 'South Korean won') =>
@@ -124,7 +127,7 @@ test('partial updates and future releases fail; individual latest gaps use the l
   const result = combine(parsed(altered), published, scheduledOn);
   assert.ok(result.last < date);
   const absent = rows.map(row => row[0] === date ? [...row.slice(0, 3), 0] : row);
-  assert.equal(combine(parsed(absent), published, scheduledOn).rows.find(row => row[0] === date)[3], 0);
+  assert.throws(() => combine(parsed(absent), published, scheduledOn), /Incomplete H.10 release.*TWD/);
   assert.throws(() => revisions(rows, absent), /lost historical source row/);
   assert.throws(() => revisions(rows, altered), /withdrew/);
 });
@@ -158,11 +161,66 @@ test('failed, interrupted and unchanged pulls preserve the full prior edition, w
     const nextDate = releaseSchedule(new Date(+published + 7 * 86400000 + 60000)).date;
     const nextFeeds = parsed(revised).map(entry => ({ ...entry, date: nextDate, rows: [...entry.rows, [shiftDays(nextDate, -3), '125.2500']] }));
     const fullFeeds = nextFeeds.map((entry, index) => ({ ...entry, rows: [...entry.rows.slice(0, -1),
-      ...Array.from({ length: 5 }, (_, j) => [shiftDays(nextDate, j - 7), index === 0 ? '1300.0000' : '125.2500'])] }));
+      ...observationWeek(nextDate).map(date => [date, index === 0 ? '1300.0000' : '125.2500'])] }));
     const advanced = await collect({ ...args, now: new Date(scheduledOn(nextDate)), getSource: async () => fullFeeds });
     assert.equal(advanced.manifest.officialDate, nextDate);
     assert.equal(advanced.manifest.correction, null);
   } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a new header, mixed freshness and partial rows with the same date are rejected', () => {
+  const priorRows = rows.filter(row => row[0] <= '2026-11-20');
+  const date = '2026-11-30', now = new Date(scheduledOn(date));
+  const old = parsed(priorRows).map(series => ({ ...series, date }));
+  const complete = old.map((item, index) => ({ ...item, rows: [...item.rows,
+    ...observationWeek(date).map(day => [day, day === '2026-11-26' || (index === 2 && day === '2026-11-27') ? null : '100.5000'])]
+  }));
+  assert.throws(() => combine(old, now, scheduledOn), /Incomplete.*2026-11-23/);
+  assert.throws(() => combine([complete[0], complete[1], old[2]], now, scheduledOn), /TWD has no row/);
+  const short = { ...complete[0], rows: complete[0].rows.filter(([day]) => day !== '2026-11-26') };
+  assert.throws(() => combine([short, ...complete.slice(1)], now, scheduledOn), /KRW has no row.*2026-11-26/);
+  const result = combine(complete, now, scheduledOn);
+  assert.deepEqual(result.rows.find(row => row[0] === '2026-11-26'), ['2026-11-26', null, null, null]);
+  assert.equal(result.rows.at(-1)[0], '2026-11-27');
+  assert.equal(result.rows.at(-1)[3], null);
+  assert.equal(result.last, '2026-11-25');
+});
+
+test('duplicate failed slots are suppressed and the next slot can promote a complete edition', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'h10-slots-'));
+  try {
+    const root = path.join(dir, 'output'), stateDir = path.join(dir, 'state');
+    const oldRows = rows.filter(row => row[0] <= '2026-11-20');
+    const previousFeeds = parsed(oldRows).map(item => ({ ...item, date: '2026-11-23' }));
+    const args = { root, stateDir, write: true };
+    const original = await collect({ ...args, now: new Date('2026-11-23T21:15Z'), getSource: async () => previousFeeds });
+    let calls = 0;
+    const retry = { ...args, scheduled: true, now: new Date('2026-11-30T21:15Z'), getSource: async () => {
+      calls++;
+      return previousFeeds.map(item => ({ ...item, date: '2026-11-30' }));
+    } };
+    await assert.rejects(collect(retry), /Incomplete H.10/);
+    assert.equal((await collect(retry)).status, 'slot-already-attempted');
+    assert.equal(calls, 1);
+    assert.equal(JSON.parse(await readFile(path.join(root, 'current.json'))).version, original.version);
+    const fresh = previousFeeds.map((item, index) => ({ ...item, date: '2026-11-30', rows: [...item.rows,
+      ...observationWeek('2026-11-30').map(day => [day, day === '2026-11-26' ? null : String(index + 100) + '.0000'])] }));
+    const promoted = await collect({ ...retry, now: new Date('2026-11-30T21:45Z'), getSource: async () => fresh });
+    assert.equal(promoted.status, 'written');
+    assert.equal(promoted.manifest.last, '2026-11-27');
+    assert.equal((await collect({ ...retry, now: new Date('2026-12-01T21:15Z') })).status, 'already-current');
+    const lock = path.join(root, '.collector-lock');
+    await mkdir(lock);
+    await writeFile(path.join(lock, 'owner.json'), JSON.stringify({ pid: process.pid }));
+    assert.equal((await inspectLock(root)).status, 'owner-running-or-pid-reused');
+    await assert.rejects(collect(args), /EEXIST/);
+    assert.equal(JSON.parse(await readFile(path.join(root, 'current.json'))).version, promoted.version);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('both server-rendered summaries match the published pointer', () => {
+  const builder = new URL('../scripts/build-asian-currency-pages.mjs', import.meta.url);
+  execFileSync(process.execPath, [fileURLToPath(builder), '--check']);
 });
 
 test('tool CSP allows only same-origin data, preview stays noindex, and admin host blocks the dataset', async () => {

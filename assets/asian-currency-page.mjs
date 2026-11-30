@@ -9,6 +9,7 @@ const t = (k, e) => ko ? k : e;
 const showChart = comparisonChart($('fx-chart'), $('fx-observation'), $('fx-reading'), { absent: t('원천 행 없음', 'No source row') });
 const files = new Map();
 let activeRequest = 0;
+let restoredUrl = location.href;
 
 async function json(file) {
   if (!files.has(file)) {
@@ -86,7 +87,7 @@ function render(result, manifest, version, pinned) {
     $('fx-vintage').textContent += t(' 최근 원천 날짜에 세 통화의 공통값이 없습니다.', ' The latest source date lacks a common observation.');
   }
   $('fx-vintage').hidden = !$('fx-vintage').textContent;
-  $('fx-share').href = linkHash(result.from, result.to);
+  $('fx-share').href = linkHash(result.from, result.to, pinned ? version : null);
   $('fx-cite').href = linkHash(result.from, result.to, version);
   $('fx-language').hash = linkHash(result.from, result.to, pinned ? version : null);
   if (pinned) $('fx-current').hidden = false;
@@ -94,9 +95,11 @@ function render(result, manifest, version, pinned) {
   showChart(result.timeline);
 }
 
-async function select(period, requested, writeUrl = false) {
+async function select(period, requested, pinned, writeUrl = false) {
   const ticket = ++activeRequest;
-  const pinned = requested?.data;
+  $('fx-copy-row').hidden = true;
+  $('fx-copy-status').textContent = '';
+  $('fx-current').hidden = !pinned;
   $('fx-error').textContent = t('자료를 읽고 있습니다…', 'Loading observations…');
   if (pinned || requested || writeUrl) $('fx-outputs').hidden = $('fx-links').hidden = true;
   try {
@@ -121,7 +124,6 @@ async function select(period, requested, writeUrl = false) {
     $('fx-from').max = $('fx-to').max = manifest.last;
     const result = compare(rows, from, to);
     if (!result) {
-      $('fx-language').hash = '';
       if (requested) {
         $('fx-from').value = from;
         $('fx-to').value = to;
@@ -139,6 +141,8 @@ async function select(period, requested, writeUrl = false) {
     if (writeUrl) {
       const next = linkHash(from, to, pinned);
       if (location.hash !== next) history.pushState({ period }, '', next);
+      else history.replaceState({ period }, '', next);
+      restoredUrl = location.href;
     }
     render(result, manifest, version, pinned);
   } catch (error) {
@@ -153,6 +157,9 @@ async function select(period, requested, writeUrl = false) {
 
 function fromUrl() {
   const requested = readLink(location.hash);
+  // Preserve a valid citation in the language link even when its edition
+  // cannot be loaded or its requested endpoints cannot be compared.
+  $('fx-language').hash = location.hash;
   if (requested === false) {
     activeRequest++;
     markError(t('공유 링크의 날짜 또는 방법론 버전을 확인해 주세요.', 'Check the dates or methodology version in this link.'));
@@ -160,12 +167,18 @@ function fromUrl() {
     return;
   }
   if (requested && !history.state?.period) $('fx-custom').open = true;
-  select(requested ? history.state?.period ?? 'custom' : 'week', requested);
+  select(requested ? history.state?.period ?? 'custom' : 'week', requested, requested?.data);
+}
+
+function changePeriod(period, dates = null) {
+  const requested = readLink(location.hash);
+  if (requested === false) return;
+  select(period, dates, requested?.data, true);
 }
 
 for (const button of document.querySelectorAll('[data-period]')) {
   button.disabled = false;
-  button.addEventListener('click', () => select(button.dataset.period, null, true));
+  button.addEventListener('click', () => changePeriod(button.dataset.period));
 }
 $('fx-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -175,7 +188,7 @@ $('fx-form').addEventListener('submit', event => {
     markError(t('시작일과 종료일을 입력하세요. 시작일은 종료일보다 늦을 수 없습니다.', 'Enter both dates. The start date must be on or before the end date.'));
     return;
   }
-  select('custom', { from, to, data: readLink(location.hash)?.data }, true);
+  changePeriod('custom', { from, to });
 });
 $('fx-submit').disabled = $('fx-from').disabled = $('fx-to').disabled = false;
 for (const id of ['fx-share', 'fx-cite']) {
@@ -194,5 +207,12 @@ for (const id of ['fx-share', 'fx-cite']) {
     }
   });
 }
-window.addEventListener('hashchange', fromUrl);
+function restoreUrl() {
+  // Back/forward can emit both events for the same transition.
+  if (restoredUrl === location.href) return;
+  restoredUrl = location.href;
+  fromUrl();
+}
+window.addEventListener('popstate', restoreUrl);
+window.addEventListener('hashchange', restoreUrl);
 fromUrl();

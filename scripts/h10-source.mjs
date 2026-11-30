@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { common, shiftDays, validDate } from '../assets/asian-currency-model.mjs';
+import { observationWeek } from '../assets/asian-currency-schedule.mjs';
 
 const origin = 'https://www.federalreserve.gov/releases/h10/';
 export const source = [
@@ -55,9 +56,13 @@ export function combine(series, now, scheduledOn) {
   if (+now < Date.parse(scheduledOn(officialDate))) throw new Error('H.10 release is ahead of its scheduled publication time');
   const maps = series.map(item => new Map(item.rows));
   const dates = [...new Set(maps.flatMap(map => [...map.keys()]))].sort();
-  const releaseWeekday = new Date(officialDate).getUTCDay();
-  const priorFriday = shiftDays(officialDate, -((releaseWeekday + 6) % 7) - 3);
-  if (dates.at(-1) > priorFriday) throw new Error('H.10 rows extend past the official observation week');
+  const expected = observationWeek(officialDate);
+  if (dates.at(-1) > expected.at(-1)) throw new Error('H.10 rows extend past the official observation week');
+  for (const [index, map] of maps.entries()) {
+    for (const day of expected) {
+      if (!map.has(day)) throw new Error('Incomplete H.10 release ' + officialDate + ': ' + source[index].code + ' has no row for ' + day);
+    }
+  }
   const allDates = new Set(dates);
   for (let day = dates[0]; day < dates.at(-1); day = shiftDays(day, 1)) {
     if (new Date(day).getUTCDay() % 6 !== 0 && !allDates.has(day)) {
@@ -66,7 +71,7 @@ export function combine(series, now, scheduledOn) {
   }
   const rows = dates.map(date => [date, ...maps.map(map => map.has(date) ? map.get(date) : 0)]);
   const valid = rows.filter(common);
-  if (valid.length < 6000 || valid.at(-1)[0] < shiftDays(officialDate, -10)) throw new Error('H.10 common history is incomplete');
+  if (valid.length < 6000) throw new Error('H.10 common history is incomplete');
   return { officialDate, rows, first: valid[0][0], last: valid.at(-1)[0] };
 }
 

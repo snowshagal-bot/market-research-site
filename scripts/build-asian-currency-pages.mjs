@@ -61,7 +61,7 @@ ${alternates(page)}
   <link rel="stylesheet" href="${colors}">
   <link rel="stylesheet" href="/assets/currency-return.css">
 ${assets}</head>
-<body class="editorial-shell-page currency-return${interactive ? ' asian-currency' : ''}">
+<body class="editorial-shell-page currency-return${interactive ? ' asian-currency' : ''}"${interactive ? ` data-fx-edition="${version}"` : ''}>
   <header class="fx-header"><div class="fx-wrap fx-mast">
     <a href="${en ? '/en/' : '/'}" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
     <nav aria-label="${t('화면 설정', 'Display preferences')}">
@@ -127,7 +127,7 @@ ${titles.map((label, index) => `        <div><dt>${label}</dt><dd id="${['fx-won
     <section class="ac-panel" id="fx-links" hidden>
       <h2>${t('공유 및 인용', 'Share and cite')}</h2>
       <div class="ac-actions"><a id="fx-share" href="#">${t('기간 링크 복사', 'Copy period link')}</a><a id="fx-cite" href="#">${t('데이터판 고정 링크 복사', 'Copy versioned citation link')}</a></div>
-      <p class="fx-muted">${t('기간 링크는 최신 데이터판을 사용합니다. 인용 링크는 보존 중인 데이터판을 고정합니다.', 'A period link uses the current edition. A citation pins the edition while it remains available.')}</p>
+      <p class="fx-muted">${t('최신판에서 만든 기간 링크는 최신 데이터를 사용합니다. 고정판의 기간 링크와 인용 링크는 보존 중인 데이터판을 유지합니다.', 'Period links from the current edition follow updates. Links from a pinned edition and citation links keep that edition while it remains available.')}</p>
       <div id="fx-copy-row" hidden><label for="fx-copy-field">${t('선택한 링크', 'Selected link')}</label><input id="fx-copy-field" readonly></div><p id="fx-copy-status" role="status"></p>
     </section>
     <section class="ac-panel ac-method">
@@ -144,7 +144,14 @@ ${titles.map((label, index) => `        <div><dt>${label}</dt><dd id="${['fx-won
 
   for (const [route, body] of [[tools, library], [comparePath, comparison]]) {
     const directory = path.join(root, route.slice(1));
-    fs.mkdirSync(directory, { recursive: true });
-    fs.writeFileSync(path.join(directory, 'index.html'), body);
+    const output = path.join(directory, 'index.html');
+    if (process.argv.includes('--check')) {
+      if (fs.readFileSync(output, 'utf8') !== body) throw new Error('Generated tool page differs from the staged edition: ' + route);
+    } else {
+      fs.mkdirSync(directory, { recursive: true });
+      const temporary = output + '.tmp';
+      fs.writeFileSync(temporary, body, 'utf8');
+      fs.renameSync(temporary, output);
+    }
   }
 }
