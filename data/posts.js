@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-11-30-daily-1qmu5lw",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-11-30",
+    "reportDate": "2026-11-30",
+    "registeredDate": "2026-11-30",
+    "registeredAt": "2026-11-30T08:31:16.949Z",
+    "legacyImport": false,
+    "title": "증안펀드 확대 합의와 외국인 2.9조 순매수, 코스피 6.2% 올라 5,200선 회복",
+    "subtitle": "",
+    "description": "증안펀드 기존 약정 납입 개시와 규모 확대 합의에 미국 반도체 반등이 겹쳐 11월 30일 코스피 5,221.17(+6.21%) 마감 · 외국인 2조8,696억 순매수 · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "증안펀드 기존 약정 10조7,600억 납입 개시와 규모 확대 합의, 27일(현지) 필라델피아 반도체 +4.69%가 겹치며 코스피 +6.21%, 5,221.17 마감 · 외국인 2조8,696억 순매수가 SK하이닉스·삼성전자에 몰려 두 종목이 지수 상승의 약 3분의 2 · 오른 종목 비율은 27일 86.2%에서 74.3%로 좁아짐 · 15시 20분 5,155.03에서 종가 단일가로 66포인트가 더해져 MSCI 정기 변경 반영일과 겹침 · 확대 규모와 실제 주식 매수 시점은 미정 · 12월 1일 외국인 매수 지속과 단일가 상승분 유지 여부를 확인",
+    "takeaway": "증안펀드 확대 합의와 미국 반도체 반등에 외국인 대규모 매수",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-11-30_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-11-30-daily-1qmu5lw.webp",
+    "shareCardImage": "covers/share/2026-11-30-daily-1qmu5lw.jpg",
+    "coverThumbnail": "covers/2026-11-30-daily-1qmu5lw-450.webp"
+  },
+  {
     "id": "2026-11-29-basics-1ridnui",
     "type": "basics",
     "typeLabel": "Market Basics",
