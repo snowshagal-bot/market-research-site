@@ -7,6 +7,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { hash } from '../scripts/h10-source.mjs';
 import { attemptFor, releaseSchedule } from '../assets/asian-currency-schedule.mjs';
+import { collect } from '../scripts/collect-asian-currency.mjs';
 import { gitPublication, loadCandidate, dataRoot, deploymentId } from '../scripts/h10-publication-git.mjs';
 import { publicationTick } from '../scripts/prepare-h10-publication.mjs';
 import { acquirePublicationLock, archiveAbsentLock, inspectPublicationLock, openState } from '../scripts/h10-publication-state.mjs';
@@ -242,6 +243,30 @@ test('Same-date official corrections with no new day can prepare an edition on t
   const {state}=await openState(directory);
   assert.equal(state.pending.changedObservations,1);
   assert.equal(git.pushes.length,1);
+});
+
+test('The real collector stages an official correction with no new date and deduplicates repeat bytes', async t => {
+  const directory=await temp(t);
+  const officialDate='2026-12-07';
+  const days=[];
+  for(let current=date('2000-01-03T00:00:00Z'); current<date('2026-12-05T00:00:00Z'); current=date(+current+86400000)) {
+    if(current.getUTCDay()%6!==0)days.push(current.toISOString().slice(0,10));
+  }
+  const source=corrected=>['100.0000','150.0000','30.0000'].map((quote,index)=>({date:officialDate,
+    rows:days.map(day=>[day,corrected&&index===0&&day==='2026-12-04'?'101.0000':quote]),rawHash:'fixture-'+index}));
+  const original=await collect({ root:directory, write:true,now:first,getSource:async()=>source(false) });
+  const fixed=await collect({ root:directory, write:true,now:retry,getSource:async()=>source(true) });
+  const unchanged=await collect({ root:directory, write:true,now:later,getSource:async()=>source(true) });
+  assert.equal(original.status,'written');
+  assert.equal(fixed.status,'written');
+  assert.notEqual(fixed.version,original.version);
+  assert.equal(fixed.manifest.last,original.manifest.last);
+  assert.equal(fixed.manifest.correction.changes.length,1);
+  assert.equal(fixed.manifest.correction.previous,original.version);
+  assert.equal(unchanged.status,'unchanged');
+  assert.equal(unchanged.version,fixed.version);
+  assert.equal((await loadCandidate(directory)).version,fixed.version);
+  assert.ok(await fs.stat(path.join(directory,'v',original.version+'.json')));
 });
 
 test('A stranded Windows task lock can be archived only when its registered process is absent', async t => {
