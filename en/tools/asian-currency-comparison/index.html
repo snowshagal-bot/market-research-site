@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-site-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Korean Won vs. Japanese Yen and Taiwan Dollar | Snowshagal</title>
+  <meta name="description" content="Compare the Korean won, Japanese yen and Taiwan dollar in US dollars using historical Federal Reserve rates.">
+  <link rel="canonical" href="https://snowshagal.com/en/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="ko" href="https://snowshagal.com/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="en" href="https://snowshagal.com/en/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="x-default" href="https://snowshagal.com/tools/asian-currency-comparison/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Korean Won vs. Japanese Yen and Taiwan Dollar | Snowshagal">
+  <meta property="og:description" content="Compare the Korean won, Japanese yen and Taiwan dollar in US dollars using historical Federal Reserve rates.">
+  <meta property="og:url" content="https://snowshagal.com/en/tools/asian-currency-comparison/">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/assets/currency-return-theme.js"></script>
+  <link rel="stylesheet" href="/assets/editorial-shell.css?v=69973074f4">
+  <link rel="stylesheet" href="/assets/currency-return.css">
+  <link rel="stylesheet" href="/assets/asian-currency.css">
+  <script type="module" src="/assets/asian-currency-page.mjs"></script>
+</head>
+<body class="editorial-shell-page currency-return asian-currency" data-fx-edition="c6b2d5c1915e9adad0da2c01a7cfcc5ebd8e92589666a99ad8791aa55171fc3e">
+  <header class="fx-header"><div class="fx-wrap fx-mast">
+    <a href="/en/" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
+    <nav aria-label="Display preferences">
+      <a id="fx-language" href="/tools/asian-currency-comparison/" lang="ko">한국어</a>
+      <button id="tool-theme" type="button" aria-pressed="false" hidden>Dark mode</button>
+    </nav>
+  </div></header>
+  <main class="fx-wrap">
+    <section class="fx-intro"><p class="fx-kicker"><a href="/en/tools/">Research Tools</a></p><h1>The Won Against Its Asian Peers</h1><p>How did the Korean won move against the US dollar, and how did it compare with the Japanese yen and Taiwan dollar over the same dates?</p></section>
+    <div class="ac-controls" aria-label="Comparison period">
+      <button class="ac-button" type="button" data-period="week" aria-pressed="true" disabled>1 week</button>
+      <button class="ac-button" type="button" data-period="month" aria-pressed="false" disabled>1 month</button>
+      <button class="ac-button" type="button" data-period="quarter" aria-pressed="false" disabled>3 months</button>
+      <button class="ac-button" type="button" data-period="year" aria-pressed="false" disabled>1 year</button>
+      <button class="ac-button" type="button" data-period="all" aria-pressed="false" disabled>All history</button>
+    </div>
+    <details id="fx-custom" class="ac-custom">
+      <summary>Custom dates</summary>
+      <form class="ac-dates" id="fx-form" novalidate aria-label="Custom dates">
+        <label>Start date<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <label>End date<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-27" disabled></label>
+        <button class="ac-button" id="fx-submit" type="submit" disabled>Apply dates</button>
+      </form>
+    </details>
+    <p class="fx-muted" id="fx-error" role="status"></p>
+    <p id="fx-current" hidden><a href="/en/tools/asian-currency-comparison/">Open the current edition</a></p>
+    <section id="fx-outputs" aria-label="Comparison results">
+      <p id="fx-vintage" role="status" class="fx-muted" hidden></p>
+      <p id="fx-span">2026-11-20 — 2026-11-27</p>
+      <dl class="ac-cardline">
+        <div><dt>Won performance in US dollars</dt><dd id="fx-won">+0.73%</dd></div>
+        <div><dt>Won performance vs. yen</dt><dd id="fx-vs-yen">+1.20 pp</dd></div>
+        <div><dt>Won performance vs. Taiwan dollar</dt><dd id="fx-vs-twd">+0.63 pp</dd></div>
+      </dl>
+      <p class="fx-muted" id="fx-peers">KRW +0.73% · JPY −0.48% · TWD +0.09%</p>
+      <p id="fx-narrative">The won strengthened against the US dollar. It outperformed the Japanese yen. It outperformed the Taiwan dollar.</p>
+      <figure class="ac-chart">
+        <h2>Currency values in US dollars · Start = 100</h2>
+        <div class="ac-legend" aria-label="Currency legend"><span>KRW</span><span>JPY</span><span>TWD</span></div>
+        <canvas id="fx-chart" role="img" aria-label="Comparison chart for the won, yen and Taiwan dollar"></canvas>
+        <label class="fx-muted" for="fx-observation">Explore chart observations</label>
+        <input type="range" id="fx-observation" min="0" step="1" aria-describedby="fx-reading" disabled>
+        <div class="ac-reading" id="fx-reading" role="status"></div>
+        <figcaption id="fx-gaps" class="fx-muted"></figcaption>
+      </figure>
+      <section class="ac-panel">
+        <h2>Underlying rates at the start and end</h2>
+        <table><thead><tr><th scope="col">Date</th><th scope="col">KRW/USD</th><th scope="col">JPY/USD</th><th scope="col">TWD/USD</th></tr></thead>
+          <tbody id="fx-rates"><tr><th scope="row">2026-11-20</th><td>1342.4100</td><td>158.7600</td><td>32.9700</td></tr><tr><th scope="row">2026-11-27</th><td>1332.7400</td><td>159.5200</td><td>32.9400</td></tr></tbody>
+        </table>
+      </section>
+    </section>
+    <section class="ac-panel" id="fx-links" hidden>
+      <h2>Share and cite</h2>
+      <div class="ac-actions"><a id="fx-share" href="#">Copy period link</a><a id="fx-cite" href="#">Copy versioned citation link</a></div>
+      <p class="fx-muted">Period links from the current edition follow updates. Links from a pinned edition and citation links keep that edition while it remains available.</p>
+      <div id="fx-copy-row" hidden><label for="fx-copy-field">Selected link</label><input id="fx-copy-field" readonly></div><p id="fx-copy-status" role="status"></p>
+    </section>
+    <section class="ac-panel ac-method">
+      <h2>Method and data source</h2>
+      <p id="fx-releases" class="fx-muted">Official release date 2026-11-30 · Latest common observation 2026-11-27</p>
+      <p id="fx-revision" class="fx-muted"></p>
+      <p>The series are New York noon buying rates quoted in local currency per US dollar. Seoul closing rates use a different observation time. The Fed releases the daily observations in weekly batches.</p>
+      <p>A higher quote means it takes more local currency to buy a dollar, so that currency’s dollar value falls. Divide the starting quote by the selected date’s quote and multiply by 100 to rebase the index. Subtract one from the same ratio and multiply by 100 for the percentage return.</p>
+      <p>The relative result is the difference between two dollar returns in percentage points. Endpoints need all three rates, and the curves break at missing source observations. Returns exclude interest, taxes and costs. The comparison describes moves and their size.</p>
+      <p><a href="https://www.federalreserve.gov/releases/h10/">Board of Governors of the Federal Reserve System, H.10, Foreign Exchange Rates</a> · Snowshagal calculations · <a href="https://www.federalreserve.gov/disclaimer.htm">Source reuse terms</a></p>
+    </section>
+    <footer><h2>Related reading and tools</h2><ul><li><a href="/reports/en/basics-data-guide-03-usdkrw-closing-rate_EN">What Time Is the Won-Dollar Closing Rate?</a></li><li><a href="/reports/en/Snowshagal_Investment_Note_10_Stronger_Won_EN">The Cost of a Stronger Won</a></li><li><a href="/en/tools/krw-usd-return/">KRW to USD Return Calculator</a></li></ul></footer>
+    <noscript><p>The weekly summary above is from the last published edition. Enable JavaScript to change dates or use the chart.</p></noscript>
+  </main>
+</body>
+</html>

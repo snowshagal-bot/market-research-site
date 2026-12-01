@@ -10,7 +10,8 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
-- **Phase 4B**. The bilingual KRW to USD Investment Return Calculator is under Preview review. Review the browser calculation, share links and More menu on both locales before a separately approved Production release.
+- **Phase 4D**. The bilingual Asian Currency Comparison is on a dedicated Preview branch for owner review. Review the [H.10 data contract](../contracts/asian_currency/ASIAN_CURRENCY_CONTRACT.md), Preview evidence and Verification Gate before approving Production or enabling a local publication task.
+- **Phase 4B**. The bilingual KRW to USD Investment Return Calculator is in Production. The owner-approved editorial correction Verification Gate [#857](https://github.com/snowshagal-bot/market-research-site/actions/runs/46377233986) passed.
 
 - **Phase 3E**. My Library is a browser-only feature delivered through the existing locale asset. Its storage contracts are covered by the Verification Gate and the standalone browser checks. Follow-ups remain the native iOS/Android checks, cover thumbnails, No.10's original contents rail and long-term Worker CPU/TTFB.
 - **Phase 3D**. Content-type search, report reading controls and brand copy are running in Production. Each language's report-body search shard is about 2 MB in compressed transfer. Review search index scaling and smaller downloads under a separate approval.

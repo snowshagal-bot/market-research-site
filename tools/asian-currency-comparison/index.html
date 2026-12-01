@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko" data-site-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>원화·엔화·대만달러 비교 | Snowshagal</title>
+  <meta name="description" content="미 연준의 역사적 환율로 원화·엔화·대만달러의 달러 가치와 상대성과를 비교합니다.">
+  <link rel="canonical" href="https://snowshagal.com/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="ko" href="https://snowshagal.com/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="en" href="https://snowshagal.com/en/tools/asian-currency-comparison/">
+  <link rel="alternate" hreflang="x-default" href="https://snowshagal.com/tools/asian-currency-comparison/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="원화·엔화·대만달러 비교 | Snowshagal">
+  <meta property="og:description" content="미 연준의 역사적 환율로 원화·엔화·대만달러의 달러 가치와 상대성과를 비교합니다.">
+  <meta property="og:url" content="https://snowshagal.com/tools/asian-currency-comparison/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/assets/currency-return-theme.js"></script>
+  <link rel="stylesheet" href="/assets/editorial-shell.css?v=69973074f4">
+  <link rel="stylesheet" href="/assets/currency-return.css">
+  <link rel="stylesheet" href="/assets/asian-currency.css">
+  <script type="module" src="/assets/asian-currency-page.mjs"></script>
+</head>
+<body class="editorial-shell-page currency-return asian-currency" data-fx-edition="c6b2d5c1915e9adad0da2c01a7cfcc5ebd8e92589666a99ad8791aa55171fc3e">
+  <header class="fx-header"><div class="fx-wrap fx-mast">
+    <a href="/" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
+    <nav aria-label="화면 설정">
+      <a id="fx-language" href="/en/tools/asian-currency-comparison/" lang="en">English</a>
+      <button id="tool-theme" type="button" aria-pressed="false" hidden>다크 모드</button>
+    </nav>
+  </div></header>
+  <main class="fx-wrap">
+    <section class="fx-intro"><p class="fx-kicker"><a href="/tools/">리서치 도구</a></p><h1>원화·엔화·대만달러 비교</h1><p>같은 기간에 원화는 달러 대비 얼마나 움직였고, 엔화와 대만달러보다 강했을까요?</p></section>
+    <div class="ac-controls" aria-label="비교 기간">
+      <button class="ac-button" type="button" data-period="week" aria-pressed="true" disabled>1주</button>
+      <button class="ac-button" type="button" data-period="month" aria-pressed="false" disabled>1개월</button>
+      <button class="ac-button" type="button" data-period="quarter" aria-pressed="false" disabled>3개월</button>
+      <button class="ac-button" type="button" data-period="year" aria-pressed="false" disabled>1년</button>
+      <button class="ac-button" type="button" data-period="all" aria-pressed="false" disabled>전체 기간</button>
+    </div>
+    <details id="fx-custom" class="ac-custom">
+      <summary>사용자 지정 기간</summary>
+      <form class="ac-dates" id="fx-form" novalidate aria-label="사용자 지정 기간">
+        <label>시작일<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <label>종료일<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-27" disabled></label>
+        <button class="ac-button" id="fx-submit" type="submit" disabled>기간 적용</button>
+      </form>
+    </details>
+    <p class="fx-muted" id="fx-error" role="status"></p>
+    <p id="fx-current" hidden><a href="/tools/asian-currency-comparison/">최신판 열기</a></p>
+    <section id="fx-outputs" aria-label="비교 결과">
+      <p id="fx-vintage" role="status" class="fx-muted" hidden></p>
+      <p id="fx-span">2026-11-20 — 2026-11-27</p>
+      <dl class="ac-cardline">
+        <div><dt>원화의 달러 기준 가치 변화</dt><dd id="fx-won">+0.73%</dd></div>
+        <div><dt>엔화 대비 원화 성과</dt><dd id="fx-vs-yen">+1.20%p</dd></div>
+        <div><dt>대만달러 대비 원화 성과</dt><dd id="fx-vs-twd">+0.63%p</dd></div>
+      </dl>
+      <p class="fx-muted" id="fx-peers">KRW +0.73% · JPY −0.48% · TWD +0.09%</p>
+      <p id="fx-narrative">원화의 달러 가치가 올랐습니다. 엔화보다 성과가 높았습니다. 대만달러보다 성과가 높았습니다.</p>
+      <figure class="ac-chart">
+        <h2>통화의 달러 가치 · 시작일 100</h2>
+        <div class="ac-legend" aria-label="통화 범례"><span>KRW</span><span>JPY</span><span>TWD</span></div>
+        <canvas id="fx-chart" role="img" aria-label="원화·엔화·대만달러의 달러 가치 비교"></canvas>
+        <label class="fx-muted" for="fx-observation">차트에서 관측일 선택</label>
+        <input type="range" id="fx-observation" min="0" step="1" aria-describedby="fx-reading" disabled>
+        <div class="ac-reading" id="fx-reading" role="status"></div>
+        <figcaption id="fx-gaps" class="fx-muted"></figcaption>
+      </figure>
+      <section class="ac-panel">
+        <h2>시작일과 종료일의 원천 호가</h2>
+        <table><thead><tr><th scope="col">관측일</th><th scope="col">KRW/USD</th><th scope="col">JPY/USD</th><th scope="col">TWD/USD</th></tr></thead>
+          <tbody id="fx-rates"><tr><th scope="row">2026-11-20</th><td>1342.4100</td><td>158.7600</td><td>32.9700</td></tr><tr><th scope="row">2026-11-27</th><td>1332.7400</td><td>159.5200</td><td>32.9400</td></tr></tbody>
+        </table>
+      </section>
+    </section>
+    <section class="ac-panel" id="fx-links" hidden>
+      <h2>공유 및 인용</h2>
+      <div class="ac-actions"><a id="fx-share" href="#">기간 링크 복사</a><a id="fx-cite" href="#">데이터판 고정 링크 복사</a></div>
+      <p class="fx-muted">최신판에서 만든 기간 링크는 최신 데이터를 사용합니다. 고정판의 기간 링크와 인용 링크는 보존 중인 데이터판을 유지합니다.</p>
+      <div id="fx-copy-row" hidden><label for="fx-copy-field">선택한 링크</label><input id="fx-copy-field" readonly></div><p id="fx-copy-status" role="status"></p>
+    </section>
+    <section class="ac-panel ac-method">
+      <h2>방법론과 데이터 출처</h2>
+      <p id="fx-releases" class="fx-muted">공식 발표일 2026-11-30 · 최신 공통 관측일 2026-11-27</p>
+      <p id="fx-revision" class="fx-muted"></p>
+      <p>뉴욕 정오의 매입환율을 1달러당 현지 통화 단위로 관측합니다. 서울 종가와는 관측 시각이 다릅니다. 원천은 일별 자료를 주간 단위로 공개합니다.</p>
+      <p>호가가 오르면 1달러에 필요한 현지 통화가 늘어 통화의 달러 가치는 낮아집니다. 시작 호가를 선택일 호가로 나누고 100을 곱해 지수를 계산합니다. 기간 변화율은 이 비율에서 1을 뺀 뒤 100을 곱합니다.</p>
+      <p>상대성과는 두 통화의 달러 기준 변화율 차이(%p)입니다. 비교에는 세 값이 있는 날짜만 사용하며 원천 결측일에는 선을 끊습니다. 성과에는 이자·세금·비용을 포함하지 않으며, 움직임의 원인은 이 비교로 판단할 수 없습니다.</p>
+      <p><a href="https://www.federalreserve.gov/releases/h10/">Board of Governors of the Federal Reserve System, H.10, Foreign Exchange Rates</a> · Snowshagal 계산 · <a href="https://www.federalreserve.gov/disclaimer.htm">원천 이용 근거</a></p>
+    </section>
+    <footer><h2>관련 읽을거리와 도구</h2><ul><li><a href="/reports/basics-data-guide-03-usdkrw-closing-rate">원·달러 환율 종가는 몇 시 숫자인가</a></li><li><a href="/reports/20261009_Investment_Note_Won_Strength_Bill">강한 원화의 비용</a></li><li><a href="/tools/krw-usd-return/">원화 자산의 달러 수익률 계산기</a></li></ul></footer>
+    <noscript><p>위 주간 요약은 마지막 발행 데이터판입니다. 기간을 바꾸거나 차트를 보려면 JavaScript를 켜세요.</p></noscript>
+  </main>
+</body>
+</html>

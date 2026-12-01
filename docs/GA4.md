@@ -87,3 +87,16 @@ Official references:
 - [GA4 configuration fields](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)
 - [Data redaction](https://support.google.com/analytics/answer/13544947?hl=en)
 - [User-provided data collection and how to disable it](https://support.google.com/analytics/answer/14077171?hl=en)
+## Asian Currency Comparison measurement plan
+
+The tool currently exits the HTML middleware before GA4 injection. The tool's CSP and referrer policy constrain both integration and attribution. The existing initializer strips URL queries and fragments from page locations and reduces referrers to origin. Enhanced measurement remains off. Below are the smallest measurement changes for a future separate approval.
+
+|Measure|Available with current settings|Potential event or report after approval|
+|---|---|---|
+|KO/EN tool visits|Search Console can report organic clicks by the two bare, indexed URLs after publication. Cloudflare route aggregates, where visible, can count GETs by locale including bots and reloads.|One normal GA4 `page_view` per full tool load via the approved site's sanitized initializer. Filter on canonical KO/EN paths.|
+|Related report → tool|Origin-only referrers combine internal sources. Existing report pageviews alone cannot identify the click.|Emit one click event for explicitly marked tool links from approved reports. Send fixed `direction=to_tool` and `locale`. Use an approved public report slug only if per-report attribution is necessary.|
+|Tool → related report|A report receives its ordinary pageview. The tool's referrer policy and the site's origin sanitization leave the originating tool unidentifiable in that event.|Use the same mark with fixed `direction=to_report` on approved related links. Test delivery when navigation leaves the page.|
+|Share and cite use|Current copy operations and citation fragments stay in the browser.|Count successful copy actions with two fixed kinds, period and citation. Count fallback manual-copy display separately if needed. Copy success measures copy behavior.|
+|Weekly return|Origin requests cannot identify a reader returning. Browser analytics may be limited by cookies or blocking.|Use the same property and tool pageview for week-by-week aggregated returning users. Compare cohorts across the first eight H.10 releases with a documented New York or property time zone.|
+
+Any proposal should go through the existing privacy review before allowing GA4 only on the two tool documents, and before enabling explicit events. Keep property-wide enhanced measurement and user-provided-data collection off. Event payloads should exclude rate values, selected dates, entire hrefs, citation hashes, search terms and new identifiers. Exercise Realtime and DebugView on separately approved live QA traffic. [GA4 event parameters](https://support.google.com/analytics/table/13594742) · [GA4 recommended events](https://support.google.com/analytics/answer/9267735/)

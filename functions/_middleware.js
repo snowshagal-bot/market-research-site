@@ -367,11 +367,12 @@ export async function onRequest(context) {
 
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
-  if (/^\/(?:en\/)?tools\/krw-usd-return(?:\/|\/index(?:\.html)?|\.html)?$/.test(url.pathname)) {
+  if (/^\/(?:en\/)?tools(?:\/?|\/(?:index(?:\.html)?|(?:krw-usd-return|asian-currency-comparison)(?:\/|\/index(?:\.html)?|\.html)?))$/.test(url.pathname)) {
     // Shared assumptions live in location.hash. Keep this document free of
     // analytics injectors (including edge-inserted third-party scripts).
     const headers = new Headers(response.headers);
-    headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'");
+    const connect = url.pathname.includes('/asian-currency-comparison') ? "'self'" : "'none'";
+    headers.set('Content-Security-Policy', `default-src 'self'; script-src 'self'; connect-src ${connect}; base-uri 'none'; form-action 'none'; object-src 'none'`);
     headers.set('Referrer-Policy', 'no-referrer');
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
@@ -567,7 +568,7 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=6fbf576fd5" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=716ab6613e"${translationAttr}></script>${engagement}`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=850c688873" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=716ab6613e"${translationAttr}></script>${engagement}`;
   const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the
