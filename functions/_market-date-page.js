@@ -156,10 +156,17 @@ function dotDate(value, lang) {
 
 export function makeFormat(lang) {
   const ko = lang !== 'en';
-  const number = (value, digits = 2) => valid(value)
-    ? new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
-    : '--';
-  const integer = (value) => valid(value) ? new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US', { maximumFractionDigits: 0 }).format(value) : '--';
+  const formats = new Map();
+  const number = (value, digits = 2) => {
+    if (!valid(value)) return '--';
+    let format = formats.get(digits);
+    if (!format) {
+      format = new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      formats.set(digits, format);
+    }
+    return format.format(value);
+  };
+  const integer = value => number(value, 0);
   const signClass = (value) => !valid(value) || value === 0 ? 'neutral' : value > 0 ? 'up' : 'down';
   const signed = (value, digits = 2) => valid(value) ? `${value > 0 ? '+' : value < 0 ? '−' : ''}${number(Math.abs(value), digits)}` : '--';
   const pct = (value) => valid(value) ? `${signed(value, 2)}%` : '--';

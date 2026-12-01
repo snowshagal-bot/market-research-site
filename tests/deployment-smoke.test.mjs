@@ -126,7 +126,8 @@ async function withServer(options, fn) {
     }
     if (pathname === '/reports/ko-smoke' || pathname === '/reports/en/en-smoke') {
       response.writeHead(200, { 'content-type': 'text/html', ...commonHeaders });
-      response.end(html(options.wrongCanonical ? 'https://snowshagal.com/elsewhere' : `https://snowshagal.com${pathname}`));
+      const body = html(options.wrongCanonical ? 'https://snowshagal.com/elsewhere' : `https://snowshagal.com${pathname}`);
+      response.end(pathname === options.incompleteReport ? body.replace('</body></html>', '') : body);
       return;
     }
     if (pathname === '/reports/ko-smoke.html' || pathname === '/reports/en/en-smoke.html') {
@@ -386,6 +387,10 @@ test('the 404 grace is limited to the latest reports: a 404 anywhere else fails 
 test('a report that appears after a 404 is still held to its canonical', async () => {
   const run = await runWithClock({ sequence: { '/reports/ko-smoke': [404, 'ok'] }, wrongCanonical: true });
   assert.match(failedCheck(run.result, 'latest KO report').message, /canonical mismatch/);
+});
+
+test('a report with a correct canonical and a truncated HTTP 200 fails the smoke', async () => {
+  await expectFailure({ incompleteReport: '/reports/ko-smoke' }, 'latest KO report', /incomplete report HTML/);
 });
 
 test('the propagation window fits in the smoke job together with the Cloudflare wait before it', async () => {

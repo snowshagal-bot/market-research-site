@@ -562,7 +562,7 @@ async function marketTodayEdits(url, env, lang, budgetMs) {
     soft(loadDomesticRatesDay(env, date)),
     soft(loadMarketFundsDay(env, 'latest')),
     soft(loadTrend(db, date)),
-    soft(env.ASSETS?.fetch ? loadPosts(new Request(new URL('/data/posts.json', url)), env) : null)
+    soft(env.ASSETS?.fetch ? loadPosts(new Request(new URL('/data/posts.json', url)), env, { memoizeAssets: true }) : null)
   ]);
   if (!data?.payload) throw new Error('Latest final market snapshot unavailable');
   const dashboard = renderMarketDateMain(data.payload, lang, {

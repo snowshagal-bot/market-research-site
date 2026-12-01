@@ -97,6 +97,14 @@ function canonicalFromHtml(html) {
   return '';
 }
 
+function assertCompleteReport(html, label) {
+  const head = /<head\b[^>]*>[\s\S]*?<\/head\s*>/i.exec(html);
+  const body = /<body\b[^>]*>([\s\S]*?)<\/body\s*>\s*<\/html\s*>/i.exec(html);
+  if (!/<html\b/i.test(html) || !head || !body?.[1].trim() || body.index < head.index + head[0].length) {
+    throw new Error(`${label}: incomplete report HTML`);
+  }
+}
+
 function assertStatus(response, expected, label, detail = '') {
   if (response.status !== expected) {
     throw new Error(`${label}: expected HTTP ${expected}, received ${response.status}${detail}`);
@@ -272,6 +280,7 @@ export async function runSmoke({
       const { response, retried, failureDetail } = await requestPublishedReport(latestName, cleanPath, { headers: { accept: 'text/html' } });
       assertStatus(response, 200, cleanPath, failureDetail);
       const html = await response.text();
+      assertCompleteReport(html, cleanPath);
       const expectedCanonical = `${PRODUCTION_ORIGIN}${encodeURI(cleanPath)}`;
       const actualCanonical = canonicalFromHtml(html);
       if (decodeURI(actualCanonical) !== decodeURI(expectedCanonical)) {

@@ -28,6 +28,10 @@ export function temporaryDataPage(page, lang) {
     disclosures: {
       ko: ['공시 데이터를 잠시 불러올 수 없습니다.', '/', '홈'],
       en: ['Disclosure filings are temporarily unavailable.', '/en/', 'Home']
+    },
+    report: {
+      ko: ['리포트를 잠시 불러올 수 없습니다.', '/', '홈'],
+      en: ['This report is temporarily unavailable.', '/en/', 'Home']
     }
   }[page][lang];
   const [message, href, label] = copy;

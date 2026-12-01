@@ -270,9 +270,11 @@ test('withFeedLink removes any Atom link already there and writes exactly one ba
 
 test('the middleware gives a report exactly one feed link for its language, keeps hreflang it adds, and drops any the upload carried', async () => {
   const uploaded = '<!doctype html><html><head><title>Sample</title><link rel="alternate" type="application/atom+xml" title="stale" href="/stale.xml"><link rel="alternate" hreflang="ko" href="https://snowshagal.com/reports/sample"></head><body><p>Body</p></body></html>';
-  const next = async () => new Response(uploaded, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
   for (const [pathname, lang] of [['/reports/sample', 'ko'], ['/reports/en/sample', 'en']]) {
-    const res = await middlewareRequest({ request: new Request(`https://snowshagal.com${pathname}`), next, env: {} });
+    const url = `https://snowshagal.com${pathname}`;
+    const next = async () => new Response(uploaded.replace('</head>', `<link rel="canonical" href="${url}"></head>`),
+      { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    const res = await middlewareRequest({ request: new Request(url), next, env: {} });
     const html = await res.text();
     const links = html.match(ATOM_LINK) || [];
     assert.equal(links.length, 1, `${pathname}: ${links.length} Atom links`);

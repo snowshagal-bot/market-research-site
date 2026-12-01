@@ -64,6 +64,22 @@ const head = (html) => html.slice(0, html.indexOf('</head>'));
 
 /* ================================================================ disclosures */
 
+test('the public feed reads one snapshot and leaves schema and seeding to administrative paths', async () => {
+  const sql = [];
+  const readOnly = {
+    prepare(statement) {
+      sql.push(statement);
+      return db.prepare(statement);
+    }
+  };
+  const feed = await loadDisclosureFeed({ COMMENTS_DB: readOnly }, { queryDate: '2026-09-16' });
+  assert.equal(feed.totalPublished, 7);
+  assert.equal(feed.showingCount, 7);
+  assert.equal(sql.length, 1);
+  assert.match(sql[0], /^WITH target AS MATERIALIZED/);
+  assert.doesNotMatch(sql[0], /CREATE|ALTER|INSERT|UPDATE/);
+});
+
 test('/disclosures/ ships the latest published filings in the HTTP response, not a loading placeholder', async () => {
   const feed = await loadDisclosureFeed({ COMMENTS_DB: db });
   assert.equal(feed.date, '2026-09-16');

@@ -103,7 +103,7 @@ test('all 10 category landing pages contain canonical siteFooter markup', async 
 
 test('middleware injects footer CSS into head and siteFooter into body for reports', async () => {
   const mockHtml = `<!doctype html><html><head><title>Sample Report</title></head><body><div class="content">Report body</div></body></html>`;
-  const next = async () => new Response(mockHtml, {
+  const next = (href) => async () => new Response(mockHtml.replace('</head>', `<link rel="canonical" href="${href}"></head>`), {
     status: 200,
     headers: { 'content-type': 'text/html; charset=utf-8' }
   });
@@ -111,7 +111,7 @@ test('middleware injects footer CSS into head and siteFooter into body for repor
   // KO Report
   const koRes = await middlewareRequest({
     request: new Request('https://snowshagal.com/reports/sample'),
-    next,
+    next: next('https://snowshagal.com/reports/sample'),
     env: {}
   });
   const koBody = await koRes.text();
@@ -122,7 +122,7 @@ test('middleware injects footer CSS into head and siteFooter into body for repor
   // EN Report
   const enRes = await middlewareRequest({
     request: new Request('https://snowshagal.com/reports/en/sample'),
-    next,
+    next: next('https://snowshagal.com/reports/en/sample'),
     env: {}
   });
   const enBody = await enRes.text();
