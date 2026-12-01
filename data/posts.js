@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-01-research-lafsgm",
+    "type": "research",
+    "typeLabel": "Research",
+    "lang": "en",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-12-01",
+    "registeredAt": "2026-12-01T13:10:53.164Z",
+    "legacyImport": false,
+    "title": "After Semiconductors, Is Biotech Next?",
+    "seoTitle": "After Semiconductors, Is Biotech Next? The Keytruda Patent Cliff",
+    "subtitle": "",
+    "description": "Keytruda and other blockbusters face a wave of patent expirations from 2028. This report examines how Korean companies can earn revenue from subcutaneous drug delivery, biosimilars, new drugs and contract manufacturing.",
+    "summary": "Evaluate sees over $500bn in drug sales exposed to patent expiry in 2026–32 ($99bn in 2028). Biotech M&A reached $138.8bn through Q3. By mid-November, U.S. biotech rose 28% and KOSDAQ biotech fell 46%. Korea’s prospects vary by business model. CMS rules limit reformulation’s ability to delay Medicare negotiation. Ivonescimab improved progression-free survival; final overall survival and FDA assessment remain unresolved. Watch upfront payments, clinical progress and recurring revenue and profits.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "china",
+      "ai",
+      "pharma-stocks"
+    ],
+    "readingMinutes": 25,
+    "href": "reports/en/20261201_Research_NO17_Bio_Patent_Cliff_Cover_EN.html",
+    "translationGroup": "2026-12-01-research-1fss6v5",
+    "coverImage": "covers/2026-12-01-research-lafsgm.webp",
+    "shareCardImage": "covers/share/2026-12-01-research-lafsgm.jpg",
+    "coverThumbnail": "covers/2026-12-01-research-lafsgm-450.webp"
+  },
+  {
     "id": "2026-12-01-research-1fss6v5",
     "type": "research",
     "typeLabel": "비정기 리서치",
