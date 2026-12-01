@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-01-daily-1o9m89l",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-12-01",
+    "registeredAt": "2026-12-01T10:08:31.982Z",
+    "legacyImport": false,
+    "title": "Record Chip Exports, but Fewer Than Half of Stocks Rise; KOSPI Up 1.2% for Fourth Straight Day",
+    "subtitle": "",
+    "description": "KOSPI closed at 5,284.58 (+1.21%) on Dec. 1 as record November chip exports and U.S. chip gains lifted the index. Foreign net buying reached KRW 925.1bn, but only 49.0% of stocks rose. What drove the market and what to watch next.",
+    "summary": "Nov. 30 SOX +2.74% and record November chip exports ($62.98bn, +264.9% y/y) lifted KOSPI to 5,393.06 (+3.29%) before it gave back ~63% of the gain, closing at 5,284.58 (+1.21%) for a fourth rise. Exports/workday m/m: total +0.9%, chips +6.7%, ex-chips -4.6%. Foreign net buying: KRW 925.1bn cash, 41bn futures; program net buying fell ~93%. KOSPI breadth: 86.2% (Nov. 27), 74.3% (Nov. 30), 49.0%; KOSDAQ -0.66%. Next: >5,290.53, >50% advancers and foreign buying in both markets.",
+    "takeaway": "Record chip exports lift KOSPI for a fourth session, but fewer than half of stocks advance.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-01_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-01-daily-od7aph",
+    "coverImage": "covers/2026-12-01-daily-1o9m89l.webp",
+    "shareCardImage": "covers/share/2026-12-01-daily-1o9m89l.jpg",
+    "coverThumbnail": "covers/2026-12-01-daily-1o9m89l-450.webp"
+  },
+  {
     "id": "2026-12-01-daily-od7aph",
     "type": "daily",
     "typeLabel": "주식 리포트",
