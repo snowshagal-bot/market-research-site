@@ -16,6 +16,8 @@ async function marketRuntime(lang = 'ko') {
   };
   const window = {};
   const context = vm.createContext({ window, document, location: { hostname: 'localhost' }, Intl, Date, Set, console });
+  if (lang === 'en') vm.runInContext(await read('assets/market-company-data.js'), context);
+  vm.runInContext(await read('assets/market-ui.js'), context);
   vm.runInContext(script, context);
   return window.MARKET_CLOSE;
 }
@@ -211,11 +213,15 @@ test('the English page shows the basis, sources and short-ratio scope in English
   assert.doesNotMatch(plain.innerHTML, /KRX\+NXT 합산 정규시장 거래대금 대비/);
 });
 
-test('the English company list matches the date pages for every name they share', async () => {
+test('existing brands are preserved only for verified security identities', async () => {
   const en = await marketRuntime('en');
-  for (const [ticker, name] of [['068270', 'Celltrion'], ['012450', 'Hanwha Aerospace'], ['034020', 'Doosan Enerbility'],
-    ['042660', 'Hanwha Ocean'], ['055550', 'Shinhan Financial Group'], ['329180', 'HD Hyundai Heavy Industries']]) {
-    assert.equal(en.companyName({ ticker, name: '한글이름' }), name);
+  for (const [ticker, name, label] of [
+    ['068270', '셀트리온', 'Celltrion'], ['012450', '한화에어로스페이스', 'Hanwha Aerospace'],
+    ['034020', '두산에너빌리티', 'Doosan Enerbility'], ['042660', '한화오션', 'Hanwha Ocean'],
+    ['055550', '신한지주', 'Shinhan Financial Group'], ['329180', 'HD현대중공업', 'HD Hyundai Heavy Industries']
+  ]) {
+    assert.equal(en.companyName({ ticker, name }), label);
+    assert.equal(en.companyName({ ticker, name: '다른기업' }), ticker);
   }
 });
 
@@ -270,7 +276,7 @@ test('English company resolver covers every fixture ticker and never leaks Korea
     ['009150', 'Samsung Electro-Mechanics'], ['005380', 'Hyundai Motor'], ['373220', 'LG Energy Solution'], ['207940', 'Samsung Biologics'],
     ['028260', 'Samsung C&T'], ['105560', 'KB Financial Group'], ['042700', 'Hanmi Semiconductor'], ['047810', 'Korea Aerospace Industries'],
     ['095570', 'AJ Networks'], ['095340', 'ISC'], ['013890', 'Zinus'], ['035420', 'NAVER'],
-    ['012750', '012750'], ['032830', '032830'], ['056190', 'SFA'], ['330590', '330590']
+    ['012750', 'S-1 CORPORATION'], ['032830', 'Samsung Life Insurance co., Ltd'], ['056190', 'SFA'], ['330590', 'LOTTE REIT Co., Ltd.']
   ]);
   const companies = [
     ...data.market_cap_top10,
@@ -284,6 +290,11 @@ test('English company resolver covers every fixture ticker and never leaks Korea
     assert.doesNotMatch(en.companyName(item), /[\u3131-\u318e\uac00-\ud7a3]/);
   }
   assert.equal(en.companyName({ ticker: '123456', name: '미등록회사' }), '123456');
+  assert.equal(en.companyName({ ticker: '097955', name: 'CJ제일제당 우' }), '097955');
+  assert.equal(en.companyName({ ticker: '123456', name: 'KRX Example ETF' }), 'KRX Example ETF');
+  assert.equal(en.companyName({ ticker: '381970', name: '케이카' }), '381970');
+  assert.equal(en.companyName({ ticker: '381970', name: 'KG모빌리티플랫폼' }), 'KG Mobility Platform Co., Ltd.');
+  assert.equal(en.companyName({ ticker: '0175C0', name: '유캐스트' }), 'EUCAST Co., LTD');
 });
 
 test('Market layout explicitly supports dark mode and compact mobile widths, without the retired mountain hero', async () => {

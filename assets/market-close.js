@@ -16,7 +16,7 @@
     arbitrage: '차익', nonArbitrage: '비차익', total: '전체', netBuy: '순매수', spot: 'KOSPI200 현물', future: '선물', basis: '베이시스',
     rankingsTitle: '등락률 · 거래대금 상위 종목',
     rankGainers: '상승률 상위', rankLosers: '하락률 상위', rankTurnover: '거래대금 상위', high52: '52주 신고가', high52Basis: '장중 기준 · 네이버 금융 집계', low52: '52주 신저가', stocksUnit: '종목', limitUp: '상한가', limitDown: '하한가', tradingValue: '거래대금', rankingsNone: '해당 종목 없음', rankingsUnavailable: '이날 종목 순위 데이터 없음', rankingsNote: '주식 종목만(ETF·ETN 제외) · 15:30 정규장 종가 · 등락률은 KRX 전일 종가 대비 · 네이버 금융 순위를 장 마감 후 15:35~15:39에 저장',
-    turnover: '거래대금', previousTurnover: '전일 거래대금', average5: '5일 평균', ratio5: '5일 평균 대비', concentration: '수급 집중도 (상위 비중)', concentrationUnavailable: '정규장 기준 값 없음', regularUnavailable: '정규장 기준 값 없음', foreignBuy: '외국인 매수', foreignSell: '외국인 매도', institutionBuy: '기관 매수', institutionSell: '기관 매도', top1: 'TOP1', top5: 'TOP5',
+    turnover: '거래대금', previousTurnover: '전일 거래대금', average5: '5일 평균', ratio5: '5일 평균 대비', concentration: '수급 집중도 (상위 비중)', regularUnavailable: '정규장 기준 값 없음', foreignBuy: '외국인 매수', foreignSell: '외국인 매도', institutionBuy: '기관 매수', institutionSell: '기관 매도',
     shortSummary: '시장별 공매도', shortValue: '공매도 거래대금 TOP5', shortRatio: '공매도 비중 TOP5', valueRatio: '거래대금 비중', shortAmount: '공매도 거래대금', shortRatioScope: '거래대금 비중은 KRX+NXT 합산 정규시장 거래대금 대비입니다.',
     rank: '순위', stock: '종목명', price: '종가', change: '등락률', marketCap: '시가총액', source: '데이터 출처', generated: '데이터 갱신',
     sessionPage: '이 거래일 마감 기록', archivePage: '날짜별 마감 기록 전체', sectorsPage: '업종·테마 등락률 순위', flowsPage: '투자자별 수급 · 월간 누적', indicatorsPage: '지표별 일별 기록',
@@ -72,7 +72,7 @@
     arbitrage: 'Arbitrage', nonArbitrage: 'Non-arbitrage', total: 'Total', netBuy: 'Net buy', spot: 'KOSPI 200 spot', future: 'Futures', basis: 'Basis',
     rankingsTitle: 'Top Movers & Most Traded',
     rankGainers: 'Top gainers', rankLosers: 'Top losers', rankTurnover: 'Most traded by value', high52: '52-week highs', high52Basis: 'intraday · Naver Finance count', low52: '52-week lows', stocksUnit: '', limitUp: 'Limit up', limitDown: 'Limit down', tradingValue: 'Value', rankingsNone: 'None', rankingsUnavailable: 'Stock rankings unavailable for this session', rankingsNote: 'Stocks only (ETFs and ETNs excluded) · regular-session close at 15:30 KST · change against the previous KRX close · Naver Finance rankings saved after the close, 15:35–15:39 KST',
-    turnover: 'Turnover', previousTurnover: 'Previous', average5: '5-session avg.', ratio5: 'vs. 5-session avg.', concentration: 'Flow Concentration (Top Share)', concentrationUnavailable: 'No regular-session value', regularUnavailable: 'No regular-session value', foreignBuy: 'Foreign buy', foreignSell: 'Foreign sell', institutionBuy: 'Institution buy', institutionSell: 'Institution sell', top1: 'TOP1', top5: 'TOP5',
+    turnover: 'Turnover', previousTurnover: 'Previous', average5: '5-session avg.', ratio5: 'vs. 5-session avg.', concentration: 'Flow Concentration (Top Share)', regularUnavailable: 'No regular-session value', foreignBuy: 'Foreign buy', foreignSell: 'Foreign sell', institutionBuy: 'Institution buy', institutionSell: 'Institution sell',
     shortSummary: 'Market Short Selling', shortValue: 'Top 5 by Short Value', shortRatio: 'Top 5 by Short Ratio', valueRatio: 'Value ratio', shortAmount: 'Short value', shortRatioScope: 'Value ratio is against KRX+NXT combined regular-session turnover.',
     rank: 'Rank', stock: 'Company', price: 'Close', change: 'Change', marketCap: 'Market cap', source: 'Sources', generated: 'Data updated',
     sessionPage: 'This session’s record', archivePage: 'All sessions by date', sectorsPage: 'Sector & theme rankings', flowsPage: 'Investor flows by month', indicatorsPage: 'Daily history by indicator',
@@ -124,31 +124,6 @@
     CNYKRW: 'CNY/KRW', EURKRW: 'EUR/KRW', USDJPY: 'USD/JPY', BRENT: 'Brent Crude', NATGAS: 'Natural Gas', SILVER: 'Silver', COMEX_COPPER: 'Copper',
     KTB3Y: 'KTB 3Y', KTB10Y: 'KTB 10Y', CORPAA3Y: 'Corporate AA- 3Y', CD91: 'CD 91-day',
     KOSPI: 'KOSPI', KOSDAQ: 'KOSDAQ', 'KOSPI200선물': 'KOSPI 200 Futures', '기관': 'Institution', '외국인': 'Foreign', '개인': 'Retail', '차익': 'Arbitrage', '비차익': 'Non-arbitrage', '전체': 'Total'
-  };
-
-  const KRX_COMPANY_NAMES_EN = {
-    '000660': 'SK hynix',
-    '005380': 'Hyundai Motor',
-    '005930': 'Samsung Electronics',
-    '005935': 'Samsung Electronics Pref.',
-    '009150': 'Samsung Electro-Mechanics',
-    '013890': 'Zinus',
-    '012450': 'Hanwha Aerospace',
-    '028260': 'Samsung C&T',
-    '034020': 'Doosan Enerbility',
-    '035420': 'NAVER',
-    '042660': 'Hanwha Ocean',
-    '042700': 'Hanmi Semiconductor',
-    '047810': 'Korea Aerospace Industries',
-    '055550': 'Shinhan Financial Group',
-    '068270': 'Celltrion',
-    '095340': 'ISC',
-    '095570': 'AJ Networks',
-    '105560': 'KB Financial Group',
-    '207940': 'Samsung Biologics',
-    '329180': 'HD Hyundai Heavy Industries',
-    '373220': 'LG Energy Solution',
-    '402340': 'SK Square'
   };
 
   const html = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
@@ -236,14 +211,8 @@
     if (abs >= 1e12) return `KRW ${sign}${number(abs / 1e12, 2)}tn`;
     return `KRW ${sign}${number(abs / 1e9, 0)}bn`;
   };
-  const companyName = item => {
-    const rawName = String(item?.name ?? item?.top_name ?? '').trim();
-    const ticker = String(item?.ticker ?? item?.top_ticker ?? '').trim();
-    if (ko) return rawName || ticker || '--';
-    if (KRX_COMPANY_NAMES_EN[ticker]) return KRX_COMPANY_NAMES_EN[ticker];
-    if (rawName && !/[\u3131-\u318e\uac00-\ud7a3]/i.test(rawName)) return rawName;
-    return ticker || '--';
-  };
+  const companyName = item => root.MARKET_UI?.marketCompanyName(item, ko ? 'ko' : 'en')
+    ?? String((ko && (item?.name || item?.top_name)) || item?.ticker || item?.top_ticker || '--');
   // The 1W/1M aggregate carries no display name, so the Korean page needs its own (the TODAY
   // payload's names, the same words).
   const namesKo = {
@@ -961,7 +930,7 @@
       [copy.foreignSell, concentration['외국인']?.sell],
       [copy.institutionBuy, concentration['기관']?.buy],
       [copy.institutionSell, concentration['기관']?.sell]
-    ].filter(entry => entry[1]);
+    ].filter(([, item]) => item);
     const shortScopeNote = ['KOSPI', 'KOSDAQ'].some(key => /NXT/.test(String(shorts.market_summary?.[key]?.coverage_scope || '')))
       ? `<p class="unit-note">${html(copy.shortRatioScope)}</p>` : '';
     const shortList = (items, isRatio = false) => !(items || []).length ? `<p class="unit-note">${copy.regularUnavailable}</p>` : `<ol class="rank-list">${(items || []).map((item, index) => `<li><span>${index + 1}. <b>${html(companyName(item))}</b><small>${html(item?.market || '')}</small></span><strong>${isRatio ? ratioPct(item?.short_value_ratio) : won(item?.short_value_won)}</strong></li>`).join('')}</ol>`;
@@ -970,7 +939,7 @@
       <div class="mk-stats">${stats}</div>
       <details class="mk-details"><summary>${copy.detailsMore}</summary>
         <div class="short-ranks"><div><h4>${copy.shortValue}</h4>${shortList(shorts.top5_by_value)}</div><div><h4>${copy.shortRatio}</h4>${shortList(shorts.top5_by_ratio, true)}</div></div>${shortScopeNote}
-        <h4 class="subsection-title">${copy.concentration}</h4><div class="concentration-grid">${concentrationItems.length ? concentrationItems.map(([label, item]) => `<div><span>${label}</span><b>${copy.top1} ${ratioPct(item?.top1_ratio)} · ${copy.top5} ${ratioPct(item?.top5_ratio)}</b><small>${html(companyName(item))}</small></div>`).join('') : `<p class="unit-note">${copy.concentrationUnavailable}</p>`}</div>
+        <h4 class="subsection-title">${copy.concentration}</h4><div class="concentration-grid">${concentrationItems.length ? concentrationItems.map(([label, item]) => `<div><span>${label}</span><b>TOP1 ${ratioPct(item.top1_ratio)} · TOP5 ${ratioPct(item.top5_ratio)}</b><small>${html(companyName(item))}</small></div>`).join('') : `<p class="unit-note">${copy.regularUnavailable}</p>`}</div>
       </details>
     </section>`;
 
@@ -1093,7 +1062,7 @@
           <div class="mk-section-head"><h2 id="mk-global-title">${copy.globalTitle}</h2><span>${copy.globalCaption}</span></div>
           ${boards}
         </section>
-        <div class="market-data-note"><p>${copy.source}: ${html(sourceLine(Array.from(sourceSet)))}</p><p>${html(generatedAtText(data.meta?.generated_at))} · ${html(data.meta?.schema_version || '')}</p></div>
+        <div class="market-data-note"><p>${copy.source}: ${html(sourceLine(Array.from(sourceSet)))}</p><p>${html(generatedAtText(data.meta?.generated_at))} · ${html(data.meta?.schema_version || '')}</p>${ko ? '' : (root.MARKET_UI?.marketCompanyCredit || '')}</div>
         <p class="market-archive-links">${/^\d{4}-\d{2}-\d{2}$/.test(String(marketDate || '')) ? `<a href="${ko ? '/market/' : '/en/market/'}${html(marketDate)}/">${html(copy.sessionPage)} →</a>` : ''}<a href="${ko ? '/market/' : '/en/market/'}archive/">${html(copy.archivePage)} →</a><a href="${ko ? '/market/' : '/en/market/'}sectors/">${html(copy.sectorsPage)} →</a><a href="${ko ? '/market/' : '/en/market/'}investor-flows/">${html(copy.flowsPage)} →</a><a href="${ko ? '/market/' : '/en/market/'}archive/#indicators">${html(copy.indicatorsPage)} →</a></p>
       </div>`;
     target.innerHTML = output;

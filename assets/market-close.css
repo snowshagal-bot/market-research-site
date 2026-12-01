@@ -501,3 +501,9 @@ html[data-theme="dark"] .mk-summary{border:1px solid var(--line)}
 }
 /* Up to 760px a row wraps its figures under its name; the line is left out there, as on the phone quote boards. */
 @media(max-width:760px){.range-item-trend{display:none}}
+
+/* Official English company names can be much longer than trading symbols. */
+html[lang="en"] .ranking-name b,
+html[lang="en"] .rank-list b,
+html[lang="en"] .stock-name b,
+html[lang="en"] .concentration-grid small{white-space:normal;overflow-wrap:anywhere}

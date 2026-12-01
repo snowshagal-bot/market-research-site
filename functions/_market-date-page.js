@@ -28,6 +28,7 @@ import {
 } from './_seo.js';
 import '../assets/locale.js';
 import '../assets/market-ui.js';
+import '../assets/market-company-data.js';
 import { TABLE_NAME, ensureMarketTable, normalizeKrwPairs } from './api/market/_shared.js';
 import { applyFxClose } from './api/market/_fx-merge.js';
 import { temporaryDataPage } from './_temporary-page.js';
@@ -266,25 +267,12 @@ const INDEX_NAMES_EN = { KOSPI: 'KOSPI', KOSDAQ: 'KOSDAQ', NASDAQ: 'NASDAQ Compo
 // The same Korean names as TODAY's quote boards (assets/market-close.js namesKo);
 // tests/market-render-parity.test.mjs keeps the two lists equal.
 const INDEX_NAMES_KO = { KOSPI: '코스피', KOSDAQ: '코스닥', NASDAQ: '나스닥 종합', DOW: '다우존스', SP500: 'S&P 500', NIKKEI225: '닛케이225', SHANGHAI: '상해종합', TAIEX: '대만 가권', SOX: '필라델피아 반도체', VIX: 'VIX 변동성', VKOSPI: 'VKOSPI', US10Y: '미국 국채 10년', USDKRW: '원/달러', JPYKRW: '원/100엔', DXY: '달러인덱스', WTI: 'WTI 원유', GOLD: '금 선물', BITCOIN: '비트코인', CNYKRW: '원/위안', EURKRW: '원/유로', USDJPY: '엔/달러', BRENT: '브렌트유', NATGAS: '천연가스', SILVER: '은 선물', COMEX_COPPER: '구리 선물', KTB3Y: '국고채 3년', KTB10Y: '국고채 10년', CORPAA3Y: '회사채 AA- 3년', CD91: 'CD 91일' };
-const KRX_COMPANY_NAMES_EN = {
-  '000660': 'SK hynix', '005380': 'Hyundai Motor', '005930': 'Samsung Electronics', '005935': 'Samsung Electronics Pref.',
-  '009150': 'Samsung Electro-Mechanics', '012450': 'Hanwha Aerospace', '028260': 'Samsung C&T', '034020': 'Doosan Enerbility',
-  '035420': 'NAVER', '042660': 'Hanwha Ocean', '055550': 'Shinhan Financial Group', '068270': 'Celltrion', '105560': 'KB Financial Group',
-  '207940': 'Samsung Biologics', '329180': 'HD Hyundai Heavy Industries', '373220': 'LG Energy Solution', '402340': 'SK Square'
-};
 
 function instrumentName(key, lang) {
   return lang === 'en' ? (INDEX_NAMES_EN[key] || key) : (INDEX_NAMES_KO[key] || key);
 }
 
-function companyName(item, lang) {
-  const name = String(item?.name || '').trim();
-  const ticker = String(item?.ticker || '').trim();
-  if (lang !== 'en') return name || ticker || '--';
-  if (KRX_COMPANY_NAMES_EN[ticker]) return KRX_COMPANY_NAMES_EN[ticker];
-  if (name && !/[ㄱ-ㆎ가-힣]/.test(name)) return name;
-  return ticker || '--';
-}
+const companyName = globalThis.MARKET_UI.marketCompanyName;
 
 /* -------------------------------------------------------------------- SEO */
 
@@ -427,7 +415,7 @@ const PAGE_COPY = {
     krTitle: 'Korean Market', krCaption: 'Flows, advancers and decliners, top stocks', flowsTitle: 'Net Buying by Investor', flowDay: 'Today', flowFive: 'Last 5 sessions', flowNote: 'Positive is net buying, negative net selling',
     breadthTitle: 'Market Breadth', breadthCaption: 'Advancers · unchanged · decliners', breadthShort: { rise: 'Up', flat: 'Flat', fall: 'Down', upper: 'limit', lower: 'limit' },
     statsTitle: 'Turnover · Program · Short Selling', turnoverOf: name => `${name} turnover`, ratio5Text: value => `${value}× the 5-session avg.`, programTotal: 'Program net buy', arbitrage: 'Arbitrage', nonArbitrage: 'Non-arbitrage',
-    basis: 'Basis', spot: 'KOSPI 200 spot', shortRatioOf: name => `Short ratio · ${name}`, detailsMore: 'Top 5 short selling',
+    basis: 'Basis', spot: 'KOSPI 200 spot', shortRatioOf: name => `Short ratio · ${name}`, detailsMore: 'Top short selling · flow concentration',
     topTitle: 'Top 10 by Market Cap', groupsTitle: 'KRX Sectors & Themes', globalTitle: 'Overseas · Rates · FX · Commodities', globalCaption: 'Trend over the last 20 sessions · Select an indicator for its daily history',
     boards: { world: 'Overseas Markets · Volatility', rates: 'Rates', fx: 'FX', commodities: 'Commodities · Crypto' },
     boardNotes: { world: 'US indices · each Asian market’s latest close', rates: 'Korean yields: KOFIA 16:00 final quotes', fx: 'KRW pairs: Hana Bank posted rate (last round before 15:30)', fxSeoul: 'USD/KRW: Seoul FX market 3:30 p.m. rate (Bank of Korea); other KRW pairs: Hana Bank posted rate', fxProvisional: 'USD/KRW: provisional Hana Bank rate until the Bank of Korea 3:30 p.m. rate is out', commodities: 'In US dollars' },
@@ -856,11 +844,17 @@ export function renderMarketDateMain(payload, lang, context = {}) {
     ? `<p class="unit-note">${html(copy.regularUnavailable)}</p>`
     : `<ol class="rank-list">${items.map((item, index) => `<li><span>${index + 1}. <b>${html(companyName(item, lang))}</b><small>${html(item?.market || '')}</small></span><strong>${isRatio ? f.ratioPct(item?.short_value_ratio) : f.won(item?.short_value_won)}</strong></li>`).join('')}</ol>`;
   const shortRanks = shortSummary.KOSPI || shortSummary.KOSDAQ
-    ? `<details class="mk-details"><summary>${html(pc.detailsMore)}</summary><div class="short-ranks"><div><h4>${html(copy.shortValue)}</h4>${shortList(shorts.top5_by_value, false)}</div><div><h4>${html(copy.shortRatio)}</h4>${shortList(shorts.top5_by_ratio, true)}</div></div>${shortScopeNote}</details>`
+    ? `<div class="short-ranks"><div><h4>${html(copy.shortValue)}</h4>${shortList(shorts.top5_by_value, false)}</div><div><h4>${html(copy.shortRatio)}</h4>${shortList(shorts.top5_by_ratio, true)}</div></div>${shortScopeNote}`
     : '';
-  const statsCard = stats ? `<section class="mk-card mk-stats-card" aria-labelledby="mk-stats-title">
+  const concentration = key === 'en' && (shortRanks || Object.keys(internals.concentration || {}).length)
+    ? globalThis.MARKET_UI.marketConcentration(internals.concentration, key, f.ratioPct)
+    : '';
+  const statsDetails = shortRanks || concentration
+    ? `<details class="mk-details"><summary>${html(pc.detailsMore)}</summary>${shortRanks}${concentration}</details>`
+    : '';
+  const statsCard = stats || statsDetails ? `<section class="mk-card mk-stats-card" aria-labelledby="mk-stats-title">
       <div class="mk-card-head"><h3 id="mk-stats-title">${html(pc.statsTitle)}</h3></div>
-      <div class="mk-stats">${stats}</div>${shortRanks}
+      <div class="mk-stats">${stats}</div>${statsDetails}
     </section>` : '';
   const topCard = caps.length ? `<section class="mk-card mk-top-card" aria-labelledby="mk-top-title">
       <div class="mk-card-head"><h3 id="mk-top-title">${html(pc.topTitle)}</h3><span class="mk-card-note">${html(pc.regularClose)}</span></div>
@@ -945,7 +939,7 @@ export function renderMarketDateMain(payload, lang, context = {}) {
       ${boards}
     </section>
     <p class="market-archive-links"><a class="market-date-dashboard" href="${base}?date=${html(date)}">${html(copy.dashboard)} →</a><a href="${marketArchivePath(lang)}">${html(copy.archive)} →</a><a href="${marketSectorsPath(lang)}">${html(copy.sectorsLink)} →</a><a href="${marketFlowsPath(lang)}">${html(copy.flowsLink)} →</a></p>
-    <div class="market-data-note"><p>${html(sessionSource(payload, copy))}</p><p>${html(copy.disclaimer)}</p></div>`;
+    <div class="market-data-note"><p>${html(sessionSource(payload, copy))}</p><p>${html(copy.disclaimer)}</p>${key === 'en' ? globalThis.MARKET_UI.marketCompanyCredit : ''}</div>`;
   // /market/ TODAY's first HTML (functions/_initial-html.js) takes the dashboard alone.
   if (context.dashboardOnly) return dashboard;
 
@@ -1103,6 +1097,7 @@ export function applyMarketShell(shell, page) {
   // The dashboard script uses this list for its Daily-report links. These
   // server-rendered pages already have their links.
   out = out.replace(/<script src="\/data\/posts\.js"><\/script>\n?/, '');
+  out = out.replace(/<script src="\/assets\/market-company-data\.js(?:\?v=[^"]*)?"><\/script>\n?/, '');
   if (active !== 'indicator') {
     out = out.replace(/<script src="\/assets\/market-ui\.js(?:\?v=[^"]*)?"><\/script>\n?/, '');
   }
