@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-01-research-1fss6v5",
+    "type": "research",
+    "typeLabel": "비정기 리서치",
+    "lang": "ko",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-12-01",
+    "registeredAt": "2026-12-01T12:59:12.533Z",
+    "legacyImport": false,
+    "title": "반도체 다음은 바이오일까",
+    "seoTitle": "반도체 다음은 바이오일까, 키트루다 특허 절벽",
+    "subtitle": "",
+    "description": "키트루다를 비롯한 블록버스터의 특허가 2028년부터 줄줄이 끝난다. 그 기회가 한국 바이오에선 어떻게 갈리는지, 피하주사 효소·바이오시밀러·신약·위탁생산이 각각 어떤 돈을 받고 무엇으로 확인하는지 풀었다.",
+    "summary": "Evaluate는 2026~2032년 특허 만료로 복제약 경쟁에 노출되는 세계 처방약 매출을 5,000억달러 넘게 보며, 키트루다 미국 물질특허가 끝나는 2028년에만 990억달러다. 빅파마가 바깥 기술을 사는 거래는 늘었고 올해 3분기까지 바이오 M&A만 약 1,388억달러다. 그러나 11월 중순까지 미국 바이오 지수는 약 28% 오르고 코스닥 바이오는 약 46% 빠졌다. 업종 전체가 다음 주도주라고 볼 근거는 아직 부족하고, 수혜는 회사마다 갈린다. 기존 약을 지키는 피하주사 효소, 매출을 가져오는 바이오시밀러, 치료를 바꾸려는 신약, 생산을 맡는 위탁생산은 받는 돈이 다르다. 11월 CMS 규칙으로 제형만 바꿔 메디케어 협상을 늦추기는 어려워졌고, 이보네시맙은 글로벌 3상에서 키트루다 병용보다 무진행 생존기간을 늘렸지만 생존기간 최종 결과와 FDA 판단이 남았다. 확인할 것은 계약금, 임상 진척, 반복되는 매출과 이익이다.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "china",
+      "ai",
+      "pharma-stocks"
+    ],
+    "readingMinutes": 19,
+    "href": "reports/20261201_Research_NO17_Bio_Patent_Cliff_Cover.html",
+    "coverImage": "covers/2026-12-01-research-1fss6v5.webp",
+    "shareCardImage": "covers/share/2026-12-01-research-1fss6v5.jpg",
+    "coverThumbnail": "covers/2026-12-01-research-1fss6v5-450.webp"
+  },
+  {
     "id": "2026-12-01-daily-1o9m89l",
     "type": "daily",
     "typeLabel": "Daily",
