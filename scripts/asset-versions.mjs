@@ -28,6 +28,7 @@ export const TRACKED_ASSETS = [
   'assets/category-landing.js',
   'assets/locale.js',
   'assets/market-close.js',
+  'assets/market-company-data.js',
   'assets/market-ui.js',
   'assets/disclosures.js',
   'assets/calendar.js',

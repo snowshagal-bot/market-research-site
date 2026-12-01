@@ -15,6 +15,7 @@ import { renderMarketDateMain } from '../functions/_market-date-page.js';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(rootDir, file), 'utf8');
 const LOCALE_JS = read('assets/locale.js');
+const MARKET_COMPANY_DATA_JS = read('assets/market-company-data.js');
 const MARKET_UI_JS = read('assets/market-ui.js');
 const MARKET_JS = read('assets/market-close.js');
 const CSS = read('assets/market-close.css');
@@ -81,6 +82,7 @@ function clientHtml(lang, payload = FIXTURE, trend = TREND, { history = false } 
   const window = {};
   const context = vm.createContext({ window, document, location: { hostname: 'localhost' }, Intl, Date, Set, console });
   vm.runInContext(LOCALE_JS, context);
+  if (lang === 'en') vm.runInContext(MARKET_COMPANY_DATA_JS, context);
   vm.runInContext(MARKET_UI_JS, context);
   vm.runInContext(MARKET_JS, context);
   const target = { innerHTML: '' };
@@ -277,6 +279,35 @@ test('without a capture time an intraday figure says "장중" and nothing more; 
     const page = rows(serverHtml(lang, payload)).find(row => row.code === 'GOLD');
     assert.equal(history.state, lang === 'ko' ? `2026.08.28 · ${word}` : `Aug 28, 2026 · ${word}`);
     assert.equal(page.state, history.state);
+  }
+});
+
+test('English company labels agree across ranking sections in TODAY and archived SSR', () => {
+  const payload = structuredClone(FIXTURE);
+  const identity = { ticker: '012750', name: '에스원' };
+  Object.assign(payload.market_cap_top10[0], identity);
+  Object.assign(payload.short_selling.top5_by_value[0], identity);
+  payload.market_internals.concentration['외국인'].buy = {
+    top_ticker: identity.ticker, top_name: identity.name, top1_ratio: 0.25, top5_ratio: 0.5
+  };
+  payload.meta.schema_version = '1.2.0';
+  payload.section_status = { stock_rankings: { status: 'complete' } };
+  const ranked = { ...identity, rank: 1, close: 62300, change_pct: 1.2, trading_value_won: 5200000 };
+  payload.stock_rankings = { markets: { KOSPI: {
+    top_gainers: [ranked], top_losers: [ranked], top_turnover: [ranked]
+  } } };
+  const client = clientHtml('en', payload, TREND, { history: true });
+  const server = serverHtml('en', payload);
+  for (const markup of [client, server]) {
+    assert.ok((markup.match(/S-1 CORPORATION/g) || []).length >= 6);
+    assert.match(markup, /TOP1 25\.0% · TOP5 50\.0%<\/b><small>S-1 CORPORATION/);
+    assert.match(markup, /62,300/);
+    assert.doesNotMatch(markup, /에스원/);
+  }
+  for (const markup of [clientHtml('ko', payload, TREND, { history: true }), serverHtml('ko', payload)]) {
+    assert.match(markup, /에스원/);
+    assert.match(markup, /62,300/);
+    assert.doesNotMatch(markup, /S-1 CORPORATION/);
   }
 });
 

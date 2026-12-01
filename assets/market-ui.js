@@ -13,6 +13,75 @@
   };
   const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
+  const MARKET_COMPANY_BRANDS = {
+    '000660': ['SK hynix', 'SK하이닉스'],
+    '005380': ['Hyundai Motor', '현대차', '현대자동차'],
+    '005930': ['Samsung Electronics', '삼성전자'],
+    '005935': ['Samsung Electronics Pref.', '삼성전자우'],
+    '009150': ['Samsung Electro-Mechanics', '삼성전기'],
+    '012450': ['Hanwha Aerospace', '한화에어로스페이스'],
+    '013890': ['Zinus', '지누스'],
+    '028260': ['Samsung C&T', '삼성물산'],
+    '034020': ['Doosan Enerbility', '두산에너빌리티'],
+    '035420': ['NAVER', '네이버', 'NAVER'],
+    '042660': ['Hanwha Ocean', '한화오션'],
+    '042700': ['Hanmi Semiconductor', '한미반도체'],
+    '047810': ['Korea Aerospace Industries', '한국항공우주', '한국항공우주산업'],
+    '055550': ['Shinhan Financial Group', '신한지주', '신한금융지주회사'],
+    '068270': ['Celltrion', '셀트리온'],
+    '095340': ['ISC', '아이에스시', 'ISC'],
+    '095570': ['AJ Networks', 'AJ네트웍스', '에이제이네트웍스'],
+    '105560': ['KB Financial Group', 'KB금융', 'KB금융지주'],
+    '207940': ['Samsung Biologics', '삼성바이오로직스'],
+    '329180': ['HD Hyundai Heavy Industries', 'HD현대중공업'],
+    '373220': ['LG Energy Solution', 'LG에너지솔루션'],
+    '402340': ['SK Square', 'SK스퀘어']
+  };
+
+  function marketCompanyIdentity(name) {
+    return String(name || '').normalize('NFKC')
+      .trim().replace(/^(?:주식회사|\(주\))|(?:주식회사|\(주\))$/g, '')
+      .replace(/\s+/g, '').toUpperCase();
+  }
+
+  function marketCompanyLabel(item, lang) {
+    const name = String(item?.name ?? item?.top_name ?? '').trim();
+    const ticker = String(item?.ticker ?? item?.top_ticker ?? '').trim();
+    if (lang !== 'en') return { text: name || ticker || '--', source: 'original' };
+    if (/^[0-9A-Z]{6}$/.test(ticker) && name) {
+      const identity = marketCompanyIdentity(name);
+      const brand = MARKET_COMPANY_BRANDS[ticker];
+      if (brand?.slice(1).some(alias => marketCompanyIdentity(alias) === identity)) {
+        return { text: brand[0], source: 'brand' };
+      }
+      if (name !== ticker && /\p{Script=Latin}/u.test(name) && !/\p{Script=Hangul}/u.test(name)) {
+        return { text: name, source: 'original' };
+      }
+      const official = root.MARKET_COMPANY_DATA?.[ticker];
+      if (official?.[0].includes(identity)) return { text: official[1], source: 'dart' };
+    }
+    return { text: ticker || '--', source: 'ticker' };
+  }
+
+  const marketCompanyName = (item, lang) => marketCompanyLabel(item, lang).text;
+  const marketCompanyCredit = '<p>Official company names via <a href="https://englishdart.fss.or.kr/dsbc001/main.do">Financial Supervisory Service (DART)</a>.</p>';
+
+  function marketConcentration(concentration, lang, ratioPct) {
+    const ko = lang !== 'en';
+    const heading = ko ? '수급 집중도 (상위 비중)' : 'Flow Concentration (Top Share)';
+    const unavailable = ko ? '정규장 기준 값 없음' : 'No regular-session value';
+    const items = [
+      [ko ? '외국인 매수' : 'Foreign buy', concentration?.['외국인']?.buy],
+      [ko ? '외국인 매도' : 'Foreign sell', concentration?.['외국인']?.sell],
+      [ko ? '기관 매수' : 'Institution buy', concentration?.['기관']?.buy],
+      [ko ? '기관 매도' : 'Institution sell', concentration?.['기관']?.sell]
+    ];
+    const rows = items.filter(([, item]) => item).map(([label, item]) =>
+      `<div><span>${label}</span><b>TOP1 ${ratioPct(item.top1_ratio)} · TOP5 ${ratioPct(item.top5_ratio)}</b><small>${escape(marketCompanyName(item, lang))}</small></div>`
+    ).join('');
+    return `<h4 class="subsection-title">${heading}</h4><div class="concentration-grid">${rows || `<p class="unit-note">${unavailable}</p>`}</div>`;
+  }
+
   function navigation(lang, current = 'today') {
     const labels = copy[lang];
     const base = lang === 'en' ? '/en/market/' : '/market/';
@@ -96,7 +165,7 @@
     guide.hidden = false;
   }
 
-  root.MARKET_UI = { navigation, tape, flowSummary, chartControls };
+  root.MARKET_UI = { navigation, tape, flowSummary, chartControls, marketCompanyIdentity, marketCompanyLabel, marketCompanyName, marketCompanyCredit, marketConcentration };
   if (typeof document !== 'undefined') {
     const ready = () => document.querySelectorAll('.indicator-chart').forEach(enhanceChart);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once:true });

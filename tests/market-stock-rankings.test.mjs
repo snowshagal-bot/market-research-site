@@ -195,6 +195,8 @@ async function dashboard(lang) {
   const window = {};
   const context = vm.createContext({ window, document, location: { hostname: 'localhost' }, Intl, Date, Set, console });
   vm.runInContext(locale, context);
+  if (lang === 'en') vm.runInContext(await read('assets/market-company-data.js'), context);
+  vm.runInContext(await read('assets/market-ui.js'), context);
   vm.runInContext(script, context);
   return window.MARKET_CLOSE;
 }
