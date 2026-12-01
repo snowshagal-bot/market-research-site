@@ -298,11 +298,11 @@ test('the streaming middleware prepends the same spacer to <body>', async () => 
     transform(response) {
       for (const [selector, handler] of this.handlers) {
         if (selector === 'body') handler.element({
-          onEndTag: callback => callback(),
+          onEndTag: callback => callback({ name: 'body' }),
           prepend: (html, options) => prepended.push([html, options]), append: html => appended.push(html)
         });
-        if (selector === 'head') handler.element({ append() {}, onEndTag: callback => callback({ before() {} }) });
-        if (selector === 'html') handler.element({ setAttribute() {}, onEndTag: callback => callback() });
+        if (selector === 'head') handler.element({ append() {}, onEndTag: callback => callback({ name: 'head', before() {} }) });
+        if (selector === 'html') handler.element({ setAttribute() {}, onEndTag: callback => callback({ name: 'html' }) });
       }
       return response;
     }

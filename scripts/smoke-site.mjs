@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'node:url';
 import { validateProductionFreshness, validateSourceFreshness } from '../functions/api/market/_freshness.js';
+import { REPORT_DOCUMENT_END } from '../functions/_report-document.js';
 
 const PRODUCTION_ORIGIN = 'https://snowshagal.com';
 const CATEGORY_SLUG = {
@@ -99,8 +100,10 @@ function canonicalFromHtml(html) {
 
 function assertCompleteReport(html, label) {
   const head = /<head\b[^>]*>[\s\S]*?<\/head\s*>/i.exec(html);
-  const body = /<body\b[^>]*>([\s\S]*?)<\/body\s*>\s*<\/html\s*>/i.exec(html);
-  if (!/<html\b/i.test(html) || !head || !body?.[1].trim() || body.index < head.index + head[0].length) {
+  const body = /<body\b(?:[^>"']|"[^"]*"|'[^']*')*>/i.exec(html);
+  const end = REPORT_DOCUMENT_END.exec(html);
+  if (!/<html\b/i.test(html) || !head || !body || !end || body.index < head.index + head[0].length
+      || !html.slice(body.index + body[0].length, end.index).trim()) {
     throw new Error(`${label}: incomplete report HTML`);
   }
 }

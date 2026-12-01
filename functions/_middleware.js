@@ -43,6 +43,7 @@ import { REPORT_IMAGE_STYLE, inlineImageHandler, rewriteInlineImages } from './_
 import { RENAMED_REPORTS } from './_report-link-targets.js';
 import { applyReportLinksToRewriter, rewriteReportLinks } from './_report-links.js';
 import { completeReportResponse } from './_complete-report.js';
+import { REPORT_DOCUMENT_END } from './_report-document.js';
 
 function policyResponse(status, error) {
   return new Response(JSON.stringify({ ok: false, error }), {
@@ -589,7 +590,7 @@ export async function onRequest(context) {
     if (typeof HTMLRewriter === 'undefined') {
       let body = await (await completeReportResponse(response)).text();
       const originalHead = body.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0];
-      if (!originalHead || !/<body\b/i.test(body) || !/<\/body\s*>\s*<\/html\s*>/i.test(body)) {
+      if (!originalHead || !/<body\b/i.test(body) || !REPORT_DOCUMENT_END.test(body)) {
         throw new Error('Report HTML ended before the document was complete');
       }
       const seo = seoFor ? seoFor(reportHeadMeta(body)) : '';
@@ -653,7 +654,7 @@ export async function onRequest(context) {
       .on('meta[name="report-takeaway"]', readOwnMeta('takeaway'))
       .on('html', { element(element) {
         element.setAttribute('lang', lang);
-        element.onEndTag(() => { htmlClosed = true; });
+        element.onEndTag(end => { htmlClosed = end.name === 'html'; });
       } })
       .on('title', { element(element) { if (seoFor) element.remove(); } })
       .on('head link[rel~="canonical"]', { element(element) {
@@ -681,7 +682,7 @@ export async function onRequest(context) {
       .on('head', {
         element(element) {
           element.onEndTag((end) => {
-            headClosed = true;
+            headClosed = end.name === 'head';
             const seo = seoFor ? seoFor(ownMeta) : '';
             if (seoFor && !seo) throw new Error('Report metadata could not be generated');
             end.before(`${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`, { html: true });
@@ -690,7 +691,7 @@ export async function onRequest(context) {
       })
       .on('body', {
         element(element) {
-          element.onEndTag(() => { bodyClosed = true; });
+          element.onEndTag(end => { bodyClosed = end.name === 'body'; });
           element.prepend(REPORT_NAV_SPACER, { html: true });
           element.append(`${readingNavigation}${footerMarkup}${shell}`, { html: true });
         }

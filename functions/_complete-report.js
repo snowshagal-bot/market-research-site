@@ -30,5 +30,14 @@ export async function completeReportResponse(response, complete = () => true, { 
   headers.delete('content-length');
   headers.delete('content-encoding');
   if (noStore) headers.set('cache-control', 'no-store');
-  return new Response(new Blob(chunks), { status: response.status, statusText: response.statusText, headers });
+  let next = 0;
+  const body = new ReadableStream({ pull(controller) {
+    if (next === chunks.length) {
+      controller.close();
+      return;
+    }
+    controller.enqueue(chunks[next]);
+    chunks[next++] = null;
+  } });
+  return new Response(body, { status: response.status, statusText: response.statusText, headers });
 }

@@ -257,6 +257,18 @@ async function runPublish(options = {}) {
   return { response, data: await response.json() };
 }
 
+test('publication makes optional document tags explicit before saving the uploaded report', async () => {
+  const calls = githubMock();
+  try {
+    const source = '<!doctype html><title>Report</title><article><h1>Full text</h1><p>Conclusion</p></article>';
+    const { response } = await runPublish({ html: source });
+    assert.equal(response.status, 200);
+    const tree = calls.find(call => call.path.endsWith('/git/trees')).body.tree;
+    assert.equal(tree.find(entry => entry.path === 'reports/daily-report.html').content,
+      '<!doctype html><html><head><title>Report</title></head><body><article><h1>Full text</h1><p>Conclusion</p></article></body></html>');
+  } finally { globalThis.fetch = originalFetch; }
+});
+
 test('publishing returns broken and planned report link advisories without blocking the commit', async () => {
   const calls = githubMock();
   try {
