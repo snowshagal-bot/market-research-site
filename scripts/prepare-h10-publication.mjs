@@ -102,6 +102,13 @@ async function complete(context, item, now, details) {
   await context.save();
 }
 
+async function reconcileProduction(context, git, now, item, candidate, base, head, pull) {
+  const record = await git.production(head,candidate,base);
+  if (!record) return { status:'awaiting-production', mergeSha:head, pull:pull?.url };
+  await complete(context,item,now,{ pull:pull?.url, ...record });
+  return { status:record.outcome === 'superseded' ? 'production-superseded' : 'production-confirmed', ...record };
+}
+
 async function advance(context, git, now) {
   const { state,directory,save } = context;
   const item = state.pending;
@@ -114,17 +121,13 @@ async function advance(context, git, now) {
   const baseVersion = await git.showVersion(base);
   let pull = await git.getPull(branch);
   if (pull?.state === 'MERGED') {
-    const deployed = await git.production(pull,candidate);
-    if (!deployed) return { status:'awaiting-production', pull:pull.url };
-    await complete(context,item,now,{ pull:pull.url, ...deployed });
-    return { status:'production-confirmed', ...deployed };
+    return reconcileProduction(context,git,now,item,candidate,base,pull.mergeCommit?.oid,pull);
+  }
+  if (baseVersion === candidate.version) {
+    const head = await git.pointerCommit(base);
+    return reconcileProduction(context,git,now,item,candidate,base,head);
   }
   if (pull?.state === 'CLOSED') throw new Error('The H.10 draft was closed by an operator');
-  if (baseVersion === candidate.version) {
-    if (!await git.publicCurrent(candidate)) return { status:'already-on-main', version:candidate.version };
-    await complete(context,item,now,{ main:base, recordedFrom:'public-pointer' });
-    return { status:'production-confirmed', version:candidate.version };
-  }
   if (baseVersion !== item.sourceVersion) throw new Error('Main contains another H.10 edition. Preserve it and review this candidate.');
   if (pull && !pull.isDraft) return { status:'operator-review', pull:pull.url };
   const parent = await git.remoteHead(branch);

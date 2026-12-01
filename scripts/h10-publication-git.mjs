@@ -9,6 +9,7 @@ const repository = 'snowshagal-bot/market-research-site';
 export const dataRoot = 'data/asian-currency-comparison';
 const pointer = dataRoot + '/current.json';
 const toolPages = ['tools/asian-currency-comparison/index.html', 'en/tools/asian-currency-comparison/index.html'];
+const toolRoutes = toolPages.map(page => page.replace(/index\.html$/, ''));
 const listPages = ['tools/index.html', 'en/tools/index.html'];
 const id = /^[a-f0-9]{64}$/;
 const versionFile = version => dataRoot + '/v/' + version + '.json';
@@ -57,7 +58,7 @@ export function deploymentId(detailsUrl) {
   return match[1];
 }
 
-export function gitPublication(worktree, { isolated = false } = {}) {
+export function gitPublication(worktree, { isolated = false, fetchApi, fetchAsset = fetch } = {}) {
   const run = async (executable, args, env = {}) => {
     const { stdout } = await exec(executable, args, {
       cwd: worktree, windowsHide: true, timeout: 180_000, maxBuffer: 12 * 1024 * 1024,
@@ -71,7 +72,7 @@ export function gitPublication(worktree, { isolated = false } = {}) {
     return run('gh', args);
   };
   const node = (args, env) => run(process.execPath, args, env);
-  const api = async endpoint => JSON.parse(await gh('api', 'repos/' + repository + '/' + endpoint));
+  const api = fetchApi ?? (async endpoint => JSON.parse(await gh('api', 'repos/' + repository + '/' + endpoint)));
   const showVersion = async ref => JSON.parse(await git('show', ref + ':' + pointer)).version;
   const status = async () => (await git('status', '--porcelain=v1', '-z', '--no-renames', '--untracked-files=all'))
     .split('\0').filter(Boolean).map(entry => entry.slice(3));
@@ -256,37 +257,100 @@ export function gitPublication(worktree, { isolated = false } = {}) {
       if (!response.ok) throw new Error('H.10 Preview returned ' + response.status + ' for ' + relative);
       return response.text();
     };
-    const [asset, ...pages] = await Promise.all([read(pointer), ...toolPages.map(page => read(page.replace(/index\.html$/, '')))]);
+    const [asset, ...pages] = await Promise.all([read(pointer), ...toolRoutes.map(read)]);
     if (JSON.parse(asset).version !== candidate.version ||
         pages.some(html => !html.includes('data-fx-edition="' + candidate.version + '"'))) {
       throw new Error('H.10 Preview does not serve a coherent edition');
     }
   }
 
-  async function production(pr, candidate) {
-    const head = pr.mergeCommit?.oid;
-    if (!shaPattern.test(head)) throw new Error('Missing H.10 approval merge SHA');
-    const runs = await checkRuns(head);
-    const pages = runs.find(item => item.name === 'Cloudflare Pages');
-    const smoke = runs.find(item => item.name === 'Production Deployment Smoke');
-    if ([pages,smoke].some(item => item?.status === 'completed' && item.conclusion !== 'success')) {
-      throw new Error('Approved H.10 Production deployment or Smoke failed');
-    }
-    if (![pages,smoke].every(item => item?.conclusion === 'success')) return null;
-    const response = await fetch('https://snowshagal.com/' + versionFile(candidate.version), {
-      signal:AbortSignal.timeout(15_000), redirect:'error'
-    });
-    if (!response.ok || hash(Buffer.from(await response.arrayBuffer())) !== candidate.version) return null;
-    return { mergeSha:head, deployment:deploymentId(pages.details_url) };
+  async function mainWorkflow(workflow, name, head) {
+    const query = '?branch=main&event=push&head_sha=' + head + '&per_page=10';
+    const result = await api('actions/workflows/' + workflow + '/runs' + query);
+    return result.workflow_runs.find(run => run.name === name && run.head_sha === head &&
+      run.head_branch === 'main' && run.event === 'push');
   }
 
-  async function publicCurrent(candidate) {
-    const response = await fetch('https://snowshagal.com/' + pointer, {
+  async function productionChecks(head) {
+    const [gate, smoke, runs] = await Promise.all([
+      mainWorkflow('verify.yml','Verification Gate',head),
+      mainWorkflow('deployment-smoke.yml','Deployment Smoke',head),
+      checkRuns(head)
+    ]);
+    const pages = runs.find(run => run.name === 'Cloudflare Pages' && run.head_sha === head &&
+      run.app?.slug === 'cloudflare-workers-and-pages');
+    const checks = [['main Verification Gate',gate],['Production Deployment Smoke',smoke],['Cloudflare Pages',pages]];
+    for (const [name,run] of checks) {
+      if (run?.status === 'completed' && run.conclusion !== 'success') {
+        throw new Error('H.10 Production ' + name + ' failed for ' + head + ' (' + run.conclusion + ')');
+      }
+    }
+    if (!checks.every(([,run]) => run?.status === 'completed' && run.conclusion === 'success')) return null;
+    return { mergeSha:head, deployment:deploymentId(pages.details_url), gate:gate.html_url, smoke:smoke.html_url };
+  }
+
+  async function publicAsset(relative) {
+    const response = await fetchAsset('https://snowshagal.com/' + relative, {
       signal:AbortSignal.timeout(15_000), redirect:'error', headers:{ 'cache-control':'no-cache' }
     });
-    return response.ok && (await response.json()).version === candidate.version;
+    if (!response.ok) throw new Error('H.10 Production returned ' + response.status + ' for ' + relative);
+    return response;
   }
 
-  return { main, seed, showVersion, remoteHead, cleanup, build, verify, getPull, createDraft, checks, smoke, production, publicCurrent,
+  async function publicVersion() {
+    const { version } = await (await publicAsset(pointer)).json();
+    if (!id.test(version)) throw new Error('Invalid public H.10 pointer');
+    return version;
+  }
+
+  async function publicManifest(version) {
+    const bytes = Buffer.from(await (await publicAsset(versionFile(version))).arrayBuffer());
+    if (hash(bytes) !== version) throw new Error('H.10 Production immutable manifest hash differs: ' + version);
+    return JSON.parse(bytes);
+  }
+
+  async function publicEdition() {
+    const version = await publicVersion();
+    const pages = await Promise.all(toolRoutes.map(async route => (await publicAsset(route)).text()));
+    if (await publicVersion() !== version) throw new Error('H.10 Production pointer changed during acceptance');
+    if (pages.some(html => html.match(/<body\b[^>]*\bdata-fx-edition="([a-f0-9]{64})"/i)?.[1] !== version)) {
+      throw new Error('H.10 Production initial KO/EN HTML and public pointer disagree');
+    }
+    return version;
+  }
+
+  async function pointerCommit(base, version, after) {
+    const range = after ? after + '..' + base : base;
+    const commits = newline(await git('log','--first-parent','--format=%H',range,'--',pointer));
+    if (!after) return commits[0] ?? null;
+    for (const commit of commits) if (await showVersion(commit) === version) return commit;
+    return null;
+  }
+
+  async function production(head, candidate, base) {
+    if (!shaPattern.test(head) || !shaPattern.test(base)) throw new Error('Missing H.10 approval merge or main SHA');
+    await git('merge-base','--is-ancestor',head,base);
+    if (await showVersion(head) !== candidate.version) throw new Error('Approved main commit does not point to the H.10 candidate');
+    const checks = await productionChecks(head);
+    if (!checks) return null;
+
+    const active = await publicEdition();
+    const original = await publicManifest(candidate.version);
+    if (active === candidate.version) return { outcome:'confirmed', ...checks, publicVersion:active };
+
+    const newerHead = await pointerCommit(base,active,head);
+    if (!newerHead) throw new Error('H.10 Production pointer is neither the approved edition nor a later edition on main');
+    const newer = await publicManifest(active);
+    const correction = newer.officialDate === original.officialDate && newer.valuesHash !== original.valuesHash &&
+      newer.retrievedAt > original.retrievedAt && newer.correction?.changes?.length > 0;
+    if (!(newer.officialDate > original.officialDate || correction)) {
+      throw new Error('H.10 Production pointer does not identify a newer official release or correction');
+    }
+    const newerChecks = await productionChecks(newerHead);
+    if (!newerChecks) return null;
+    return { outcome:'superseded', ...checks, publicVersion:active, supersededBy:newerChecks };
+  }
+
+  return { main, seed, showVersion, remoteHead, cleanup, build, verify, getPull, createDraft, checks, smoke, production, pointerCommit,
     push: (branch, head) => git('push','origin',head + ':refs/heads/' + branch) };
 }

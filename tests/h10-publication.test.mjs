@@ -70,8 +70,8 @@ function fake() {
       return notes.response;
     },
     smoke:async()=>{ notes.smokeRuns++; await notes.onSmoke?.(); },
-    production:async()=>{ notes.productionChecks++; return notes.deploy; },
-    publicCurrent:async()=>Boolean(notes.public)
+    production:async(head,candidate,base)=>{ notes.productionChecks++; notes.productionTarget={ head,candidate,base }; return notes.deploy; },
+    pointerCommit:async()=>notes.pointerHead
   });
 }
 const checks = { gate:'gate-1', deployment:'deployment-1', origin:'https://preview.test' };
@@ -173,7 +173,8 @@ test('A Production checkpoint failure is reconciled read-only from the same merg
   }});
   assert.equal((await run(first)).status,'draft-verified');
   git.pull.state='MERGED';
-  git.deploy={mergeSha:'merge-1',deployment:'production-1'};
+  git.pull.mergeCommit={oid:'merge-1'};
+  git.deploy={outcome:'confirmed',mergeSha:'merge-1',deployment:'production-1'};
   const stateIO=async dir=>{
     const context=await openState(dir), save=context.save;
     context.save=async()=>{ if(context.state.completed.length)throw new Error('disk write interrupted'); await save(); };
@@ -214,9 +215,29 @@ test('An operator-owned review and a manually published identical candidate caus
   assert.equal((await publicationTick({directory,git,now:later})).status,'operator-review');
   git.pull=null;
   git.baseVersion=state.pending.version;
-  assert.equal((await publicationTick({directory,git,now:later})).status,'already-on-main');
-  git.public=true;
+  git.pointerHead='manual-merge-1';
+  assert.equal((await publicationTick({directory,git,now:later})).status,'awaiting-production');
+  git.deploy={outcome:'confirmed',mergeSha:'manual-merge-1'};
   assert.equal((await publicationTick({directory,git,now:later})).status,'production-confirmed');
+  assert.equal(git.productionTarget.head,'manual-merge-1');
+  assert.equal(git.pushes.length,1);
+});
+
+test('Reconciliation records a later official edition as superseded rather than as the active edition', async t => {
+  const directory=await temp(t), git=fake();
+  git.response=checks;
+  await publicationTick({directory,git,now:first,sourceCollector:async ({root})=>{
+    await stage(root);
+    return {status:'written'};
+  }});
+  git.pull.state='MERGED';
+  git.pull.mergeCommit={oid:'merge-1'};
+  git.deploy={outcome:'superseded',mergeSha:'merge-1',publicVersion:'newer',supersededBy:{mergeSha:'merge-2'}};
+  assert.equal((await publicationTick({directory,git,now:later})).status,'production-superseded');
+  const {state}=await openState(directory);
+  assert.equal(state.completed[0].outcome,'superseded');
+  assert.equal(state.completed[0].publicVersion,'newer');
+  assert.equal(state.pending,null);
   assert.equal(git.pushes.length,1);
 });
 
