@@ -9,6 +9,7 @@
 - [`PROJECT_STATE.md`](./PROJECT_STATE.md) — 현재 구현 상태, 주요 파일, 데이터 흐름
 - [`UI_RULES.md`](./UI_RULES.md) — 디자인, 반응형, 모바일/데스크탑 검수 원칙
 - [`DEPLOYMENT.md`](./DEPLOYMENT.md) — GitHub, Cloudflare Pages, D1, Secret/Binding 구성
+- [`H10_PUBLICATION.md`](./H10_PUBLICATION.md) — H.10 예약 수집과 Draft 발행, 재시도 및 복구
 - [`GA4.md`](./GA4.md) — GA4 공통 태그, 개인정보 최소화, 배포 전 속성 설정과 배포 후 실시간 검증
 - [`PRODUCTION_RUNTIME_ENV.md`](./PRODUCTION_RUNTIME_ENV.md) — Production 환경변수·Secret 표준 인벤토리 및 안전 수칙
 - [`ROADMAP.md`](./ROADMAP.md) — 현재 작업 지점과 다음 우선순위
