@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-01-daily-od7aph",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-01",
+    "reportDate": "2026-12-01",
+    "registeredDate": "2026-12-01",
+    "registeredAt": "2026-12-01T10:06:54.224Z",
+    "legacyImport": false,
+    "title": "반도체 수출 신기록에도 오른 종목은 절반 아래, 코스피 1.2% 올라 나흘째 상승",
+    "subtitle": "",
+    "description": "11월 반도체 수출 사상 최대와 미국 반도체 상승에 12월 1일 코스피 5,284.58(+1.21%) 마감 · 외국인 9,251억 순매수 · 오른 종목 비율은 49.0%로 축소 · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "30일(현지) 필라델피아 반도체 +2.74%에 상승 출발한 코스피가 11월 반도체 수출 사상 최대(629억8천만달러, +264.9%) 보도와 함께 12시대 5,393.06(+3.29%)까지 오른 뒤 고점까지 오른 폭의 약 63%를 반납해 +1.21%, 5,284.58로 나흘째 상승 · 조업일당 수출은 10월 대비 전체 +0.9%, 반도체 +6.7%, 반도체 외 -4.6% · 외국인 현물 9,251억과 코스피200 선물 410억 순매수, 프로그램 순매수는 30일보다 약 93% 감소 · 코스피 오른 종목 비율은 27일 86.2%, 30일 74.3%에서 49.0%로 축소, 코스닥 -0.66% · 다음 거래일은 5,290.53 회복, 오른 종목 비율 50% 초과, 외국인 현물·선물 동반 매수를 확인",
+    "takeaway": "반도체 수출 신기록에 나흘째 올랐지만 오른 종목은 절반 아래",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-01_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-01-daily-od7aph.webp",
+    "shareCardImage": "covers/share/2026-12-01-daily-od7aph.jpg",
+    "coverThumbnail": "covers/2026-12-01-daily-od7aph-450.webp"
+  },
+  {
     "id": "2026-12-01-note-3rek54",
     "type": "note",
     "typeLabel": "Investment Insights",
