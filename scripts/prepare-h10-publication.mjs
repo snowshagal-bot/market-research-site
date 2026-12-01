@@ -226,6 +226,8 @@ async function runRecorded(context,now,notify,action) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let taskLog;
+  const log = message => taskLog ? fs.appendFile(taskLog, new Date().toISOString() + ' ' + message + '\n') : undefined;
   try {
     const { values } = parseArgs({ options:{
       worktree:{ type:'string' }, 'state-dir':{ type:'string' }, 'prepare-draft':{ type:'boolean' },
@@ -247,13 +249,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       result = await archiveAbsentLock(stateRoot);
     } else {
       if (!worktree || !values['prepare-draft']) throw new Error('--worktree and explicit --prepare-draft are required');
-      result = await publicationTick({ directory:stateRoot, git:gitPublication(worktree), resumeOnly:values['resume-only'] });
+      taskLog = path.join(stateRoot,'runner.log');
+      const alerts = [];
+      try {
+        result = await publicationTick({ directory:stateRoot, git:gitPublication(worktree), resumeOnly:values['resume-only'],
+          notify:message=>alerts.push(message) });
+      } finally {
+        for (const message of alerts) await log(message);
+      }
       if (result.status === 'locked' && result.lockStatus !== 'owner-live-or-pid-reused') process.exitCode = 1;
       if (result.alerts?.length) process.exitCode = 2;
     }
-    console.log(JSON.stringify(result));
+    const message = JSON.stringify(result);
+    await log(message);
+    console.log(message);
   } catch (error) {
-    console.error(String(error.message).split(/\r?\n/).slice(0,2).join(' '));
+    const message = String(error.message).split(/\r?\n/).slice(0,2).join(' ');
+    await log(message)?.catch(() => {});
+    console.error(message);
     process.exitCode = 1;
   }
 }
