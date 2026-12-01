@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/assets/asian-currency.css">
   <script type="module" src="/assets/asian-currency-page.mjs"></script>
 </head>
-<body class="editorial-shell-page currency-return asian-currency" data-fx-edition="b90bb278f8f74d1439e02b216482b9223cddf5f9b851314ca843b0899ca78bbd">
+<body class="editorial-shell-page currency-return asian-currency" data-fx-edition="c6b2d5c1915e9adad0da2c01a7cfcc5ebd8e92589666a99ad8791aa55171fc3e">
   <header class="fx-header"><div class="fx-wrap fx-mast">
     <a href="/" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
     <nav aria-label="화면 설정">
@@ -42,8 +42,8 @@
     <details id="fx-custom" class="ac-custom">
       <summary>사용자 지정 기간</summary>
       <form class="ac-dates" id="fx-form" novalidate aria-label="사용자 지정 기간">
-        <label>시작일<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-13" disabled></label>
-        <label>종료일<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <label>시작일<input type="date" id="fx-from" aria-describedby="fx-error" value="2026-11-20" disabled></label>
+        <label>종료일<input type="date" id="fx-to" aria-describedby="fx-error" value="2026-11-27" disabled></label>
         <button class="ac-button" id="fx-submit" type="submit" disabled>기간 적용</button>
       </form>
     </details>
@@ -51,14 +51,14 @@
     <p id="fx-current" hidden><a href="/tools/asian-currency-comparison/">최신판 열기</a></p>
     <section id="fx-outputs" aria-label="비교 결과">
       <p id="fx-vintage" role="status" class="fx-muted" hidden></p>
-      <p id="fx-span">2026-11-13 — 2026-11-20</p>
+      <p id="fx-span">2026-11-20 — 2026-11-27</p>
       <dl class="ac-cardline">
-        <div><dt>원화의 달러 기준 가치 변화</dt><dd id="fx-won">−0.43%</dd></div>
-        <div><dt>엔화 대비 원화 성과</dt><dd id="fx-vs-yen">−1.17%p</dd></div>
-        <div><dt>대만달러 대비 원화 성과</dt><dd id="fx-vs-twd">−0.13%p</dd></div>
+        <div><dt>원화의 달러 기준 가치 변화</dt><dd id="fx-won">+0.73%</dd></div>
+        <div><dt>엔화 대비 원화 성과</dt><dd id="fx-vs-yen">+1.20%p</dd></div>
+        <div><dt>대만달러 대비 원화 성과</dt><dd id="fx-vs-twd">+0.63%p</dd></div>
       </dl>
-      <p class="fx-muted" id="fx-peers">KRW −0.43% · JPY +0.74% · TWD −0.30%</p>
-      <p id="fx-narrative">원화의 달러 가치가 내렸습니다. 엔화보다 성과가 낮았습니다. 대만달러보다 성과가 낮았습니다.</p>
+      <p class="fx-muted" id="fx-peers">KRW +0.73% · JPY −0.48% · TWD +0.09%</p>
+      <p id="fx-narrative">원화의 달러 가치가 올랐습니다. 엔화보다 성과가 높았습니다. 대만달러보다 성과가 높았습니다.</p>
       <figure class="ac-chart">
         <h2>통화의 달러 가치 · 시작일 100</h2>
         <div class="ac-legend" aria-label="통화 범례"><span>KRW</span><span>JPY</span><span>TWD</span></div>
@@ -71,7 +71,7 @@
       <section class="ac-panel">
         <h2>시작일과 종료일의 원천 호가</h2>
         <table><thead><tr><th scope="col">관측일</th><th scope="col">KRW/USD</th><th scope="col">JPY/USD</th><th scope="col">TWD/USD</th></tr></thead>
-          <tbody id="fx-rates"><tr><th scope="row">2026-11-13</th><td>1336.5800</td><td>159.9300</td><td>32.8700</td></tr><tr><th scope="row">2026-11-20</th><td>1342.4100</td><td>158.7600</td><td>32.9700</td></tr></tbody>
+          <tbody id="fx-rates"><tr><th scope="row">2026-11-20</th><td>1342.4100</td><td>158.7600</td><td>32.9700</td></tr><tr><th scope="row">2026-11-27</th><td>1332.7400</td><td>159.5200</td><td>32.9400</td></tr></tbody>
         </table>
       </section>
     </section>
@@ -83,7 +83,7 @@
     </section>
     <section class="ac-panel ac-method">
       <h2>방법론과 데이터 출처</h2>
-      <p id="fx-releases" class="fx-muted">공식 발표일 2026-11-23 · 최신 공통 관측일 2026-11-20</p>
+      <p id="fx-releases" class="fx-muted">공식 발표일 2026-11-30 · 최신 공통 관측일 2026-11-27</p>
       <p id="fx-revision" class="fx-muted"></p>
       <p>뉴욕 정오의 매입환율을 1달러당 현지 통화 단위로 관측합니다. 서울 종가와는 관측 시각이 다릅니다. 원천은 일별 자료를 주간 단위로 공개합니다.</p>
       <p>호가가 오르면 1달러에 필요한 현지 통화가 늘어 통화의 달러 가치는 낮아집니다. 시작 호가를 선택일 호가로 나누고 100을 곱해 지수를 계산합니다. 기간 변화율은 이 비율에서 1을 뺀 뒤 100을 곱합니다.</p>
