@@ -42,6 +42,8 @@ import { ga4Tag, appendGa4ToHtml, applyGa4ToRewriter } from './_ga4.js';
 import { REPORT_IMAGE_STYLE, inlineImageHandler, rewriteInlineImages } from './_report-images.js';
 import { RENAMED_REPORTS } from './_report-link-targets.js';
 import { applyReportLinksToRewriter, rewriteReportLinks } from './_report-links.js';
+import { completeReportResponse } from './_complete-report.js';
+import { REPORT_DOCUMENT_END } from './_report-document.js';
 
 function policyResponse(status, error) {
   return new Response(JSON.stringify({ ok: false, error }), {
@@ -363,7 +365,7 @@ export async function onRequest(context) {
 
   // Preserve Pages redirects and real error responses. In particular, a missing
   // report must keep the root 404 page/status instead of receiving report UI.
-  if (!response.ok) return response;
+  if (!response.ok || response.status === 206 || context.request.method === 'HEAD') return response;
 
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
@@ -388,12 +390,12 @@ export async function onRequest(context) {
     let tags = null;
     if ((homeLang || landing) && context.env?.ASSETS?.fetch) {
       const [postsRes, tagsRes] = await Promise.allSettled([
-        loadPosts(context.request, context.env),
+        loadPosts(context.request, context.env, { memoizeAssets: true }),
         loadTags(context.request, context.env)
       ]);
       if (postsRes.status === 'fulfilled') posts = postsRes.value;
       else {
-        try { posts = await loadPosts(context.request, context.env); } catch (_) {}
+        try { posts = await loadPosts(context.request, context.env, { memoizeAssets: true }); } catch (_) {}
       }
       if (tagsRes.status === 'fulfilled') tags = tagsRes.value;
     }
@@ -528,7 +530,7 @@ export async function onRequest(context) {
   else if (/투자\s*노트|끄적|note/i.test(decodedPath)) active = 'note';
   // Builds the report's head tags once the uploaded file's own head metas
   // (report-seo-title, report-seo-description, report-takeaway) are known.
-  // Null when no post matches: the page is then passed through untouched.
+  // Replace the original SEO only when we can render a verified replacement.
   let seoFor = null;
   let readingNavigation = '';
   let reportTranslationHref = '';
@@ -536,7 +538,7 @@ export async function onRequest(context) {
   let tags = null;
   try {
     const [postsRes, tagsRes] = await Promise.allSettled([
-      loadPosts(context.request, context.env),
+      loadPosts(context.request, context.env, { memoizeAssets: true }),
       loadTags(context.request, context.env)
     ]);
     if (tagsRes.status === 'fulfilled' && tagsRes.value) {
@@ -554,11 +556,7 @@ export async function onRequest(context) {
         const facts = await loadReportFacts(context.env, post);
         const counterpart = findTranslationCounterpart(posts, post);
         const options = { facts, tagRegistry: tags, counterpart };
-        seoFor = (reportMeta) => {
-          try { return reportSeoTags(posts, post, { ...options, reportMeta }); } catch (_) {
-            try { return reportSeoTags(posts, post, options); } catch (_) { return ''; }
-          }
-        };
+        seoFor = (reportMeta) => reportSeoTags(posts, post, { ...options, reportMeta });
         // A Daily links to its session's market page when that record is published.
         readingNavigation = reportReadingNavigation(posts, post, { marketDate: facts?.kind === 'daily' ? facts.marketDate : '' });
         if (counterpart?.href) reportTranslationHref = new URL(reportSiteUrl(counterpart.href)).pathname;
@@ -575,90 +573,137 @@ export async function onRequest(context) {
   // uploaded report happened to carry is dropped first, so there is exactly one.
   const feedLink = feedDiscoveryTag(lang);
 
-  if (typeof HTMLRewriter === 'undefined') {
-    let body = await response.text();
-    const seo = seoFor ? seoFor(reportHeadMeta(body)) : '';
-    // The same elements the HTMLRewriter selectors below remove, matched by
-    // attribute rather than by attribute order.
-    if (seo) {
-      body = body.replace(/<title>[\s\S]*?<\/title>/i, '');
-      body = body.replace(/<script\b[^>]*\btype=(["']?)application\/ld\+json\1[^>]*>[\s\S]*?<\/script>/gi, '');
-      body = removeTags(body, 'meta', attrs => (
-        attrs.name === 'description'
-        || String(attrs.property ?? '').startsWith('og:')
-        || String(attrs.name ?? '').startsWith('twitter:')
-        || attrs.property === 'article:published_time'
-      ));
-    }
-    body = removeTags(body, 'link', attrs => (
-      attrs.rel === 'canonical'
-      || (attrs.rel === 'alternate' && 'hreflang' in attrs)
-      || attrs.type === 'application/atom+xml'
-      || relTokens(attrs).includes('icon')
-      || attrs.rel === 'apple-touch-icon'
-      || attrs.rel === 'manifest'
-    ));
-    body = deferFontStylesheets(body);
-    if (reportLinks) body = rewriteReportLinks(body, reportLinks.posts, reportLinks.post);
-    // Large inline images become files (functions/_report-images.js).
-    body = await rewriteInlineImages(body, url.pathname);
-    body = insertBeforeClosingTag(body, 'head', `${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`);
-    body = insertAfterOpeningTag(body, 'body', REPORT_NAV_SPACER);
-    body = insertBeforeClosingTag(body, 'body', `${readingNavigation}${footerMarkup}${shell}`);
-    body = setHtmlLang(body, lang);
-    body = appendGa4ToHtml(body, ga4);
-    const headers = new Headers(response.headers);
-    headers.delete('content-length');
-    return new Response(body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers
-    });
+  const safeOriginalCanonical = (href) => {
+    try { return new URL(href).href === reportSiteUrl(url.pathname); }
+    catch (_) { return false; }
+  };
+  try {
+    return await rewriteReport();
+  } catch (error) {
+    console.error('report html unavailable', url.pathname, error?.message || error);
+    const retry = temporaryDataPage('report', lang);
+    if (!isProduction) retry.headers.set('x-robots-tag', 'noindex, nofollow');
+    return retry;
   }
 
-  const ownMeta = {};
-  const readOwnMeta = (key) => ({ element(element) { if (!(key in ownMeta)) ownMeta[key] = decodeHtmlEntities(element.getAttribute('content') || ''); } });
-  let reportRewriter = applyGa4ToRewriter(new HTMLRewriter(), ga4);
-  if (reportLinks) reportRewriter = applyReportLinksToRewriter(reportRewriter, reportLinks.posts, reportLinks.post);
-  return reportRewriter
-    .on('meta[name="report-seo-title"]', readOwnMeta('seoTitle'))
-    .on('meta[name="report-seo-description"]', readOwnMeta('seoDescription'))
-    .on('meta[name="report-takeaway"]', readOwnMeta('takeaway'))
-    .on('html', { element(element) { element.setAttribute('lang', lang); } })
-    .on('title', { element(element) { if (seoFor) element.remove(); } })
-    .on('link[rel="canonical"]', { element(element) { element.remove(); } })
-    .on('link[rel="alternate"][hreflang]', { element(element) { element.remove(); } })
-    .on('link[type="application/atom+xml"]', { element(element) { element.remove(); } })
-    .on('meta[name="description"]', { element(element) { if (seoFor) element.remove(); } })
-    .on('meta[property^="og:"]', { element(element) { if (seoFor) element.remove(); } })
-    .on('meta[name^="twitter:"]', { element(element) { if (seoFor) element.remove(); } })
-    .on('meta[property="article:published_time"]', { element(element) { if (seoFor) element.remove(); } })
-    // The site writes the page's Article and breadcrumb itself; one the
-    // report carried would describe the same page a second time, with images
-    // and dates the site does not serve.
-    .on('script[type="application/ld+json"]', { element(element) { if (seoFor) element.remove(); } })
-    // Uploaded report HTML carries no icon of its own.
-    .on('link[rel~="icon"]', { element(element) { element.remove(); } })
-    .on('link[rel="apple-touch-icon"]', { element(element) { element.remove(); } })
-    .on('link[rel="manifest"]', { element(element) { element.remove(); } })
-    .on('link[rel~="stylesheet"][href^="https://fonts.googleapis.com/css"]', fontStylesheetHandler)
-    // Large inline images become files (functions/_report-images.js).
-    .on('img', inlineImageHandler(url.pathname))
-    // Written at </head>, after the file's own metas above have been read.
-    .on('head', {
-      element(element) {
-        element.onEndTag((end) => {
-          end.before(`${FAVICON_TAGS}${seoFor ? seoFor(ownMeta) : ''}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`, { html: true });
-        });
+  async function rewriteReport() {
+    if (typeof HTMLRewriter === 'undefined') {
+      let body = await (await completeReportResponse(response)).text();
+      const originalHead = body.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0];
+      if (!originalHead || !/<body\b/i.test(body) || !REPORT_DOCUMENT_END.test(body)) {
+        throw new Error('Report HTML ended before the document was complete');
       }
-    })
-    .on('body', {
-      element(element) {
-        element.prepend(REPORT_NAV_SPACER, { html: true });
-        element.append(`${readingNavigation}${footerMarkup}${shell}`, { html: true });
+      const seo = seoFor ? seoFor(reportHeadMeta(body)) : '';
+      if (!seo) {
+        const canonicals = [...originalHead.matchAll(/<link\b([^>]+)>/gi)]
+          .map(match => tagAttributes(match[1])).filter(attrs => relTokens(attrs).includes('canonical'));
+        if (canonicals.length !== 1 || !safeOriginalCanonical(canonicals[0].href)) {
+          throw new Error('Report metadata and original canonical unavailable');
+        }
       }
-    })
-    .transform(response);
+      // The same elements the HTMLRewriter selectors below remove, matched by
+      // attribute rather than by attribute order.
+      if (seo) {
+        body = body.replace(/<title>[\s\S]*?<\/title>/i, '');
+        body = body.replace(/<script\b[^>]*\btype=(["']?)application\/ld\+json\1[^>]*>[\s\S]*?<\/script>/gi, '');
+        body = removeTags(body, 'meta', attrs => (
+          attrs.name === 'description'
+          || String(attrs.property ?? '').startsWith('og:')
+          || String(attrs.name ?? '').startsWith('twitter:')
+          || attrs.property === 'article:published_time'
+        ));
+      }
+      body = removeTags(body, 'link', attrs => (
+        (seo && (relTokens(attrs).includes('canonical') || (attrs.rel === 'alternate' && 'hreflang' in attrs)))
+        || attrs.type === 'application/atom+xml'
+        || relTokens(attrs).includes('icon')
+        || attrs.rel === 'apple-touch-icon'
+        || attrs.rel === 'manifest'
+      ));
+      body = deferFontStylesheets(body);
+      if (reportLinks) body = rewriteReportLinks(body, reportLinks.posts, reportLinks.post);
+      // Large inline images become files (functions/_report-images.js).
+      body = await rewriteInlineImages(body, url.pathname);
+      body = insertBeforeClosingTag(body, 'head', `${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`);
+      body = insertAfterOpeningTag(body, 'body', REPORT_NAV_SPACER);
+      body = insertBeforeClosingTag(body, 'body', `${readingNavigation}${footerMarkup}${shell}`);
+      body = setHtmlLang(body, lang);
+      body = appendGa4ToHtml(body, ga4);
+      const headers = new Headers(response.headers);
+      headers.delete('content-length');
+      headers.delete('content-encoding');
+      if (!seo) headers.set('cache-control', 'no-store');
+      return new Response(body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+      });
+    }
+
+    const ownMeta = {};
+    const originalCanonicals = [];
+    let headClosed = false;
+    let bodyClosed = false;
+    let htmlClosed = false;
+    const readOwnMeta = (key) => ({ element(element) { if (!(key in ownMeta)) ownMeta[key] = decodeHtmlEntities(element.getAttribute('content') || ''); } });
+    let reportRewriter = applyGa4ToRewriter(new HTMLRewriter(), ga4);
+    if (reportLinks) reportRewriter = applyReportLinksToRewriter(reportRewriter, reportLinks.posts, reportLinks.post);
+    const transformed = reportRewriter
+      .on('meta[name="report-seo-title"]', readOwnMeta('seoTitle'))
+      .on('meta[name="report-seo-description"]', readOwnMeta('seoDescription'))
+      .on('meta[name="report-takeaway"]', readOwnMeta('takeaway'))
+      .on('html', { element(element) {
+        element.setAttribute('lang', lang);
+        element.onEndTag(end => { htmlClosed = end.name === 'html'; });
+      } })
+      .on('title', { element(element) { if (seoFor) element.remove(); } })
+      .on('head link[rel~="canonical"]', { element(element) {
+        if (seoFor) element.remove();
+        else originalCanonicals.push(decodeHtmlEntities(element.getAttribute('href') || ''));
+      } })
+      .on('link[rel="alternate"][hreflang]', { element(element) { if (seoFor) element.remove(); } })
+      .on('link[type="application/atom+xml"]', { element(element) { element.remove(); } })
+      .on('meta[name="description"]', { element(element) { if (seoFor) element.remove(); } })
+      .on('meta[property^="og:"]', { element(element) { if (seoFor) element.remove(); } })
+      .on('meta[name^="twitter:"]', { element(element) { if (seoFor) element.remove(); } })
+      .on('meta[property="article:published_time"]', { element(element) { if (seoFor) element.remove(); } })
+      // The site writes the page's Article and breadcrumb itself; one the
+      // report carried would describe the same page a second time, with images
+      // and dates the site does not serve.
+      .on('script[type="application/ld+json"]', { element(element) { if (seoFor) element.remove(); } })
+      // Uploaded report HTML carries no icon of its own.
+      .on('link[rel~="icon"]', { element(element) { element.remove(); } })
+      .on('link[rel="apple-touch-icon"]', { element(element) { element.remove(); } })
+      .on('link[rel="manifest"]', { element(element) { element.remove(); } })
+      .on('link[rel~="stylesheet"][href^="https://fonts.googleapis.com/css"]', fontStylesheetHandler)
+      // Large inline images become files (functions/_report-images.js).
+      .on('img', inlineImageHandler(url.pathname))
+      // Written at </head>, after the file's own metas above have been read.
+      .on('head', {
+        element(element) {
+          element.onEndTag((end) => {
+            headClosed = end.name === 'head';
+            const seo = seoFor ? seoFor(ownMeta) : '';
+            if (seoFor && !seo) throw new Error('Report metadata could not be generated');
+            end.before(`${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`, { html: true });
+          });
+        }
+      })
+      .on('body', {
+        element(element) {
+          element.onEndTag(end => { bodyClosed = end.name === 'body'; });
+          element.prepend(REPORT_NAV_SPACER, { html: true });
+          element.append(`${readingNavigation}${footerMarkup}${shell}`, { html: true });
+        }
+      })
+      .transform(response);
+    return completeReportResponse(transformed, () => {
+      if (!seoFor && (originalCanonicals.length !== 1 || !safeOriginalCanonical(originalCanonicals[0]))) {
+        throw new Error('Report metadata and original canonical unavailable');
+      }
+      return headClosed && bodyClosed && htmlClosed;
+    }, { noStore: !seoFor });
+  }
 }
 
 export const __test = { findPostByPath, reportSeoTags };

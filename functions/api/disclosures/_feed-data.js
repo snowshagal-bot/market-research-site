@@ -1,7 +1,7 @@
 import {
   FILINGS_TABLE,
+  DisclosureError,
   compactDate,
-  ensureDisclosureSchema,
   extractBaseReportName,
   extractCorrectionType,
   kstDate,
@@ -32,36 +32,40 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
   const todayKst = kstDate(now);
   const limit = showAll ? 100 : 10;
 
-  const db = await ensureDisclosureSchema(env);
-  let targetReceiptDate = queryDate ? compactDate(queryDate) : '';
-
-  if (!targetReceiptDate || !/^20\d{6}$/.test(targetReceiptDate)) {
-    // Find latest date with published, non-superseded disclosures
-    const latestRow = await db.prepare(`SELECT rcept_dt FROM ${FILINGS_TABLE}
-      WHERE publish_status IN ('auto', 'manual')
-        AND (superseded_by = '' OR superseded_by IS NULL)
-      ORDER BY rcept_dt DESC LIMIT 1`).first();
-    targetReceiptDate = latestRow?.rcept_dt || compactDate(todayKst);
+  // Public GETs use the deployed schema. Administrative callers own migration
+  // and seeding. A single read also pins the date, count and rows to one DB snapshot.
+  const db = env?.COMMENTS_DB;
+  if (!db) throw new DisclosureError('DB_NOT_CONFIGURED', '공시 모니터 데이터베이스가 연결되지 않았습니다.', 503);
+  const requested = queryDate ? compactDate(queryDate) : '';
+  const published = "publish_status IN ('auto', 'manual') AND (superseded_by = '' OR superseded_by IS NULL)";
+  const rows = await db.prepare(`WITH target AS MATERIALIZED (
+      SELECT coalesce(?1, (
+        SELECT rcept_dt FROM ${FILINGS_TABLE} WHERE ${published} ORDER BY rcept_dt DESC LIMIT 1
+      ), ?2) AS receipt_date
+    ), totals AS MATERIALIZED (
+      SELECT count(*) AS total FROM ${FILINGS_TABLE} WHERE ${published}
+        AND rcept_dt = (SELECT receipt_date FROM target)
+    ), selected AS (
+      SELECT rcept_no, rcept_dt, corp_name, stock_code, corp_cls, report_nm,
+        source_url, rule_priority, rule_score, ai_status, ai_json
+      FROM ${FILINGS_TABLE} WHERE ${published} AND rcept_dt = (SELECT receipt_date FROM target)
+      ORDER BY rule_score DESC, rcept_no DESC LIMIT ?3
+    )
+    SELECT target.receipt_date, totals.total, selected.*
+    FROM target CROSS JOIN totals LEFT JOIN selected ON true
+    ORDER BY selected.rule_score DESC, selected.rcept_no DESC`)
+    .bind(/^20\d{6}$/.test(requested) ? requested : null, compactDate(todayKst), limit).all();
+  if (!Array.isArray(rows?.results) || !rows.results.length || rows.success === false) {
+    throw new Error('Disclosure feed query returned no date');
   }
-
-  const countRow = await db.prepare(`SELECT count(*) as total FROM ${FILINGS_TABLE}
-    WHERE publish_status IN ('auto', 'manual')
-      AND (superseded_by = '' OR superseded_by IS NULL)
-      AND rcept_dt = ?`).bind(targetReceiptDate).first();
-  const totalPublished = Number(countRow?.total || 0);
-
-  const rows = await db.prepare(`SELECT * FROM ${FILINGS_TABLE}
-    WHERE publish_status IN ('auto', 'manual')
-      AND (superseded_by = '' OR superseded_by IS NULL)
-      AND rcept_dt = ?
-    ORDER BY rule_score DESC, rcept_no DESC
-    LIMIT ?`).bind(targetReceiptDate, limit).all();
+  const targetReceiptDate = rows.results[0].receipt_date;
+  const totalPublished = Number(rows.results[0].total);
 
   const formattedDate = targetReceiptDate.length === 8
     ? `${targetReceiptDate.slice(0, 4)}-${targetReceiptDate.slice(4, 6)}-${targetReceiptDate.slice(6, 8)}`
     : targetReceiptDate;
 
-  const items = (rows?.results || []).map(row => {
+  const items = rows.results.filter(row => row.rcept_no != null).map(row => {
     const aiResult = parseJsonObject(row.ai_json);
     const baseReportName = extractBaseReportName(row.report_nm);
     const correctionType = extractCorrectionType(row.report_nm);

@@ -263,9 +263,23 @@ export function cleanReportHref(href) {
   return `/${normalized}${suffix}`;
 }
 
+const postPaths = new WeakMap();
+const deployedPostLists = new WeakSet();
+const reportPathKey = path => normalizeSitePath(path).replace(/\.html?$/i, '');
+
 export function findPostByPath(posts, pathname) {
-  const normalized = normalizeSitePath(pathname).replace(/\.html?$/i, '');
-  return posts.find((post) => normalizeSitePath(post?.href).replace(/\.html?$/i, '') === normalized) || null;
+  const normalized = reportPathKey(pathname);
+  if (!deployedPostLists.has(posts)) return posts.find(post => reportPathKey(post?.href) === normalized) || null;
+  let byPath = postPaths.get(posts);
+  if (!byPath) {
+    byPath = new Map();
+    for (const post of posts) {
+      const key = reportPathKey(post?.href);
+      if (!byPath.has(key)) byPath.set(key, post);
+    }
+    postPaths.set(posts, byPath);
+  }
+  return byPath.get(normalized) || null;
 }
 
 // Keep the chronological reading path available in the first HTTP response,
@@ -1219,25 +1233,39 @@ function marketSessionEntries(sessions, urlEntry, rateCodes, indicatorLastmods) 
   return entries;
 }
 
-export async function loadPosts(request, env) {
+// Pages binds ASSETS to the deployed revision. Keep only completed reads;
+// a pending fetch belongs to the request that initiated it.
+const publishedPosts = new WeakMap();
+const publishedTags = new WeakMap();
+
+export async function loadPosts(request, env, { memoizeAssets = false } = {}) {
+  const assets = env?.ASSETS;
+  if (memoizeAssets && assets && publishedPosts.has(assets)) return publishedPosts.get(assets);
   const url = new URL('/data/posts.json', request.url);
-  const response = env?.ASSETS?.fetch
-    ? await env.ASSETS.fetch(new Request(url, { headers: { accept: 'application/json' } }))
+  const response = assets?.fetch
+    ? await assets.fetch(new Request(url, { headers: { accept: 'application/json' } }))
     : await fetch(url);
   if (!response.ok) throw new Error(`POSTS_FETCH_${response.status}`);
   const posts = await response.json();
   if (!Array.isArray(posts)) throw new Error('POSTS_INVALID');
+  if (memoizeAssets && assets?.fetch) {
+    deployedPostLists.add(posts);
+    publishedPosts.set(assets, posts);
+  }
   return posts;
 }
 
 export async function loadTags(request, env) {
+  const assets = env?.ASSETS;
+  if (assets && publishedTags.has(assets)) return publishedTags.get(assets);
   const url = new URL('/data/tags.json', request.url);
-  const response = env?.ASSETS?.fetch
-    ? await env.ASSETS.fetch(new Request(url, { headers: { accept: 'application/json' } }))
+  const response = assets?.fetch
+    ? await assets.fetch(new Request(url, { headers: { accept: 'application/json' } }))
     : await fetch(url);
   if (!response.ok) return null;
   const tags = await response.json().catch(() => null);
   if (!tags || typeof tags !== 'object' || Array.isArray(tags)) return null;
+  if (assets?.fetch) publishedTags.set(assets, tags);
   return tags;
 }
 

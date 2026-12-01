@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'node:url';
 import { validateProductionFreshness, validateSourceFreshness } from '../functions/api/market/_freshness.js';
+import { REPORT_DOCUMENT_END } from '../functions/_report-document.js';
 
 const PRODUCTION_ORIGIN = 'https://snowshagal.com';
 const CATEGORY_SLUG = {
@@ -95,6 +96,16 @@ function canonicalFromHtml(html) {
     }
   }
   return '';
+}
+
+function assertCompleteReport(html, label) {
+  const head = /<head\b[^>]*>[\s\S]*?<\/head\s*>/i.exec(html);
+  const body = /<body\b(?:[^>"']|"[^"]*"|'[^']*')*>/i.exec(html);
+  const end = REPORT_DOCUMENT_END.exec(html);
+  if (!/<html\b/i.test(html) || !head || !body || !end || body.index < head.index + head[0].length
+      || !html.slice(body.index + body[0].length, end.index).trim()) {
+    throw new Error(`${label}: incomplete report HTML`);
+  }
 }
 
 function assertStatus(response, expected, label, detail = '') {
@@ -272,6 +283,7 @@ export async function runSmoke({
       const { response, retried, failureDetail } = await requestPublishedReport(latestName, cleanPath, { headers: { accept: 'text/html' } });
       assertStatus(response, 200, cleanPath, failureDetail);
       const html = await response.text();
+      assertCompleteReport(html, cleanPath);
       const expectedCanonical = `${PRODUCTION_ORIGIN}${encodeURI(cleanPath)}`;
       const actualCanonical = canonicalFromHtml(html);
       if (decodeURI(actualCanonical) !== decodeURI(expectedCanonical)) {

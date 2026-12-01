@@ -306,11 +306,11 @@ test('a manage save keeps the editor\'s own description, trimmed, even one close
 test('optional HTML replacement keeps href and validates standalone HTML before GitHub access', async () => {
   const calls = githubMock();
   try {
-    const file = new File(['<!doctype html><html><body>updated</body></html>'], 'different-name.html', { type: 'text/html' });
+    const file = new File(['<!doctype html><html><body>updated</html>'], 'different-name.html', { type: 'text/html' });
     const { response } = await run({ file });
     assert.equal(response.status, 200);
     const reportEntry = treeFrom(calls).find((entry) => entry.path === basePost.href);
-    assert.equal(reportEntry.content, '<!doctype html><html><body>updated</body></html>');
+    assert.equal(reportEntry.content, '<!doctype html><html><head></head><body>updated</body></html>');
     assert.equal(treeFrom(calls).some((entry) => entry.path.includes('different-name')), false);
   } finally { globalThis.fetch = originalFetch; }
 

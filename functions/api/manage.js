@@ -1,6 +1,7 @@
 import { searchIndexArtifactWriters } from "./_search-index.js";
 import { extractGlossaryTerms } from "../_glossary.js";
 import { findLateCoverStyle, lateCoverStyleMessage } from "../_cover-style.js";
+import { frameReportUpload } from "../_report-document.js";
 import { SOCIAL_REPORT_CARD_DIR } from "../_seo.js";
 import { customShareCardProblem } from "../_share-image.js";
 import { hasActiveLinkReview, reportLinkDiagnostics } from "../_report-links.js";
@@ -767,10 +768,12 @@ export async function onRequestPost(context) {
     const file = form.get("file");
     if (isFile(file) && file.size > 0) {
       if (file.size > MAX_FILE_BYTES) return reply({ ok: false, error: "FILE_TOO_LARGE", message: "HTML 파일은 5MB 이하여야 합니다." }, 413);
-      replacementHtml = await file.text();
-      if (!isStandaloneHtml(replacementHtml)) {
+      const uploaded = await file.text();
+      if (!isStandaloneHtml(uploaded)) {
         return reply({ ok: false, error: "INVALID_HTML", message: "독립 실행형 HTML 파일인지 확인해 주세요." }, 400);
       }
+      replacementHtml = frameReportUpload(uploaded);
+      if (replacementHtml === null) return reply({ ok: false, error: "INVALID_HTML", message: "HTML head의 요소에 닫는 태그가 필요합니다." }, 400);
       // Replacing a report writes the same kind of file to the same place, so
       // it is held to the same rule as publishing one.
       const lateCoverStyle = findLateCoverStyle(replacementHtml);

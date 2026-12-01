@@ -1,6 +1,7 @@
 import { searchIndexArtifactWriters } from './_search-index.js';
 import { extractGlossaryTerms } from '../_glossary.js';
 import { findLateCoverStyle, lateCoverStyleMessage } from '../_cover-style.js';
+import { frameReportUpload } from '../_report-document.js';
 import { SOCIAL_REPORT_CARD_DIR } from '../_seo.js';
 import { possibleTranslationPairs, reportLinkDiagnostics } from '../_report-links.js';
 import { customShareCardProblem } from '../_share-image.js';
@@ -693,10 +694,12 @@ export async function onRequestPost(context) {
     if (problem) return reply({ error: 'BAD_SHARE_IMAGE', message: problem }, 400);
   }
 
-  const html = await file.text();
-  if (!/<(?:!doctype\s+html|html\b)/i.test(html.slice(0, 10000))) {
+  const uploaded = await file.text();
+  if (!/<(?:!doctype\s+html|html\b)/i.test(uploaded.slice(0, 10000))) {
     return reply({ error: 'NOT_HTML', message: '독립 실행형 HTML 파일인지 확인하세요.' }, 400);
   }
+  const html = frameReportUpload(uploaded);
+  if (html === null) return reply({ error: 'NOT_HTML', message: 'HTML head의 요소에 닫는 태그가 필요합니다.' }, 400);
   // Checked here, before anything reaches GitHub. The repository gate catches
   // this too, but by then the report is already on Production and the shift is
   // already being served; refusing the upload is the only place it can be
