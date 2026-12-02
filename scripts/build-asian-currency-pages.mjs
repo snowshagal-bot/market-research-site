@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compare, narrative, selectDates, signed } from '../assets/asian-currency-model.mjs';
+import { computeAssetFileHash } from './asset-versions.mjs';
+import { BRAND_TAGLINE_HTML } from './editorial-header.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const data = path.join(root, 'data/asian-currency-comparison');
 const read = file => JSON.parse(fs.readFileSync(path.join(data, file), 'utf8'));
@@ -11,7 +13,7 @@ const recent = read('rows/' + edition.recent.id + '.json');
 const initial = compare(recent, ...selectDates(recent, 'week', edition.last));
 const name = 'asian-currency-comparison';
 const origin = 'https://snowshagal.com';
-const colors = '/assets/editorial-shell.css?v=69973074f4';
+const colors = `/assets/editorial-shell.css?v=${computeAssetFileHash(root, 'assets/editorial-shell.css')}`;
 const source = 'Board of Governors of the Federal Reserve System, H.10, Foreign Exchange Rates';
 const dataHome = 'https://www.federalreserve.gov/releases/h10/';
 const slug = lang => (lang === 'en' ? '/en' : '') + '/tools/';
@@ -63,7 +65,7 @@ ${alternates(page)}
 ${assets}</head>
 <body class="editorial-shell-page currency-return${interactive ? ' asian-currency' : ''}"${interactive ? ` data-fx-edition="${version}"` : ''}>
   <header class="fx-header"><div class="fx-wrap fx-mast">
-    <a href="${en ? '/en/' : '/'}" class="fx-brand">Snowshagal</a><span class="fx-brandline">Independent Macro &amp; Market Research</span>
+    <a href="${en ? '/en/' : '/'}" class="fx-brand">Snowshagal</a><span class="fx-brandline">${BRAND_TAGLINE_HTML}</span>
     <nav aria-label="${t('화면 설정', 'Display preferences')}">
       <a id="fx-language" href="${other}${page}" lang="${t('en', 'ko')}">${t('English', '한국어')}</a>
       <button id="tool-theme" type="button" aria-pressed="false" hidden>${t('다크 모드', 'Dark mode')}</button>

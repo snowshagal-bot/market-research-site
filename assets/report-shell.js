@@ -127,6 +127,7 @@
         details>summary::-webkit-details-marker{display:none}
         .other-links{position:absolute;z-index:2;right:0;top:100%;width:max-content;max-width:min(250px,90vw);padding:4px 6px;background:var(--shell-paper);border:1px solid var(--shell-line);display:grid}
         .other-links a{white-space:normal}
+        @media(min-width:1024px){.home{font-size:23px}}
         @media(max-width:600px){
           .inner{gap:3px;padding:0 5px}
           a,button,summary{padding-inline:5px;font-size:12px}
