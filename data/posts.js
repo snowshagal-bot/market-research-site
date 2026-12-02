@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-03-basics-1w94pjm",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-02T17:33:48.357Z",
+    "legacyImport": false,
+    "title": "만기일 숫자는 어디서 보나",
+    "seoTitle": "프로그램 매매 차익·비차익 조회, 선물 계약 금액 읽는 법: 만기일 숫자는 어디서 보나",
+    "subtitle": "",
+    "description": "선물·옵션 만기일 기사에 나오는 프로그램 매매(차익·비차익), 외국인 선물 순매수 계약, 최종결제가격, 차익거래 잔고, 투자자별 순매수는 어디서 보고 어떻게 읽나. 증권사 화면과 한국거래소 정보데이터시스템 경로, 선물 1계약 = 선물 값 × 25만 원 셈, 9월 10일·11월 12일 실제 숫자, 12월 10일 동시 만기에 볼 순서를 정리했다.",
+    "summary": "만기일 기사의 프로그램 매매 합계는 차익과 비차익으로 나눠 읽는다. 9월 10일 동시 만기일 프로그램은 2조 5,245억 원 순매도였지만 차익은 4,403억 원 순매수였고, 매도는 바스켓으로 한꺼번에 내는 비차익(−2조 9,648억 원)에서 나왔다. 그날 코스피는 0.25% 내렸다. 8월 1~25일 프로그램 거래대금의 95%가 비차익이다. 선물 순매수·순매도는 계약 수로 나온다. 11월 11일 외국인이 순매도한 3,805계약은 그날 선물 값 836.55와 거래승수 25만 원으로 셈하면 명목 약 7,958억 원이고, 기사는 거래대금 약 7,941억 원이라고 썼다. 선물·옵션 정산 값은 만기일 3시 30분 코스피200 종가다. 11월 12일 기관 순매도는 보도마다 6,911억~7,745억 원으로 달라, 출처와 집계 시각을 함께 본다.",
+    "tags": [
+      "korea",
+      "quadruple-witching-day",
+      "futures",
+      "market-basic"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-data-guide-05-expiry-day-numbers.html",
+    "coverImage": "covers/2026-12-03-basics-1w94pjm.webp",
+    "shareCardImage": "covers/share/2026-12-03-basics-1w94pjm.jpg",
+    "coverThumbnail": "covers/2026-12-03-basics-1w94pjm-450.webp"
+  },
+  {
     "id": "2026-12-02-note-rpucjh",
     "type": "note",
     "typeLabel": "Investment Insights",
