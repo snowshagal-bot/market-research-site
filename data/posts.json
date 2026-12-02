@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-03-basics-er581u",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-02T17:35:24.054Z",
+    "legacyImport": false,
+    "title": "Korea's Expiration-Day Data: Where to Find It, How to Read It",
+    "seoTitle": "Korea's Futures Expiration: How to Read Program Trading and Settlement Data",
+    "subtitle": "",
+    "description": "Where to find and how to read Korea's expiration-day numbers: arbitrage and non-arbitrage program trading, futures flows in contracts, the final settlement price and investor flows, with Sept. 10 and Nov. 12 examples and a guide to the Dec. 10 quarterly expiration.",
+    "summary": "Split expiration-day program trading into arbitrage and non-arbitrage. On Sept. 10, program traders were net sellers of ₩2.52 trillion while arbitrage was a net buyer of ₩440.3 billion; non-arbitrage baskets did the selling, and the KOSPI fell 0.25%. Futures flows come in contracts: 3,805 contracts at 836.55 are about ₩795.8 billion notional. The final settlement price is the 3:30 p.m. KOSPI 200 close. Nov. 12 institutional selling ranged from ₩691.1 billion to ₩774.5 billion across reports.",
+    "tags": [
+      "korea",
+      "quadruple-witching-day",
+      "futures",
+      "market-basic"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/en/basics-data-guide-05-expiry-day-numbers_EN.html",
+    "translationGroup": "2026-12-03-basics-1w94pjm",
+    "coverImage": "covers/2026-12-03-basics-er581u.webp",
+    "shareCardImage": "covers/share/2026-12-03-basics-er581u.jpg",
+    "coverThumbnail": "covers/2026-12-03-basics-er581u-450.webp"
+  },
+  {
     "id": "2026-12-03-basics-1w94pjm",
     "type": "basics",
     "typeLabel": "시장 입문",
