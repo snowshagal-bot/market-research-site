@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-02-daily-1uujje5",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-02",
+    "reportDate": "2026-12-02",
+    "registeredDate": "2026-12-02",
+    "registeredAt": "2026-12-02T09:39:12.125Z",
+    "legacyImport": false,
+    "title": "미국 반도체 4.7% 급등에 코스피 5,300선 회복, 장중 상승폭 60% 넘게 이틀째 반납",
+    "subtitle": "",
+    "description": "미국 반도체 4.7% 급등과 송전망 법안 통과에 12월 2일 코스피 5,348.86(+1.22%) 마감 · 외국인 9,540억 순매수 · 장중 상승폭 64% 반납 · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "1일(현지) 필라델피아 반도체가 4.71% 오르고 미국 의회가 송전망 인허가 법안을 통과시켜 전선·전력기기가 급등하며 코스피 +1.22%, 5,348.86으로 5거래일 연속 상승, 11월 12일 이후 처음 5,300 위 마감 · 반도체 급등에도 미국 의회의 수출 통제 조사는 계속 · 장중 최대 상승폭의 약 64%를 반납해 1일(63%)과 비율은 비슷하나 종가는 시가보다 34.31포인트 아래 · 외국인 9,540억·기타법인 등 8,859억 순매수, 기관·개인 1조8,399억 순매도 · 오른 종목 51.3%로 절반 회복, 지수 상승의 약 70%는 두 반도체 · 다음 거래일은 종가가 시가를 웃도는지, 오른 종목 절반 유지, 외국인 5거래일째 매수를 확인",
+    "takeaway": "미국 반도체 급등에 5,300선 회복, 장중 상승폭 60% 넘게 반납",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-02_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-02-daily-1uujje5.webp",
+    "shareCardImage": "covers/share/2026-12-02-daily-1uujje5.jpg",
+    "coverThumbnail": "covers/2026-12-02-daily-1uujje5-450.webp"
+  },
+  {
     "id": "2026-12-01-research-lafsgm",
     "type": "research",
     "typeLabel": "Research",
