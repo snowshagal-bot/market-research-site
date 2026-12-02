@@ -91,7 +91,6 @@ html[data-theme="dark"] .editorial-shell-page {
 .editorial-masthead { display: flex; justify-content: center; padding: 15px 0 17px; }
 .editorial-wordmark { display: inline-flex; align-items: center; gap: 10px; }
 .editorial-wordmark img { width: 32px; height: 35px; object-fit: contain; }
-html[data-theme="dark"] .editorial-wordmark img { filter: invert(88%) sepia(18%) saturate(510%) hue-rotate(350deg); }
 .editorial-wordmark strong {
   display: block;
   font-family: var(--ed-serif);
@@ -124,6 +123,26 @@ html[data-theme="dark"] .editorial-wordmark img { filter: invert(88%) sepia(18%)
   background: var(--ed-accent-line);
 }
 .editorial-header .mobile-quick-nav { display: none; }
+
+.fx-header .fx-brandline {
+  font: 700 .6875rem/1.35 system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+@media (min-width: 1024px) {
+  .editorial-masthead { padding-block: 10px 12px; }
+  .editorial-wordmark { gap: 13px; }
+  .editorial-wordmark img { width: 40px; height: 44px; }
+  .editorial-wordmark strong { font-size: clamp(44px, 5vw, 70px); }
+  .editorial-wordmark small { margin-top: 6px; font-size: 11px; letter-spacing: .13em; }
+  .editorial-nav-inner { justify-content: space-between; gap: clamp(12px, 1.5vw, 22px); }
+  .editorial-header .main-nav a { min-height: 54px; padding-inline: 12px; font-size: 15px; }
+  .editorial-header .main-nav a:first-child { padding-inline-start: 0; }
+  .editorial-header .main-nav a:last-child { padding-inline-end: 0; }
+  .editorial-header .main-nav a.active::after { inset-inline: 12px; }
+  .editorial-header .main-nav a.active:first-child::after { inset-inline-start: 0; }
+  .editorial-header .main-nav a.active:last-child::after { inset-inline-end: 0; }
+  .fx-header .fx-brand { font-size: 2.625rem; }
+}
 
 .editorial-home-page, .editorial-category-page {
   --bg: var(--ed-paper);

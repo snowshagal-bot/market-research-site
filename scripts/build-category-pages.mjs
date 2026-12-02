@@ -72,7 +72,7 @@ ${feedDiscoveryTag(lang)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Snowshagal"><meta property="og:locale" content="${en ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(text.title)}"><meta property="og:description" content="${escapeHtml(text.description)}"><meta property="og:url" content="${PRODUCTION_ORIGIN}${canonicalPath}"><meta property="og:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(text.title)}"><meta name="twitter:description" content="${escapeHtml(text.description)}"><meta name="twitter:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg">
 ${structuredDataScript(categoryStructuredData(type, lang))}
 <link rel="stylesheet" href="/assets/site.css?v=7fbd0fa29a"><link rel="stylesheet" href="/assets/brand.css?v=e9db46679f"><link rel="stylesheet" href="/assets/language.css?v=0c4ca7f4fc"><link rel="stylesheet" href="/assets/category-state.css?v=4328e4b8c2"><link rel="stylesheet" href="/assets/ui-polish.css?v=6ec39e1026"><link rel="stylesheet" href="/assets/home-v2.css?v=2b075378be"><link rel="stylesheet" href="/assets/category-landing.css?v=6da877e833">
-<link rel="stylesheet" href="/assets/editorial-shell.css?v=69973074f4">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=d7844e1b7e">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body class="home-page category-page editorial-shell-page editorial-category-page" data-category="${type}">

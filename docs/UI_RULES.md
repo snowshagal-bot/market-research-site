@@ -39,9 +39,9 @@ Language navigation:
 
 Header labels:
 
-- a header navigation label never breaks onto two lines or mid-word (`white-space: nowrap`); when nine labels do not fit, the spacing and size tighten instead (`assets/brand.css`, loaded on every public page). English labels are longer and tighten more, in steps at 1180, 1100, 1080, 960 and 860px;
-- the calendar, disclosures and market pages do not load `ui-polish.css`, so `brand.css` gives them the same 761–960px header compaction;
-- check KO and EN at 761, 860, 961, 1024, 1100, 1180 and 1280px+ after any header change: no label on two lines, no header or page overflow.
+- The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
+- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. Both languages use `KOREA MACRO & MARKET RESEARCH` where the header already displays a tagline.
+- Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high to match its reserved space.
 
 Homepage public categories:
 

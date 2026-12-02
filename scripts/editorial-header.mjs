@@ -1,5 +1,7 @@
 import { categoryLandingPath } from '../functions/_seo.js';
 
+export const BRAND_TAGLINE_HTML = 'KOREA MACRO &amp; MARKET RESEARCH';
+
 const order = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'market'];
 const mobileOrder = ['all', 'note', 'research', 'basics', 'market'];
 const labels = {
@@ -59,7 +61,7 @@ export function editorialHeader(lang, pathname, current) {
   </div></div>
   <div class="site-wrap editorial-masthead">
     <a class="editorial-wordmark" href="${home}" aria-label="Snowshagal Market Research">
-      <img src="/assets/brand/snowshagal-owl.webp" alt="" width="32" height="35"><span><strong>Snowshagal</strong><small>${en ? 'Independent Macro &amp; Market Research' : '독립 금융 리서치'}</small></span>
+      <img src="/assets/brand/snowshagal-owl.webp" alt="" width="32" height="35"><span><strong>Snowshagal</strong><small>${BRAND_TAGLINE_HTML}</small></span>
     </a>
   </div>
   <nav class="main-nav" aria-label="${en ? 'Main menu' : '주 메뉴'}"><div class="site-wrap editorial-nav-inner">
