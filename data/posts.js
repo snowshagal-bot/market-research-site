@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-02-note-95smqm",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-02",
+    "reportDate": "2026-12-02",
+    "registeredDate": "2026-12-02",
+    "registeredAt": "2026-12-02T10:20:00.964Z",
+    "legacyImport": false,
+    "title": "11월 수출, 절반은 반도체 한 품목",
+    "seoTitle": "11월 수출 1,216억달러, 반도체가 절반을 넘었다",
+    "subtitle": "",
+    "description": "11월 수출 1,216억달러 중 반도체가 51.8%로 처음 절반을 넘었다. 반도체가 10% 줄면 전체 수출은 5.2% 준다. 메모리 값과 나머지 절반의 속도, 기저효과로 내려갈 내년 수출 증가율의 셈법을 함께 짚었다.",
+    "summary": "산업부 집계로 11월 수출은 1,216.4억달러(+100.2%)로 한 달 기준 가장 많았고, 반도체가 629.8억달러로 51.8%를 차지했다(1~11월 누적 43.7%). 메모리만 전체의 46.8%다. 늘어난 608.9억달러 중 반도체 몫이 75%라, 반도체가 10% 줄면 전체 수출은 5.2% 준다. 반도체 외 수출은 +34.9%, 컴퓨터·석유제품까지 빼면 +17.0%지만 남은 품목에도 AI·유가 영향이 섞여 있고, 반도체 외 하루 평균은 9월 28.4억에서 11월 25.5억달러로 두 달째 줄었다. 11월 낸드 128Gb 고정가격은 전달보다 8.0% 내렸다. 11월 수준이 내년 내내 이어져도 9~11월 증가율은 0~5%로 내려가고, 10% 낮은 수준이어도 연간은 +13% 안팎이다. 흐름은 반도체 하루 평균 수출, 메모리 값과 물량, 나머지 절반의 속도로 가린다.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "korea",
+      "semiconductors",
+      "earnings"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/20261202_Investment_Insight_Exports_Half_Chips.html",
+    "coverImage": "covers/2026-12-02-note-95smqm.webp",
+    "shareCardImage": "covers/share/2026-12-02-note-95smqm.jpg",
+    "coverThumbnail": "covers/2026-12-02-note-95smqm-450.webp"
+  },
+  {
     "id": "2026-12-02-daily-nasc0o",
     "type": "daily",
     "typeLabel": "Daily",
