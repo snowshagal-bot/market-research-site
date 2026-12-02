@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-02-note-rpucjh",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-02",
+    "reportDate": "2026-12-02",
+    "registeredDate": "2026-12-02",
+    "registeredAt": "2026-12-02T10:29:17.276Z",
+    "legacyImport": false,
+    "title": "November exports: Over half from chips",
+    "seoTitle": "Chips Make Up Over Half of Korea's $121.6bn November Exports",
+    "subtitle": "",
+    "description": "Chips made up 51.8% of South Korea's $121.6bn November exports. A 10% chip decline would cut total exports by 5.2%. Memory prices, non-chip exports and 2027 base effects matter.",
+    "summary": "Korea's November exports doubled to $121.64bn. Chips accounted for 51.8% (43.7% YTD), memory 46.8%, and chips drove 75% of growth. A 10% chip decline would cut total exports 5.2%. Non-chip exports rose 34.9% YoY (+17% excluding computers and petroleum products too), but fell per working day for a second month. NAND contract prices fell 8% MoM. At November's level, Sep.–Nov. 2027 growth slows to 0–5%; even 10% below it, annual growth could reach 13%. Watch prices, volumes and non-chip exports.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "korea",
+      "semiconductors",
+      "earnings"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/en/20261202_Investment_Insight_Exports_Half_Chips_EN.html",
+    "translationGroup": "2026-12-02-note-95smqm",
+    "coverImage": "covers/2026-12-02-note-rpucjh.webp",
+    "shareCardImage": "covers/share/2026-12-02-note-rpucjh.jpg",
+    "coverThumbnail": "covers/2026-12-02-note-rpucjh-450.webp"
+  },
+  {
     "id": "2026-12-02-note-95smqm",
     "type": "note",
     "typeLabel": "투자 인사이트",
