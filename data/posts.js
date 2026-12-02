@@ -877,7 +877,7 @@ window.RESEARCH_POSTS = [
     "coverImage": "covers/2026-11-27-basics-1k2lszc.webp",
     "shareCardImage": "covers/share/2026-11-27-basics-1k2lszc.jpg",
     "coverThumbnail": "covers/2026-11-27-basics-1k2lszc-450.webp",
-    "updatedAt": "2026-11-29T22:46:25.904Z"
+    "updatedAt": "2026-12-02T22:07:49.949Z"
   },
   {
     "id": "2026-11-26-note-1voizqh",
