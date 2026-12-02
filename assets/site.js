@@ -772,15 +772,21 @@
 
     if (searchEmptyState) searchEmptyState.hidden = true;
     searchResultsList.innerHTML = scored.map(({ item, isBodyOnlyMatch }) => {
-      const label = searchTypeLabel(searchType(item));
-      const highlightedTitle = highlightMatches(item.title, queryWords);
+      const type = searchType(item);
+      const label = searchTypeLabel(type);
+      // Archived guide text can carry the old spelling. Correct the label in
+      // displayed results while retaining the original text for matching.
+      const displayText = text => !en && type === 'guides'
+        ? String(text ?? '').replaceAll('데이터 길잡이', searchCopy.guides)
+        : text;
+      const highlightedTitle = highlightMatches(displayText(item.title), queryWords);
       let summaryContent = '';
       const itemBody = searchBodyText(item);
       if (isBodyOnlyMatch && itemBody) {
         const rawSnippet = extractBodySnippet(itemBody, queryWords, 150);
-        summaryContent = highlightMatches(rawSnippet, queryWords);
+        summaryContent = highlightMatches(displayText(rawSnippet), queryWords);
       } else {
-        summaryContent = highlightMatches(item.summary || item.description, queryWords);
+        summaryContent = highlightMatches(displayText(item.summary || item.description), queryWords);
       }
       const path = cleanReportUrl(item.url || item.href);
       const targetUrl = item.category === 'market' ? 'https://snowshagal.com' + path : path;
