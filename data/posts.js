@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-03-daily-1ebfoad",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-03T08:00:24.182Z",
+    "legacyImport": false,
+    "title": "KOSPI retakes 5,500 despite 2.6% drop in U.S. chip index; 80% of stocks rise, index retains 85% of peak gain",
+    "subtitle": "",
+    "description": "KOSPI closes at 5,518.27 (+3.17%) on Dec. 3 despite U.S. chip losses. Foreign investors buy ₩739.1bn net; 80% of stocks rise. Key drivers and next-session checks.",
+    "summary": "KOSPI rises 3.17% to 5,518.27, a sixth straight gain and first close above 5,500 since Nov. 4, despite U.S. chip index down 2.59%. Korean chips and power stocks rise; analysts cite recovery from the selloff. Only 15% of peak gain lost; closing auction restores 5,500. Foreign, institutional and other corporate net buying: ₩739.1bn, ₩732.1bn and ₩933.1bn; retail sells ₩2.40tn net. Breadth: 80.5%. Next: hold 5,500; sixth foreign buying day; third day of power stock gains.",
+    "takeaway": "KOSPI retakes 5,500 despite U.S. chip losses, with 80% of stocks rising",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-03_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-03-daily-1m0ywi9",
+    "coverImage": "covers/2026-12-03-daily-1ebfoad.webp",
+    "shareCardImage": "covers/share/2026-12-03-daily-1ebfoad.jpg",
+    "coverThumbnail": "covers/2026-12-03-daily-1ebfoad-450.webp"
+  },
+  {
     "id": "2026-12-03-daily-1m0ywi9",
     "type": "daily",
     "typeLabel": "주식 리포트",
