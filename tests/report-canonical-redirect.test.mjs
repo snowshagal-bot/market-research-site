@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import { onRequest as middleware, RENAMED_REPORTS } from '../functions/_middleware.js';
 import { PRODUCTION_ORIGIN, reportSiteUrl, sitemapXml } from '../functions/_seo.js';
+import { parseHtml } from './helpers/html-dom.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, ROOT), 'utf8');
@@ -13,6 +14,24 @@ const EN_POST = posts.find(post => post.lang === 'en');
 const NAVER = '/naver96f43741acd96bcdeb679f22cddc4a80.html';
 const YANDEX = '/yandex_9866f357776964b4.html';
 const REPORT_HTML_LINK = /\/reports\/[^"'<>\s]*\.html?(?=["'?#<\s]|$)/i;
+const REPORT_HOST = new URL(PRODUCTION_ORIGIN).hostname;
+const LEGACY_REPORT_EXTENSION = /\.html?$/i;
+
+function internalReportLinks(html, documentUrl) {
+  return parseHtml(html).querySelectorAll('[href]')
+    .map(element => element.getAttribute('href'))
+    .filter(href => URL.canParse(href, documentUrl))
+    .map(href => new URL(href, documentUrl))
+    .filter(url => ['http:', 'https:'].includes(url.protocol)
+      && (url.hostname === REPORT_HOST || url.hostname === `www.${REPORT_HOST}`)
+      && url.pathname.startsWith('/reports/'));
+}
+
+function assertCleanReportLinks(links, documentUrl) {
+  for (const url of links) {
+    assert.doesNotMatch(url.pathname, LEGACY_REPORT_EXTENSION, `${documentUrl}: ${url.href}`);
+  }
+}
 
 function encodedPath(href) {
   return new URL(`/${href}`, PRODUCTION_ORIGIN).pathname;
@@ -155,6 +174,41 @@ test('8. sitemap has no .html URL, no duplicate, and every report URL maps to a 
   }
 });
 
+test('internal report links resolve against the served document and match only Snowshagal report paths', () => {
+  const documentUrl = new URL('/reports/en/current', PRODUCTION_ORIGIN);
+  const legacyLinks = [
+    ['/reports/root.html', '/reports/root.html'],
+    ['sibling.html?from=source#section', '/reports/en/sibling.html'],
+    ['../parent.HTM#section', '/reports/parent.HTM'],
+    [`${PRODUCTION_ORIGIN}/reports/apex.html`, '/reports/apex.html'],
+    [`https://www.${REPORT_HOST}/reports/www.html`, '/reports/www.html'],
+    [`//${REPORT_HOST}/reports/protocol-relative.html`, '/reports/protocol-relative.html'],
+  ];
+  for (const [href, pathname] of legacyLinks) {
+    const links = internalReportLinks(`<a href='${href}'>Report</a>`, documentUrl);
+    assert.deepEqual(links.map(url => url.pathname), [pathname], href);
+    assert.throws(() => assertCleanReportLinks(links, documentUrl), { name: 'AssertionError' }, href);
+  }
+
+  const otherLinks = [
+    'https://example.org/reports/external/index.html',
+    `//${REPORT_HOST}.example.org/reports/lookalike.html`,
+    `https://not${REPORT_HOST}/reports/lookalike.html`,
+    `https://${REPORT_HOST}@example.org/reports/other-host.html`,
+    '/other/reports/nested.html',
+    '/reports-archive/old.html',
+    '/search?next=/reports/query.html',
+    '/search#/reports/fragment.html',
+  ];
+  const html = `${otherLinks.map(href => `<a href="${href}">Source</a>`).join('')}
+    <!-- <a href="/reports/comment.html">Comment</a> -->
+    <a href="/reports/clean?next=/reports/query.html#/reports/fragment.html">Clean</a>
+    <a href="#section">Section</a>`;
+  const links = internalReportLinks(html, documentUrl);
+  assert.deepEqual(links.map(url => url.pathname), ['/reports/clean', '/reports/en/current']);
+  assertCleanReportLinks(links, documentUrl);
+});
+
 test('9. server-rendered and client-rendered internal links never point at report .html', async () => {
   for (const [path, shell] of [['/', 'index.html'], ['/en/', 'en/index.html'], ['/daily/', 'daily/index.html'], ['/en/daily/', 'en/daily/index.html']]) {
     const request = new Request(new URL(path, PRODUCTION_ORIGIN));
@@ -164,14 +218,14 @@ test('9. server-rendered and client-rendered internal links never point at repor
       next: async () => new Response(await read(shell), { headers: { 'content-type': 'text/html; charset=utf-8' } })
     });
     const html = await response.text();
-    const hrefs = [...html.matchAll(/href="([^"]*\/reports\/[^"]*)"/g)].map(match => match[1]);
-    assert.ok(hrefs.length > 0, `${path} renders report links`);
-    for (const href of hrefs) assert.doesNotMatch(href, /\.html?($|[?#])/i, `${path}: ${href}`);
+    const links = internalReportLinks(html, request.url);
+    assert.ok(links.length > 0, `${path} renders report links`);
+    assertCleanReportLinks(links, request.url);
   }
   for (const post of [KO_POST, EN_POST]) {
-    const html = await (await get(encodedPath(post.href).replace(/\.html$/i, ''))).text();
-    const hrefs = [...html.matchAll(/href="([^"]*\/reports\/[^"]*)"/g)].map(match => match[1]);
-    for (const href of hrefs) assert.doesNotMatch(href, /\.html?($|[?#])/i, href);
+    const documentUrl = new URL(reportSiteUrl(post.href));
+    const html = await (await get(documentUrl)).text();
+    assertCleanReportLinks(internalReportLinks(html, documentUrl), documentUrl);
   }
   // Client renderers wrap every report href in their clean-URL helper; the Market
   // page's Daily CTA strips the extension from the stored href as well.
