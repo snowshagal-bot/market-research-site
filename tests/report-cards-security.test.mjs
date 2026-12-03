@@ -145,9 +145,10 @@ test('publishing and cover replacement both keep the card in step', async () => 
   // leaving it beside artwork it no longer depicts.
   assert.match(manageFn, /\} else \{[\s\S]{0,160}?if \(existing\.shareCardImage\) entries\.push\(deletedEntry\(existing\.shareCardImage\)\);[\s\S]{0,60}?delete updated\.shareCardImage;/);
   assert.match(manageFn, /updated\.shareCardImage = cardPath;/);
-  // Removal and deletion both take the recorded card with them, and so does
-  // going back from a chosen share image to a cover with no card to recompose.
-  assert.equal((manageFn.match(/deletedEntry\(existing\.shareCardImage\)/g) || []).length, 4);
+  // Cover and share-image updates still clean up the old card. Whole-report
+  // deletion includes the card in the owner's review and performs no Git write.
+  assert.equal((manageFn.match(/deletedEntry\(existing\.shareCardImage\)/g) || []).length, 3);
+  assert.match(manageFn, /const paths = \[target\.href, target\.coverImage, target\.coverThumbnail, target\.shareCardImage\]/);
   assert.match(manageFn, /delete updated\.shareCardImage;/);
 });
 

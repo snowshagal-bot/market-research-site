@@ -48,7 +48,7 @@ jobs:
           VERIFY_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node scripts/verify.mjs
 
-      - name: Verify explicitly approved editorial corrections
+      - name: Owner-verified editorial range ${{ inputs.editorial_base }}..${{ inputs.editorial_head }}
         if: github.event_name == 'workflow_dispatch'
         run: node scripts/verify.mjs --editorial-dispatch
 

@@ -103,6 +103,16 @@ test('a publisher-shaped author and message with an unapproved HTML edit remain 
   await assert.rejects(f.verify(head), /post lists/);
 });
 
+test('an approved correction remains anchored when a later publication advances checkout', async () => {
+  const f = fixture();
+  f.prepare();
+  const correctionHead = f.commit();
+  write(f.cwd, 'reports/later-publication.html', html('An unrelated new report'));
+  const laterHead = f.commit('Publish an unrelated report');
+  assert.deepEqual(await f.verify(correctionHead, [manifest(ko)], laterHead), [correctionHead]);
+  await assert.rejects(f.verify(laterHead, [manifest(ko)], laterHead), /one entry per/);
+});
+
 test('an approved range rejects unrelated source changes, deletions, moves and leftover conflicts', async t => {
   for (const [name, alter, err] of [
     ['mixed code', f => write(f.cwd, 'assets/site.js', 'export const example = false;\n'), /unexpected path/],

@@ -56,9 +56,18 @@ test('authenticated staging deduplicates, escrows raw bytes, leases one job and 
   assert.equal(calls.length, 0);
   for (const id of [first, first, second]) assert.equal((await submit(id)).status, 202);
   assert.equal(calls.filter(path => path.endsWith('/dispatches')).length, 2);
+  // The first HTTP 202 may be lost. Reopening and reusing its ID can only
+  // discover the persisted request, even while admissions pause or roll back.
+  env.PUBLICATION_INTAKE_PAUSED = 'true';
+  assert.equal((await submit(crypto.randomUUID())).status, 503);
+  assert.equal((await (await submit(first)).json()).state, 'queued');
+  env.PUBLICATION_RUNNER_ENABLED = 'false';
+  assert.equal((await (await submit(first)).json()).state, 'queued');
+  assert.equal(calls.filter(path => path.endsWith('/dispatches')).length, 2);
   const browser = await status({ env, request: new Request(origin + '/api/publication-job?id=' + first,
     { headers: { cookie: env._authSession.cookieHeader } }) });
   assert.deepEqual(await browser.json(), { requestId: first, state: 'queued' });
+  env.PUBLICATION_RUNNER_ENABLED = 'true';
 
   const { job } = await rpc({ action: 'claim' });
   assert.equal(job.id, first);
@@ -89,8 +98,8 @@ test('authenticated staging deduplicates, escrows raw bytes, leases one job and 
   assert.equal((await rpc({ action: 'claim' })).job.id, second);
 });
 
-test('post-commit monitoring requires the same SHA and allows later owner Gate success', async () => {
-  const job = { id: crypto.randomUUID(), lease: crypto.randomUUID(), flag: 'committed', candidate_sha: candidate };
+test('ordinary publication monitoring requires the same SHA', async () => {
+  const job = { id: crypto.randomUUID(), lease: crypto.randomUUID(), flag: 'committed', operation: 'publish', candidate_sha: candidate };
   const check = (name, conclusion, slug = 'github-actions', sha = candidate) => ({
     name, conclusion, head_sha: sha, app: { slug }, status: 'completed'
   });
@@ -110,6 +119,53 @@ test('post-commit monitoring requires the same SHA and allows later owner Gate s
   assert.equal(await observed([pages, smoke, check('Repository Verification', 'failure')]), 'defer');
   assert.equal(await observed([pages, smoke, check('Repository Verification', 'failure'), gate]), 'deployed');
   assert.equal(await observed([{ ...pages, conclusion: 'failure' }, smoke, gate]), 'failed');
+});
+
+test('an owner dispatch on newer main attests the exact correction range', async () => {
+  const newest = 'c'.repeat(40);
+  const wrongHead = 'd'.repeat(40);
+  const job = { id: crypto.randomUUID(), lease: crypto.randomUUID(), flag: 'committed', operation: 'manage',
+    result: '{"publicationKind":"editorial-correction"}', candidate_sha: candidate, parent_sha: parent, created: Date.now() - 500 };
+  const author = { id: 295577222 };
+  const run = { id: 123, repository: { id: 1328765863 }, actor: author, event: 'workflow_dispatch', head_branch: 'main',
+    path: '.github/workflows/verify.yml', status: 'completed', conclusion: 'success', head_sha: newest,
+    created_at: new Date().toISOString() };
+  const approvalStep = head => ({ name: `Owner-verified editorial range ${parent}..${head}`, conclusion: 'success' });
+  const completedCheck = (name, slug) => ({ name, app: { slug }, head_sha: candidate, status: 'completed', conclusion: 'success' });
+  const checks = [
+    completedCheck('Cloudflare Pages', 'cloudflare-workers-and-pages'),
+    completedCheck('Production Deployment Smoke', 'github-actions'),
+    completedCheck('Repository Verification', 'github-actions')
+  ];
+  const observed = (runs, steps) => processPublicationJob(job, { rpc: async input => input, github: async route => {
+    if (route.startsWith('/commits/')) return { check_runs: checks };
+    if (route.startsWith('/actions/workflows/verify.yml/runs')) return { workflow_runs: runs };
+    if (route.startsWith('/actions/runs/')) return { jobs: [{
+      name: 'Repository Verification', head_sha: newest, conclusion: 'success', steps
+    }] };
+    if (route.startsWith('/compare/')) return { status: 'diverged' };
+    throw new Error('Unexpected API call');
+  } });
+  assert.equal((await observed([], [])).action, 'defer', 'even an ordinary successful Gate on the correction SHA is insufficient');
+  assert.equal((await observed([{ ...run, actor: { id: 1 } }], [approvalStep(candidate)])).action, 'defer');
+  assert.equal((await observed([{ ...run, event: 'push' }], [approvalStep(candidate)])).action, 'defer');
+  assert.equal((await observed([run], [approvalStep(wrongHead)])).action, 'defer');
+  assert.equal((await observed([run], [{ ...approvalStep(candidate), conclusion: 'skipped' }])).action, 'defer');
+  const approved = await observed([run], [approvalStep(candidate)]);
+  assert.equal(approved.action, 'deployed');
+  assert.deepEqual(approved.approval, { runId: run.id, base: parent, head: candidate, checkout: newest });
+});
+
+test('a staged deletion candidate from an older worker cannot reach the ref on recovery', async () => {
+  const job = { id: crypto.randomUUID(), lease: crypto.randomUUID(), flag: 'working', operation: 'manage',
+    candidate_sha: candidate, parent_sha: parent, attempts: 2, result: '{"action":"delete"}' };
+  const calls = [];
+  const record = await processPublicationJob(job, { rpc: async input => input, github: async route => {
+    calls.push(route);
+    return { object: { sha: parent } };
+  } });
+  assert.equal(record.code, 'DELETION_APPROVAL_REQUIRED');
+  assert.deepEqual(calls, ['/git/ref/heads/main']);
 });
 
 test('recovery after an unrelated main update recognizes an ancestor and never repushes it', async () => {

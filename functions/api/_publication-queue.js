@@ -22,7 +22,21 @@ function publicJob(job) {
     || ['DEPLOYMENT_CHECK_FAILED', 'DEPLOYMENT_OR_APPROVAL_PENDING'].includes(job.failure);
   return { requestId: job.id, state: job.flag, commit: afterCommit ? job.candidate_sha : undefined,
     result: job.flag === 'deployed' && job.result ? JSON.parse(job.result) : undefined,
+    approval: job.flag === 'deployed' && job.approval ? JSON.parse(job.approval) : undefined,
+    review: job.flag === 'failed' && job.review ? JSON.parse(job.review) : undefined,
     failure: job.flag === 'failed' ? job.failure : undefined };
+}
+
+export async function replayPublication(request, env, owner, operation) {
+  const id = request.headers.get('x-publication-id') || '';
+  if (!env.PUBLICATION_DB || !JOB_ID.test(id)) return null;
+  try {
+    const job = await get(env.PUBLICATION_DB, 'SELECT * FROM publication_jobs WHERE id=?', id);
+    if (!job) return null;
+    return job.owner === owner && job.operation === operation ? reply(publicJob(job), 202) : fail('PUBLICATION_ID_CONFLICT', 409);
+  } catch {
+    return fail('PUBLICATION_QUEUE_UNAVAILABLE', 503);
+  }
 }
 
 async function wake(env) {
@@ -44,17 +58,16 @@ export async function enqueuePublication(request, env, owner, operation, readHea
 }
 
 async function stagePublication(request, env, owner, operation, readHead) {
-  if (env.PUBLICATION_INTAKE_PAUSED === 'true') return fail('PUBLICATION_INTAKE_PAUSED', 503);
   const db = env.PUBLICATION_DB;
-  if (!db || !env.PUBLICATION_DISPATCH_TOKEN || !hasBridgeKey(env)) return fail('PUBLICATION_NOT_CONFIGURED', 503);
   const id = request.headers.get('x-publication-id') || '';
   if (!JOB_ID.test(id)) return fail('PUBLICATION_RELOAD_REQUIRED', 409);
+  const previous = await replayPublication(request, env, owner, operation);
+  if (previous) return previous;
+  if (env.PUBLICATION_INTAKE_PAUSED === 'true') return fail('PUBLICATION_INTAKE_PAUSED', 503);
+  if (!db || !env.PUBLICATION_DISPATCH_TOKEN || !hasBridgeKey(env)) return fail('PUBLICATION_NOT_CONFIGURED', 503);
   const contentType = request.headers.get('content-type') || '';
   if (!/^multipart\/form-data;\s*boundary=[\w'()+_,.\/:=?-]{1,200}$/i.test(contentType)) return fail('BAD_FORM', 400);
   if (Number(request.headers.get('content-length')) > MAX_PUBLICATION_BYTES) return fail('FILE_TOO_LARGE', 413);
-  const previous = await get(db, 'SELECT * FROM publication_jobs WHERE id=?', id);
-  if (previous) return previous.owner === owner && previous.operation === operation
-    ? reply(publicJob(previous), 202) : fail('PUBLICATION_ID_CONFLICT', 409);
   const base = await readHead();
   if (!COMMIT_SHA.test(base)) return fail('PUBLICATION_BASE_UNAVAILABLE', 503);
   const now = Date.now();
@@ -165,9 +178,16 @@ export async function publicationRunnerRpc(request, env) {
     || now - job.created > DELIVERY_MS && action === 'defer';
   const state = expired ? 'failed' : after;
   const failure = state === 'failed' ? String(input.code || 'PUBLICATION_ATTEMPTS_EXHAUSTED').slice(0, 90) : null;
-  const saved = await get(db, `UPDATE publication_jobs SET flag=?,failure=?,next_attempt=?,lease=NULL,lease_until=0
-    WHERE id=? AND lease=? AND lease_until>? RETURNING id`, state, failure, now + (action === 'retry' || action === 'defer' ? 60_000 : 0), id, lease, now);
-  if (!saved) return fail('LEASE_EXPIRED', 409);
-  if (['committed','deployed','failed'].includes(state)) await run(db, 'DELETE FROM publication_chunks WHERE id=?', id);
+  const approval = state === 'deployed' && input.approval ? JSON.stringify(input.approval) : null;
+  const review = failure === 'DELETION_APPROVAL_REQUIRED' && input.review ? JSON.stringify(input.review) : null;
+  const update = statement(db, `UPDATE publication_jobs SET flag=?,failure=?,review=?,approval=?,next_attempt=?,lease=NULL,lease_until=0
+    WHERE id=? AND lease=? AND lease_until>?`, state, failure, review, approval,
+  now + (action === 'retry' || action === 'defer' ? 60_000 : 0), id, lease, now);
+  const cleanup = ['committed','deployed','failed'].includes(state) ? [
+    statement(db, `DELETE FROM publication_chunks WHERE id=? AND
+      EXISTS(SELECT 1 FROM publication_jobs WHERE id=? AND flag=? AND lease IS NULL)`, id, id, state)
+  ] : [];
+  const [saved] = await db.batch([update, ...cleanup]);
+  if (!saved.meta.changes) return fail('LEASE_EXPIRED', 409);
   return reply({ ok: true, state });
 }

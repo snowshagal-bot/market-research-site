@@ -1,5 +1,5 @@
 import { readPublicationSearch, searchPublicationEntries } from './_search-index.js';
-import { enqueuePublication, publicationRunnerEnabled } from './_publication-queue.js';
+import { enqueuePublication, publicationRunnerEnabled, replayPublication } from './_publication-queue.js';
 import { extractGlossaryTerms } from '../_glossary.js';
 import { findLateCoverStyle, lateCoverStyleMessage } from '../_cover-style.js';
 import { frameReportUpload } from '../_report-document.js';
@@ -633,6 +633,8 @@ export async function onRequestPost(context) {
   if (publicationRunnerEnabled(env)) {
     return enqueuePublication(request, env, auth.user.id, 'publish', async () => (await currentRef(env.GITHUB_TOKEN)).object.sha);
   }
+  const priorJob = await replayPublication(request, env, auth.user.id, 'publish');
+  if (priorJob) return priorJob;
 
   let form;
   try {

@@ -9,8 +9,8 @@ import { parseAndValidateTags, translationPartners } from '../functions/_tags.js
 import { calculateReadingMinutes, extractReportText } from './build-search-index.mjs';
 import { diffCheckProblems, gitOutput } from './report-source-invariant.mjs';
 
-const REPOSITORY_ID = 1328765863;
-const APPROVER_ID = 295577222;
+export const REPOSITORY_ID = 1328765863;
+export const APPROVER_ID = 295577222;
 const MAIN = 'refs/heads/main';
 const WORKFLOW_REF = 'snowshagal-bot/market-research-site/.github/workflows/verify.yml@' + MAIN;
 const commitHash = /^[0-9a-f]{40}$/;

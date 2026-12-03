@@ -1,5 +1,5 @@
 import { readPublicationSearch, searchPublicationEntries } from "./_search-index.js";
-import { enqueuePublication, publicationRunnerEnabled } from './_publication-queue.js';
+import { enqueuePublication, publicationRunnerEnabled, replayPublication } from './_publication-queue.js';
 import { extractGlossaryTerms } from "../_glossary.js";
 import { findLateCoverStyle, lateCoverStyleMessage } from "../_cover-style.js";
 import { frameReportUpload } from "../_report-document.js";
@@ -734,6 +734,8 @@ export async function onRequestPost(context) {
   if (publicationRunnerEnabled(env)) {
     return enqueuePublication(request, env, auth.user.id, 'manage', async () => (await currentRef(env.GITHUB_TOKEN)).object.sha);
   }
+  const priorJob = await replayPublication(request, env, auth.user.id, 'manage');
+  if (priorJob) return priorJob;
 
   let form;
   try {
@@ -832,6 +834,30 @@ export async function runManagement(form, env, runner) {
     }
 
     const posts = JSON.parse(postsText);
+    if (action === 'delete') {
+      const target = posts.find(post => post.id === id);
+      if (!target) return reply({ ok: false, error: 'POST_NOT_FOUND', message: '게시물을 찾을 수 없습니다.' }, 404);
+      if (!isManagedPath(target.href, 'reports') || [target.coverImage, target.coverThumbnail, target.shareCardImage]
+        .some(path => path && !isManagedPath(path, 'covers'))) {
+        return reply({ ok: false, error: 'UNSAFE_REPORT_PATH', message: '안전하지 않은 게시물 경로는 변경할 수 없습니다.' }, 400);
+      }
+      if (runner && !(await runner.checkEdit(baseSha, target, []))) {
+        return reply({ ok: false, error: 'POST_CHANGED', message: '접수 후 게시물이 변경됐습니다. 새로고침 후 확인하세요.' }, 409);
+      }
+      if (String(form.get('confirmTitle') || '') !== target.title) {
+        return reply({ ok: false, error: 'DELETE_CONFIRMATION_MISMATCH', message: '삭제 확인 제목이 현재 게시물 제목과 일치하지 않습니다.' }, 400);
+      }
+      const paths = [target.href, target.coverImage, target.coverThumbnail, target.shareCardImage].filter(Boolean);
+      if (target.coverImage && !target.coverThumbnail) {
+        const implicitThumbnail = target.coverImage.replace(/\.[a-z0-9]+$/i, '-450.webp');
+        if (implicitThumbnail !== target.coverImage && await repoFileExists(env.GITHUB_TOKEN, implicitThumbnail, baseSha)) {
+          paths.push(implicitThumbnail);
+        }
+      }
+      return reply({ ok: false, error: 'DELETION_APPROVAL_REQUIRED',
+        message: '원문 삭제는 저장소 소유자의 별도 승인이 필요합니다. 게시물은 삭제되지 않았습니다.',
+        review: { baseSha, id, paths: [...new Set(paths)] } }, 409);
+    }
     let searchIndex;
     let shardManifest;
     try {
@@ -897,10 +923,6 @@ export async function runManagement(form, env, runner) {
     if (existing.coverImage && !isManagedPath(existing.coverImage, "covers")) {
       return reply({ ok: false, error: "UNSAFE_COVER_PATH", message: "안전하지 않은 커버 경로는 변경할 수 없습니다." }, 400);
     }
-    if (action === "delete" && String(form.get("confirmTitle") || "") !== existing.title) {
-      return reply({ ok: false, error: "DELETE_CONFIRMATION_MISMATCH", message: "삭제 확인 제목이 현재 게시물 제목과 일치하지 않습니다." }, 400);
-    }
-
     const entries = [];
     const changedSearchIds = [id];
     let commitMessage;
@@ -908,29 +930,7 @@ export async function runManagement(form, env, runner) {
     let resultPairedTitles = [];
     let linkWarnings = [];
 
-    if (action === "delete") {
-      posts.splice(postIndex, 1);
-      searchIndex.splice(searchIdx, 1);
-
-      if (!hasMatchingUniqueIds(posts, searchIndex)) {
-        return reply({
-          ok: false,
-          error: "SEARCH_INDEX_INTEGRITY_FAILED",
-          message: "삭제 후 데이터 정합성 검증에 실패했습니다."
-        }, 500);
-      }
-
-      entries.push(deletedEntry(existing.href));
-      if (existing.coverImage) {
-        entries.push(deletedEntry(existing.coverImage));
-        // The homepage thumbnail beside it goes too, when there is one.
-        const thumbnail = existing.coverThumbnail || existing.coverImage.replace(/\.[a-z0-9]+$/i, "-450.webp");
-        if (await repoFileExists(env.GITHUB_TOKEN, thumbnail, baseSha)) entries.push(deletedEntry(thumbnail));
-      }
-      // Only a card that was recorded exists to delete.
-      if (existing.shareCardImage) entries.push(deletedEntry(existing.shareCardImage));
-      commitMessage = `Delete ${existing.title}`;
-    } else {
+    {
       const updated = {
         ...existing,
         type: editFields.type,
@@ -1152,6 +1152,7 @@ export async function runManagement(form, env, runner) {
     entries.push(...metadataEntries(sorted), ...await searchPublicationEntries(searchIndex, sorted, shardManifest, changedSearchIds, snapshot));
     const commit = await createCommit(env.GITHUB_TOKEN, baseSha, parentCommit.tree.sha, entries, commitMessage);
     const result = { ok: true, action, post: resultPost, pairedTagUpdates: resultPairedTitles,
+      publicationKind: replacementHtml === null ? 'metadata' : 'editorial-correction',
       commit: commit.sha, apiVersion: API_VERSION, ...(linkWarnings.length ? { linkWarnings } : {}) };
     if (runner) await runner.recordCandidate(baseSha, commit.sha, result);
     if (!(await updateRef(env.GITHUB_TOKEN, baseSha, commit.sha))) {

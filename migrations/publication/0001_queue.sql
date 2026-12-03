@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS publication_jobs (
   parent_sha TEXT,
   candidate_sha TEXT,
   result TEXT,
+  review TEXT,
+  approval TEXT,
   failure TEXT
 );
 CREATE INDEX IF NOT EXISTS publication_jobs_ready ON publication_jobs(flag, next_attempt, created);
