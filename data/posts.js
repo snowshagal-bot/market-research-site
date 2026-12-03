@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-03-basics-1sxkt8d",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-03T09:45:52.490Z",
+    "legacyImport": false,
+    "title": "공매도가 몰리면 왜 다음 날 막나",
+    "seoTitle": "공매도 과열종목 지정 기준·금지 기간: 공매도가 몰리면 왜 다음 날 막나",
+    "subtitle": "",
+    "description": "공매도가 평소보다 크게 늘어 거래소의 유형별 기준에 걸리면 공매도 과열종목이 되고, 다음 거래일 하루 그 종목의 일반 공매도가 금지된다. 하락률·공매도 비중·증가배율·평소 비중으로 가르는 네 가지 지정 유형, 금지 연장 조건과 예외, 지정 뒤 주가에 관한 연구, 공매도 숫자 기사 읽는 법을 퀴즈와 판정 시뮬레이터로 정리했다.",
+    "summary": "2026년 11월 17일 지니틱스는 하루 29.94% 떨어졌고 공매도 거래대금은 직전 40거래일 평균의 16.39배였다. 11월 2~24일 이렇게 10% 이상 빠지며 공매도가 평소의 10배 이상인 종목은 23곳, 같은 기간 공매도 과열종목은 125곳(중복·연장 제외)이었다. 과열종목은 하락률, 당일 공매도 비중, 공매도 거래대금 증가배율, 평소 공매도 비중이 유형별 기준 이상이면 지정되고, 코스닥에선 주가가 내리지 않아도 지정될 수 있다. 지정되면 다음 거래일 하루 한국거래소와 넥스트레이드에서 그 종목의 일반 공매도가 금지되고, 금지일에 5% 이상 빠지면 하루씩 연장된다. 지정 뒤 주가를 본 연구는 시장과 유형에 따라 결과가 갈렸다. 공매도를 막아도 주가를 누른 이유까지 사라지지는 않으며, 지정은 불법 공매도의 증거도 반등의 신호도 아니다.",
+    "tags": [
+      "market-basic",
+      "short-selling",
+      "korea"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-25-short-selling.html",
+    "coverImage": "covers/2026-12-03-basics-1sxkt8d.webp",
+    "shareCardImage": "covers/share/2026-12-03-basics-1sxkt8d.jpg",
+    "coverThumbnail": "covers/2026-12-03-basics-1sxkt8d-450.webp"
+  },
+  {
     "id": "2026-12-03-note-8vulij",
     "type": "note",
     "typeLabel": "Investment Insights",
