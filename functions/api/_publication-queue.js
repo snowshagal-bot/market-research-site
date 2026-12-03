@@ -116,7 +116,7 @@ async function stagePublication(request, env, owner, operation, readHead) {
   } catch (error) {
     const code = error instanceof RangeError ? error.message : 'PUBLICATION_UPLOAD_FAILED';
     await db.batch([
-      statement(db, `UPDATE publication_jobs SET flag='failed',failure=? WHERE id=? AND flag='uploading'`, code, id),
+      statement(db, `UPDATE publication_jobs SET flag='failed',failure=?,finished_at=? WHERE id=? AND flag='uploading'`, code, Date.now(), id),
       statement(db, 'DELETE FROM publication_chunks WHERE id=?', id)
     ]);
     return fail(code, code === 'FILE_TOO_LARGE' ? 413 : code === 'BAD_FORM' ? 400 : 503);
@@ -144,11 +144,11 @@ export async function publicationRunnerRpc(request, env) {
   const now = Date.now();
   if (action === 'claim') {
     await db.batch([
-      statement(db, `UPDATE publication_jobs SET flag='failed',failure='UPLOAD_EXPIRED'
-        WHERE flag='uploading' AND created<?`, now - 3 * LEASE_MS),
+      statement(db, `UPDATE publication_jobs SET flag='failed',failure='UPLOAD_EXPIRED',finished_at=?
+        WHERE flag='uploading' AND created<?`, now, now - 3 * LEASE_MS),
       statement(db, `DELETE FROM publication_chunks WHERE id IN
         (SELECT id FROM publication_jobs WHERE flag IN ('deployed','failed','committed'))`),
-      statement(db, `DELETE FROM publication_jobs WHERE flag IN ('deployed','failed') AND created<?`, now - 7 * 86400_000)
+      statement(db, `DELETE FROM publication_jobs WHERE flag IN ('deployed','failed') AND finished_at<?`, now - 7 * 86400_000)
     ]);
     const job = await get(db, `UPDATE publication_jobs
       SET flag=CASE WHEN flag='committed' THEN flag ELSE 'working' END, lease=?,lease_until=?,
@@ -187,8 +187,9 @@ export async function publicationRunnerRpc(request, env) {
   const failure = state === 'failed' ? String(input.code || 'PUBLICATION_ATTEMPTS_EXHAUSTED').slice(0, 90) : null;
   const approval = state === 'deployed' && input.approval ? JSON.stringify(input.approval) : null;
   const review = failure === 'DELETION_APPROVAL_REQUIRED' && input.review ? JSON.stringify(input.review) : null;
-  const update = statement(db, `UPDATE publication_jobs SET flag=?,failure=?,review=?,approval=?,next_attempt=?,lease=NULL,lease_until=0
-    WHERE id=? AND lease=? AND lease_until>?`, state, failure, review, approval,
+  const finishedAt = state === 'deployed' || state === 'failed' ? now : null;
+  const update = statement(db, `UPDATE publication_jobs SET flag=?,failure=?,review=?,approval=?,finished_at=?,next_attempt=?,lease=NULL,lease_until=0
+    WHERE id=? AND lease=? AND lease_until>?`, state, failure, review, approval, finishedAt,
   now + (action === 'retry' || action === 'defer' ? 60_000 : 0), id, lease, now);
   const cleanup = ['committed','deployed','failed'].includes(state) ? [
     statement(db, `DELETE FROM publication_chunks WHERE id=? AND

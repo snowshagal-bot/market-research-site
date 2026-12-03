@@ -130,6 +130,34 @@ test('ordinary publication monitoring requires the same SHA', async () => {
   assert.equal(await observed([{ ...pages, conclusion: 'failure' }, smoke, gate]), 'failed');
 });
 
+test('abandoned uploads are purged and terminal receipts age from completion', async t => {
+  const db = new MockD1();
+  t.after(() => db.close());
+  await db.exec(migration);
+  const now = Date.now(), old = now - 8 * 86400_000;
+  const submit = (flag, created, finished) => {
+    const id = crypto.randomUUID();
+    return db.prepare(`INSERT INTO publication_jobs(id,owner,operation,content_type,admission_sha,created,flag,next_attempt,finished_at)
+      VALUES(?,'test','publish','multipart/form-data; boundary=test',?,?,?,?,?)`)
+      .bind(id, parent, created, flag, now, finished).run().then(() => id);
+  };
+  const expired = await submit('deployed', old, old);
+  const keep = await submit('deployed', old, now);
+  const abandoned = await submit('uploading', now - 37 * 60_000, null);
+  const active = await submit('uploading', now - 35 * 60_000, null);
+  for (const id of [abandoned, active]) await db.prepare('INSERT INTO publication_chunks VALUES(?,0,?)').bind(id, new Uint8Array([1])).run();
+  const response = await runner({ env: { PUBLICATION_DB: db, PUBLICATION_RUNNER_ENABLED: 'true', PUBLICATION_RUNNER_KEY: bridgeKey },
+    request: new Request(origin + '/api/publication-runner', { method: 'POST', headers: { authorization: 'Bearer ' + bridgeKey },
+      body: '{"action":"claim"}' }) });
+  assert.equal(response.status, 200);
+  const job = id => db.prepare('SELECT flag,finished_at FROM publication_jobs WHERE id=?').bind(id).first();
+  assert.equal(await job(expired), null);
+  assert.equal((await job(keep)).flag, 'deployed');
+  assert.ok((await job(abandoned)).finished_at >= now);
+  assert.equal((await job(active)).flag, 'uploading');
+  assert.deepEqual((await db.prepare('SELECT id FROM publication_chunks').all()).results.map(row => row.id), [active]);
+});
+
 test('an owner dispatch on newer main attests the exact correction range', async () => {
   const newest = 'c'.repeat(40);
   const wrongHead = 'd'.repeat(40);

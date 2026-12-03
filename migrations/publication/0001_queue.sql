@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS publication_jobs (
   result TEXT,
   review TEXT,
   approval TEXT,
+  finished_at INTEGER,
   failure TEXT
 );
 CREATE INDEX IF NOT EXISTS publication_jobs_ready ON publication_jobs(flag, next_attempt, created);
