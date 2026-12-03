@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -6,7 +7,7 @@ import { readCanonicalShards, readSearchShardManifest, searchShardPlan, SHARD_MA
 import { bootSearch, bodySrc, metaSrc, QUERY_CORPUS } from './helpers/search-harness.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const index = JSON.parse(await read('data/search-index.json'));
+const index = JSON.parse(await readSearchFixture('data/search-index.json'));
 const catalogue = JSON.parse(await read('data/posts.json'));
 const fileMap = files => new Map(files.map(file => [file.path, file.content]));
 const getReader = files => path => {

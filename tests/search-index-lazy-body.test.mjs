@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -225,20 +226,20 @@ test('the metadata carries exactly the fields the search dialog reads', async ()
     assert.ok(SEARCH_META_FIELDS.includes(used), `${used} shipped`);
     assert.match(searchSection, new RegExp(`\\.${used}\\b`), `${used} is read by search`);
   }
-  const meta = legacyMetaRows(await read('data/search-index-meta.js'));
+  const meta = legacyMetaRows(await readSearchFixture('data/search-index-meta.js'));
   for (const entry of meta) {
     for (const key of Object.keys(entry)) assert.ok(SEARCH_META_FIELDS.includes(key), `${entry.id}.${key}`);
   }
 });
 
 test('every writer emits the same search artifacts and the body shards match the index byte for byte', async () => {
-  const index = JSON.parse(await read('data/search-index.json'));
+  const index = JSON.parse(await readSearchFixture('data/search-index.json'));
   const posts = JSON.parse(await read('data/posts.json'));
   const { browser } = await searchShardPlan(index, posts);
   const artifacts = searchIndexArtifacts(index, posts, browser);
   assert.deepEqual(artifacts.map(a => a.path), ['data/search-index.json', 'data/search-index-meta.js', 'data/search-index-body-ko.js', 'data/search-index-body-en.js', 'data/glossary.json', 'data/search-index-meta-v2-ko.js', 'data/search-index-meta-v2-en.js']);
   for (const artifact of artifacts) {
-    assert.equal(artifact.content, await read(artifact.path), `${artifact.path} is exactly what the writers produce`);
+    assert.equal(artifact.content, await readSearchFixture(artifact.path), `${artifact.path} is exactly what the writers produce`);
   }
   // The on-demand writers the Worker functions use produce the very same files.
   const writers = searchIndexArtifactWriters(index, posts, browser);

@@ -585,11 +585,16 @@
     if (isPreviewHost(location.hostname)) throw new Error('Preview에서는 실제 저장·삭제를 실행할 수 없습니다.');
     const headers = {};
     if (csrfToken) headers['x-csrf-token'] = csrfToken;
+    window.ADMIN_PUBLICATION?.headers('/api/manage', headers);
     const response = await fetch('/api/manage', { method: 'POST', headers, body });
+    window.ADMIN_PUBLICATION?.received('/api/manage', response);
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || data.error || `처리 실패 (${response.status})`);
+    if (response.status === 202) return window.ADMIN_PUBLICATION.wait('/api/manage', data.requestId, message => { status.textContent = message; });
     return data;
   }
+
+  window.ADMIN_PUBLICATION?.resume('/api/manage', message => { status.textContent = message; });
 
   function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));

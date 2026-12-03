@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import { legacyMetaRows } from './helpers/search-harness.mjs';
 import assert from 'node:assert/strict';
 import { readFile, stat, writeFile, unlink } from 'node:fs/promises';
@@ -14,10 +15,10 @@ const read = (relPath) => readFile(path.join(rootDir, relPath), 'utf8');
 test('search index has integrity, required fields, and valid report URLs without duplicates', async () => {
   const [postsRaw, indexRaw, metaJs, bodyKoJs, bodyEnJs] = await Promise.all([
     read('data/posts.json'),
-    read('data/search-index.json'),
-    read('data/search-index-meta.js'),
-    read('data/search-index-body-ko.js'),
-    read('data/search-index-body-en.js')
+    readSearchFixture('data/search-index.json'),
+    readSearchFixture('data/search-index-meta.js'),
+    readSearchFixture('data/search-index-body-ko.js'),
+    readSearchFixture('data/search-index-body-en.js')
   ]);
 
   const posts = JSON.parse(postsRaw);
@@ -115,7 +116,7 @@ test('homepage presents modernized archive section with eyebrow, heading, filter
 });
 
 test('calendar date mapping, active month calculation, and navigation', async () => {
-  const indexRaw = await read('data/search-index.json');
+  const indexRaw = await readSearchFixture('data/search-index.json');
   const index = JSON.parse(indexRaw);
 
   const dailyReports = index.filter(p => p.lang === 'ko' && p.category === 'daily');
@@ -150,7 +151,7 @@ test('calendar date mapping, active month calculation, and navigation', async ()
 });
 
 test('archive multi-filter combinations: year, month, category, and reset', async () => {
-  const indexRaw = await read('data/search-index.json');
+  const indexRaw = await readSearchFixture('data/search-index.json');
   const index = JSON.parse(indexRaw);
 
   const koIndex = index.filter(p => p.lang === 'ko');
@@ -220,7 +221,7 @@ test('URL state serialization and roundtrip parsing', () => {
 });
 
 test('search relevance weights title > tags > summary > body, separates locales, and searches full body (>10,000 chars)', async () => {
-  const indexRaw = await read('data/search-index.json');
+  const indexRaw = await readSearchFixture('data/search-index.json');
   const index = JSON.parse(indexRaw);
 
   const koItems = index.filter(p => p.lang === 'ko');

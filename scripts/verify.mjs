@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { diffCheckProblems, gitOutput, modifiedReportSources } from './report-source-invariant.mjs';
 import { editorialDispatch, verifyEditorialRange } from './editorial-correction-verification.mjs';
-import { isSearchShardPath, SHARD_MANIFEST, verifySearchShards } from '../functions/api/_search-shards.js';
-import { searchIndexArtifactWriters } from '../functions/api/_search-index.js';
+import { isSearchShardPath, readCanonicalShards, SHARD_MANIFEST, verifySearchShards } from '../functions/api/_search-shards.js';
+import { isSearchMetadataPath, LEGACY_SEARCH_PATHS, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -247,14 +247,17 @@ await runStep(3, 'Checking repository invariants & git diff whitespace checks', 
   }
 
   // C. Search index artifacts
+  const readSearchFile = file => fs.readFileSync(path.join(rootDir, file), 'utf8');
+  const manifest = fs.existsSync(path.join(rootDir, SHARD_MANIFEST)) ? JSON.parse(readSearchFile(SHARD_MANIFEST)) : null;
+  const shardedOnly = manifest?.storage === 'sharded-only';
   const searchIndexFiles = [
-    'data/search-index.json',
-    'data/search-index-meta.js',
+    ...(shardedOnly ? [] : LEGACY_SEARCH_PATHS),
     'data/search-index-meta-v2-ko.js',
-    'data/search-index-meta-v2-en.js',
-    'data/search-index-body-ko.js',
-    'data/search-index-body-en.js'
+    'data/search-index-meta-v2-en.js'
   ];
+  if (shardedOnly && LEGACY_SEARCH_PATHS.some(file => fs.existsSync(path.join(rootDir, file)))) {
+    throw new Error('Sharded-only search contains retired artifacts');
+  }
   for (const sFile of searchIndexFiles) {
     if (!fs.existsSync(path.join(rootDir, sFile))) {
       throw new Error(`Missing required search index artifact: ${sFile}`);
@@ -270,15 +273,20 @@ await runStep(3, 'Checking repository invariants & git diff whitespace checks', 
     if (bytes >= 20 * 1024 ** 2) console.warn(`  ⚠ ${file} is ${bytes} bytes; Pages limits each file to 25 MiB.`);
   }
   if (shardPaths.length) {
-    const read = file => fs.readFileSync(path.join(rootDir, file), 'utf8');
-    const searchRows = JSON.parse(read('data/search-index.json'));
     if (!shardPaths.includes(SHARD_MANIFEST)) throw new Error('Search shards exist without a manifest');
-    const verified = await verifySearchShards(read, searchRows, posts);
+    const searchRows = shardedOnly ? await readCanonicalShards(readSearchFile, posts, manifest)
+      : JSON.parse(readSearchFile('data/search-index.json'));
+    const verified = await verifySearchShards(readSearchFile, searchRows, posts, manifest?.storage);
     if (verified.paths.size !== shardPaths.length || shardPaths.some(file => !verified.paths.has(file))) {
       throw new Error('Unexpected tracked search shard files');
     }
-    for (const writer of searchIndexArtifactWriters(searchRows, posts, verified.browser)) {
-      if (read(writer.path) !== writer.build()) throw new Error('Search artifact differs: ' + writer.path);
+    const writers = searchIndexArtifactWriters(searchRows, posts, verified.browser, shardedOnly);
+    const active = new Set(writers.map(writer => writer.path));
+    if ([...repoFiles].some(file => isSearchMetadataPath(file) && !active.has(file) && fs.existsSync(path.join(rootDir, file)))) {
+      throw new Error('Unexpected search metadata files');
+    }
+    for (const writer of writers) {
+      if (readSearchFile(writer.path) !== writer.build()) throw new Error('Search artifact differs: ' + writer.path);
     }
   }
 

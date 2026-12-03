@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
@@ -102,19 +103,16 @@ test('an empty index still produces every file', () => {
 /* ---------------- shipped files ---------------- */
 
 test('the metadata tier a reader downloads first stays small', async () => {
-  const koBytes = await sizeOf(SEARCH_BODY_PATHS.ko);
-  const enBytes = await sizeOf(SEARCH_BODY_PATHS.en);
-
   // Opening the dialog used to cost the whole index; it now costs the metadata.
   for (const lang of ['ko', 'en']) {
-    const { total } = localeMetaPart(await read(searchMetadataPath(lang)), lang);
+    const { total, body } = localeMetaPart(await read(searchMetadataPath(lang)), lang);
     const chunks = await Promise.all(Array.from({ length: total }, (_, part) => sizeOf(searchMetadataPath(lang, part))));
+    const bodyParts = body ? [...body.parts, body.details].map(ref => ref.path.slice(1)) : [SEARCH_BODY_PATHS[lang]];
+    const bodyBytes = (await Promise.all(bodyParts.map(sizeOf))).reduce((total, bytes) => total + bytes, 0);
     assert.ok(chunks.every(bytes => bytes < 162 * 1024), lang + ' each metadata response is bounded');
-    assert.ok(chunks.reduce((total, bytes) => total + bytes, 0) * 5 < await sizeOf(SEARCH_BODY_PATHS[lang]),
+    assert.ok(chunks.reduce((total, bytes) => total + bytes, 0) * 5 < bodyBytes,
       lang + ' total metadata is far smaller than its body');
   }
-  // No reader downloads both locales.
-  assert.ok(koBytes > 0 && enBytes > 0);
 });
 
 test('the superseded single-file index is gone', async () => {
@@ -124,7 +122,7 @@ test('the superseded single-file index is gone', async () => {
 });
 
 test('2,000 rows keep first requests bounded and preserve every locale record and searchable field', async () => {
-  const baseline = JSON.parse(await read('data/search-index.json'));
+  const baseline = JSON.parse(await readSearchFixture('data/search-index.json'));
   const rows = Array.from({ length: 2000 }, (_, i) => ({ ...baseline[i % baseline.length], id: 'record-' + i,
     url: '/reports/example-' + i, bodyText: 'word ' + i }));
   const artifacts = searchIndexArtifacts(rows).filter(file => isSearchMetadataPath(file.path));
@@ -215,7 +213,7 @@ test('the publisher and the post manager emit the same artifact set', async () =
   for (const source of [publish, manage]) {
     // The writers build each file on demand (searchIndexArtifactWriters), so
     // only one serialized file is in Worker memory at a time.
-    assert.match(source, /import \{ searchPublicationEntries \} from ["']\.\/_search-index\.js["'];/);
+    assert.match(source, /import \{[^}]*\bsearchPublicationEntries\b[^}]*\} from ["']\.\/_search-index\.js["'];/);
     // No writer may hand-roll the index paths any more.
     assert.doesNotMatch(source, /window\.SEARCH_INDEX = /);
     assert.doesNotMatch(source, /'data\/search-index\.js'|"data\/search-index\.js"/);

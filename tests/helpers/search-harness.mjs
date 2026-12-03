@@ -1,3 +1,4 @@
+import { readSearchFixture } from './search-fixtures.mjs';
 // Boots the real assets/site.js in a sandbox far enough to drive the global
 // search dialog: open/close, typing, tag clicks, and the <script> loads for the
 // search index files, which the test resolves or fails on demand.
@@ -165,7 +166,7 @@ export function localeMetaPart(script, lang, part = 0) {
 export async function currentFiles() {
   const files = {};
   for (const lang of ['ko', 'en']) {
-    files[bodySrc(lang)] = await read(bodySrc(lang).slice(1));
+    files[bodySrc(lang)] = await readSearchFixture(bodySrc(lang).slice(1));
     files[metaSrc(lang)] = await read(searchMetadataPath(lang));
     const { total } = localeMetaPart(files[metaSrc(lang)], lang);
     // This fixture exercises cached legacy metadata without the v3 negotiation.
@@ -180,7 +181,7 @@ export async function currentFiles() {
  * field of data/search-index.json except bodyText.
  */
 export async function fullFieldMeta(lang, script) {
-  const index = JSON.parse(await read('data/search-index.json'));
+  const index = JSON.parse(await readSearchFixture('data/search-index.json'));
   const rows = index.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === lang)
     .map(({ bodyText, ...rest }) => rest);
   const part = { ...localeMetaPart(script, lang), rows };

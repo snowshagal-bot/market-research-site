@@ -1,0 +1,35 @@
+name: Publication Runner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  drain:
+    if: github.repository == 'snowshagal-bot/market-research-site' && github.ref == 'refs/heads/main' && vars.PUBLICATION_RUNNER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: publication-app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.PUBLICATION_APP_ID }}
+          private-key: ${{ secrets.PUBLICATION_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Drain private publication queue
+        run: node scripts/publication-runner.mjs
+        env:
+          PUBLICATION_PUSH_TOKEN: ${{ steps.publication-app.outputs.token }}
+          PUBLICATION_RUNNER_KEY: ${{ secrets.PUBLICATION_RUNNER_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}

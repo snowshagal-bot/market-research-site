@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -294,9 +295,9 @@ test('Tags: Canonical Tag Registry validation and constraints', () => {
   }
 });
 
-test('Backfilled Data Integrity: posts.json and search-index.json synchronization', () => {
+test('Backfilled Data Integrity: posts.json and canonical search synchronization', async () => {
   const posts = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'posts.json'), 'utf8'));
-  const searchIndex = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'search-index.json'), 'utf8'));
+  const searchIndex = JSON.parse(await readSearchFixture('data/search-index.json'));
 
   assert.equal(posts.length, searchIndex.length, 'posts and searchIndex must have equal item count');
   assert.ok(posts.length >= 60, 'All reports present in posts');

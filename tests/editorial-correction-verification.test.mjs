@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { editorialDispatch, verifyEditorialRange } from '../scripts/editorial-correction-verification.mjs';
 import { gitOutput, modifiedReportSources } from '../scripts/report-source-invariant.mjs';
 import { calculateReadingMinutes, extractReportText } from '../scripts/build-search-index.mjs';
-import { searchIndexArtifactWriters } from '../functions/api/_search-index.js';
+import { LEGACY_SEARCH_PATHS, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 import { searchShardPlan } from '../functions/api/_search-shards.js';
 
 const files = [];
@@ -156,28 +156,31 @@ test('ordered consecutive corrections validate bilingual tag projection and resi
   await assert.rejects(f.verify('a'.repeat(40), manifests), /outside the checked-out main history/);
 });
 
-test('approved correction may replace exactly its regenerated, content-addressed shards', async () => {
-  const f = fixture();
-  const old = await searchShardPlan(f.search, f.posts);
-  const save = plan => {
-    for (const { path, content } of plan.output) write(f.cwd, path, content);
-    for (const writer of searchIndexArtifactWriters(f.search, f.posts, plan.browser)) {
-      write(f.cwd, writer.path, writer.build());
-    }
-  };
-  save(old);
-  const base = f.commit('Enable sharded search in the isolated fixture');
-  f.prepare();
-  const next = await searchShardPlan(f.search, f.posts, old.manifest, [f.search[0].id]);
-  save(next);
-  for (const path of next.removed) f.git('rm', '--', path);
-  const head = f.commit();
-  const verify = head => verifyEditorialRange({ cwd: f.cwd, base, head, reports: [manifest(ko)] }, head);
-  assert.deepEqual(await verify(head), [head]);
-  write(f.cwd, 'data/search-index-v3/' + 'a'.repeat(64) + '.js', 'unrelated\n');
-  f.git('add', '-A');
-  f.git('commit', '--amend', '--no-edit');
-  await assert.rejects(verify(f.git('rev-parse', 'HEAD')), /unexpected search shard files/);
+test('approved correction may replace exactly its regenerated, content-addressed shards', async t => {
+  for (const storage of [undefined, 'sharded-only']) await t.test(storage || 'dual', async () => {
+    const f = fixture();
+    const old = await searchShardPlan(f.search, f.posts, undefined, [], storage);
+    const save = plan => {
+      for (const { path, content } of plan.output) write(f.cwd, path, content);
+      for (const writer of searchIndexArtifactWriters(f.search, f.posts, plan.browser, Boolean(storage))) {
+        write(f.cwd, writer.path, writer.build());
+      }
+      if (storage) for (const path of LEGACY_SEARCH_PATHS) rmSync(join(f.cwd, path), { force: true });
+    };
+    save(old);
+    const base = f.commit('Enable sharded search in the isolated fixture');
+    f.prepare();
+    const next = await searchShardPlan(f.search, f.posts, old.manifest, [f.search[0].id]);
+    save(next);
+    for (const path of next.removed) f.git('rm', '--', path);
+    const head = f.commit();
+    const verify = head => verifyEditorialRange({ cwd: f.cwd, base, head, reports: [manifest(ko)] }, head);
+    assert.deepEqual(await verify(head), [head]);
+    write(f.cwd, 'data/search-index-v3/' + 'a'.repeat(64) + '.js', 'unrelated\n');
+    f.git('add', '-A');
+    f.git('commit', '--amend', '--no-edit');
+    await assert.rejects(verify(f.git('rev-parse', 'HEAD')), /unexpected search shard files/);
+  });
 });
 
 test('the explicit authorization checks the GitHub workflow, event, repository and owner', () => {

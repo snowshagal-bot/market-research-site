@@ -125,6 +125,7 @@ function checkManifest(manifest) {
   if (manifest?.version !== 3 || !shaPattern.test(manifest.revision) || !Array.isArray(manifest.order)) {
     shardingError('invalid manifest');
   }
+  if (manifest.storage !== undefined && manifest.storage !== 'sharded-only') shardingError('invalid storage mode');
   const canonical = checkGroups(manifest.canonical, true);
   const bodies = checkGroups(manifest.bodies, false);
   if (Object.keys(manifest.details || {}).length !== 2 || locales.some(lang => {
@@ -168,8 +169,15 @@ export async function readSearchShardManifest(read, entries) {
   return manifest;
 }
 
-function manifestRevision({ order, canonical, bodies, details }) {
-  return hash(json({ order, canonical, bodies, details }));
+function manifestRevision({ order, canonical, bodies, details, storage }) {
+  return hash(json({ order, canonical, bodies, details, storage }));
+}
+
+export function searchBrowserReferences({ bodies, details }) {
+  const browserRef = ({ path, hash, integrity }) => ({ path: '/' + path, hash, integrity });
+  return Object.fromEntries(locales.map(lang => [lang, { parts: Object.entries(bodies)
+    .filter(([group]) => group.startsWith(lang)).flatMap(([, refs]) => refs)
+    .map(browserRef), details: browserRef(details[lang]) }]));
 }
 
 export function searchLocaleDetails(local, lang) {
@@ -200,7 +208,7 @@ async function browserArtifact(payload) {
  * Reuse references outside edited ID buckets. Passing no previous manifest
  * performs a full rebuild (and is the independent consistency check in CI).
  */
-export async function searchShardPlan(entries, posts, previous, changedIds = []) {
+export async function searchShardPlan(entries, posts, previous, changedIds = [], storage = previous?.storage) {
   const order = canonicalIds(entries, posts);
   const oldBodyGroups = previous ? checkManifest(previous) : new Map();
   const dirtyCanonical = new Set(changedIds.map(canonicalGroup));
@@ -246,21 +254,19 @@ export async function searchShardPlan(entries, posts, previous, changedIds = [])
     if ((!previous || !Object.values(previous.details).some(old => old.hash === ref.hash))
       && !output.some(file => file.path === ref.path)) output.push({ path: ref.path, content });
   }
-  const manifest = { version: 3, revision: await manifestRevision({ order, canonical, bodies, details }), order, canonical, bodies, details };
+  const manifest = { version: 3, revision: await manifestRevision({ order, canonical, bodies, details, storage }),
+    order, canonical, bodies, details, ...(storage ? { storage } : {}) };
   checkManifest(manifest);
   const paths = manifestPaths(manifest);
   const removed = previous ? [...manifestPaths(previous)].filter(path => !paths.has(path)) : [];
   if (manifest.revision !== previous?.revision) output.push({ path: SHARD_MANIFEST, content: json(manifest) });
-  const browserRef = ({ path, hash, integrity }) => ({ path: '/' + path, hash, integrity });
-  const browser = Object.fromEntries(locales.map(lang => [lang, { parts: Object.entries(bodies)
-    .filter(([group]) => group.startsWith(lang)).flatMap(([, refs]) => refs)
-    .map(browserRef), details: browserRef(details[lang]) }]));
+  const browser = searchBrowserReferences(manifest);
   return { manifest, browser, output, removed };
 }
 
 /** Verify byte-for-byte against the canonical source and its catalogue. */
-export async function verifySearchShards(read, entries, posts) {
-  const plan = await searchShardPlan(entries, posts);
+export async function verifySearchShards(read, entries, posts, storage) {
+  const plan = await searchShardPlan(entries, posts, undefined, [], storage);
   for (const { path, content } of plan.output) {
     if (await read(path) !== content) shardingError('missing or damaged ' + path);
   }
@@ -268,8 +274,8 @@ export async function verifySearchShards(read, entries, posts) {
 }
 
 /** Restore the catalogued order and verify every canonical file before use. */
-export async function readCanonicalShards(read, posts) {
-  const manifest = JSON.parse(await read(SHARD_MANIFEST));
+export async function readCanonicalShards(read, posts, manifest = undefined) {
+  manifest ??= JSON.parse(await read(SHARD_MANIFEST));
   checkManifest(manifest);
   if (await manifestRevision(manifest) !== manifest.revision) shardingError('manifest fingerprint differs');
   const byId = new Map();

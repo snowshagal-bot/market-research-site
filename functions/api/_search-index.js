@@ -1,5 +1,6 @@
 import { GLOSSARY_PATH, serializeGlossary } from '../_glossary.js';
-import { searchLocaleDetails, searchShardPlan } from './_search-shards.js';
+import { readCanonicalShards, readSearchShardManifest, searchBrowserReferences, searchLocaleDetails,
+  searchShardPlan, SHARD_MANIFEST } from './_search-shards.js';
 
 // Browser-facing search index artifacts.
 //
@@ -29,6 +30,7 @@ export const SEARCH_META_FIELDS = [
 export const SEARCH_INDEX_PATH = 'data/search-index.json';
 export const SEARCH_META_PATH = 'data/search-index-meta.js';
 export const SEARCH_BODY_PATHS = { ko: 'data/search-index-body-ko.js', en: 'data/search-index-body-en.js' };
+export const LEGACY_SEARCH_PATHS = [SEARCH_INDEX_PATH, SEARCH_META_PATH, ...Object.values(SEARCH_BODY_PATHS)];
 // Leave room for the JS envelope; never split a metadata record.
 export const SEARCH_META_CHUNK_BYTES = 160 * 1024;
 const utf8 = new TextEncoder();
@@ -103,8 +105,8 @@ function bodyScript(bodies, entries, lang, revision) {
  * The build script writes them to disk; the publish and manage functions turn
  * them into Git blobs, so all three writers stay in step.
  */
-export function searchIndexArtifacts(searchIndex, posts, browser) {
-  return searchIndexArtifactWriters(searchIndex, posts, browser).map(({ path, build }) => ({ path, content: build() }));
+export function searchIndexArtifacts(searchIndex, posts, browser, shardedOnly = false) {
+  return searchIndexArtifactWriters(searchIndex, posts, browser, shardedOnly).map(({ path, build }) => ({ path, content: build() }));
 }
 
 /**
@@ -113,10 +115,10 @@ export function searchIndexArtifacts(searchIndex, posts, browser) {
  * side pushed a publish past the Worker memory limit (Cloudflare 1102, a 503).
  * Built and written one at a time, only one of them is in memory.
  */
-export function searchIndexArtifactWriters(searchIndex, posts = [], browser) {
+export function searchIndexArtifactWriters(searchIndex, posts = [], browser, shardedOnly = false) {
   const entries = Array.isArray(searchIndex) ? searchIndex : [];
   const bodies = { ko: {}, en: {} };
-  for (const item of entries) {
+  for (const item of shardedOnly ? [] : entries) {
     if (!item?.id) continue;
     bodies[searchEntryLanguage(item)][item.id] = item.bodyText || '';
   }
@@ -134,11 +136,14 @@ export function searchIndexArtifactWriters(searchIndex, posts = [], browser) {
     }));
   });
 
-  return [
+  const legacy = shardedOnly ? [] : [
     { path: SEARCH_INDEX_PATH, build: () => `${JSON.stringify(entries, null, 2)}\n` },
     { path: SEARCH_META_PATH, build: () => compactLegacy(entries) },
     { path: SEARCH_BODY_PATHS.ko, build: () => bodyScript(bodies.ko, entries, 'ko', metadata.ko.revision) },
-    { path: SEARCH_BODY_PATHS.en, build: () => bodyScript(bodies.en, entries, 'en', metadata.en.revision) },
+    { path: SEARCH_BODY_PATHS.en, build: () => bodyScript(bodies.en, entries, 'en', metadata.en.revision) }
+  ];
+  return [
+    ...legacy,
     // The glossary page reads each report's tooltip terms from here
     // (functions/_glossary.js); search-index.json stays their source.
     { path: GLOSSARY_PATH, build: () => serializeGlossary(entries) },
@@ -148,11 +153,36 @@ export function searchIndexArtifactWriters(searchIndex, posts = [], browser) {
 
 // The legacy file is still the input during the compatibility window. Both
 // editions land in the same Git transaction; only changed v3 blobs are sent.
-export async function searchPublicationEntries(searchIndex, posts, previous, changedIds) {
+export async function searchPublicationEntries(searchIndex, posts, previous, changedIds, snapshot) {
   const shards = previous ? await searchShardPlan(searchIndex, posts, previous, changedIds) : null;
+  const shardedOnly = previous?.storage === 'sharded-only';
+  const writers = searchIndexArtifactWriters(searchIndex, posts, shards?.browser, shardedOnly);
+  let changedWriters = writers;
+  let retiredMetadata = [];
+  if (shardedOnly) {
+    const old = searchIndexArtifactWriters(snapshot.entries, snapshot.posts, searchBrowserReferences(previous), true);
+    const oldByPath = new Map(old.map(writer => [writer.path, writer]));
+    const active = new Set(writers.map(writer => writer.path));
+    changedWriters = writers.filter(writer => writer.build() !== oldByPath.get(writer.path)?.build());
+    retiredMetadata = old.filter(writer => !active.has(writer.path)).map(writer => writer.path);
+  }
   return [
-    ...searchIndexArtifactWriters(searchIndex, posts, shards?.browser),
+    ...changedWriters,
     ...(shards?.output || []),
-    ...(shards?.removed || []).map(path => ({ path, sha: null }))
+    ...[...(shards?.removed || []), ...retiredMetadata].map(path => ({ path, sha: null }))
   ].map(artifact => ({ ...artifact, mode: '100644', type: 'blob' }));
+}
+
+export async function readPublicationSearch(read, posts, onRunner) {
+  let savedManifest;
+  if (onRunner) {
+    savedManifest = await read(SHARD_MANIFEST);
+    const manifest = JSON.parse(savedManifest);
+    if (manifest.storage === 'sharded-only') {
+      const entries = await readCanonicalShards(read, posts, manifest);
+      return { entries, manifest };
+    }
+  }
+  const entries = JSON.parse(await read(SEARCH_INDEX_PATH));
+  return { entries, manifest: await readSearchShardManifest(savedManifest ? () => savedManifest : read, entries) };
 }

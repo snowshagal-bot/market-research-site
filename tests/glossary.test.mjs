@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,9 +49,9 @@ test('data/glossary.json is one report per line, sorted, empty reports left out'
   assert.equal(serializeGlossary([]), '{}\n');
 });
 
-test('every report entry in the search index carries the terms its HTML holds', () => {
+test('every report entry in the search index carries the terms its HTML holds', async () => {
   const posts = JSON.parse(read('data/posts.json'));
-  const index = JSON.parse(read('data/search-index.json'));
+  const index = JSON.parse(await readSearchFixture('data/search-index.json'));
   const hrefs = new Map(posts.map((post) => [post.id, post.href]));
   let withTerms = 0;
   for (const entry of index) {

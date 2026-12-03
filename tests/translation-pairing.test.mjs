@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -81,6 +82,6 @@ test('the EN 09-16 Daily title matches its H1 spacing and the KO pair is intact'
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   assert.equal(h1, en.title);
   assert.equal(findTranslationCounterpart(posts, en)?.id, '2026-09-16-daily-3yztzq');
-  const index = JSON.parse(await read('data/search-index.json'));
+  const index = JSON.parse(await readSearchFixture('data/search-index.json'));
   assert.equal(index.find((entry) => entry.id === en.id)?.title, en.title);
 });

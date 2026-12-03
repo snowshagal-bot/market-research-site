@@ -1,5 +1,5 @@
-import { searchPublicationEntries } from './_search-index.js';
-import { readSearchShardManifest } from './_search-shards.js';
+import { readPublicationSearch, searchPublicationEntries } from './_search-index.js';
+import { enqueuePublication, publicationRunnerEnabled } from './_publication-queue.js';
 import { extractGlossaryTerms } from '../_glossary.js';
 import { findLateCoverStyle, lateCoverStyleMessage } from '../_cover-style.js';
 import { frameReportUpload } from '../_report-document.js';
@@ -630,6 +630,10 @@ export async function onRequestPost(context) {
     }, 503);
   }
 
+  if (publicationRunnerEnabled(env)) {
+    return enqueuePublication(request, env, auth.user.id, 'publish', async () => (await currentRef(env.GITHUB_TOKEN)).object.sha);
+  }
+
   let form;
   try {
     form = await request.formData();
@@ -637,6 +641,10 @@ export async function onRequestPost(context) {
     return reply({ error: 'BAD_FORM', message: '게시 데이터를 읽을 수 없습니다.' }, 400);
   }
 
+  return runPublication(form, env);
+}
+
+export async function runPublication(form, env, runner) {
   const file = form.get('file');
   const cover = form.get('cover');
   // Composed in the browser from the same cover. Optional: without it the
@@ -745,10 +753,11 @@ export async function onRequestPost(context) {
   try {
     const ref = await currentRef(token);
     const baseSha = ref.object.sha;
+    const readText = path => runner?.readText ? runner.readText(path, baseSha) : readRepoText(token, path, baseSha);
     const [parentCommit, postsText, tagsText] = await Promise.all([
       gh(token, `/git/commits/${baseSha}`),
-      readRepoText(token, 'data/posts.json', baseSha),
-      readRepoText(token, 'data/tags.json', baseSha)
+      readText('data/posts.json'),
+      readText('data/tags.json')
     ]);
     let posts = JSON.parse(postsText);
     if (!Array.isArray(posts)) throw new Error('posts.json 형식이 올바르지 않습니다.');
@@ -910,9 +919,9 @@ export async function onRequestPost(context) {
     let searchIndex;
     let shardManifest;
     try {
-      const searchIndexText = await readRepoText(token, 'data/search-index.json', baseSha);
-      searchIndex = JSON.parse(searchIndexText);
-      shardManifest = await readSearchShardManifest(path => readRepoText(token, path, baseSha), searchIndex);
+      const loaded = await readPublicationSearch(readText, posts, runner);
+      searchIndex = loaded.entries;
+      shardManifest = loaded.manifest;
     } catch (err) {
       return reply({
         error: 'SEARCH_INDEX_READ_FAILED',
@@ -950,6 +959,7 @@ export async function onRequestPost(context) {
       glossaryTerms: extractGlossaryTerms(html)
     };
 
+    const snapshot = { entries: searchIndex.slice(), posts: posts.slice() };
     const existingIndexIdx = searchIndex.findIndex(item => item && item.id === id);
     if (existingIndexIdx >= 0) {
       searchIndex[existingIndexIdx] = searchEntry;
@@ -982,7 +992,7 @@ export async function onRequestPost(context) {
 
     const postsJson = `${JSON.stringify(posts, null, 2)}\n`;
     const postsJs = `window.RESEARCH_POSTS = ${JSON.stringify(posts, null, 2)};\n`;
-    const searchIndexBlobs = await searchPublicationEntries(searchIndex, posts, shardManifest, [id]);
+    const searchIndexBlobs = await searchPublicationEntries(searchIndex, posts, shardManifest, [id], snapshot);
 
     const baseTree = parentCommit.tree.sha;
 
@@ -1056,6 +1066,13 @@ export async function onRequestPost(context) {
       })
     });
 
+    const result = {
+      ok: true, id, reportDate, registeredDate, registeredAt,
+      reportUrl: `/${href.split('/').map(encodeURIComponent).join('/')}`,
+      coverImage: coverPath, lang, translationGroup: translationGroup || null,
+      ...(linkWarnings.length ? { linkWarnings } : {}), commitSha: commit.sha
+    };
+    if (runner) await runner.recordCandidate(baseSha, commit.sha, result);
     if (!(await updateRef(token, baseSha, commit.sha))) {
       return reply({
         error: 'REPOSITORY_CHANGED',
@@ -1063,21 +1080,9 @@ export async function onRequestPost(context) {
       }, 409);
     }
 
-    return reply({
-      ok: true,
-      id,
-      reportDate,
-      registeredDate,
-      registeredAt,
-      reportUrl: `/${href.split('/').map(encodeURIComponent).join('/')}`,
-      coverImage: coverPath,
-      lang,
-      translationGroup: translationGroup || null,
-      ...(linkWarnings.length ? { linkWarnings } : {}),
-      commitSha: commit.sha
-    });
+    return reply(result);
   } catch (err) {
-    console.error('publish failed', err);
+    if (!runner) console.error('publish failed', err);
     if (err.status === 401 || err.status === 403) {
       return reply({ error: 'GITHUB_AUTH', message: 'GitHub 토큰 권한을 확인하세요. 저장소 Contents 쓰기 권한이 필요합니다.' }, 502);
     }
