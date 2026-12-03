@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-03-daily-1m0ywi9",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-03T07:54:55.068Z",
+    "legacyImport": false,
+    "title": "미국 반도체 2.6% 하락에도 코스피 5,500선 회복, 오른 종목 80%·장중 상승폭 85% 지킨 마감",
+    "subtitle": "",
+    "description": "미국 반도체 약세에도 반도체·전력기기 동반 상승에 12월 3일 코스피 5,518.27(+3.17%) 마감 · 외국인 7,391억 순매수 · 오른 종목 80% · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "2일(현지) 필라델피아 반도체가 2.59% 내렸지만 국내 반도체와 전력기기가 함께 오르며 코스피 +3.17%, 5,518.27로 6거래일 연속 상승, 11월 4일 이후 처음 5,500 위 마감 · 증권가는 앞선 급락의 낙폭 만회로 해석, 미국 송전망 법안 기대는 이틀째 · 장중 최대 상승폭 반납은 약 15%로 1일·2일 60%대에서 크게 줄었고 5,500선은 종가 단일가에서 재회복 · 외국인 7,391억·기관 7,321억·기타법인 등 9,331억 순매수, 개인 2조4,043억 순매도, 기관은 하루 새 순매수 전환 · 오른 종목 80.5% · 다음 거래일은 5,500선 이상 마감, 외국인 6거래일째 매수, 전력기기 사흘째 강세를 확인",
+    "takeaway": "미국 반도체 약세에도 5,500선 회복, 오른 종목 80%",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-03_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-03-daily-1m0ywi9.webp",
+    "shareCardImage": "covers/share/2026-12-03-daily-1m0ywi9.jpg",
+    "coverThumbnail": "covers/2026-12-03-daily-1m0ywi9-450.webp"
+  },
+  {
     "id": "2026-12-03-basics-er581u",
     "type": "basics",
     "typeLabel": "Market Basics",
