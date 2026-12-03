@@ -1486,12 +1486,14 @@
     try {
       const headers = {};
       if (csrfToken) headers['x-csrf-token'] = csrfToken;
+      window.ADMIN_PUBLICATION?.headers('/api/publish', headers);
       const res = await fetch('/api/publish', {
         method: 'POST',
         headers,
         body: form
       });
-      const data = await res.json().catch(() => ({}));
+      window.ADMIN_PUBLICATION?.received('/api/publish', res);
+      let data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const authentication = res.status === 401 || res.status === 403 || data.error === 'UNAUTHORIZED';
         const message = authentication
@@ -1501,6 +1503,10 @@
         error.authentication = authentication;
         throw error;
       }
+      if (res.status === 202) data = await window.ADMIN_PUBLICATION.wait('/api/publish', data.requestId, message => {
+        status.textContent = message;
+        overlayText.textContent = message;
+      });
 
       registeredDate.value = data.registeredDate || '등록 완료';
       const takeawayNote = postType === 'daily' && detectedTakeaway ? ' · TODAY 한 줄 자동 연동됨' : '';
@@ -1522,6 +1528,7 @@
     publishing = false;
   }
 
+  window.ADMIN_PUBLICATION?.resume('/api/publish', message => { status.textContent = message; });
   ['dragenter','dragover'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('drag'); }));
   ['dragleave','drop'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('drag'); }));
   dropZone.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) parseFile(f); });

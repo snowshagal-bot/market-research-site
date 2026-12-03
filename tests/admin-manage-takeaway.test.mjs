@@ -60,6 +60,7 @@ function githubMock(existingPosts, { searchIndex = null } = {}) {
     const path = `${url.pathname}${url.search}`;
     const body = options.body ? JSON.parse(options.body) : null;
     calls.push({ path, method: options.method || 'GET', body });
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json?ref=')) {
       return new Response(JSON.stringify({ content: base64(`${JSON.stringify(defaultIndex)}\n`) }), { status: 200, headers: { 'content-type': 'application/json' } });
     }

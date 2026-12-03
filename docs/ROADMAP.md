@@ -10,6 +10,8 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
+- **Phase 4D.2B–C search sharding and publication** is scoped to Draft and Preview. The hosted runner and standalone data mode are prepared for isolated verification. Phase 4D.2D requires explicit authority for credentials, dual activation, live event verification, mode switch and rollback. At 5,000 reports, #285 also tracks the estimated Pages file count. [Sharding design](SEARCH_INDEX_SHARDING.md) · [Runner and cutover](PUBLICATION_RUNNER.md)
+
 - **Phase 4D**. The bilingual Asian Currency Comparison is in Production. The [H.10 Draft publication runner](H10_PUBLICATION.md) is prepared for separate approval and the first real scheduled run. Production merge and deployment still require owner review. [H.10 data contract](../contracts/asian_currency/ASIAN_CURRENCY_CONTRACT.md)
 - **Phase 4B**. The bilingual KRW to USD Investment Return Calculator is in Production. The owner-approved editorial correction Verification Gate [#857](https://github.com/snowshagal-bot/market-research-site/actions/runs/46377233986) passed.
 

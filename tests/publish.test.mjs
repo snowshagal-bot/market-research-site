@@ -56,6 +56,7 @@ function githubMock(existingPosts = [], { searchIndex = null, searchIndexFail = 
     const path = `${url.pathname}${url.search}`;
     const body = options.body ? JSON.parse(options.body) : null;
     calls.push({ path, method: options.method || 'GET', body });
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json')) {
       if (searchIndexFail) return new Response('Not found', { status: 404 });
       if (searchIndexViaBlob) {
@@ -152,6 +153,7 @@ function atomicGithubMock({
       contentReads += 1;
       return Response.json({ content: base64(`${tagsJsonFileContent}\n`) });
     }
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json')) {
       contentReads += 1;
       return Response.json({ content: base64(`${JSON.stringify(defaultIndex)}\n`) });

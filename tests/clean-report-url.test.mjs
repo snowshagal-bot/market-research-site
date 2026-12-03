@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -64,8 +65,8 @@ test('SSR discovery link generators produce clean URLs without .html', async () 
 });
 
 test('data/search-index-meta.js and search-index.json store clean report URLs', async () => {
-  const indexRaw = await read('data/search-index.json');
-  const metaRaw = await read('data/search-index-meta.js');
+  const indexRaw = await readSearchFixture('data/search-index.json');
+  const metaRaw = await readSearchFixture('data/search-index-meta.js');
   const index = JSON.parse(indexRaw);
   const meta = legacyMetaRows(metaRaw);
 

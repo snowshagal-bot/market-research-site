@@ -27,6 +27,7 @@
  */
 import fs from 'node:fs';
 import { isSearchMetadataPath } from '../functions/api/_search-index.js';
+import { isSearchShardPath, readCanonicalShards, SHARD_BROWSER, SHARD_CANONICAL, SHARD_MANIFEST } from '../functions/api/_search-shards.js';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -233,16 +234,23 @@ const DATA_FILES = [
   'data/search-index.json',
   'data/search-index-meta.js',
   'data/search-index-body-ko.js',
-  'data/search-index-body-en.js'
+  'data/search-index-body-en.js',
+  'data/glossary.json'
 ];
 
 function managedDataFiles(root) {
-  return [...DATA_FILES, ...fs.readdirSync(path.join(root, 'data'))
-    .map(file => 'data/' + file).filter(isSearchMetadataPath)];
+  const shardFiles = [SHARD_MANIFEST];
+  for (const directory of [SHARD_BROWSER, SHARD_CANONICAL]) {
+    const folder = path.join(root, directory);
+    if (fs.existsSync(folder)) shardFiles.push(...fs.readdirSync(folder).map(file => directory + file));
+  }
+  return [...DATA_FILES.filter(file => fs.existsSync(path.join(root, file))), ...fs.readdirSync(path.join(root, 'data'))
+    .map(file => 'data/' + file).filter(isSearchMetadataPath),
+  ...shardFiles.filter(file => isSearchShardPath(file) && fs.existsSync(path.join(root, file)))];
 }
 
 /** Throws unless the canonical build turned `migrated` into exactly the expected files. */
-function checkRegeneration(root, before, migrated, pending) {
+async function checkRegeneration(root, before, migrated, pending) {
   const read = (file) => fs.readFileSync(path.join(root, file));
   const serialized = JSON.stringify(migrated, null, 2);
   if (read('data/posts.json').toString('utf8') !== `${serialized}\n`) {
@@ -252,11 +260,14 @@ function checkRegeneration(root, before, migrated, pending) {
     throw new Error('data/posts.js is not the canonical serialization of data/posts.json');
   }
   for (const file of ['data/search-index-body-ko.js', 'data/search-index-body-en.js']) {
+    if (!before[file]) continue;
     const contentOnly = bytes => bytes.toString('utf8').replace(/\nwindow\.SEARCH_BODY_REVISION = [^\n]+\n$/, '\n');
     if (contentOnly(read(file)) !== contentOnly(before[file])) throw new Error(`${file} changed; report bodies must not`);
   }
-  const oldIndex = JSON.parse(before['data/search-index.json'].toString('utf8'));
-  const newIndex = JSON.parse(read('data/search-index.json').toString('utf8'));
+  const oldIndex = before['data/search-index.json'] ? JSON.parse(before['data/search-index.json'].toString('utf8'))
+    : await readCanonicalShards(name => before[name].toString('utf8'), JSON.parse(before['data/posts.json']));
+  const newIndex = before['data/search-index.json'] ? JSON.parse(read('data/search-index.json').toString('utf8'))
+    : await readCanonicalShards(name => read(name).toString('utf8'), migrated);
   const touched = new Set(pending.map((change) => change.id));
   if (JSON.stringify(oldIndex.map((entry) => entry.id)) !== JSON.stringify(newIndex.map((entry) => entry.id))) {
     throw new Error('data/search-index.json entries changed order or membership');
@@ -317,12 +328,14 @@ export async function main(argv = process.argv.slice(2), root = ROOT) {
   const before = Object.fromEntries(managedDataFiles(root).map((file) => [file, fs.readFileSync(path.join(root, file))]));
   try {
     fs.writeFileSync(path.join(root, 'data/posts.json'), `${JSON.stringify(plan.result, null, 2)}\n`, 'utf8');
-    buildSearchIndex(root);
-    checkRegeneration(root, before, plan.result, plan.pending);
+    await buildSearchIndex(root);
+    await checkRegeneration(root, before, plan.result, plan.pending);
   } catch (error) {
     for (const [file, content] of Object.entries(before)) fs.writeFileSync(path.join(root, file), content);
     for (const file of managedDataFiles(root)) {
-      if (!Object.hasOwn(before, file) && isSearchMetadataPath(file)) fs.unlinkSync(path.join(root, file));
+      if (!Object.hasOwn(before, file) && (isSearchMetadataPath(file) || isSearchShardPath(file) || file === 'data/glossary.json')) {
+        fs.unlinkSync(path.join(root, file));
+      }
     }
     console.error(`\nSTOP — ${error.message}; every data file was restored`);
     return 1;

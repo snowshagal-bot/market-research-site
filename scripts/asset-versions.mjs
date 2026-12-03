@@ -38,6 +38,7 @@ export const TRACKED_ASSETS = [
 
   // Admin styles & scripts
   'assets/admin.js',
+  'assets/admin-publication.js',
   'assets/report-metadata.js',
   'assets/admin-manage.css',
   'assets/admin-manage.js',

@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 // PR B2: where a post's stored metadata is shown, and how its search and share
 // description is built. The browser scripts are run here with the real
 // assets/locale.js next to the server renderers, so a page reads the same in
@@ -363,7 +364,7 @@ test('the SEO title reads none of the blurb fields', async () => {
 });
 
 test('the search index still carries summary || description (#147), untouched by the display rules', async () => {
-  const [posts, index] = await Promise.all([read('data/posts.json'), read('data/search-index.json')].map((p) => p.then(JSON.parse)));
+  const [posts, index] = await Promise.all([read('data/posts.json'), readSearchFixture('data/search-index.json')].map((p) => p.then(JSON.parse)));
   const byId = new Map(posts.map((entry) => [entry.id, entry]));
   for (const entry of index) {
     const source = byId.get(entry.id);

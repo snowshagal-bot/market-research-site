@@ -79,6 +79,7 @@ function githubMock(existingPosts = [basePost], { conflict = false, searchIndex 
     const path = `${url.pathname}${url.search}`;
     const body = options.body ? JSON.parse(options.body) : null;
     calls.push({ path, method: options.method || 'GET', body });
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json?ref=base-sha')) {
       if (searchIndexFail) return new Response('Not found', { status: 404 });
       if (searchIndexViaBlob) {
@@ -472,51 +473,28 @@ test('invalid covers and unsafe stored paths are rejected without repository mut
   }
 });
 
-test('delete removes metadata, report HTML, and managed cover in one tree', async () => {
-  const post = { ...basePost, coverImage: `covers/${basePost.id}.webp` };
-  const calls = githubMock([post]);
-  try {
-    const { response, data } = await run({ action: 'delete', confirmTitle: post.title });
-    assert.equal(response.status, 200);
-    assert.equal(data.post, null);
-    const tree = treeFrom(calls);
-    assert.equal(tree.find((entry) => entry.path === post.href).sha, null);
-    assert.equal(tree.find((entry) => entry.path === post.coverImage).sha, null);
-    assert.deepEqual(postsFromTree(tree), []);
-    assert.equal(calls.filter((call) => call.path.endsWith('/git/commits')).length, 1);
-    assert.deepEqual(calls.find((call) => call.path.endsWith('/git/commits')).body.parents, ['base-sha']);
-  } finally { globalThis.fetch = originalFetch; }
-});
-
-test('delete also removes the cover thumbnail when the repository has one', async () => {
+test('owner review receives the protected deletion scope without any Git write', async () => {
   const thumbnail = `covers/${basePost.id}-450.webp`;
-  const post = { ...basePost, coverImage: `covers/${basePost.id}.webp`, coverThumbnail: thumbnail };
-
-  // Present: deleted with the cover.
-  let calls = githubMock([post]);
-  const mocked = globalThis.fetch;
-  globalThis.fetch = async (input, options = {}) => {
-    if (String(input).includes(`/contents/${thumbnail}?ref=base-sha`)) {
-      calls.push({ path: new URL(String(input)).pathname, method: 'GET', body: null });
-      return new Response(JSON.stringify({ sha: 'thumb-sha' }), { status: 200, headers: { 'content-type': 'application/json' } });
-    }
-    return mocked(input, options);
-  };
-  try {
-    const { response } = await run({ action: 'delete', confirmTitle: post.title });
-    assert.equal(response.status, 200);
-    const tree = treeFrom(calls);
-    assert.equal(tree.find((entry) => entry.path === thumbnail)?.sha, null);
-    assert.equal(tree.find((entry) => entry.path === post.coverImage)?.sha, null);
-  } finally { globalThis.fetch = originalFetch; }
-
-  // Absent: no delete entry, since deleting a missing path fails the commit.
-  calls = githubMock([post]);
-  try {
-    const { response } = await run({ action: 'delete', confirmTitle: post.title });
-    assert.equal(response.status, 200);
-    assert.equal(treeFrom(calls).some((entry) => entry.path === thumbnail), false);
-  } finally { globalThis.fetch = originalFetch; }
+  const post = { ...basePost, coverImage: `covers/${basePost.id}.webp`, shareCardImage: `covers/share/${basePost.id}.jpg` };
+  for (const present of [false, true]) {
+    const calls = githubMock([post]);
+    const mocked = globalThis.fetch;
+    globalThis.fetch = async (input, options = {}) => {
+      if (String(input).includes(`/contents/${thumbnail}?ref=base-sha`)) {
+        return present ? Response.json({ sha: 'thumb-sha' }) : new Response(null, { status: 404 });
+      }
+      return mocked(input, options);
+    };
+    try {
+      const { response, data } = await run({ action: 'delete', confirmTitle: post.title });
+      assert.equal(response.status, 409);
+      assert.equal(data.error, 'DELETION_APPROVAL_REQUIRED');
+      assert.deepEqual(data.review, { baseSha: 'base-sha', id: post.id,
+        paths: [post.href, post.coverImage, post.shareCardImage, ...(present ? [thumbnail] : [])] });
+      assert.ok(calls.every(call => call.method === 'GET'), 'no blob, tree, commit or ref write');
+      assert.ok(!calls.some(call => call.path.includes('/contents/data/search-index')), 'protected delete reads no search data');
+    } finally { globalThis.fetch = originalFetch; }
+  }
 });
 
 test('delete requires the exact current title before creating a Git tree or commit', async () => {
@@ -802,16 +780,6 @@ test('managing a post writes each file as a blob and sends a tree of hashes', as
     }
     // The request that used to carry the whole search index is now a list.
     assert.ok(sentTree.length < 4096, `tree request is ${sentTree.length} bytes`);
-  } finally { globalThis.fetch = originalFetch; }
-});
-
-test('a delete still removes files, and a null sha is not mistaken for content', async () => {
-  const calls = githubMock();
-  try {
-    const { response } = await run({ action: 'delete', confirmTitle: basePost.title });
-    assert.equal(response.status, 200);
-    const removed = treeFrom(calls).filter((entry) => entry.sha === null).map((entry) => entry.path);
-    assert.ok(removed.includes(basePost.href), 'the report HTML is deleted');
   } finally { globalThis.fetch = originalFetch; }
 });
 

@@ -3,13 +3,15 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { SEARCH_INDEX_PATH, isSearchMetadataPath, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
+import { isSearchShardPath, readCanonicalShards, SHARD_MANIFEST, verifySearchShards } from '../functions/api/_search-shards.js';
+import { PUBLICATION_OWNER_ID as APPROVER_ID } from '../functions/api/_publication-queue.js';
 import { extractGlossaryTerms } from '../functions/_glossary.js';
 import { parseAndValidateTags, translationPartners } from '../functions/_tags.js';
 import { calculateReadingMinutes, extractReportText } from './build-search-index.mjs';
 import { diffCheckProblems, gitOutput } from './report-source-invariant.mjs';
 
-const REPOSITORY_ID = 1328765863;
-const APPROVER_ID = 295577222;
+export const REPOSITORY_ID = 1328765863;
+export { APPROVER_ID };
 const MAIN = 'refs/heads/main';
 const WORKFLOW_REF = 'snowshagal-bot/market-research-site/.github/workflows/verify.yml@' + MAIN;
 const commitHash = /^[0-9a-f]{40}$/;
@@ -58,13 +60,15 @@ function sameIds(left, right) {
 
 const withoutFields = (item, fields) => Object.fromEntries(Object.entries(item).filter(([key]) => !fields.includes(key)));
 
-function checkData(read, parent, commit, path, html) {
+async function checkData(read, parent, commit, path, html, sharded, storage) {
   const before = name => JSON.parse(read(parent, name));
   const after = name => JSON.parse(read(commit, name));
   const oldPosts = byId(before('data/posts.json'), 'parent posts');
   const posts = byId(after('data/posts.json'), 'posts');
-  const oldSearch = byId(before('data/search-index.json'), 'parent search');
-  const searchRows = after('data/search-index.json');
+  const standalone = storage === 'sharded-only';
+  const oldRows = standalone ? await readCanonicalShards(name => read(parent, name), [...oldPosts.values()]) : before(SEARCH_INDEX_PATH);
+  const searchRows = standalone ? await readCanonicalShards(name => read(commit, name), [...posts.values()]) : after(SEARCH_INDEX_PATH);
+  const oldSearch = byId(oldRows, 'parent search');
   const search = byId(searchRows, 'search');
   requireEditorial(sameIds(oldPosts, posts) && sameIds(oldSearch, search) && sameIds(posts, search)
     && equal([...oldSearch.keys()], [...search.keys()]), 'post/search IDs or search row order changed');
@@ -116,12 +120,23 @@ function checkData(read, parent, commit, path, html) {
   requireEditorial(equal(search.get(original.id), expectedSearch), 'search row differs from published metadata or HTML');
   requireEditorial(read(commit, 'data/posts.js') === 'window.RESEARCH_POSTS = ' + JSON.stringify([...posts.values()], null, 2) + ';\n',
     'posts.js differs from posts.json');
-  for (const artifact of searchIndexArtifactWriters(searchRows, [...posts.values()])) {
+  const shards = sharded ? await verifySearchShards(name => read(commit, name), searchRows, [...posts.values()], storage) : null;
+  const parentShards = sharded ? await verifySearchShards(name => read(parent, name), oldRows, [...oldPosts.values()], storage) : null;
+  const writers = searchIndexArtifactWriters(searchRows, [...posts.values()], shards?.browser, standalone);
+  for (const artifact of writers) {
     requireEditorial(read(commit, artifact.path) === artifact.build(), 'search artifact differs: ' + artifact.path);
   }
+  if (standalone) {
+    for (const artifact of searchIndexArtifactWriters(oldRows, [...oldPosts.values()], parentShards.browser, true)) {
+      requireEditorial(read(parent, artifact.path) === artifact.build(), 'parent search artifact differs: ' + artifact.path);
+      if (isSearchMetadataPath(artifact.path)) parentShards.paths.add(artifact.path);
+    }
+    for (const artifact of writers) if (isSearchMetadataPath(artifact.path)) shards.paths.add(artifact.path);
+  }
+  return { before: parentShards?.paths, after: shards?.paths };
 }
 
-export function verifyEditorialRange({ cwd, base, head, reports }, checkedOutHead) {
+export async function verifyEditorialRange({ cwd, base, head, reports }, checkedOutHead) {
   requireEditorial(typeof base === 'string' && typeof head === 'string' && commitHash.test(base)
     && commitHash.test(head) && base !== head && Array.isArray(reports) && reports.length > 0,
   'expected distinct full commit SHAs and a nonempty manifest');
@@ -151,11 +166,30 @@ export function verifyEditorialRange({ cwd, base, head, reports }, checkedOutHea
     const changed = git('diff', '--no-renames', '--name-status', '-z', parent, commit, '--').toString('utf8').split('\0');
     changed.pop();
     const paths = new Set();
-    const expectedMetadata = changed.some(isSearchMetadataPath)
+    const tracked = ref => git('ls-tree', '-r', '--name-only', '-z', ref, '--', 'data').toString('utf8').split('\0');
+    const beforeData = tracked(parent);
+    const afterData = tracked(commit);
+    const sharded = beforeData.includes(SHARD_MANIFEST);
+    requireEditorial(sharded === afterData.includes(SHARD_MANIFEST), 'a correction cannot activate or retire search sharding');
+    const storageAt = ref => JSON.parse(blob(ref, SHARD_MANIFEST).toString('utf8')).storage;
+    const storage = sharded ? storageAt(parent) : undefined;
+    if (sharded) requireEditorial(storage === storageAt(commit), 'a correction cannot change search storage mode');
+    const standalone = storage === 'sharded-only';
+    const isGeneratedShard = name => isSearchShardPath(name) || standalone && isSearchMetadataPath(name);
+    const beforeShards = new Set(beforeData.filter(isGeneratedShard));
+    const afterShards = new Set(afterData.filter(isGeneratedShard));
+    const expectedMetadata = !standalone && changed.some(isSearchMetadataPath)
       ? new Set(searchIndexArtifactWriters(JSON.parse(blob(commit, SEARCH_INDEX_PATH).toString('utf8'))).map(entry => entry.path))
       : new Set();
     for (let i = 0; i < changed.length; i += 2) {
       const [status, path] = changed.slice(i, i + 2);
+      if (sharded && isGeneratedShard(path)) {
+        const expected = beforeShards.has(path) ? afterShards.has(path) ? 'M' : 'D' : 'A';
+        requireEditorial(status === expected, 'unexpected shard status: ' + path);
+        continue;
+      }
+      if (standalone) requireEditorial(!['data/search-index.json', 'data/search-index-meta.js', 'data/search-index-body-ko.js',
+        'data/search-index-body-en.js'].includes(path), 'legacy file changed in sharded-only mode');
       requireEditorial(status === 'M' && (path === record.path || allowedData.has(path) || expectedMetadata.has(path)),
         'unexpected path, deletion or move: ' + status + ' ' + path);
       paths.add(path);
@@ -165,7 +199,12 @@ export function verifyEditorialRange({ cwd, base, head, reports }, checkedOutHea
     const replacement = blob(commit, record.path);
     requireEditorial(digest(blob(parent, record.path)) === record.before && digest(replacement) === record.after,
       'report bytes do not match the approved before/after SHA-256: ' + record.path);
-    checkData((ref, path) => blob(ref, path).toString('utf8'), parent, commit, record.path, replacement.toString('utf8'));
+    const approvedShards = await checkData((ref, path) => blob(ref, path).toString('utf8'), parent, commit,
+      record.path, replacement.toString('utf8'), sharded, storage);
+    if (sharded) {
+      requireEditorial(sameIds(afterShards, approvedShards.after) && sameIds(beforeShards, approvedShards.before),
+        'unexpected search shard files');
+    }
     parent = commit;
   }
   return commits;

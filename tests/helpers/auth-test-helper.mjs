@@ -14,7 +14,7 @@ class SqliteStatement {
   }
 
   bind(...values) {
-    this.values = values.map(v => (v === undefined ? null : v));
+    this.values = values.map(v => v === undefined ? null : v instanceof ArrayBuffer ? new Uint8Array(v) : v);
     return this;
   }
 

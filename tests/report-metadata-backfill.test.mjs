@@ -74,7 +74,7 @@ test('counts that differ from the expected ones, unknown rules and misfiled fiel
 });
 
 // End to end on a throwaway copy of the data layout, with the real rules and readers.
-function scratchSite() {
+async function scratchSite() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'backfill-'));
   fs.mkdirSync(path.join(root, 'data'));
   fs.mkdirSync(path.join(root, 'reports'));
@@ -90,7 +90,7 @@ function scratchSite() {
     tags: [], readingMinutes: calculateReadingMinutes(html, 'en', 'daily'), href: 'reports/a.html'
   };
   fs.writeFileSync(path.join(root, 'data/posts.json'), `${JSON.stringify([post], null, 2)}\n`);
-  buildSearchIndex(root);
+  await buildSearchIndex(root);
   const changes = [
     { id: post.id, field: 'description', rule: 'description-category-boilerplate', before: post.description, after: '' },
     { id: post.id, field: 'summary', rule: 'summary-daily-hero-quote', before: '', after: 'The hero sentence of the day.' },
@@ -108,7 +108,7 @@ const quietly = async (run) => {
 };
 
 test('the tool writes nothing on a dry run, writes and regenerates once, then finds nothing left to do', async () => {
-  const root = scratchSite();
+  const root = await scratchSite();
   try {
     const initial = snapshot(root);
     assert.equal(await quietly(() => main([], root)), 0);
@@ -134,7 +134,7 @@ test('the tool writes nothing on a dry run, writes and regenerates once, then fi
 });
 
 test('the tool writes nothing when a field holds a value the manifest does not expect', async () => {
-  const root = scratchSite();
+  const root = await scratchSite();
   try {
     const posts = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8'));
     posts[0].description = 'Written by the editor after the manifest.';

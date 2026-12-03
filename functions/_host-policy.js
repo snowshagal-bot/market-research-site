@@ -20,6 +20,7 @@ const ADMIN_STATIC_PATHS = new Set([
   '/assets/site.css',
   '/assets/ui-polish.css',
   '/assets/admin.js',
+  '/assets/admin-publication.js',
   '/assets/report-metadata.js',
   '/assets/admin-manage.js',
   '/assets/admin-manage.css',
@@ -50,6 +51,8 @@ const ADMIN_STATIC_PATHS = new Set([
 const ADMIN_API_PATHS = new Set([
   '/api/publish',
   '/api/manage',
+  '/api/publication-job',
+  '/api/publication-runner',
   '/api/analytics',
   '/api/generate-cover',
   '/api/engagement-stats',

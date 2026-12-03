@@ -1,3 +1,4 @@
+import { readSearchFixture } from './helpers/search-fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -180,7 +181,7 @@ test('post metadata and the search index carry no invisible formatting character
       if (typeof value === 'string') assert.doesNotMatch(value, invisible, `${post.id}.${key}`);
     }
   }
-  const index = JSON.parse(await read('data/search-index.json'));
+  const index = JSON.parse(await readSearchFixture('data/search-index.json'));
   for (const entry of index) {
     for (const [key, value] of Object.entries(entry)) {
       if (typeof value === 'string') assert.doesNotMatch(value, invisible, `search index ${entry.id}.${key}`);

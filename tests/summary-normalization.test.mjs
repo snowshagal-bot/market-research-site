@@ -6,7 +6,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { buildSearchIndex } from '../scripts/build-search-index.mjs';
 
-test('rebuilding search artifacts normalizes stored summaries without rewriting report HTML', t => {
+test('rebuilding search artifacts normalizes stored summaries without rewriting report HTML', async t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'summary-normalization-'));
   t.after(() => {
     assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep));
@@ -24,7 +24,7 @@ test('rebuilding search artifacts normalizes stored summaries without rewriting 
   const noSummary = { id: 'other', type: 'daily', title: 'Other', readingMinutes: 1 };
   fs.writeFileSync(path.join(root, 'data/posts.json'), JSON.stringify([post, noSummary]));
 
-  const index = buildSearchIndex(root);
+  const index = await buildSearchIndex(root);
   const read = file => fs.readFileSync(path.join(root, 'data', file), 'utf8');
   const window = {};
   vm.runInNewContext(read('posts.js'), { window });
@@ -38,6 +38,6 @@ test('rebuilding search artifacts normalizes stored summaries without rewriting 
 
   const outputs = ['posts.json', 'posts.js', 'search-index.json', 'search-index-meta.js', 'search-index-body-ko.js', 'search-index-body-en.js', 'glossary.json'];
   const before = outputs.map(read);
-  buildSearchIndex(root);
+  await buildSearchIndex(root);
   assert.deepEqual(outputs.map(read), before, 'repeated regeneration must be stable');
 });
