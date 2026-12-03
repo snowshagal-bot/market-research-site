@@ -235,11 +235,11 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
   visits. Do not repeat daily requests as a speed tactic.
   See `INDEXING_AUDIT_2026-11-14.md`; a discovery improvement is not an indexing guarantee.
 
-- **IndexNow on publish (2026-11-12)**: `.github/workflows/indexnow.yml` announces added, changed and removed reports to Naver and Bing after each push that changes `data/posts.json` (see `docs/DEPLOYMENT.md` → IndexNow). Remaining manual steps after deployment:
-  - run the workflow once with `mode: sitemap` to announce the existing pages;
-  - check the first publish's run log for `200`/`202` from both engines;
-  - Bing Webmaster Tools registration and access confirmed on 2026-11-19; use
-    its IndexNow and URL Inspection views to observe processing.
+- **IndexNow reliability**: Review the historical dry-run and Draft Preview.
+  Production activation requires a dedicated GitHub issue, approved cursor,
+  Cloudflare Pages read credential, and explicit workflow enablement. Review
+  the first receipts in Bing Webmaster Tools. See the IndexNow section of
+  [DEPLOYMENT.md](DEPLOYMENT.md) for rollback and retry operations.
 
 - **Calendar rollout finalization (2026-10-25)**: all 31 active tracked companies
   now have official English names. Bounded batches completed 8+8+8+7; the ordinary
