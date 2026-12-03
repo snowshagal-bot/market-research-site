@@ -28,7 +28,12 @@ export function encodeState(state) {
 function decodeState(body) {
   if (body === 'Snowshagal IndexNow state v1: uninitialized') return null;
   if (typeof body !== 'string' || !body.startsWith(prefix)) throw new Error('IndexNow journal marker missing.');
-  const state = JSON.parse(gunzipSync(Buffer.from(body.slice(prefix.length), 'base64'), { maxOutputLength: 2_000_000 }));
+  let state;
+  try {
+    state = JSON.parse(gunzipSync(Buffer.from(body.slice(prefix.length), 'base64'), { maxOutputLength: 2_000_000 }));
+  } catch (_) {
+    throw new Error('IndexNow journal cannot be decoded. Recover it before submitting.');
+  }
   if (state.schema !== 1 || !sha.test(state.cursor) || !Array.isArray(state.entries)
     || !state.cooldown || !Object.values(state.cooldown).every(Number.isFinite)
     || new Set(state.entries.map(entry => entry.url)).size !== state.entries.length
@@ -106,6 +111,24 @@ function failure(entry, now, next, { permanent, probes = false }) {
   }
 }
 
+export function retrySelection(raw) {
+  let rows;
+  try { rows = JSON.parse(raw); } catch (_) { throw new Error('Supply reviewed URL and fingerprint pairs as JSON.'); }
+  if (!Array.isArray(rows) || !rows.length || new Set(rows.map(row => row?.url)).size !== rows.length
+    || rows.some(row => ownUrl(row?.url) !== row?.url || !row?.url || !hash.test(row.version)
+      || Object.keys(row).length !== 2)) throw new Error('Supply reviewed URL and fingerprint pairs.');
+  return rows;
+}
+
+export function inspectJournal(state) {
+  return (state?.entries ?? []).filter(entry => entry.state !== 'accepted').map(entry => ({
+    url: entry.url, version: entry.version, state: entry.state, type: entry.type, target: entry.target,
+    deploymentSha: entry.deploymentSha, endpoint: entry.endpoint, attempts: entry.attempts,
+    lastAttemptAt: entry.lastAttemptAt, lastStatus: entry.lastStatus, receipt: entry.receipt,
+    probes: entry.probes, lastProbe: entry.lastProbe, lastPublicStatus: entry.lastPublicStatus, next: entry.next
+  }));
+}
+
 export function summarize(state) {
   const counts = { pending: 0, accepted: 0, failed: 0 };
   for (const entry of state.entries) counts[entry.state]++;
@@ -114,7 +137,7 @@ export function summarize(state) {
 
 export async function reconcile({
   journal, initialSha, latest, deployment, detect, probeFor, send,
-  endpoint = 'bing', retryFailed = false, dryRun = false, now = Date.now, log = console.log
+  intentions, verifyDeployment, endpoint = 'bing', retry = [], dryRun = false, now = Date.now, log = console.log
 }) {
   if (!Object.hasOwn(ENDPOINTS, endpoint)) throw new Error('Unknown IndexNow endpoint.');
   const loaded = await journal.load();
@@ -125,7 +148,7 @@ export async function reconcile({
   let reference;
   for (let attempt = 0; attempt < 4; attempt++) {
     head = await latest();
-    if (loaded && !retryFailed && loaded.cursor === head
+    if (loaded && !retry.length && loaded.cursor === head
       && !loaded.entries.some(entry => entry.state === 'pending' && entry.next <= now()
         && (loaded.cooldown[entry.endpoint] ?? 0) <= now())) return summarize(loaded);
     try {
@@ -139,16 +162,29 @@ export async function reconcile({
   }
   if (!reference) throw new Error('Main moved repeatedly while waiting for its deployment.');
   const entries = detect(state.cursor, head);
-  state = enqueue(state, entries, head, endpoint, now());
-  if (retryFailed) {
-    for (const entry of state.entries.filter(row => row.state === 'failed')) {
-      Object.assign(entry, {
-        state: 'pending', next: now(), endpoint, probes: 0, attempts: 0
-      });
-    }
+  const changedUrls = new Set(entries.map(entry => entry.url));
+  const current = intentions(head);
+  const outstanding = [];
+  const retained = state.entries.filter(entry => {
+    if (entry.state === 'accepted' || changedUrls.has(entry.url)) return true;
+    const refreshed = current(entry);
+    if (refreshed?.version === entry.version) return true;
+    if (refreshed) outstanding.push(refreshed);
+    else log(`cancelled superseded intention ${entry.type} ${entry.url}`);
+    return false;
+  });
+  state = enqueue({ ...state, entries: retained }, [...entries, ...outstanding], head, 'bing', now());
+  const selected = retry.map(({ url, version }) => {
+    const entry = state.entries.find(row => row.url === url && row.version === version && row.state === 'failed');
+    if (!entry) throw new Error('Reviewed retry no longer matches failed intent: ' + url);
+    return entry;
+  });
+  for (const entry of selected) {
+    Object.assign(entry, { state: 'pending', next: now(), endpoint, probes: 0, attempts: 0 });
   }
   const save = async () => { if (!dryRun) await journal.save(state); };
-  if (!loaded || loaded.cursor !== head || retryFailed) await save();
+  if (!loaded || loaded.cursor !== head || selected.length || retained.length !== loaded.entries.length) await save();
+
   const probe = probeFor(reference, head);
   for (const entry of state.entries) {
     if (entry.state !== 'pending' || entry.next > now() || (state.cooldown[entry.endpoint] ?? 0) > now()) continue;
@@ -169,6 +205,7 @@ export async function reconcile({
       log(`would submit ${entry.type} ${entry.url} to ${entry.endpoint}`);
       continue;
     }
+    const beforeAttempt = { ...entry };
     entry.probes = 0;
     entry.attempts++;
     entry.lastAttemptAt = now();
@@ -179,6 +216,14 @@ export async function reconcile({
     // died. Leave it for manual inspection instead of attempting indefinitely.
     if (entry.attempts >= limit) entry.state = 'failed';
     await save();
+
+    try {
+      await verifyDeployment(reference, head);
+    } catch (error) {
+      state.entries[state.entries.indexOf(entry)] = beforeAttempt;
+      await save();
+      throw error;
+    }
 
     let response;
     try { response = await send(entry); } catch (_) {}

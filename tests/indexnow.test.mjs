@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { INDEXNOW_KEY, INDEXNOW_KEY_LOCATION, engineRequest, main } from '../scripts/indexnow.mjs';
-import { ORIGIN, POINTER, changesBetween, detectChanges, fingerprint, ownUrl } from '../scripts/indexnow-changes.mjs';
+import { ORIGIN, POINTER, changesBetween, detectChanges, fingerprint, intentionsAt, ownUrl } from '../scripts/indexnow-changes.mjs';
 import { confirmProductionDeployment, deploymentOrigin, productionProbe, retryAfter } from '../scripts/indexnow-production.mjs';
-import { encodeState, githubJournal, initialState, reconcile } from '../scripts/indexnow-state.mjs';
+import { encodeState, githubJournal, initialState, inspectJournal, reconcile, retrySelection } from '../scripts/indexnow-state.mjs';
 
 const beforeSha = 'a'.repeat(40);
 const afterSha = 'b'.repeat(40);
@@ -16,7 +16,7 @@ const fx = ORIGIN + '/tools/asian-currency-comparison/';
 const pos = { id: 'a', href: 'reports/a.html', title: 'A', type: 'daily', lang: 'ko', reportDate: '2026-12-02', tags: ['market', 'futures'] };
 const en = { ...pos, id: 'b', href: 'reports/en/b.html', title: 'B', lang: 'en', translationGroup: 'a' };
 const doc = (canonical, body = '<article>First body</article>', head = '') =>
-  `<!doctype html><html lang="ko"><head><title>Title</title><link href="${canonical}" rel="canonical">${head}</head><body>${body}</body></html>`;
+  `<!doctype html><html lang="ko"><head><title>Title</title><link href="${canonical}" rel="canonical">${head}</head><body>${body}${canonical.includes('/reports/') ? '<script src="/assets/report-shell.js?v=test" data-translation-href=""></script>' : ''}</body></html>`;
 function snapshot(posts = [], files = {}) {
   const tree = {
     'data/posts.json': JSON.stringify(posts),
@@ -122,6 +122,8 @@ test('binds the successful check to the active Cloudflare Production deployment'
   const reply = row => async () => Response.json({ success: true, result: { production_branch: 'main', canonical_deployment: row } });
   assert.equal(await confirmProductionDeployment({ id, detailsUrl }, afterSha, 'fixture', reply(active)), reference);
   await assert.rejects(confirmProductionDeployment({ id, detailsUrl }, afterSha, 'fixture', reply({ ...active, environment: 'preview' })), /not the active Production/);
+  await assert.rejects(confirmProductionDeployment({ id, detailsUrl }, afterSha, 'fixture',
+    reply({ ...active, id: 'deadbeef-5977-42ca-bf30-b4e730984ffa', url: 'https://deadbeef.market-research-site.pages.dev' })), /not the active Production/);
   await assert.rejects(confirmProductionDeployment({ id, detailsUrl }, newestSha, 'fixture', reply(active)), /not the active Production/);
   await assert.rejects(confirmProductionDeployment({ id, detailsUrl }, afterSha, '', reply(active)), /read token/);
 });
@@ -176,6 +178,8 @@ function harness(overrides = {}) {
     journal: { load: async () => structuredClone(saved), save: async state => { saved = structuredClone(state); } },
     latest: async () => head,
     deployment: async () => reference,
+    verifyDeployment: async () => reference,
+    intentions: () => item => item,
     detect: (from, to) => from === to ? [] : [entry(), entry(b)],
     probeFor: () => async () => ({ ready: true, status: 200 }),
     send: async item => { posts.push(item.url); return code(200); },
@@ -306,4 +310,122 @@ test('uses the Bing endpoint alone by default and retains the Naver alternative'
   assert.match(workflow, /cancel-in-progress: false/);
   assert.match(workflow, /--dry-run --before/);
   assert.doesNotMatch(workflow, /--sitemap/);
+});
+
+test('blocks identical catalog fallback 200s and accepts managed no-cache HTML', async () => {
+  const managed = doc(a);
+  const fallback = managed.replace(' data-translation-href=""', '');
+  const original = () => html(fallback, 200, { 'cache-control': 'no-store' });
+  assert.equal((await pair(original, original)(entry())).ready, false);
+  const overridden = () => html(fallback, 200, { 'cache-control': 'no-cache, must-revalidate' });
+  assert.equal((await pair(overridden, overridden)(entry())).ready, false);
+  const guarded = () => html(managed, 200, { 'cache-control': 'max-age=0, no-store' });
+  assert.equal((await pair(guarded, guarded)(entry())).ready, false);
+  const current = () => html(managed, 200, { 'cache-control': 'no-cache, must-revalidate' });
+  assert.equal((await pair(current, current)(entry())).ready, true);
+});
+
+test('a rollback after the public probe on the same main SHA sends nothing and restores the attempt', async () => {
+  const h = harness();
+  await assert.rejects(h.run({ verifyDeployment: async (ref, sha) => {
+    assert.equal(ref, reference);
+    assert.equal(sha, afterSha);
+    throw new Error('requested deployment no longer active');
+  } }), /no longer active/);
+  assert.deepEqual(h.posts, []);
+  const waiting = h.state().entries.find(item => item.url === a);
+  assert.equal(waiting.state, 'pending');
+  assert.equal(waiting.attempts, 0);
+  assert.equal(waiting.receipt, undefined);
+});
+
+test('withdrawn redirects cancel pending work and changed redirects replace the target', async () => {
+  const baseline = snapshot([pos, en]);
+  const redirect = snapshot([en], { _redirects: '/reports/a /reports/en/b 301' });
+  const initial = detectChanges(baseline, redirect, [pos.href, '_redirects']);
+  assert.equal(initial[0].target, b);
+  const withdraw = snapshot([en]);
+  const replacedUrl = ORIGIN + '/reports/target';
+  const replaced = snapshot([en], { _redirects: '/reports/a /reports/target 301' });
+  for (const revision of [withdraw, replaced]) {
+    const h = harness();
+    await h.run({ detect: () => initial, probeFor: () => async () => ({ ready: false, status: 503 }) });
+    h.move(newestSha);
+    h.advance(20);
+    const probed = [];
+    await h.run({
+      detect: () => detectChanges(redirect, revision, ['_redirects']),
+      intentions: () => intentionsAt(revision),
+      probeFor: () => async item => { probed.push(item.target); return { ready: true, status: 200 }; }
+    });
+    assert.deepEqual(probed, revision === withdraw ? [] : [replacedUrl]);
+    assert.deepEqual(h.posts, revision === withdraw ? [] : [a]);
+  }
+});
+
+test('rechecks a pending Market session against the latest Daily ID, path and date', async () => {
+  const baseline = snapshot([pos]);
+  const initial = detectChanges(snapshot(), baseline, [pos.href]).filter(item => item.kind === 'session');
+  const newPost = { ...pos, href: 'reports/daily-relocated.html' };
+  const moved = snapshot([newPost], { _redirects: '/reports/a /reports/daily-relocated 301' });
+  const deleted = snapshot();
+  for (const revision of [moved, deleted]) {
+    const h = harness();
+    await h.run({ detect: () => initial, probeFor: () => async () => ({ ready: false, status: 404 }) });
+    h.move(newestSha);
+    h.advance(20);
+    const probed = [];
+    await h.run({ detect: () => [], intentions: () => intentionsAt(revision),
+      probeFor: () => async item => { probed.push(item.report); return { ready: true, status: 200 }; } });
+    assert.deepEqual(probed, revision === moved ? [ORIGIN + '/reports/daily-relocated'] : []);
+    if (revision === moved) assert.notEqual(h.state().entries[0].version, initial[0].version);
+    else assert.equal(h.state().entries.length, 0);
+  }
+});
+
+test('a stale pending version cannot submit merely because both deployed responses agree', async () => {
+  const baseline = snapshot([pos]);
+  const initial = detectChanges(snapshot(), baseline, [pos.href]).filter(item => item.kind === 'report');
+  const current = snapshot([pos], { [pos.href]: doc(a, '<p>Changed</p>') });
+  const h = harness();
+  await h.run({ detect: () => initial, probeFor: () => async () => ({ ready: false, status: 503 }) });
+  h.move(newestSha);
+  h.advance(20);
+  await h.run({ detect: () => [], intentions: () => intentionsAt(current) });
+  assert.deepEqual(h.posts, []);
+  assert.equal(h.state().entries.length, 0);
+});
+
+test('inspection exposes URL and fingerprint, and a Naver retry changes only the exact reviewed failed entry', async () => {
+  const h = harness();
+  await h.run({ send: async () => code(422) });
+  const [first, other] = inspectJournal(h.state());
+  assert.equal(first.url, a);
+  assert.equal(first.state, 'failed');
+  const select = value => retrySelection(JSON.stringify([{ url: first.url, version: value }]));
+  assert.throws(() => retrySelection('[]'), /reviewed URL/);
+  await assert.rejects(h.run({ endpoint: 'naver', retry: select(fingerprint('stale')) }), /no longer matches/);
+  const sent = [];
+  await h.run({ endpoint: 'naver', retry: select(first.version), send: async row => {
+    sent.push([row.url, row.endpoint]);
+    return code(200);
+  } });
+  assert.deepEqual(sent, [[a, 'naver']]);
+  assert.deepEqual(inspectJournal(h.state()), [other]);
+});
+
+test('keeps room for outstanding records when retaining 256 accepted reports', async () => {
+  const rows = JSON.parse(await readFile(new URL('../data/posts.json', import.meta.url), 'utf8'));
+  const reports = rows.filter(row => row.href?.startsWith('reports/') && row.href.endsWith('.html')).slice(0, 288);
+  assert.equal(reports.length, 288);
+  const entries = reports.map((post, i) => ({
+    url: new URL('/' + post.href.slice(0, -5), ORIGIN).href,
+    kind: 'report', type: 'updated', version: fingerprint('fixture-record', post.id),
+    deploymentSha: fingerprint('fixture-deployment', post.id).slice(0, 40),
+    endpoint: 'bing', attempts: 1 + i % 3, probes: 0, lastAttemptAt: 1_800_000_000_000 - i * 17_100_000,
+    lastStatus: i < 256 ? 200 : 503, state: i < 256 ? 'accepted' : 'pending',
+    receipt: i < 256 ? 'accepted' : 'unaccepted', next: i < 256 ? 0 : 1_800_000_000_000
+  }));
+  const body = encodeState({ ...initialState(afterSha), entries });
+  assert(body.length < 45000, 'at least 15,000 characters of operating margin');
 });

@@ -119,6 +119,53 @@ function redirects(revision) {
   return result;
 }
 
+function sessionIntent(post) {
+  const date = post.reportDate || post.date;
+  if (post.type !== 'daily' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const address = url(ORIGIN + marketDatePath(date, post.lang === 'en' ? 'en' : 'ko'));
+  return {
+    url: address, type: 'added', version: fingerprint('daily-session', address, post.url),
+    kind: 'session', date, report: post.url, reportId: post.id
+  };
+}
+
+// Reconfirm unresolved intentions against the deployed tree even when that
+// URL produced no event in the latest Git range (such as a withdrawn redirect).
+export function intentionsAt(revision) {
+  const posts = catalog(revision);
+  const byUrl = new Map([...posts.values()].map(post => [post.url, post]));
+  const routes = redirects(revision);
+  return entry => {
+    const { url: address, kind, type } = entry;
+    const post = byUrl.get(address);
+    const redirect = routes.get(address);
+    const path = decodeURIComponent(new URL(address).pathname).slice(1);
+    if (type === 'moved') {
+      return !post && redirect === entry.target ? entry : null;
+    }
+    if (type === 'removed') {
+      const exists = kind === 'tool' ? revision.paths.has(path + 'index.html')
+        : revision.paths.has(path + '.html') || revision.paths.has(path + '.htm');
+      return !post && !redirect && !exists ? entry : null;
+    }
+    if (redirect) return null;
+    if (kind === 'session') {
+      const daily = posts.get(entry.reportId);
+      const current = daily && sessionIntent(daily);
+      return current?.url === address ? current : null;
+    }
+    if (kind === 'report' && post) {
+      return fingerprint('report', reportMetadata(post), source(revision, post.path)) === entry.version ? entry : null;
+    }
+    if (kind === 'tool' && revision.paths.has(path + 'index.html')) {
+      const current = entry.edition ? edition(revision) : '';
+      const content = toolsContent(source(revision, path + 'index.html'));
+      return fingerprint('tool', content, current) === entry.version ? entry : null;
+    }
+    return null;
+  };
+}
+
 export function detectChanges(before, after, changedPaths) {
   const oldPosts = catalog(before);
   const posts = catalog(after);
@@ -156,11 +203,8 @@ export function detectChanges(before, after, changedPaths) {
       }
     }
     if (moved) remove(old.url, 'report', old.path);
-    const date = post.reportDate || post.date;
-    if (!old && post.type === 'daily' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      const address = url(ORIGIN + marketDatePath(date, post.lang === 'en' ? 'en' : 'ko'));
-      if (!out.has(address)) add(address, 'added', ['daily-session', date, address], { kind: 'session', date, report: post.url });
-    }
+    const session = !old && sessionIntent(post);
+    if (session && !out.has(session.url)) out.set(session.url, session);
   }
   for (const [id, old] of oldPosts) if (!posts.has(id)) remove(old.url, 'report', old.path);
 

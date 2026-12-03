@@ -16,15 +16,18 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Plan a Git range, process the journal, or explicitly retry failed entries'
+        description: 'Plan a Git range, inspect the journal, or handle reviewed retries'
         type: choice
-        options: [plan, reconcile, retry-failed]
+        options: [plan, inspect, reconcile, retry-failed]
         default: plan
       before:
         description: 'Full base SHA for a read-only plan'
         type: string
       after:
         description: 'Full end SHA for a read-only plan'
+        type: string
+      retry_entries:
+        description: 'Reviewed failed URL and fingerprint pairs as a JSON array'
         type: string
       endpoint:
         description: 'Endpoint for reviewed failed entries (Bing is the default)'
@@ -55,9 +58,30 @@ jobs:
           AFTER: ${{ inputs.after }}
         run: node scripts/indexnow.mjs --dry-run --before "$BEFORE" --after "$AFTER"
 
+  inspect:
+    name: Inspect IndexNow outstanding entries (no submission)
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'inspect'
+    permissions:
+      contents: read
+      issues: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Print pending and failed URL fingerprints
+        env:
+          INDEXNOW_STATE_ISSUE: ${{ vars.INDEXNOW_STATE_ISSUE }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/indexnow.mjs --inspect
+
   notify:
     name: Reconcile deployed IndexNow changes
-    if: github.ref == 'refs/heads/main' && vars.INDEXNOW_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'plan')
+    if: github.ref == 'refs/heads/main' && vars.INDEXNOW_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'reconcile' || inputs.mode == 'retry-failed')
     permissions:
       contents: read
       checks: read
@@ -72,6 +96,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -83,10 +108,11 @@ jobs:
           INDEXNOW_CLOUDFLARE_READ_TOKEN: ${{ secrets.INDEXNOW_CLOUDFLARE_READ_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode }}
+          RETRY_ENTRIES: ${{ inputs.retry_entries }}
           ENDPOINT: ${{ inputs.endpoint }}
         run: |
           if [ "$MODE" = retry-failed ]; then
-            node scripts/indexnow.mjs --run --retry-failed --endpoint "$ENDPOINT"
+            node scripts/indexnow.mjs --run --retry-entries "$RETRY_ENTRIES" --endpoint "$ENDPOINT"
           else
             node scripts/indexnow.mjs --run
           fi

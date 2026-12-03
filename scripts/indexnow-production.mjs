@@ -51,6 +51,15 @@ function completeHtml(html, response, entry, { allowPreviewRobots = false } = {}
     || !/^\s*<!doctype\s+html\s*>\s*<html\b/i.test(html)
     || !/<\/head\s*>[\s\S]*?<body\b[^>]*>[\s\S]*?<\/body\s*>\s*<\/html\s*>\s*$/i.test(html)
     || !/<title\b[^>]*>\s*[^<\s]/i.test(html)) return false;
+  // The report middleware explicitly marks its original-source fallback with
+  // no-store when catalog SEO could not be resolved. Ordinary no-cache is valid.
+  if (new URL(entry.url).pathname.startsWith('/reports/')) {
+    if (/(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('cache-control') ?? '')) return false;
+    const hasCatalogShell = [...html.matchAll(/<script\b[^>]*>/gi)].map(match => attributes(match[0]))
+      .some(script => /^\/assets\/report-shell\.js(?:\?[^#]*)?$/.test(script.src ?? '')
+        && Object.hasOwn(script, 'data-translation-href'));
+    if (!hasCatalogShell) return false;
+  }
   const head = html.slice(0, html.search(/<\/head\b/i));
   const canonical = [...head.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0]))
     .filter(link => /(?:^|\s)canonical(?:\s|$)/i.test(link.rel ?? '')).map(link => link.href);
