@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-03-basics-wshvzl",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-03T09:47:46.748Z",
+    "legacyImport": false,
+    "title": "When Short Selling Surges Why Korea Steps In",
+    "seoTitle": "Korea's Short-Selling Ban: When a Stock Is Flagged as Overheated",
+    "subtitle": "",
+    "description": "How South Korea's one-day short-selling ban works: four designation types, KRX and Nextrade restrictions, extensions, exemptions and how to read short-selling data.",
+    "summary": "On Nov. 17, Zinitix fell 29.94%; short-sale value hit 16.39 times its 40-day average. On Nov. 2–24, 23 stocks fell 10% or more with short sales at least 10 times normal; 125 were designated (excluding repeats and extensions). Korea's four types can flag even rising KOSDAQ stocks. Ordinary short sales are banned the next trading day on KRX and Nextrade; a 5% or greater fall on a ban day adds a day. Studies show mixed results. Designation proves neither illegality nor a rebound.",
+    "tags": [
+      "market-basic",
+      "short-selling",
+      "korea"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/Snowshagal_Market_Basics_25_Short_Selling_Bans_EN.html",
+    "translationGroup": "2026-12-03-basics-1sxkt8d",
+    "coverImage": "covers/2026-12-03-basics-wshvzl.webp",
+    "shareCardImage": "covers/share/2026-12-03-basics-wshvzl.jpg",
+    "coverThumbnail": "covers/2026-12-03-basics-wshvzl-450.webp"
+  },
+  {
     "id": "2026-12-03-basics-1sxkt8d",
     "type": "basics",
     "typeLabel": "시장 입문",
