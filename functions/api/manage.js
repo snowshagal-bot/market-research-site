@@ -1,4 +1,5 @@
-import { searchIndexArtifactWriters } from "./_search-index.js";
+import { searchPublicationEntries } from "./_search-index.js";
+import { readSearchShardManifest } from "./_search-shards.js";
 import { extractGlossaryTerms } from "../_glossary.js";
 import { findLateCoverStyle, lateCoverStyleMessage } from "../_cover-style.js";
 import { frameReportUpload } from "../_report-document.js";
@@ -285,8 +286,8 @@ function postsJavaScript(posts) {
   return `window.RESEARCH_POSTS = ${JSON.stringify(posts, null, 2)};\n`;
 }
 
-function metadataEntries(posts, searchIndex = null) {
-  const entries = [
+function metadataEntries(posts) {
+  return [
     {
       path: "data/posts.json",
       mode: "100644",
@@ -301,16 +302,6 @@ function metadataEntries(posts, searchIndex = null) {
     },
   ];
 
-  if (Array.isArray(searchIndex)) {
-    entries.push(...searchIndexArtifactWriters(searchIndex, posts).map((artifact) => ({
-      path: artifact.path,
-      mode: "100644",
-      type: "blob",
-      build: artifact.build,
-    })));
-  }
-
-  return entries;
 }
 
 function deletedEntry(path) {
@@ -834,8 +825,10 @@ export async function onRequestPost(context) {
 
     const posts = JSON.parse(postsText);
     let searchIndex;
+    let shardManifest;
     try {
       searchIndex = JSON.parse(searchIndexText);
+      shardManifest = await readSearchShardManifest(path => readRepoText(env.GITHUB_TOKEN, path, baseSha), searchIndex);
     } catch (err) {
       return reply({
         ok: false,
@@ -895,6 +888,7 @@ export async function onRequestPost(context) {
     }
 
     const entries = [];
+    const changedSearchIds = [id];
     let commitMessage;
     let resultPost = null;
     let resultPairedTitles = [];
@@ -921,7 +915,6 @@ export async function onRequestPost(context) {
       }
       // Only a card that was recorded exists to delete.
       if (existing.shareCardImage) entries.push(deletedEntry(existing.shareCardImage));
-      entries.push(...metadataEntries(sortPosts(posts), searchIndex));
       commitMessage = `Delete ${existing.title}`;
     } else {
       const updated = {
@@ -1121,6 +1114,7 @@ export async function onRequestPost(context) {
           if (partnerIndex < 0 || partnerSearchIdx < 0) continue;
           posts[partnerIndex] = { ...partner, tags: [...updated.tags] };
           searchIndex[partnerSearchIdx] = { ...searchIndex[partnerSearchIdx], tags: [...updated.tags] };
+          changedSearchIds.push(partner.id);
           pairedTitles.push(partner.title);
         }
       }
@@ -1133,7 +1127,6 @@ export async function onRequestPost(context) {
         }, 500);
       }
 
-      entries.push(...metadataEntries(sortPosts(posts), searchIndex));
       commitMessage = pairedTitles.length
         ? `Update ${updated.title} (tags also on ${pairedTitles.join(', ')})`
         : `Update ${updated.title}`;
@@ -1141,6 +1134,8 @@ export async function onRequestPost(context) {
       resultPairedTitles = pairedTitles;
     }
 
+    const sorted = sortPosts(posts);
+    entries.push(...metadataEntries(sorted), ...await searchPublicationEntries(searchIndex, sorted, shardManifest, changedSearchIds));
     const commit = await createCommit(env.GITHUB_TOKEN, baseSha, parentCommit.tree.sha, entries, commitMessage);
     if (!(await updateRef(env.GITHUB_TOKEN, baseSha, commit.sha))) {
       return reply({ ok: false, error: "REPOSITORY_CHANGED", message: "저장소가 변경되었습니다. 새로고침 후 다시 시도하세요." }, 409);

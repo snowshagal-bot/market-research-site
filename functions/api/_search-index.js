@@ -1,4 +1,5 @@
-import { GLOSSARY_PATH, glossaryEntries, glossaryTermHref, serializeGlossary } from '../_glossary.js';
+import { GLOSSARY_PATH, serializeGlossary } from '../_glossary.js';
+import { searchLocaleDetails, searchShardPlan } from './_search-shards.js';
 
 // Browser-facing search index artifacts.
 //
@@ -56,17 +57,20 @@ function compactMetadata(item) {
   return row;
 }
 
-function metadataParts(entries, publicationStamps) {
+function metadataParts(entries, publicationStamps, body) {
   const parts = [[]];
   let size = 2;
+  const bodyHeader = body ? utf8.encode(JSON.stringify(body)) : new Uint8Array();
   let checksum = 2166136261;
   const addToRevision = bytes => {
     for (const byte of bytes) checksum = Math.imul(checksum ^ byte, 16777619);
   };
+  addToRevision(bodyHeader);
   for (const item of entries) {
     const json = JSON.stringify(compactMetadata(item));
     const bytes = utf8.encode(json);
-    if (parts.at(-1).length && size + bytes.length + 1 > SEARCH_META_CHUNK_BYTES) {
+    const budget = SEARCH_META_CHUNK_BYTES - (parts.length === 1 ? bodyHeader.length : 0);
+    if (parts.at(-1).length && size + bytes.length + 1 > budget) {
       parts.push([]);
       size = 2;
     }
@@ -87,25 +91,9 @@ function compactLegacy(entries) {
   return `window.SEARCH_INDEX_META = [${rows.join(',')}];\n{\n  const fields = ${fields};\n  window.SEARCH_INDEX_META = window.SEARCH_INDEX_META.map(row => Object.fromEntries(row.flatMap((value, index) => value?.absent === true ? [] : [[fields[index], value]])));\n}\n`;
 }
 
-// The same definitions and fragments as the public glossary. Keep this
-// projection in the existing locale-specific lazy index.
-function glossarySearchEntries(entries, lang) {
-  const localized = entries.filter(entry => searchEntryLanguage(entry) === lang && entry?.glossaryTerms?.length);
-  const posts = localized.map(({ id, lang, category, title, date, url }) => ({ id, lang, type: category, title, date, href: url }));
-  const terms = Object.fromEntries(localized.map(entry => [entry.id, entry.glossaryTerms]));
-  return glossaryEntries(posts, terms, lang).map(({term, definition}) => {
-    const url = glossaryTermHref(term, lang);
-    return { id: 'glossary:'+url, lang, category: 'glossary', title: term, summary: definition, url };
-  });
-}
-
 function bodyScript(bodies, entries, lang, revision) {
   const local = entries.filter(entry => searchEntryLanguage(entry) === lang);
-  const published = Object.fromEntries(local.flatMap(entry => {
-    const stamp = Date.parse(entry.registeredAt);
-    return Number.isFinite(stamp) ? [[entry.id, new Date(stamp + 9 * 3600000).toISOString().slice(0, 10)]] : [];
-  }));
-  const details = { [lang]: { glossary: glossarySearchEntries(local, lang), published } };
+  const details = { [lang]: searchLocaleDetails(local, lang) };
   // Merge rather than assign: both locale shards may be present at once.
   return `window.SEARCH_INDEX_BODY = Object.assign(window.SEARCH_INDEX_BODY || {}, ${JSON.stringify(bodies)});\nwindow.SEARCH_DETAILS = Object.assign(window.SEARCH_DETAILS || {}, ${JSON.stringify(details)});\nwindow.SEARCH_BODY_REVISION = Object.assign(window.SEARCH_BODY_REVISION || {}, ${JSON.stringify({ [lang]: revision })});\n`;
 }
@@ -115,8 +103,8 @@ function bodyScript(bodies, entries, lang, revision) {
  * The build script writes them to disk; the publish and manage functions turn
  * them into Git blobs, so all three writers stay in step.
  */
-export function searchIndexArtifacts(searchIndex, posts) {
-  return searchIndexArtifactWriters(searchIndex, posts).map(({ path, build }) => ({ path, content: build() }));
+export function searchIndexArtifacts(searchIndex, posts, browser) {
+  return searchIndexArtifactWriters(searchIndex, posts, browser).map(({ path, build }) => ({ path, content: build() }));
 }
 
 /**
@@ -125,7 +113,7 @@ export function searchIndexArtifacts(searchIndex, posts) {
  * side pushed a publish past the Worker memory limit (Cloudflare 1102, a 503).
  * Built and written one at a time, only one of them is in memory.
  */
-export function searchIndexArtifactWriters(searchIndex, posts = []) {
+export function searchIndexArtifactWriters(searchIndex, posts = [], browser) {
   const entries = Array.isArray(searchIndex) ? searchIndex : [];
   const bodies = { ko: {}, en: {} };
   for (const item of entries) {
@@ -134,13 +122,13 @@ export function searchIndexArtifactWriters(searchIndex, posts = []) {
   }
   const publicationStamps = new Map(posts.map(post => [post.id, post.updatedAt]));
   const metadata = Object.fromEntries(['ko', 'en'].map(lang =>
-    [lang, metadataParts(entries.filter(item => searchEntryLanguage(item) === lang), publicationStamps)]));
+    [lang, metadataParts(entries.filter(item => searchEntryLanguage(item) === lang), publicationStamps, browser?.[lang])]));
   const metadataWriters = ['ko', 'en'].flatMap(lang => {
     const { parts, revision } = metadata[lang];
     return parts.map((rows, part) => ({
       path: searchMetadataPath(lang, part),
       build: () => {
-        const header = JSON.stringify({ lang, revision, part, total: parts.length });
+        const header = JSON.stringify({ lang, revision, part, total: parts.length, body: part === 0 ? browser?.[lang] : undefined });
         return `window.SEARCH_META_V2 ||= {};\nwindow.SEARCH_META_V2["${lang}:${part}"] = {...${header}, rows:[${rows.join(',')}]};\n`;
       }
     }));
@@ -156,4 +144,15 @@ export function searchIndexArtifactWriters(searchIndex, posts = []) {
     { path: GLOSSARY_PATH, build: () => serializeGlossary(entries) },
     ...metadataWriters
   ];
+}
+
+// The legacy file is still the input during the compatibility window. Both
+// editions land in the same Git transaction; only changed v3 blobs are sent.
+export async function searchPublicationEntries(searchIndex, posts, previous, changedIds) {
+  const shards = previous ? await searchShardPlan(searchIndex, posts, previous, changedIds) : null;
+  return [
+    ...searchIndexArtifactWriters(searchIndex, posts, shards?.browser),
+    ...(shards?.output || []),
+    ...(shards?.removed || []).map(path => ({ path, sha: null }))
+  ].map(artifact => ({ ...artifact, mode: '100644', type: 'blob' }));
 }

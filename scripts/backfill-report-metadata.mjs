@@ -27,6 +27,7 @@
  */
 import fs from 'node:fs';
 import { isSearchMetadataPath } from '../functions/api/_search-index.js';
+import { isSearchShardPath, SHARD_BROWSER, SHARD_CANONICAL, SHARD_MANIFEST } from '../functions/api/_search-shards.js';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -233,12 +234,19 @@ const DATA_FILES = [
   'data/search-index.json',
   'data/search-index-meta.js',
   'data/search-index-body-ko.js',
-  'data/search-index-body-en.js'
+  'data/search-index-body-en.js',
+  'data/glossary.json'
 ];
 
 function managedDataFiles(root) {
+  const shardFiles = [SHARD_MANIFEST];
+  for (const directory of [SHARD_BROWSER, SHARD_CANONICAL]) {
+    const folder = path.join(root, directory);
+    if (fs.existsSync(folder)) shardFiles.push(...fs.readdirSync(folder).map(file => directory + file));
+  }
   return [...DATA_FILES, ...fs.readdirSync(path.join(root, 'data'))
-    .map(file => 'data/' + file).filter(isSearchMetadataPath)];
+    .map(file => 'data/' + file).filter(isSearchMetadataPath),
+  ...shardFiles.filter(file => isSearchShardPath(file) && fs.existsSync(path.join(root, file)))];
 }
 
 /** Throws unless the canonical build turned `migrated` into exactly the expected files. */
@@ -317,12 +325,14 @@ export async function main(argv = process.argv.slice(2), root = ROOT) {
   const before = Object.fromEntries(managedDataFiles(root).map((file) => [file, fs.readFileSync(path.join(root, file))]));
   try {
     fs.writeFileSync(path.join(root, 'data/posts.json'), `${JSON.stringify(plan.result, null, 2)}\n`, 'utf8');
-    buildSearchIndex(root);
+    await buildSearchIndex(root);
     checkRegeneration(root, before, plan.result, plan.pending);
   } catch (error) {
     for (const [file, content] of Object.entries(before)) fs.writeFileSync(path.join(root, file), content);
     for (const file of managedDataFiles(root)) {
-      if (!Object.hasOwn(before, file) && isSearchMetadataPath(file)) fs.unlinkSync(path.join(root, file));
+      if (!Object.hasOwn(before, file) && (isSearchMetadataPath(file) || isSearchShardPath(file) || file === 'data/glossary.json')) {
+        fs.unlinkSync(path.join(root, file));
+      }
     }
     console.error(`\nSTOP — ${error.message}; every data file was restored`);
     return 1;

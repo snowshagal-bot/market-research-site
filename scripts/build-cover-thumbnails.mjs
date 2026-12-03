@@ -156,7 +156,7 @@ export async function recordThumbnails(root = ROOT, log = console.log) {
     const newline = raw.includes('\r\n') ? '\r\n' : '\n';
     writeFileSync(postsPath, JSON.stringify(posts, null, 2).replace(/\n/g, newline) + newline);
     const { buildSearchIndex } = await import('./build-search-index.mjs');
-    buildSearchIndex(root);
+    await buildSearchIndex(root);
     log(`${changed} post(s) had their coverThumbnail metadata updated; posts.js and the search index were rebuilt`);
   }
   return changed;

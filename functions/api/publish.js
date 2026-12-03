@@ -1,4 +1,5 @@
-import { searchIndexArtifactWriters } from './_search-index.js';
+import { searchPublicationEntries } from './_search-index.js';
+import { readSearchShardManifest } from './_search-shards.js';
 import { extractGlossaryTerms } from '../_glossary.js';
 import { findLateCoverStyle, lateCoverStyleMessage } from '../_cover-style.js';
 import { frameReportUpload } from '../_report-document.js';
@@ -907,9 +908,11 @@ export async function onRequestPost(context) {
 
     // Automatic Search Index update (Fail-Closed)
     let searchIndex;
+    let shardManifest;
     try {
       const searchIndexText = await readRepoText(token, 'data/search-index.json', baseSha);
       searchIndex = JSON.parse(searchIndexText);
+      shardManifest = await readSearchShardManifest(path => readRepoText(token, path, baseSha), searchIndex);
     } catch (err) {
       return reply({
         error: 'SEARCH_INDEX_READ_FAILED',
@@ -979,8 +982,7 @@ export async function onRequestPost(context) {
 
     const postsJson = `${JSON.stringify(posts, null, 2)}\n`;
     const postsJs = `window.RESEARCH_POSTS = ${JSON.stringify(posts, null, 2)};\n`;
-    const searchIndexBlobs = searchIndexArtifactWriters(searchIndex, posts)
-      .map((artifact) => ({ path: artifact.path, mode: '100644', type: 'blob', build: artifact.build }));
+    const searchIndexBlobs = await searchPublicationEntries(searchIndex, posts, shardManifest, [id]);
 
     const baseTree = parentCommit.tree.sha;
 

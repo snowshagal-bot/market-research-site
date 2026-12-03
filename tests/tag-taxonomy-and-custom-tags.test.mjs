@@ -221,6 +221,7 @@ test('Atomic Publish with Custom Tag: persists data/tags.json & data/tags.js in 
     if (path.includes('/contents/data/tags.json')) {
       return Response.json({ content: base64(`${tagsJsonRaw}\n`) });
     }
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json')) {
       return Response.json({ content: base64(`${JSON.stringify(defaultIndex)}\n`) });
     }
@@ -447,6 +448,7 @@ test('Regression 3: Multiple pending custom tags with partial deselection only p
     if (path.includes('/contents/data/tags.json')) {
       return Response.json({ content: base64(`${tagsJsonRaw}\n`) });
     }
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json')) {
       return Response.json({ content: base64('[]\n') });
     }
@@ -540,6 +542,7 @@ test('Regression 4: Forged / unreferenced newTags API request is rejected with 4
     if (path.includes('/contents/data/tags.json')) {
       return Response.json({ content: base64(`${tagsJsonRaw}\n`) });
     }
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json')) {
       return Response.json({ content: base64('[]\n') });
     }

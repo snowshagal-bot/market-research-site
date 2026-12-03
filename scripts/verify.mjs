@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { diffCheckProblems, gitOutput, modifiedReportSources } from './report-source-invariant.mjs';
 import { editorialDispatch, verifyEditorialRange } from './editorial-correction-verification.mjs';
+import { isSearchShardPath, SHARD_MANIFEST, verifySearchShards } from '../functions/api/_search-shards.js';
+import { searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,10 +18,10 @@ console.log('================================================================\n'
 
 const TOTAL_STEPS = 5;
 
-function runStep(stepNum, title, fn) {
+async function runStep(stepNum, title, fn) {
   console.log(`[${stepNum}/${TOTAL_STEPS}] ${title}...`);
   try {
-    const result = fn();
+    const result = await fn();
     console.log(`  ✔ ${title} passed.\n`);
     return result;
   } catch (err) {
@@ -35,7 +37,7 @@ function runStep(stepNum, title, fn) {
 // -----------------------------------------------------------------------------
 // [1/5] Automated tests
 // -----------------------------------------------------------------------------
-runStep(1, 'Running automated test suites', () => {
+await runStep(1, 'Running automated test suites', () => {
   const testsDir = path.join(rootDir, 'tests');
   if (!fs.existsSync(testsDir)) {
     throw new Error(`Tests directory not found: ${testsDir}`);
@@ -65,7 +67,7 @@ runStep(1, 'Running automated test suites', () => {
 // -----------------------------------------------------------------------------
 // [2/5] JavaScript & MJS syntax validation
 // -----------------------------------------------------------------------------
-runStep(2, 'Validating JavaScript & MJS syntax', () => {
+await runStep(2, 'Validating JavaScript & MJS syntax', () => {
   const targetDirs = ['assets', 'functions', 'scripts', 'tests', 'data'];
   const jsFiles = [];
 
@@ -122,7 +124,7 @@ runStep(2, 'Validating JavaScript & MJS syntax', () => {
 // -----------------------------------------------------------------------------
 // [3/5] Repository invariants & integrity (including committed + uncommitted diffs)
 // -----------------------------------------------------------------------------
-runStep(3, 'Checking repository invariants & git diff whitespace checks', () => {
+await runStep(3, 'Checking repository invariants & git diff whitespace checks', async () => {
   // A. posts.json & posts.js sanity & synchronization
   const postsJsonPath = path.join(rootDir, 'data/posts.json');
   const postsJsPath = path.join(rootDir, 'data/posts.js');
@@ -258,6 +260,27 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
       throw new Error(`Missing required search index artifact: ${sFile}`);
     }
   }
+  const repoFiles = new Set(gitOutput(rootDir, 'ls-files', '-z', '--cached', '--others', '--exclude-standard')
+    .toString('utf8').split('\0').filter(Boolean));
+  const assetCount = [...repoFiles].filter(file => !file.startsWith('functions/')).length;
+  if (assetCount >= 16_000) console.warn(`  ⚠ ${assetCount} tracked/static candidates; compare with the Pages 20,000 file limit.`);
+  const shardPaths = [...repoFiles].filter(file => isSearchShardPath(file) && fs.existsSync(path.join(rootDir, file)));
+  for (const file of [...searchIndexFiles, ...shardPaths]) {
+    const bytes = fs.statSync(path.join(rootDir, file)).size;
+    if (bytes >= 20 * 1024 ** 2) console.warn(`  ⚠ ${file} is ${bytes} bytes; Pages limits each file to 25 MiB.`);
+  }
+  if (shardPaths.length) {
+    const read = file => fs.readFileSync(path.join(rootDir, file), 'utf8');
+    const searchRows = JSON.parse(read('data/search-index.json'));
+    if (!shardPaths.includes(SHARD_MANIFEST)) throw new Error('Search shards exist without a manifest');
+    const verified = await verifySearchShards(read, searchRows, posts);
+    if (verified.paths.size !== shardPaths.length || shardPaths.some(file => !verified.paths.has(file))) {
+      throw new Error('Unexpected tracked search shard files');
+    }
+    for (const writer of searchIndexArtifactWriters(searchRows, posts, verified.browser)) {
+      if (read(writer.path) !== writer.build()) throw new Error('Search artifact differs: ' + writer.path);
+    }
+  }
 
   // C. 10 Category landing pages presence
   const categoryLandings = [
@@ -349,7 +372,7 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
   // The approved transitions are checked separately. Every residual change
   // remains subject to the ordinary committed, staged and worktree rules.
   if (approval) {
-    const corrections = verifyEditorialRange({ cwd: rootDir, ...approval }, head);
+    const corrections = await verifyEditorialRange({ cwd: rootDir, ...approval }, head);
     console.log(`  Verified ${corrections.length} approved correction commit(s) in ${approval.base}..${approval.head}.`);
   }
   const changed = modifiedReportSources(approval?.head || baseRef, { cwd: rootDir });
@@ -363,7 +386,7 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
 // -----------------------------------------------------------------------------
 // [4/5] SEO integrity audit (repository mode: no network, whole public corpus)
 // -----------------------------------------------------------------------------
-runStep(4, 'Running SEO integrity audit', () => {
+await runStep(4, 'Running SEO integrity audit', () => {
   const result = spawnSync(process.execPath, [path.join('scripts', 'audit-seo.mjs')], {
     cwd: rootDir,
     stdio: 'inherit'

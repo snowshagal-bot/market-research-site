@@ -12,6 +12,7 @@ import {
   currentFiles,
   fullFieldMeta
 } from './helpers/search-harness.mjs';
+import { searchShardPlan } from '../functions/api/_search-shards.js';
 import { SEARCH_META_FIELDS, searchIndexArtifacts, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -233,18 +234,19 @@ test('the metadata carries exactly the fields the search dialog reads', async ()
 test('every writer emits the same search artifacts and the body shards match the index byte for byte', async () => {
   const index = JSON.parse(await read('data/search-index.json'));
   const posts = JSON.parse(await read('data/posts.json'));
-  const artifacts = searchIndexArtifacts(index, posts);
+  const { browser } = await searchShardPlan(index, posts);
+  const artifacts = searchIndexArtifacts(index, posts, browser);
   assert.deepEqual(artifacts.map(a => a.path), ['data/search-index.json', 'data/search-index-meta.js', 'data/search-index-body-ko.js', 'data/search-index-body-en.js', 'data/glossary.json', 'data/search-index-meta-v2-ko.js', 'data/search-index-meta-v2-en.js']);
   for (const artifact of artifacts) {
     assert.equal(artifact.content, await read(artifact.path), `${artifact.path} is exactly what the writers produce`);
   }
   // The on-demand writers the Worker functions use produce the very same files.
-  const writers = searchIndexArtifactWriters(index, posts);
+  const writers = searchIndexArtifactWriters(index, posts, browser);
   assert.deepEqual(writers.map(w => w.path), artifacts.map(a => a.path));
   writers.forEach((writer, i) => assert.equal(writer.build(), artifacts[i].content, writer.path));
   const [publish, manage, build] = await Promise.all([read('functions/api/publish.js'), read('functions/api/manage.js'), read('scripts/build-search-index.mjs')]);
-  for (const source of [publish, manage]) assert.match(source, /searchIndexArtifactWriters\(searchIndex, posts\)/);
-  assert.match(build, /searchIndexArtifacts\(searchIndex, updatedPosts\)/);
+  for (const source of [publish, manage]) assert.match(source, /await searchPublicationEntries\(/);
+  assert.match(build, /searchIndexArtifacts\(searchIndex, posts, shards\?\.browser\)/);
 });
 
 test('market search finds all four public data series in both languages without extra index requests', async () => {

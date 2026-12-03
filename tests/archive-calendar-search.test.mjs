@@ -313,7 +313,7 @@ test('automatic search index pipeline simulation test (+1 report indexing & clea
     writeFileSync(tempPostsPath, JSON.stringify(currentPosts, null, 2) + '\n', 'utf8');
 
     // 4. Run buildSearchIndex pipeline in isolated tempDir
-    const newIndex = buildSearchIndex(tempDir);
+    const newIndex = await buildSearchIndex(tempDir);
 
     // 5. Assert count increased by +1
     assert.equal(newIndex.length, initialIndexCount + 1, 'Index count must increase by 1');

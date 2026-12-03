@@ -170,6 +170,7 @@ async function publishWithNewTags({ registryText, newTags, tags }) {
     if (route.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: 'base-sha' } });
     if (route.includes('/contents/data/posts.json')) return Response.json({ content: base64('[]\n') });
     if (route.includes('/contents/data/tags.json')) return Response.json({ content: base64(registryText) });
+    if (route.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (route.includes('/contents/data/search-index.json')) return Response.json({ content: base64('[]\n') });
     if (method === 'GET' && route.includes('/git/commits/')) return Response.json({ tree: { sha: 'base-tree' } });
     if (method === 'POST' && route.endsWith('/git/blobs')) {

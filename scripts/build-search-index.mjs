@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { searchIndexArtifacts } from '../functions/api/_search-index.js';
+import { isSearchShardPath, searchShardPlan, SHARD_BROWSER, SHARD_CANONICAL, SHARD_MANIFEST } from '../functions/api/_search-shards.js';
 import { extractGlossaryTerms } from '../functions/_glossary.js';
 import '../assets/report-metadata.js';
 
@@ -344,7 +345,34 @@ export function calculateReadingMinutes(html, lang = 'ko', type = 'daily') {
   return calculateLegacyReadingMinutes(html, lang);
 }
 
-export function buildSearchIndex(targetRootDir) {
+export async function writeSearchArtifacts(root, searchIndex, posts, enableShards = false) {
+  const shards = enableShards || fs.existsSync(path.join(root, SHARD_MANIFEST))
+    ? await searchShardPlan(searchIndex, posts) : null;
+  const output = [...searchIndexArtifacts(searchIndex, posts, shards?.browser), ...(shards?.output || [])];
+  const changed = [];
+  for (const artifact of output) {
+    const destination = path.join(root, artifact.path);
+    if (fs.existsSync(destination) && fs.readFileSync(destination, 'utf8') === artifact.content) continue;
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, artifact.content, 'utf8');
+    changed.push(artifact.path);
+  }
+  if (shards) {
+    const current = new Set(shards.output.map(file => file.path));
+    for (const directory of [SHARD_BROWSER, SHARD_CANONICAL]) {
+      for (const name of fs.existsSync(path.join(root, directory)) ? fs.readdirSync(path.join(root, directory)) : []) {
+        const candidate = directory + name;
+        if (isSearchShardPath(candidate) && !current.has(candidate)) {
+          fs.unlinkSync(path.join(root, candidate));
+          changed.push(candidate);
+        }
+      }
+    }
+  }
+  return changed;
+}
+
+export async function buildSearchIndex(targetRootDir, enableShards = false) {
   const root = targetRootDir || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const postsPath = path.join(root, 'data', 'posts.json');
   const postsJsPath = path.join(root, 'data', 'posts.js');
@@ -407,9 +435,7 @@ export function buildSearchIndex(targetRootDir) {
     };
   });
 
-  for (const artifact of searchIndexArtifacts(searchIndex, updatedPosts)) {
-    fs.writeFileSync(path.join(root, artifact.path), artifact.content, 'utf8');
-  }
+  await writeSearchArtifacts(root, searchIndex, updatedPosts, enableShards);
   return searchIndex;
 }
 
@@ -417,12 +443,10 @@ if (process.argv[1] && process.argv[1].endsWith('build-search-index.mjs')) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const index = process.argv.includes('--artifacts-only')
     ? JSON.parse(fs.readFileSync(path.join(root, 'data/search-index.json'), 'utf8'))
-    : buildSearchIndex(root);
+    : await buildSearchIndex(root, process.argv.includes('--sharded'));
   if (process.argv.includes('--artifacts-only')) {
     const posts = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8'));
-    for (const artifact of searchIndexArtifacts(index, posts)) {
-      fs.writeFileSync(path.join(root, artifact.path), artifact.content, 'utf8');
-    }
+    await writeSearchArtifacts(root, index, posts, process.argv.includes('--sharded'));
   }
   console.log(`Successfully built search index and synced posts with ${index.length} reports.`);
 }

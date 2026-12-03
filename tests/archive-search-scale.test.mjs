@@ -215,13 +215,13 @@ test('the publisher and the post manager emit the same artifact set', async () =
   for (const source of [publish, manage]) {
     // The writers build each file on demand (searchIndexArtifactWriters), so
     // only one serialized file is in Worker memory at a time.
-    assert.match(source, /import \{ searchIndexArtifactWriters \} from ["']\.\/_search-index\.js["'];/);
+    assert.match(source, /import \{ searchPublicationEntries \} from ["']\.\/_search-index\.js["'];/);
     // No writer may hand-roll the index paths any more.
     assert.doesNotMatch(source, /window\.SEARCH_INDEX = /);
     assert.doesNotMatch(source, /'data\/search-index\.js'|"data\/search-index\.js"/);
   }
-  assert.match(publish, /searchIndexArtifactWriters\(searchIndex, posts\)/);
-  assert.match(manage, /searchIndexArtifactWriters\(searchIndex, posts\)/);
+  assert.match(publish, /searchPublicationEntries\(searchIndex, posts, shardManifest, /);
+  assert.match(manage, /searchPublicationEntries\(searchIndex, sorted, shardManifest, /);
 });
 
 test('lazy search details preserve locale, glossary fragments and the Korean publication date', () => {

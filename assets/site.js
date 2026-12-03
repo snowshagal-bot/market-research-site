@@ -419,8 +419,11 @@
     filterButtons.forEach(button => button.addEventListener('click', () => setSearchType(button.dataset.searchType)));
     filterSelect.addEventListener('change', () => setSearchType(filterSelect.value));
     searchRetry.addEventListener('click', () => {
-      if (searchMetaState === 'fallback') searchMetaState = '';
-      if (searchBodyState === 'failed') searchBodyState = '';
+      if (searchMetaState === 'fallback' || searchBodyState === 'failed') {
+        searchMetaState = '';
+        searchBodyState = '';
+        metadataEntries = metadataRevision = bodyManifest = undefined;
+      }
       loadSearchMeta(() => {
         renderSearchTagCloud();
         runSearch(globalSearchInput?.value || '');
@@ -470,11 +473,13 @@
   let metadataEntries;
   let metadataRevision;
   let metadataPending;
+  let bodyManifest;
 
-  function loadScriptOnce(src){
+  function loadScriptOnce(src, integrity){
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = src;
+      if (integrity) script.integrity = integrity;
       script.onload = () => resolve();
       script.onerror = () => reject(new Error(src));
       document.head.appendChild(script);
@@ -513,6 +518,7 @@
         metadataEntries = chunks.flatMap(chunk => chunk.rows.map(row =>
           Object.fromEntries(row.flatMap((value, index) => value?.absent === true ? [] : [[searchFields[index], value]]))));
         metadataRevision = first.revision;
+        bodyManifest = first.body;
         searchMetaState = 'ready';
       })()
       .catch(async () => {
@@ -522,15 +528,54 @@
       .then(onReady);
   }
 
-  // Fetched for its own sake, not awaited: results are already on screen.
+  async function loadShardedBodies(manifest){
+    if (!Array.isArray(manifest.parts) || manifest.parts.length > 512) throw new Error('Invalid body manifest');
+    const refs = [...manifest.parts, manifest.details];
+    if (new Set(refs.map(ref => ref?.hash)).size !== refs.length || refs.some(ref =>
+      !/^[a-f0-9]{64}$/.test(ref?.hash) || ref.path !== `/data/search-index-v3/${ref.hash}.js`
+      || !/^sha256-[A-Za-z0-9+/]{43}=$/.test(ref.integrity))) throw new Error('Invalid body shard reference');
+    window.SEARCH_V3_PARTS = {};
+    for (let i = 0; i < refs.length; i += 6) {
+      const batch = await Promise.allSettled(refs.slice(i, i + 6).map(ref => loadScriptOnce(ref.path, ref.integrity)));
+      if (batch.some(result => result.status === 'rejected')) throw new Error('Search body shard unavailable');
+    }
+    const packets = manifest.parts.map(ref => window.SEARCH_V3_PARTS[ref.hash]);
+    const details = window.SEARCH_V3_PARTS[manifest.details.hash];
+    if (packets.some(packet => !Array.isArray(packet)) || !Array.isArray(details?.glossary) || !details.published) {
+      throw new Error('Mixed or missing search body shards');
+    }
+    const rows = packets.flat();
+    const expected = new Set(metadataEntries.map(entry => entry.id));
+    const bodies = Object.create(null);
+    for (const row of rows) {
+      if (!Array.isArray(row) || row.length !== 2 || !expected.delete(row[0]) || typeof row[1] !== 'string') {
+        throw new Error('Invalid or duplicate search body');
+      }
+      bodies[row[0]] = row[1];
+    }
+    if (expected.size || rows.length !== metadataEntries.length) throw new Error('Incomplete search bodies');
+    window.SEARCH_INDEX_BODY = bodies;
+    window.SEARCH_DETAILS = { [locale]: details };
+  }
+
+  // Metadata results stay visible until every body shard has been verified.
   function loadSearchBodies(onReady){
     if (searchBodyState) return;
     searchBodyState = 'loading';
-    Promise.all([loadScriptOnce(SEARCH_BODY_SRC), metadataPending])
-      .then(() => {
-        searchBodyState = window.SEARCH_INDEX_BODY && metadataRevision
-          && window.SEARCH_BODY_REVISION?.[locale] === metadataRevision ? 'ready' : 'failed';
-      })
+    (async () => {
+      await metadataPending;
+      if (!metadataRevision) throw new Error('Search metadata unavailable');
+      if (bodyManifest !== undefined) {
+        try { await loadShardedBodies(bodyManifest); }
+        finally { delete window.SEARCH_V3_PARTS; }
+      } else {
+        await loadScriptOnce(SEARCH_BODY_SRC);
+        if (!window.SEARCH_INDEX_BODY || window.SEARCH_BODY_REVISION?.[locale] !== metadataRevision) {
+          throw new Error('Search editions differ');
+        }
+      }
+      searchBodyState = 'ready';
+    })()
       .catch(() => { searchBodyState = 'failed'; })
       .then(onReady);
   }

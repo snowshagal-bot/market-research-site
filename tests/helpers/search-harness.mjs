@@ -168,6 +168,8 @@ export async function currentFiles() {
     files[bodySrc(lang)] = await read(bodySrc(lang).slice(1));
     files[metaSrc(lang)] = await read(searchMetadataPath(lang));
     const { total } = localeMetaPart(files[metaSrc(lang)], lang);
+    // This fixture exercises cached legacy metadata without the v3 negotiation.
+    files[metaSrc(lang)] += `delete window.SEARCH_META_V2["${lang}:0"].body;\n`;
     for (let part = 1; part < total; part++) files[metaSrc(lang, part)] = await read(searchMetadataPath(lang, part));
   }
   return files;

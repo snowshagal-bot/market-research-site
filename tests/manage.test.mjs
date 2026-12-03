@@ -79,6 +79,7 @@ function githubMock(existingPosts = [basePost], { conflict = false, searchIndex 
     const path = `${url.pathname}${url.search}`;
     const body = options.body ? JSON.parse(options.body) : null;
     calls.push({ path, method: options.method || 'GET', body });
+    if (path.includes('/contents/data/search-index-v3-manifest.json')) return new Response(null, { status: 404 });
     if (path.includes('/contents/data/search-index.json?ref=base-sha')) {
       if (searchIndexFail) return new Response('Not found', { status: 404 });
       if (searchIndexViaBlob) {

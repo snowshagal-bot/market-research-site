@@ -8,6 +8,7 @@ import { editorialDispatch, verifyEditorialRange } from '../scripts/editorial-co
 import { gitOutput, modifiedReportSources } from '../scripts/report-source-invariant.mjs';
 import { calculateReadingMinutes, extractReportText } from '../scripts/build-search-index.mjs';
 import { searchIndexArtifactWriters } from '../functions/api/_search-index.js';
+import { searchShardPlan } from '../functions/api/_search-shards.js';
 
 const files = [];
 after(() => files.forEach(dir => rmSync(dir, { recursive: true, force: true })));
@@ -83,23 +84,23 @@ function fixture() {
   return { cwd, git, base, commit, posts, search, prepare, verify, rewriteData: () => dataFiles(cwd, posts, search) };
 }
 
-test('valid management correction and generated metadata pass only the approved range check', () => {
+test('valid management correction and generated metadata pass only the approved range check', async () => {
   const f = fixture();
   f.prepare();
   const head = f.commit();
   assert.deepEqual(modifiedReportSources(f.base, { cwd: f.cwd }), [ko]);
-  assert.deepEqual(f.verify(head), [head]);
-  assert.throws(() => f.verify(head, [manifest(ko, initial, html('other'))]), /approved before\/after SHA-256/);
-  assert.throws(() => f.verify(head, [manifest(en)]), /unexpected path/);
-  assert.throws(() => f.verify(head, [manifest(ko)], f.base), /outside the checked-out main history/);
+  assert.deepEqual(await f.verify(head), [head]);
+  await assert.rejects(f.verify(head, [manifest(ko, initial, html('other'))]), /approved before\/after SHA-256/);
+  await assert.rejects(f.verify(head, [manifest(en)]), /unexpected path/);
+  await assert.rejects(f.verify(head, [manifest(ko)], f.base), /outside the checked-out main history/);
 });
 
-test('a publisher-shaped author and message with an unapproved HTML edit remain prohibited', () => {
+test('a publisher-shaped author and message with an unapproved HTML edit remain prohibited', async () => {
   const f = fixture();
   write(f.cwd, ko, correction);
   const head = f.commit('Update FX report');
   assert.deepEqual(modifiedReportSources(f.base, { cwd: f.cwd }), [ko]);
-  assert.throws(() => f.verify(head), /post lists/);
+  await assert.rejects(f.verify(head), /post lists/);
 });
 
 test('an approved range rejects unrelated source changes, deletions, moves and leftover conflicts', async t => {
@@ -108,13 +109,13 @@ test('an approved range rejects unrelated source changes, deletions, moves and l
     ['other report deleted', f => f.git('rm', en), /deletion or move/],
     ['other report moved', f => f.git('mv', en, 'reports/en/renamed.html'), /deletion or move/],
     ['conflict marker', f => f.prepare(0, html('left\n<<<<<<< HEAD\nright')), /conflict marker/]
-  ]) await t.test(name, () => {
+  ]) await t.test(name, async () => {
     const f = fixture();
     f.prepare();
     alter(f);
     const head = f.commit();
     const replacement = name === 'conflict marker' ? html('left\n<<<<<<< HEAD\nright') : correction;
-    assert.throws(() => f.verify(head, [manifest(ko, initial, replacement)]), err);
+    await assert.rejects(f.verify(head, [manifest(ko, initial, replacement)]), err);
   });
 });
 
@@ -128,15 +129,15 @@ test('mismatched post and search artifacts fail even with an exact approved repo
     ['self-consistent but wrong search text', f => { f.search[0].bodyText = 'fake'; f.rewriteData(); }, /search row differs/],
     ['out-of-sync search body shard', f => write(f.cwd, 'data/search-index-body-ko.js', 'window.SEARCH_INDEX_BODY = {};\n'), /search artifact differs/],
     ['removed search ID', f => { f.search.pop(); f.rewriteData(); }, /post\/search IDs/]
-  ]) await t.test(name, () => {
+  ]) await t.test(name, async () => {
     const f = fixture();
     f.prepare();
     alter(f);
-    assert.throws(() => f.verify(f.commit()), err);
+    await assert.rejects(f.verify(f.commit()), err);
   });
 });
 
-test('ordered consecutive corrections validate bilingual tag projection and residual protection', () => {
+test('ordered consecutive corrections validate bilingual tag projection and residual protection', async () => {
   const f = fixture();
   f.prepare();
   f.posts.forEach(p => { p.tags = ['macro-data', 'fx']; });
@@ -146,13 +147,37 @@ test('ordered consecutive corrections validate bilingual tag projection and resi
   f.prepare(1);
   const second = f.commit();
   const manifests = [manifest(ko), manifest(en)];
-  assert.deepEqual(f.verify(second, manifests), [first, second]);
-  assert.throws(() => f.verify(second, manifests.slice(1)), /one entry per/);
-  assert.throws(() => f.verify(second, manifests.toReversed()), /unexpected path/);
+  assert.deepEqual(await f.verify(second, manifests), [first, second]);
+  await assert.rejects(f.verify(second, manifests.slice(1)), /one entry per/);
+  await assert.rejects(f.verify(second, manifests.toReversed()), /unexpected path/);
   write(f.cwd, ko, html('another edit'));
   f.git('add', '--', ko);
   assert.deepEqual(modifiedReportSources(second, {cwd:f.cwd}), [ko]);
-  assert.throws(() => f.verify('a'.repeat(40), manifests), /outside the checked-out main history/);
+  await assert.rejects(f.verify('a'.repeat(40), manifests), /outside the checked-out main history/);
+});
+
+test('approved correction may replace exactly its regenerated, content-addressed shards', async () => {
+  const f = fixture();
+  const old = await searchShardPlan(f.search, f.posts);
+  const save = plan => {
+    for (const { path, content } of plan.output) write(f.cwd, path, content);
+    for (const writer of searchIndexArtifactWriters(f.search, f.posts, plan.browser)) {
+      write(f.cwd, writer.path, writer.build());
+    }
+  };
+  save(old);
+  const base = f.commit('Enable sharded search in the isolated fixture');
+  f.prepare();
+  const next = await searchShardPlan(f.search, f.posts, old.manifest, [f.search[0].id]);
+  save(next);
+  for (const path of next.removed) f.git('rm', '--', path);
+  const head = f.commit();
+  const verify = head => verifyEditorialRange({ cwd: f.cwd, base, head, reports: [manifest(ko)] }, head);
+  assert.deepEqual(await verify(head), [head]);
+  write(f.cwd, 'data/search-index-v3/' + 'a'.repeat(64) + '.js', 'unrelated\n');
+  f.git('add', '-A');
+  f.git('commit', '--amend', '--no-edit');
+  await assert.rejects(verify(f.git('rev-parse', 'HEAD')), /unexpected search shard files/);
 });
 
 test('the explicit authorization checks the GitHub workflow, event, repository and owner', () => {
