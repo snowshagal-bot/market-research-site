@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-03-note-8vulij",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "registeredDate": "2026-12-03",
+    "registeredAt": "2026-12-03T08:35:37.971Z",
+    "legacyImport": false,
+    "title": "Oil rises again. The SPR nears a legal threshold",
+    "seoTitle": "U.S. Strategic Petroleum Reserve at Its Lowest Since 1982: What Can Cushion the Next Oil Price Shock?",
+    "subtitle": "",
+    "description": "Oil jumped nearly 5% after unverified claims of tanker damage in Hormuz. The U.S. SPR is at 270.46 million barrels, the lowest since 1982. How close is the limited drawdown floor, when will oil return in 2027, and how are South Korea's reserves faring?",
+    "summary": "Brent jumped 4.8% to $94.79/bbl on Dec. 1 on unverified Hormuz tanker claims. U.S. SPR stocks hit 270.46m barrels on Nov. 27, the lowest since 1982, down 34.9% from March. Only 18.06m remain above the 252.4m-barrel limited drawdown floor, which could be crossed in early to mid-Jan. Exchange returns of 216m barrels start in early 2027; no schedule. Dec. 2025 refill capacity was 440,000 b/d, one-sixth of drawdown capacity. Korea cut mandatory stocks from 40 to 20 days and lends public oil.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "geopolitics",
+      "oil"
+    ],
+    "readingMinutes": 18,
+    "href": "reports/en/20261203_Investment_Insight_SPR_Emergency_Tank_EN.html",
+    "translationGroup": "2026-12-03-note-11rtmry",
+    "coverImage": "covers/2026-12-03-note-8vulij.webp",
+    "shareCardImage": "covers/share/2026-12-03-note-8vulij.jpg",
+    "coverThumbnail": "covers/2026-12-03-note-8vulij-450.webp"
+  },
+  {
     "id": "2026-12-03-note-11rtmry",
     "type": "note",
     "typeLabel": "투자 인사이트",
