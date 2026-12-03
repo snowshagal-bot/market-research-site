@@ -1,205 +1,91 @@
 #!/usr/bin/env node
-// IndexNow: tell Naver and Bing which public addresses a push to main added,
-// changed or removed, once Production answers for them. Each engine shares
-// what it receives with the other IndexNow engines (Yandex, Seznam, …).
-//
-// The key is public by design: search engines check it by reading
-// https://snowshagal.com/<key>.txt, which holds the key itself. It is not a
-// secret and lives in the repository.
-//
-//   node scripts/indexnow.mjs --before <sha> --after <sha>   a push (the workflow)
-//   node scripts/indexnow.mjs --sitemap                       every address in the live sitemap
-//   node scripts/indexnow.mjs --urls <url> [<url> …]          these addresses
-//   add --dry-run to print what would be sent without sending it
-//
-// Only status codes are printed; nothing the engines answer is echoed.
-
 import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { reportSiteUrl } from '../functions/_seo.js';
-import { marketDatePath } from '../functions/_market-date-page.js';
+import { changesBetween, ORIGIN, ownUrl } from './indexnow-changes.mjs';
+import { confirmProductionDeployment, productionProbe } from './indexnow-production.mjs';
+import { ENDPOINTS, githubJournal, reconcile } from './indexnow-state.mjs';
+import { waitForCloudflareDeployment } from './wait-for-cloudflare-deployment.mjs';
 
 export const INDEXNOW_KEY = 'e3a7311e145f89bfae40b28bc392c102';
 export const INDEXNOW_HOST = 'snowshagal.com';
-export const PRODUCTION_ORIGIN = `https://${INDEXNOW_HOST}`;
-export const INDEXNOW_KEY_LOCATION = `${PRODUCTION_ORIGIN}/${INDEXNOW_KEY}.txt`;
-export const INDEXNOW_ENDPOINTS = Object.freeze([
-  Object.freeze({ name: 'naver', url: 'https://searchadvisor.naver.com/indexnow' }),
-  Object.freeze({ name: 'bing', url: 'https://www.bing.com/indexnow' })
-]);
-// The protocol takes up to 10,000 addresses in one request.
-export const INDEXNOW_BATCH = 10000;
+export const INDEXNOW_KEY_LOCATION = `${ORIGIN}/${INDEXNOW_KEY}.txt`;
+const repository = 'snowshagal-bot/market-research-site';
 
-// Fields whose change shows on the page or in a search result. A change to
-// anything else (a reading-time recount, a cover thumbnail) is not news.
-export const VISIBLE_FIELDS = Object.freeze([
-  'href', 'type', 'lang', 'title', 'subtitle', 'description', 'summary', 'takeaway',
-  'seoTitle', 'reportDate', 'date', 'tags', 'coverImage', 'shareCardImage', 'translationGroup'
-]);
+export function indexNowPayload(address) {
+  if (ownUrl(address) !== address) throw new Error('Not an eligible Snowshagal public URL.');
+  return { host: INDEXNOW_HOST, key: INDEXNOW_KEY, keyLocation: INDEXNOW_KEY_LOCATION, urlList: [address] };
+}
 
-const list = (value) => (Array.isArray(value) ? value : []);
-const isReport = (post) => typeof post?.href === 'string' && /^\/?reports\/.+\.html?$/i.test(post.href);
-const same = (left, right) => JSON.stringify(left ?? null) === JSON.stringify(right ?? null);
-const isoDate = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) ? String(value) : '');
+export function engineRequest(entry, fetchImpl = fetch) {
+  const body = JSON.stringify(indexNowPayload(entry.url));
+  if (!Object.hasOwn(ENDPOINTS, entry.endpoint)) throw new Error('Unknown endpoint.');
+  return fetchImpl(ENDPOINTS[entry.endpoint], {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
+    headers: { 'content-type': 'application/json; charset=utf-8' }, body
+  });
+}
 
-/**
- * The addresses one change to data/posts.json touches, each with what is
- * expected of it: `live` (answers 200) or `gone` (no longer answers 200).
- * A new Daily brings its session page (/market/<date>/), which already
- * exists when the Daily goes up after the close; it is sent only if it
- * answers.
- */
-export function changedUrls(beforePosts, afterPosts) {
-  const before = new Map(list(beforePosts).filter(isReport).map((post) => [post.id, post]));
-  const after = new Map(list(afterPosts).filter(isReport).map((post) => [post.id, post]));
-  const out = new Map();
-  const add = (url, expect, reason) => { if (!out.has(url)) out.set(url, { url, expect, reason }); };
+function latestMain() {
+  const output = execFileSync('git', ['ls-remote', 'origin', 'refs/heads/main'], { encoding: 'utf8', timeout: 20000 });
+  const sha = output.match(/^([a-f0-9]{40})\s+refs\/heads\/main\s*$/)?.[1];
+  if (!sha) throw new Error('Could not resolve origin/main.');
+  return sha;
+}
 
-  for (const [id, post] of after) {
-    const old = before.get(id);
-    if (!old) {
-      add(reportSiteUrl(post.href), 'live', 'added');
-      const date = isoDate(post.reportDate || post.date);
-      if (post.type === 'daily' && date) add(`${PRODUCTION_ORIGIN}${marketDatePath(date, post.lang === 'en' ? 'en' : 'ko')}`, 'live', 'session');
-      continue;
-    }
-    if (VISIBLE_FIELDS.some((field) => !same(old[field], post[field]))) {
-      add(reportSiteUrl(post.href), 'live', 'updated');
-      if (!same(old.href, post.href)) add(reportSiteUrl(old.href), 'gone', 'moved');
-    }
+function fetchMain() {
+  execFileSync('git', ['fetch', '--no-tags', 'origin', 'refs/heads/main'], { timeout: 90000 });
+}
+
+function readArgs(args) {
+  const opts = {};
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (['--dry-run', '--run', '--retry-failed', '--help'].includes(arg)) opts[arg] = true;
+    else if (['--before', '--after', '--endpoint'].includes(arg) && args[i + 1] && !args[i + 1].startsWith('--')) opts[arg] = args[++i];
+    else throw new Error('Unsupported IndexNow argument: ' + arg);
   }
-  for (const [id, post] of before) {
-    if (!after.has(id)) add(reportSiteUrl(post.href), 'gone', 'removed');
+  return opts;
+}
+
+export async function main(args = process.argv.slice(2), { env = process.env, log = console.log, fetchImpl = fetch } = {}) {
+  const opts = readArgs(args);
+  if (opts['--help']) {
+    log('IndexNow audit: --dry-run --before <sha> --after <sha>. Live mode is restricted to the enabled main workflow. See docs/DEPLOYMENT.md.');
+    return 0;
   }
-  return [...out.values()];
-}
-
-/** The request body the protocol defines. */
-export function indexNowPayload(urls) {
-  return {
-    host: INDEXNOW_HOST,
-    key: INDEXNOW_KEY,
-    keyLocation: INDEXNOW_KEY_LOCATION,
-    urlList: [...urls]
-  };
-}
-
-/** Only this site's own https addresses are ever sent. */
-export function ownUrl(value) {
-  try {
-    const url = new URL(String(value || '').trim());
-    return url.protocol === 'https:' && url.host === INDEXNOW_HOST ? url.href : '';
-  } catch (_) {
-    return '';
+  if (opts['--dry-run'] && !opts['--run'] && opts['--before'] && opts['--after']
+    && !opts['--retry-failed'] && !opts['--endpoint']) {
+    const entries = changesBetween(opts['--before'], opts['--after']);
+    for (const entry of entries) log(JSON.stringify(entry));
+    log(`IndexNow plan only: ${entries.length} URL(s), no requests sent.`);
+    return 0;
   }
+  if (!opts['--run'] || opts['--dry-run'] || opts['--before'] || opts['--after']
+    || env.GITHUB_ACTIONS !== 'true' || env.GITHUB_REF !== 'refs/heads/main'
+    || env.GITHUB_REPOSITORY !== repository || env.INDEXNOW_ENABLED !== 'true')
+    throw new Error('Live submission requires the explicitly enabled IndexNow Actions job on main.');
+
+  const journal = githubJournal({
+    repository, issue: env.INDEXNOW_STATE_ISSUE, token: env.GITHUB_TOKEN, fetchImpl
+  });
+  const result = await reconcile({
+    journal, initialSha: env.INDEXNOW_START_SHA, latest: latestMain,
+    deployment: async sha => confirmProductionDeployment(await waitForCloudflareDeployment({
+      repository, sha, token: env.GITHUB_TOKEN, fetchImpl
+    }), sha, env.INDEXNOW_CLOUDFLARE_READ_TOKEN, fetchImpl),
+    detect: (before, after) => { fetchMain(); return changesBetween(before, after); },
+    probeFor: reference => productionProbe({ reference, fetchImpl }),
+    send: entry => engineRequest(entry, fetchImpl),
+    endpoint: opts['--endpoint'], retryFailed: opts['--retry-failed'], log
+  });
+  log(JSON.stringify(result));
+  return result.pending || result.failed || result.superseded ? 1 : 0;
 }
 
-export function sitemapUrls(xml) {
-  return [...String(xml || '').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
-    .map((match) => ownUrl(match[1].replace(/&amp;/g, '&')))
-    .filter(Boolean);
-}
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/**
- * Waits until each address is in the state expected of it, so an engine that
- * crawls at once finds the page rather than the deploy still in flight.
- * Returns the addresses ready to send; the rest are left out and named.
- */
-export async function settle(entries, { fetchImpl = fetch, timeoutMs = 10 * 60 * 1000, intervalMs = 15000, now = Date.now, wait = sleep } = {}) {
-  const pending = new Map(entries.map((entry) => [entry.url, entry]));
-  const ready = [];
-  const deadline = now() + timeoutMs;
-  for (;;) {
-    for (const entry of [...pending.values()]) {
-      let status = 0;
-      try {
-        status = (await fetchImpl(entry.url, { method: 'GET', redirect: 'manual', headers: { 'user-agent': 'snowshagal-indexnow/1.0' } })).status;
-      } catch (_) {}
-      const done = entry.expect === 'gone' ? status !== 0 && status !== 200 : status === 200;
-      if (done) { ready.push(entry); pending.delete(entry.url); }
-      else if (entry.reason === 'session' && status !== 0 && status !== 200) pending.delete(entry.url);
-    }
-    if (pending.size === 0 || now() >= deadline) break;
-    await wait(intervalMs);
-  }
-  return { ready, skipped: [...pending.values()] };
-}
-
-/** POSTs to every endpoint; returns [{ name, status }]. */
-export async function submit(urls, { fetchImpl = fetch, endpoints = INDEXNOW_ENDPOINTS } = {}) {
-  const results = [];
-  for (const endpoint of endpoints) {
-    for (let start = 0; start < urls.length; start += INDEXNOW_BATCH) {
-      let status = 0;
-      try {
-        const response = await fetchImpl(endpoint.url, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json; charset=utf-8' },
-          body: JSON.stringify(indexNowPayload(urls.slice(start, start + INDEXNOW_BATCH)))
-        });
-        status = response.status;
-      } catch (_) {}
-      results.push({ name: endpoint.name, status });
-    }
-  }
-  return results;
-}
-
-// 200 sent, 202 received with the key still being checked.
-export const accepted = (status) => status === 200 || status === 202;
-
-function postsAt(sha) {
-  if (!/^[0-9a-f]{7,40}$/i.test(sha)) throw new Error(`not a commit: ${sha}`);
-  try {
-    return JSON.parse(execFileSync('git', ['show', `${sha}:data/posts.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
-  } catch (_) {
-    return null;
-  }
-}
-
-function argument(args, name) {
-  const index = args.indexOf(name);
-  return index >= 0 ? args[index + 1] || '' : '';
-}
-
-export async function main(args = process.argv.slice(2), { fetchImpl = fetch, log = console.log, settleOptions = {} } = {}) {
-  const dryRun = args.includes('--dry-run');
-  let entries;
-  if (args.includes('--sitemap')) {
-    const response = await fetchImpl(`${PRODUCTION_ORIGIN}/sitemap.xml`, { headers: { 'user-agent': 'snowshagal-indexnow/1.0' } });
-    if (response.status !== 200) throw new Error(`sitemap answered ${response.status}`);
-    entries = sitemapUrls(await response.text()).map((url) => ({ url, expect: 'live', reason: 'sitemap' }));
-  } else if (args.includes('--urls')) {
-    const raw = args.slice(args.indexOf('--urls') + 1).filter((value) => !value.startsWith('--')).join(' ');
-    const urls = raw.split(/\s+/).filter(Boolean);
-    const bad = urls.filter((value) => !ownUrl(value));
-    if (bad.length) throw new Error(`not a ${PRODUCTION_ORIGIN} address: ${bad.join(' ')}`);
-    entries = [...new Set(urls.map(ownUrl))].map((url) => ({ url, expect: 'live', reason: 'requested' }));
-  } else {
-    const before = postsAt(argument(args, '--before'));
-    const after = postsAt(argument(args, '--after'));
-    if (!after) throw new Error('data/posts.json is unreadable at --after');
-    // The first push of a new history has no "before": nothing to compare.
-    entries = before ? changedUrls(before, after) : [];
-  }
-
-  for (const entry of entries) log(`${entry.reason.padEnd(9)} ${entry.url}`);
-  if (entries.length === 0) { log('IndexNow: nothing changed for search engines.'); return 0; }
-
-  const { ready, skipped } = entries.every((entry) => entry.reason === 'sitemap')
-    ? { ready: entries, skipped: [] }
-    : await settle(entries, { fetchImpl, ...settleOptions });
-  for (const entry of skipped) log(`not ready, left out: ${entry.url}`);
-  if (ready.length === 0) { log('IndexNow: no address was ready; nothing sent.'); return skipped.some((entry) => entry.reason !== 'session') ? 1 : 0; }
-  if (dryRun) { log(`IndexNow dry run: ${ready.length} address(es) would go to ${INDEXNOW_ENDPOINTS.map((endpoint) => endpoint.name).join(', ')}.`); return 0; }
-
-  const results = await submit(ready.map((entry) => entry.url), { fetchImpl });
-  for (const result of results) log(`IndexNow ${result.name}: ${result.status || 'no answer'}`);
-  return results.every((result) => accepted(result.status)) ? 0 : 1;
-}
-
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().then((code) => { process.exitCode = code; }, (error) => { console.error(`IndexNow failed: ${error.message}`); process.exitCode = 1; });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }, error => {
+    console.error('IndexNow:', error.message);
+    process.exitCode = 1;
+  });
 }
