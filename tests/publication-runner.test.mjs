@@ -22,10 +22,12 @@ test('authenticated staging deduplicates, escrows raw bytes, leases one job and 
   const previousFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = previousFetch; });
   const calls = [];
+  let dispatcher = 2;
   globalThis.fetch = async (input, init) => {
     const url = new URL(input);
     assert.equal(url.origin, 'https://api.github.com');
     calls.push(url.pathname);
+    if (url.pathname === '/user') return Response.json({ id: dispatcher });
     if (url.pathname.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: parent } });
     assert.ok(url.pathname.endsWith('/publication-runner.yml/dispatches'));
     assert.deepEqual(JSON.parse(init.body), { ref: 'main' });
@@ -56,6 +58,13 @@ test('authenticated staging deduplicates, escrows raw bytes, leases one job and 
   assert.equal(calls.length, 0);
   for (const id of [first, first, second]) assert.equal((await submit(id)).status, 202);
   assert.equal(calls.filter(path => path.endsWith('/dispatches')).length, 2);
+  dispatcher = 295577222;
+  const ownerTokenJob = await (await submit(crypto.randomUUID())).json();
+  assert.equal(ownerTokenJob.wakeSent, false, 'the editorial owner credential must never dispatch the runner');
+  delete env.PUBLICATION_DISPATCH_TOKEN;
+  const scheduledJob = await (await submit(crypto.randomUUID())).json();
+  assert.equal(scheduledJob.state, 'queued');
+  assert.equal(scheduledJob.wakeSent, false);
   // The first HTTP 202 may be lost. Reopening and reusing its ID can only
   // discover the persisted request, even while admissions pause or roll back.
   env.PUBLICATION_INTAKE_PAUSED = 'true';

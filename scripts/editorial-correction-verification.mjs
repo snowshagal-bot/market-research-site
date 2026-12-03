@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { SEARCH_INDEX_PATH, isSearchMetadataPath, searchIndexArtifactWriters } from '../functions/api/_search-index.js';
 import { isSearchShardPath, readCanonicalShards, SHARD_MANIFEST, verifySearchShards } from '../functions/api/_search-shards.js';
+import { PUBLICATION_OWNER_ID as APPROVER_ID } from '../functions/api/_publication-queue.js';
 import { extractGlossaryTerms } from '../functions/_glossary.js';
 import { parseAndValidateTags, translationPartners } from '../functions/_tags.js';
 import { calculateReadingMinutes, extractReportText } from './build-search-index.mjs';
 import { diffCheckProblems, gitOutput } from './report-source-invariant.mjs';
 
 export const REPOSITORY_ID = 1328765863;
-export const APPROVER_ID = 295577222;
+export { APPROVER_ID };
 const MAIN = 'refs/heads/main';
 const WORKFLOW_REF = 'snowshagal-bot/market-research-site/.github/workflows/verify.yml@' + MAIN;
 const commitHash = /^[0-9a-f]{40}$/;

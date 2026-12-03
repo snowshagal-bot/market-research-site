@@ -4,6 +4,7 @@ import { isAdminHost } from '../_host-policy.js';
 export const JOB_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export const COMMIT_SHA = /^[a-f0-9]{40}$/;
 export const MAX_PUBLICATION_BYTES = 22 * 1024 ** 2;
+export const PUBLICATION_OWNER_ID = 295577222;
 const CHUNK_BYTES = 1024 ** 2;
 const LEASE_MS = 12 * 60_000;
 const DELIVERY_MS = 48 * 3600_000;
@@ -40,10 +41,16 @@ export async function replayPublication(request, env, owner, operation) {
 }
 
 async function wake(env) {
+  if (!env.PUBLICATION_DISPATCH_TOKEN) return false;
   try {
+    const headers = { authorization: 'Bearer ' + env.PUBLICATION_DISPATCH_TOKEN,
+      accept: 'application/vnd.github+json', 'content-type': 'application/json' };
+    const identity = await fetch('https://api.github.com/user', { headers, redirect: 'error' });
+    if (!identity.ok) return false;
+    const { id } = await identity.json();
+    if (!Number.isSafeInteger(id) || id <= 0 || id === PUBLICATION_OWNER_ID) return false;
     const response = await fetch(`https://api.github.com/repos/${repository}/actions/workflows/publication-runner.yml/dispatches`, {
-      method: 'POST', headers: { authorization: 'Bearer ' + env.PUBLICATION_DISPATCH_TOKEN,
-        accept: 'application/vnd.github+json', 'content-type': 'application/json' },
+      method: 'POST', headers, redirect: 'error',
       body: JSON.stringify({ ref: 'main' })
     });
     return response.ok;
@@ -64,7 +71,7 @@ async function stagePublication(request, env, owner, operation, readHead) {
   const previous = await replayPublication(request, env, owner, operation);
   if (previous) return previous;
   if (env.PUBLICATION_INTAKE_PAUSED === 'true') return fail('PUBLICATION_INTAKE_PAUSED', 503);
-  if (!db || !env.PUBLICATION_DISPATCH_TOKEN || !hasBridgeKey(env)) return fail('PUBLICATION_NOT_CONFIGURED', 503);
+  if (!db || !hasBridgeKey(env)) return fail('PUBLICATION_NOT_CONFIGURED', 503);
   const contentType = request.headers.get('content-type') || '';
   if (!/^multipart\/form-data;\s*boundary=[\w'()+_,.\/:=?-]{1,200}$/i.test(contentType)) return fail('BAD_FORM', 400);
   if (Number(request.headers.get('content-length')) > MAX_PUBLICATION_BYTES) return fail('FILE_TOO_LARGE', 413);
