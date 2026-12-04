@@ -40,7 +40,7 @@ Language navigation:
 Header labels:
 
 - The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
-- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. Both languages use `KOREA MACRO & MARKET RESEARCH` where the header already displays a tagline.
+- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The editorial masthead uses locale-specific scope text and a slogan. On phones the scope text is hidden and the slogan sits below the brand row so it clears the utility controls.
 - Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high to match its reserved space.
 
 Homepage public categories:

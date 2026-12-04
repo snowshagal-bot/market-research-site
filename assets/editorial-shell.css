@@ -89,17 +89,30 @@ html[data-theme="dark"] .editorial-shell-page {
 .editorial-header .editorial-more-menu a { justify-content: flex-start; white-space: normal; min-height: 44px; }
 .editorial-header .editorial-library-link { padding: 0 8px; border-top: 1px solid var(--ed-rule); color: var(--ed-gold); font-size: 13px; }
 .editorial-masthead { display: flex; justify-content: center; padding: 15px 0 17px; }
-.editorial-wordmark { display: inline-flex; align-items: center; gap: 10px; }
-.editorial-wordmark img { width: 32px; height: 35px; object-fit: contain; }
+.editorial-wordmark { display: inline-flex; flex-direction: column; align-items: center; }
+.editorial-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: .13em;
+  font-size: clamp(34px, 4vw, 56px);
+}
+/* The visible owl occupies roughly 80% of the original image height. */
+.editorial-brand-lockup img {
+  width: auto;
+  height: .89em;
+  margin-inline: -.16em;
+  object-fit: contain;
+}
 .editorial-wordmark strong {
   display: block;
   font-family: var(--ed-serif);
-  font-size: clamp(34px, 4vw, 56px);
+  font-size: inherit;
   letter-spacing: -.043em;
   line-height: 1;
   font-weight: 700;
 }
 .editorial-wordmark small { display: block; margin-top: 5px; text-align: center; }
+.editorial-tagline-mobile { display: none; }
 .editorial-header .main-nav { display: block; margin: 0; border-top: 1px solid var(--ed-rule); }
 .editorial-nav-inner { min-height: 46px; display: flex; justify-content: center; gap: clamp(12px, 3.7vw, 52px); }
 .editorial-header .main-nav a {
@@ -130,9 +143,7 @@ html[data-theme="dark"] .editorial-shell-page {
 }
 @media (min-width: 1024px) {
   .editorial-masthead { padding-block: 10px 12px; }
-  .editorial-wordmark { gap: 13px; }
-  .editorial-wordmark img { width: 40px; height: 44px; }
-  .editorial-wordmark strong { font-size: clamp(44px, 5vw, 70px); }
+  .editorial-brand-lockup { font-size: clamp(44px, 5vw, 70px); }
   .editorial-wordmark small { margin-top: 6px; font-size: 11px; letter-spacing: .13em; }
   .editorial-nav-inner { justify-content: space-between; gap: clamp(12px, 1.5vw, 22px); }
   .editorial-header .main-nav a { min-height: 54px; padding-inline: 12px; font-size: 15px; }
@@ -286,11 +297,13 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-utility-inner > p, .editorial-actions button span, .editorial-actions summary span { display: none; }
   .editorial-actions { gap: 0; }
   .editorial-header .editorial-actions :is(button, a, summary) { min-height: 44px; min-width: 44px; padding-inline: 5px; }
-  .editorial-masthead { min-height: 55px; padding: 5px 0; justify-content: flex-start; }
-  .editorial-wordmark { min-height: 44px; gap: 5px; }
-  .editorial-wordmark img { width: 20px; height: 24px; }
-  .editorial-wordmark strong { font-size: clamp(17px, 5vw, 29px); }
-  .editorial-wordmark small { display: none; }
+  .editorial-masthead { padding: 5px 0 7px; justify-content: flex-start; }
+  .editorial-wordmark { align-items: flex-start; }
+  .editorial-brand-lockup { min-height: 44px; font-size: clamp(17px, 5vw, 29px); }
+  .editorial-brand-lockup img { height: 1.12em; }
+  .editorial-wordmark small { margin-top: 1px; font-size: 10px; line-height: 14px; letter-spacing: .04em; }
+  .editorial-tagline-desktop { display: none; }
+  .editorial-tagline-mobile { display: inline; }
   .editorial-header .main-nav { display: none; }
   .editorial-header .mobile-quick-nav {
     display: grid;
@@ -336,7 +349,6 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-home-page :is(#archive-heading, #data-guides), .editorial-category-page #data-guides { scroll-margin-top: 66px; }
 }
 @media (max-width: 360px) {
-  .editorial-wordmark img { display: none; }
   .edition-lead { padding: 13px; }
   .edition-lead h2 { font-size: 21px; }
 }
