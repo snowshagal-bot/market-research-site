@@ -2,7 +2,7 @@ import { categoryLandingPath } from '../functions/_seo.js';
 
 export const BRAND_TAGLINE_HTML = 'KOREA MACRO &amp; MARKET RESEARCH';
 
-const brandCopy = {
+export const brandCopy = {
   ko: { scope: '한국 증시 · 기업 · 거시경제', tagline: '데이터로 읽는 시장, 분석으로 보는 경제', mobileTagline: '한국 증시 데이터 · 경제 분석' },
   en: { scope: 'KOREAN STOCKS, COMPANIES AND MACRO', tagline: 'MARKET DATA · ECONOMIC ANALYSIS', mobileTagline: 'KOREAN MARKET DATA · ECONOMIC ANALYSIS' }
 };

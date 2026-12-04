@@ -19,21 +19,61 @@
   <script src="/assets/currency-return-theme.js"></script>
   <link rel="stylesheet" href="/assets/editorial-shell.css?v=5b9400efbe">
   <link rel="stylesheet" href="/assets/currency-return.css">
+  <link rel="stylesheet" href="/assets/research-tools.css?v=8b9126450c">
 </head>
-<body class="editorial-shell-page currency-return">
+<body class="editorial-shell-page currency-return tools-landing">
   <header class="fx-header"><div class="fx-wrap fx-mast">
-    <a href="/" class="fx-brand">Snowshagal</a><span class="fx-brandline">KOREA MACRO &amp; MARKET RESEARCH</span>
+    <div class="tools-brand">
+      <a href="/" class="fx-brand"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256">Snowshagal</a>
+      <div class="tools-brand-copy"><span class="tools-brand-scope">한국 증시 · 기업 · 거시경제</span><span class="tools-brand-desktop">데이터로 읽는 시장, 분석으로 보는 경제</span><span class="tools-brand-mobile">한국 증시 데이터 · 경제 분석</span></div>
+    </div>
     <nav aria-label="화면 설정">
       <a id="fx-language" href="/en/tools/" lang="en">English</a>
       <button id="tool-theme" type="button" aria-pressed="false" hidden>다크 모드</button>
     </nav>
   </div></header>
   <main class="fx-wrap">
-    <section class="fx-intro"><h1>리서치 도구</h1></section>
-    <section class="fx-reading">
-      <div><h2><a href="/tools/asian-currency-comparison/">원화·엔화·대만달러 비교</a></h2><p>미 연준이 발표한 실제 역사적 환율로 원화·엔화·대만달러의 달러 가치를 비교합니다.</p></div>
-      <div><h2><a href="/tools/krw-usd-return/">원화 자산의 달러 수익률 계산기</a></h2><p>자산의 수익률과 환율을 직접 입력해 달러 환산 결과를 확인합니다.</p></div>
+    <section class="fx-intro tools-intro">
+      <h1>리서치 도구</h1>
+      <p>아시아 통화의 움직임을 비교하고, 환율이 원화 자산의 달러 수익률에 어떤 영향을 주는지 확인하세요.</p>
     </section>
+    <div class="tools-grid"><article class="tool-card">
+    <p class="tool-type">환율 비교</p>
+    <h2>원화·엔화·대만달러 비교</h2>
+    <p class="tool-question">원화만 약해진 것일까, 아시아 통화가 함께 약해진 것일까?</p>
+    <figure class="tool-figure">
+    <figcaption>가상 예시 · 시작일 = 100</figcaption>
+    <svg viewBox="0 0 360 103" preserveAspectRatio="none" role="img" aria-label="가상 예시에서 세 통화의 달러 가치는 같은 값에서 시작해 서로 다른 폭으로 하락합니다.">
+      <path class="tool-gridlines" d="M2 20H358 M2 53H358 M2 87H358"/>
+      <polyline class="tool-krw" points="3,20 54,36 104,38 153,60 204,58 255,77 304,65 357,87"/>
+      <polyline class="tool-jpy" points="3,20 54,28 104,38 153,33 204,48 255,44 304,49 357,60"/>
+      <polyline class="tool-twd" points="3,20 54,15 104,24 153,16 204,33 255,24 304,29 357,34"/>
+    </svg>
+    <ul class="tool-legend" aria-label="통화">
+      <li><span class="tool-krw" aria-hidden="true"></span>KRW</li>
+      <li><span class="tool-jpy" aria-hidden="true"></span>JPY</li>
+      <li><span class="tool-twd" aria-hidden="true"></span>TWD</li>
+    </ul>
+  </figure>
+    <p class="tool-use">기간을 선택하면 원화·엔화·대만달러가 미국 달러 대비 얼마나 움직였는지 한눈에 볼 수 있습니다. 원화 약세가 다른 두 통화에도 나타났는지 비교할 때 유용합니다.</p>
+    <p class="tool-basis">도구 데이터 출처 · <a href="https://www.federalreserve.gov/releases/h10/">미국 연방준비제도 H.10</a></p>
+    <a class="tool-entry" href="/tools/asian-currency-comparison/">통화 비교 열기<span aria-hidden="true"> →</span></a>
+  </article>
+<article class="tool-card">
+    <p class="tool-type">수익률 계산기</p>
+    <h2>원화 자산의 달러 수익률 계산기</h2>
+    <p class="tool-question">한국 주식에서 10% 수익을 냈다면 달러 기준으로도 10%일까?</p>
+    <figure class="tool-figure">
+    <figcaption>계산 예시 · 수수료·세금 제외</figcaption>
+    <div class="tool-bar-chart">
+      <div class="tool-bar-row"><span>원화 기준</span><strong>+10.00%</strong><div class="tool-bar-track" aria-hidden="true"><span></span></div></div>
+      <div class="tool-bar-row"><span>달러 기준</span><strong>+4.76%</strong><div class="tool-bar-track" aria-hidden="true"><span style="width:47.62%"></span></div></div>
+    </div>
+  </figure>
+    <p class="tool-use">원화 수익률과 매수·매도 시점의 원/달러 환율을 입력하세요. 예를 들어 주식이 10% 오르는 동안 달러당 환율이 1,300원에서 1,365원으로 오르면 달러 수익률은 4.76%입니다.</p>
+    <p class="tool-basis">계산식 · <span class="tool-formula">(1 + 0.10) × (1300 / 1365) − 1</span></p>
+    <a class="tool-entry" href="/tools/krw-usd-return/">달러 수익률 계산하기<span aria-hidden="true"> →</span></a>
+  </article></div>
   </main>
 </body>
 </html>
