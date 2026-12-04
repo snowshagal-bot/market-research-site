@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-04-daily-1ctfss8",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-04",
+    "reportDate": "2026-12-04",
+    "registeredDate": "2026-12-04",
+    "registeredAt": "2026-12-04T09:00:48.494Z",
+    "legacyImport": false,
+    "title": "오픈AI 매출 정체 보도에 코스피 5% 급락, 장중 고점에서 441포인트 밀린 마감",
+    "subtitle": "",
+    "description": "WSJ 오픈AI 매출 정체 보도에 12월 4일 코스피 5,241.55(-5.01%) 마감 · 외국인 1조3,378억 순매도 · 매도 사이드카 · 하락 이유와 다음 거래일 확인할 것",
+    "summary": "3일(현지) 필라델피아 반도체 3.9% 상승으로 코스피가 1.83% 오른 5,619.51에 출발해 10시 55분대 5,682.55까지 올랐지만, WSJ의 오픈AI 매출 정체 보도(11월 말 연환산 매출 약 500억달러, 4분기 내부 목표 약 20% 미달) 뒤 AI 투자 수익성 우려가 되살아나 11시 40분대 하락 전환 · 14시 43분 코스피 매도 사이드카, 종가 5,241.55로 5.01% 급락하며 장중 고점에서 441포인트 밀림 · 마감 보도 기준 잠정 수급은 외국인 1조3,378억 순매도로 6거래일 만에 매도 전환, 기관 2,487억·개인 2,176억·기타법인 등 8,715억 순매수 · 삼성전자·SK하이닉스 6%대 하락이 지수 하락의 약 60% · 다음 거래일은 5,241.55 위 반등 마감, 외국인 순매수 복귀, 두 반도체 동반 반등을 확인",
+    "takeaway": "오픈AI 매출 정체 보도에 코스피 5% 급락, 고점서 441포인트",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "semiconductors",
+      "ai"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-04_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-04-daily-1ctfss8.webp",
+    "shareCardImage": "covers/share/2026-12-04-daily-1ctfss8.jpg",
+    "coverThumbnail": "covers/2026-12-04-daily-1ctfss8-450.webp"
+  },
+  {
     "id": "2026-12-03-basics-wshvzl",
     "type": "basics",
     "typeLabel": "Market Basics",
