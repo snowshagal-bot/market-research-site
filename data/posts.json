@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-04-daily-ao5rue",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-04",
+    "reportDate": "2026-12-04",
+    "registeredDate": "2026-12-04",
+    "registeredAt": "2026-12-04T09:07:43.186Z",
+    "legacyImport": false,
+    "title": "KOSPI plunges 5% after report of stalled OpenAI revenue growth, closes 441 points below its high",
+    "subtitle": "",
+    "description": "KOSPI closes at 5,241.55 (-5.01%) on Dec. 4 after a WSJ report on OpenAI revenue. Foreign investors net sold ₩1.34tn (preliminary); a sell-side sidecar was triggered. Why stocks fell and what to watch next.",
+    "summary": "KOSPI opened up 1.83% after U.S. chips rose 3.9%, then reversed on a WSJ report that OpenAI’s annualized revenue stalled at ~$50bn, ~20% below its internal Q4 target. A sell-side sidecar at 14:43 KST; KOSPI closed at 5,241.55 (-5.01%), 441 points off its high. Preliminary flows: foreign -₩1.34tn, institutions +₩248.7bn, retail +₩217.6bn, other corporations +₩871.5bn. Two chipmakers accounted for ~60% of the fall. Watch for a higher close, foreign buying and a rebound in both chip stocks.",
+    "takeaway": "KOSPI plunges 5% after OpenAI revenue report, 441 points off its high",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "semiconductors",
+      "ai"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-04_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-04-daily-1ctfss8",
+    "coverImage": "covers/2026-12-04-daily-ao5rue.webp",
+    "shareCardImage": "covers/share/2026-12-04-daily-ao5rue.jpg",
+    "coverThumbnail": "covers/2026-12-04-daily-ao5rue-450.webp"
+  },
+  {
     "id": "2026-12-04-daily-1ctfss8",
     "type": "daily",
     "typeLabel": "주식 리포트",
