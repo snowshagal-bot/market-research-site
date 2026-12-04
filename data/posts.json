@@ -15,10 +15,10 @@
     "description": "South Korea's parliament passed its stock price suppression bill on Dec. 2. Stocks below 0.8× book value face a rebuttable presumption; covered major shareholders' stakes will be valued on earnings and net assets from 2028. We examine the new rules, exemptions, holding companies and investor watchpoints.",
     "summary": "Korea's Dec. 2 tax amendment presumes price suppression below 0.8× book, subject to three exemptions and rebuttal. From Jan. 1, 2028, covered stakes use a 3:2 earnings/net asset valuation with an 80% floor, decoupling tax from share prices. With equal tax and book net assets, tax falls 20% at 0.8× for 10% ROE; with the premium, floor tax exceeds market value below 0.48×. Hanwha and Samsung screen 139 and 311 firms separately. Minority shareholders' gains hinge on owners' choices.",
     "tags": [
-      "policy",
-      "korea",
       "kospi",
       "kosdaq",
+      "policy",
+      "korea",
       "treasury-stock"
     ],
     "readingMinutes": 26,
@@ -44,17 +44,18 @@
     "description": "주가 누르기 방지법이 12월 2일 국회를 통과했다. PBR 0.8배 미만이면 주가 누르기로 추정되고, 확정되면 2028년부터 대주주 지분을 순자산·이익으로 평가한다. 바뀌는 계산과 예외, 지주사 영향, 볼 기준을 짚었다.",
     "summary": "12월 2일 국회를 통과한 상속세 및 증여세법 개정안은 PBR 0.8배 미만 상장주식을 주가 누르기로 추정하고, 예외(업종 상위 50%·가치제고 노력·경영난)와 '조세회피 목적 없음' 입증을 거쳐 확정되면 2028년 1월 1일 이후 상속·증여분부터 최대주주 등 지분을 순손익가치와 순자산가치 3대 2로 평가하며 순자산의 80%를 하한으로 둔다. 하한에 걸린 회사는 주가를 낮춰도 올려도 세금이 같아, 낮은 주가는 더 이상 절세가 아니다. 세금은 예외를 받거나 0.8배에 이르러 시가 평가로 돌아갈 때 줄 수 있고, ROE가 약 6.67%를 넘는 회사는 0.8배에서 크게 준다(ROE 10%면 20%). 할증 포함 하한 세금은 PBR 0.48배 미만에서 주식 시가를 넘는다(회계·세법 순자산 동일 가정). 직접 후보는 한화투자증권 139개사, 삼성증권 311개사로 기준이 다르다. 대주주의 절세 유인이 바뀌어도 일반 주주의 몫은 배당·소각 선택에 달렸고, 시행령과 2027년 정기주총이 가른다.",
     "tags": [
-      "policy",
-      "korea",
       "kospi",
       "kosdaq",
+      "policy",
+      "korea",
       "treasury-stock"
     ],
     "readingMinutes": 21,
     "href": "reports/20261204_Investment_Insight_Stock_Suppression_Law.html",
     "coverImage": "covers/2026-12-04-note-ime1ko.webp",
     "shareCardImage": "covers/share/2026-12-04-note-ime1ko.jpg",
-    "coverThumbnail": "covers/2026-12-04-note-ime1ko-450.webp"
+    "coverThumbnail": "covers/2026-12-04-note-ime1ko-450.webp",
+    "updatedAt": "2026-12-04T09:28:00.383Z"
   },
   {
     "id": "2026-12-04-daily-ao5rue",
