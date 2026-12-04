@@ -16,6 +16,15 @@ const RENDER_VIEWPORT = { width: 480, height: 900 };
 const FIRST_SCREEN_MODE = 'first-screen';
 const FIRST_SCREEN_VIEWPORT = { width: 480, height: 720 };
 const SELECTOR_PRIORITY = ['.cover-frame', '.cover-page', '.mag-cover', '.cover-screen', '.report-cover', '.cover', '.opener', '.cv'];
+// A cover box that also holds the report's opening text: Investment Insight
+// NO.56 (2026-12-04) wraps its cover (.cv-in) and its intro and question list
+// (.cv-low) in one .cv, so capturing .cv shrank the whole opening into the
+// cover. Only the cover part is captured, at 680 px, where that template
+// already draws its wide figure (680×831 of cover), and stretched to 2:3.
+const SPLIT_COVER_BOX = '.cv';
+const SPLIT_COVER_BODY = '.cv-in';
+const SPLIT_COVER_LOWER = 'cv-low';
+const SPLIT_COVER_VIEWPORT = { width: 680, height: 1400 };
 const SAFE_SELECTOR_TOKEN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 const COVER_CLASS_TOKEN = /(?:^|[-_])cover(?:$|[-_])/i;
 
@@ -36,6 +45,27 @@ function classExists(html, selector) {
     if (match[1].split(/\s+/).includes(className)) return true;
   }
   return false;
+}
+
+function classIndex(html, className) {
+  for (const match of html.matchAll(/class\s*=\s*["']([^"']*)["']/gi)) {
+    if (match[1].split(/\s+/).includes(className)) return match.index;
+  }
+  return -1;
+}
+
+// .cv, then .cv-in, then .cv-low, in document order: the cover box opens,
+// its cover part follows, and the opening text comes after the cover part.
+// .cv-in without .cv-low (the Insights of 2026-11-02..05) is a cover alone.
+function isSplitCover(html) {
+  const box = classIndex(html, SPLIT_COVER_BOX.slice(1));
+  const body = classIndex(html, SPLIT_COVER_BODY.slice(1));
+  const lower = classIndex(html, SPLIT_COVER_LOWER);
+  return box >= 0 && box < body && body < lower;
+}
+
+function coverBodySelector(html, selector) {
+  return selector === SPLIT_COVER_BOX && isSplitCover(html) ? SPLIT_COVER_BODY : selector;
 }
 
 function idExists(html, selector) {
@@ -125,7 +155,7 @@ function declaredCoverMode(html) {
 // same order assets/cover-generator.js follows on the publish screen.
 function selectCapture(html, preferredSelector = '') {
   if (declaredCoverMode(html) === FIRST_SCREEN_MODE) return { mode: FIRST_SCREEN_MODE, selector: '' };
-  const selector = selectCaptureSelector(html, preferredSelector);
+  const selector = coverBodySelector(html, selectCaptureSelector(html, preferredSelector));
   return selector ? { mode: 'selector', selector } : null;
 }
 
@@ -223,6 +253,24 @@ function newDailyCoverCapturePlan(html, selector) {
       captureBeyondViewport: true,
       clip: { x: 0, y: 0, width: RENDER_VIEWPORT.width, height: captureHeight, scale: 1 }
     }
+  };
+}
+
+// The cover part of a split cover box becomes at least 2:3 tall: the free
+// height goes above the kicker, the figure and the strip (auto margins), or
+// between all its parts when those are absent. A part already taller than 2:3
+// keeps its height and is fitted with side margins, as any other capture.
+// The viewport is taller than the stretched part, so nothing scrolls and the
+// sticky report bar above it stays out of the picture.
+function splitCoverBodyCapturePlan(html, selector) {
+  if (selector !== SPLIT_COVER_BODY || !isSplitCover(html)) return null;
+  return {
+    viewport: { ...SPLIT_COVER_VIEWPORT, deviceScaleFactor: 2 },
+    addStyleTag: [{
+      content: `${SPLIT_COVER_BODY}{box-sizing:border-box!important;aspect-ratio:2/3!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}${SPLIT_COVER_BODY}>.cv-kick,${SPLIT_COVER_BODY}>.cvfig,${SPLIT_COVER_BODY}>.cv-strip{margin-top:auto!important}`
+    }],
+    selector,
+    screenshotOptions: { type: 'png', captureBeyondViewport: true }
   };
 }
 
@@ -325,7 +373,8 @@ export async function onRequestPost({ request, env }) {
     if (mode === FIRST_SCREEN_MODE) {
       payload = firstScreenCapturePayload(html);
     } else {
-      const framePlan = coverFrameCapturePlan(html, selector)
+      const framePlan = splitCoverBodyCapturePlan(html, selector)
+        || coverFrameCapturePlan(html, selector)
         || newDailyCoverCapturePlan(html, selector)
         || magazineCoverCapturePlan(html, selector)
         || weeklyCoverCapturePlan(html, selector);
@@ -394,6 +443,10 @@ export const __test = {
   FIRST_SCREEN_MODE,
   FIRST_SCREEN_VIEWPORT,
   SELECTOR_PRIORITY,
+  SPLIT_COVER_VIEWPORT,
+  isSplitCover,
+  coverBodySelector,
+  splitCoverBodyCapturePlan,
   declaredCoverMode,
   selectCapture,
   firstScreenCapturePayload,

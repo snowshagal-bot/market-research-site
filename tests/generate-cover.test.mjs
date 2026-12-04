@@ -431,3 +431,73 @@ test('the render limit leaves room for the 10–20 s whole calls measured on 202
   assert.deepEqual(__test.FIRST_SCREEN_VIEWPORT, { width: 480, height: 720 });
   assert.equal(__test.FIRST_SCREEN_VIEWPORT.width / __test.FIRST_SCREEN_VIEWPORT.height, 900 / 1350, 'the first screen is the cover ratio');
 });
+
+// ---------------------------------------------------------------------------
+// A cover box that also holds the opening text (Insight NO.56, 2026-12-04)
+// ---------------------------------------------------------------------------
+
+const SPLIT_COVER = '<head><meta name="report-cover-selector" content=".cv"></head><body><header class="top"><div class="in">NO.56</div></header>'
+  + '<div class="cv" aria-label="표지"><div class="cv-in"><div class="cv-mast">SNOWSHAGAL</div><div class="cv-kick"><span>12.02</span></div><h1>주가를 눌러도 세금이 줄지 않는다</h1><p class="sub">요약</p>'
+  + '<div class="cvfig"><svg class="d"></svg><svg class="m"></svg></div><div class="cv-strip"><span>PBR 0.8배</span></div><div class="cv-foot">SNOWSHAGAL.COM</div></div>'
+  + '<div class="cv-low"><div class="in"><div class="eyb">INVESTMENT INSIGHT</div><div class="qhead">이 글이 답하는 여섯 가지</div></div></div></div><main class="wrap">본문</main></body>';
+
+test('a .cv holding its cover and the opening text is captured by the cover part only', () => {
+  assert.equal(__test.isSplitCover(SPLIT_COVER), true);
+  assert.deepEqual(__test.selectCapture(SPLIT_COVER), { mode: 'selector', selector: '.cv-in' });
+  // The same without the selector meta: the .cv heuristic leads to the same part.
+  assert.deepEqual(__test.selectCapture(SPLIT_COVER.replace(/<meta[^>]*>/, '')), { mode: 'selector', selector: '.cv-in' });
+  // The meta is read in either attribute order, as the EN report writes it.
+  assert.deepEqual(__test.selectCapture(SPLIT_COVER.replace('name="report-cover-selector" content=".cv"', 'content=".cv" name="report-cover-selector"')), { mode: 'selector', selector: '.cv-in' });
+});
+
+test('a .cv with a .cv-in but no opening text inside keeps capturing the whole .cv', () => {
+  // The Insights of 2026-11-02..05: .cv > .cv-in is the whole cover.
+  const coverOnly = SPLIT_COVER.replace(/<div class="cv-low">[\s\S]*?<\/div><\/div><\/div>/, '</div>');
+  assert.equal(__test.isSplitCover(coverOnly), false);
+  assert.deepEqual(__test.selectCapture(coverOnly), { mode: 'selector', selector: '.cv' });
+  // .cv-low before the cover part is not this structure either.
+  assert.equal(__test.isSplitCover('<div class="cv-low">x</div><div class="cv"><div class="cv-in">y</div></div>'), false);
+  // Another declared selector is left alone.
+  assert.deepEqual(__test.selectCapture(SPLIT_COVER.replace('content=".cv"', 'content=".cv-mast"')), { mode: 'selector', selector: '.cv-mast' });
+  assert.equal(__test.coverBodySelector(SPLIT_COVER, '.cover'), '.cover');
+});
+
+test('the cover part is drawn at 680 px and stretched to 2:3 by spreading its free height', () => {
+  const plan = __test.splitCoverBodyCapturePlan(SPLIT_COVER, '.cv-in');
+  assert.deepEqual(plan.viewport, { width: 680, height: 1400, deviceScaleFactor: 2 });
+  assert.equal(plan.selector, '.cv-in');
+  assert.deepEqual(plan.screenshotOptions, { type: 'png', captureBeyondViewport: true });
+  const css = plan.addStyleTag[0].content;
+  assert.match(css, /\.cv-in\{box-sizing:border-box!important;aspect-ratio:2\/3!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important\}/);
+  assert.match(css, /\.cv-in>\.cv-kick,\.cv-in>\.cvfig,\.cv-in>\.cv-strip\{margin-top:auto!important\}/);
+  // No min-height override: a cover part taller than 2:3 keeps its full height.
+  assert.doesNotMatch(css, /min-height/);
+  // The viewport holds the stretched part (680 × 1.5 = 1020 px below a 51 px bar) without scrolling.
+  assert.ok(plan.viewport.height >= 680 * 1.5 + 51);
+  assert.equal(__test.splitCoverBodyCapturePlan(SPLIT_COVER, '.cv'), null);
+  assert.equal(__test.splitCoverBodyCapturePlan('<div class="cv"><div class="cv-in">x</div></div>', '.cv-in'), null);
+});
+
+test('a split cover reaches Browser Rendering as its cover part at 680 px', { concurrency: false }, async () => {
+  const originalFetch = globalThis.fetch;
+  let payload;
+  globalThis.fetch = async (_url, options) => {
+    payload = JSON.parse(options.body);
+    return new Response(new Uint8Array([137, 80, 78, 71]), { headers: { 'content-type': 'image/png' } });
+  };
+  const env = await getAuthEnv();
+  try {
+    const response = await onRequestPost({ request: request({ html: SPLIT_COVER, preferredSelector: '.cv-in' }), env });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('x-cover-mode'), 'selector');
+    assert.equal(response.headers.get('x-cover-selector'), '.cv-in');
+    assert.equal(payload.html, SPLIT_COVER);
+    assert.equal(payload.selector, '.cv-in');
+    assert.deepEqual(payload.waitForSelector, { selector: '.cv-in', visible: true, timeout: 10000 });
+    assert.deepEqual(payload.viewport, { width: 680, height: 1400, deviceScaleFactor: 2 });
+    assert.match(payload.addStyleTag[0].content, /aspect-ratio:2\/3/);
+    assert.equal('clip' in payload.screenshotOptions, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

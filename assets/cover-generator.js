@@ -23,6 +23,22 @@
   // the page is the cover. It outranks report-cover-selector, which outranks
   // the heuristics, exactly as /api/generate-cover decides.
   const FIRST_SCREEN_MODE = 'first-screen';
+  // A capture whose height-to-width ratio is more than 15% away from 2:3 is
+  // fitted with wide margins, and usually means more than the cover was
+  // captured (NO.56's whole opening came back 3.7 times as tall as wide).
+  // NO.07's 1.80 (94 px side margins) is flagged too, which is fair.
+  const COVER_RATIO = OUTPUT_HEIGHT / OUTPUT_WIDTH;
+  const RATIO_WARNING_TOLERANCE = 0.15;
+
+  function captureRatioWarning(width, height) {
+    if (!(width > 0 && height > 0)) return '';
+    const ratio = height / width;
+    if (Math.abs(ratio - COVER_RATIO) / COVER_RATIO <= RATIO_WARNING_TOLERANCE) return '';
+    const figures = `세로/가로 ${ratio.toFixed(2)}, 2:3은 ${COVER_RATIO.toFixed(2)}`;
+    return ratio > COVER_RATIO
+      ? `캡처한 표지가 세로로 깁니다 (${figures}) · 양옆에 여백이 생기고, 표지 아래 소개·목차까지 함께 잡혔을 수 있습니다. 미리보기를 확인하고 필요하면 수동 커버를 올려 주세요.`
+      : `캡처한 표지가 가로로 넓습니다 (${figures}) · 위아래에 여백이 생깁니다. 미리보기를 확인하고 필요하면 수동 커버를 올려 주세요.`;
+  }
 
   function selectorMeta(doc) {
     return (doc.querySelector('meta[name="report-cover-selector"]')?.content || '').trim();
@@ -52,6 +68,11 @@
       if (usableCandidate(cv)) return { target: cv, selector: '.cv', source };
     }
     if (target?.matches?.('.cv')) {
+      // A .cv that also holds the opening text (.cv-low, Insight NO.56 on
+      // 2026-12-04) is captured by its cover part, as /api/generate-cover does.
+      const body = target.querySelector?.(':scope > .cv-in');
+      const lower = target.querySelector?.(':scope > .cv-low');
+      if (body && lower && usableCandidate(body)) return { target: body, selector: '.cv-in', source };
       return { target, selector: '.cv', source };
     }
     return { target, selector, source };
@@ -281,7 +302,7 @@
       const height = image.naturalHeight || image.height;
       const placement = fill ? fillPlacement(width, height) : containPlacement(width, height);
       context.drawImage(image, placement.x, placement.y, placement.drawWidth, placement.drawHeight);
-      return canvasBlob(canvas);
+      return { ...(await canvasBlob(canvas)), sourceWidth: width, sourceHeight: height };
     } finally {
       URL.revokeObjectURL(objectUrl);
     }
@@ -308,12 +329,15 @@
     if (!['image/png', 'image/webp'].includes(type)) throw new Error('커버 이미지 응답 형식이 올바르지 않습니다.');
     const capturedMode = response.headers.get('x-cover-mode') || mode;
     const captured = await response.blob();
-    const { blob, extension } = await resizeServerCapture(captured, { fill: capturedMode === FIRST_SCREEN_MODE });
+    const firstScreen = capturedMode === FIRST_SCREEN_MODE;
+    const { blob, extension, sourceWidth, sourceHeight } = await resizeServerCapture(captured, { fill: firstScreen });
     return {
       file: new File([blob], `generated-cover.${extension}`, { type: blob.type || `image/${extension}` }),
       method: 'browser-rendering',
       mode: capturedMode,
-      selector: capturedMode === FIRST_SCREEN_MODE ? '' : (response.headers.get('x-cover-selector') || selector)
+      selector: firstScreen ? '' : (response.headers.get('x-cover-selector') || selector),
+      // The first screen is cropped to fill 2:3, so its ratio never shows.
+      ratioWarning: firstScreen ? '' : captureRatioWarning(sourceWidth, sourceHeight)
     };
   }
 
@@ -379,6 +403,7 @@
     selectorMeta,
     coverModeMeta,
     capturePlan,
+    captureRatioWarning,
     fillPlacement,
     describeCaptureError,
     normalizeCaptureTarget,
