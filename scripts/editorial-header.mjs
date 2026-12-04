@@ -3,8 +3,8 @@ import { categoryLandingPath } from '../functions/_seo.js';
 export const BRAND_TAGLINE_HTML = 'KOREA MACRO &amp; MARKET RESEARCH';
 
 const brandCopy = {
-  ko: { scope: '한국 증시 · 기업 · 거시경제', tagline: '데이터로 읽는 시장, 분석으로 보는 경제' },
-  en: { scope: 'KOREAN STOCKS, COMPANIES AND MACRO', tagline: 'MARKET DATA · ECONOMIC ANALYSIS' }
+  ko: { scope: '한국 증시 · 기업 · 거시경제', tagline: '데이터로 읽는 시장, 분석으로 보는 경제', mobileTagline: '한국 증시 데이터 · 경제 분석' },
+  en: { scope: 'KOREAN STOCKS, COMPANIES AND MACRO', tagline: 'MARKET DATA · ECONOMIC ANALYSIS', mobileTagline: 'KOREAN MARKET DATA · ECONOMIC ANALYSIS' }
 };
 
 const order = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'market'];
@@ -68,7 +68,7 @@ export function editorialHeader(lang, pathname, current) {
   <div class="site-wrap editorial-masthead">
     <a class="editorial-wordmark" href="${home}" aria-label="Snowshagal Market Research">
       <span class="editorial-brand-lockup"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256"><strong>Snowshagal</strong></span>
-      <small>${brand.tagline}</small>
+      <small><span class="editorial-tagline-desktop">${brand.tagline}</span><span class="editorial-tagline-mobile">${brand.mobileTagline}</span></small>
     </a>
   </div>
   <nav class="main-nav" aria-label="${en ? 'Main menu' : '주 메뉴'}"><div class="site-wrap editorial-nav-inner">
