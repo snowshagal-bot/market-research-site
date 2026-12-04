@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-04-note-1k457ja",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-04",
+    "reportDate": "2026-12-04",
+    "registeredDate": "2026-12-04",
+    "registeredAt": "2026-12-04T09:15:33.274Z",
+    "legacyImport": false,
+    "title": "Lower Share Prices No Longer Cut Tax, But broad exemptions remain",
+    "seoTitle": "South Korea's Stock Price Suppression Law: When Lower Prices No Longer Cut Inheritance Tax",
+    "subtitle": "",
+    "description": "South Korea's parliament passed its stock price suppression bill on Dec. 2. Stocks below 0.8× book value face a rebuttable presumption; covered major shareholders' stakes will be valued on earnings and net assets from 2028. We examine the new rules, exemptions, holding companies and investor watchpoints.",
+    "summary": "Korea's Dec. 2 tax amendment presumes price suppression below 0.8× book, subject to three exemptions and rebuttal. From Jan. 1, 2028, covered stakes use a 3:2 earnings/net asset valuation with an 80% floor, decoupling tax from share prices. With equal tax and book net assets, tax falls 20% at 0.8× for 10% ROE; with the premium, floor tax exceeds market value below 0.48×. Hanwha and Samsung screen 139 and 311 firms separately. Minority shareholders' gains hinge on owners' choices.",
+    "tags": [
+      "policy",
+      "korea",
+      "kospi",
+      "kosdaq",
+      "treasury-stock"
+    ],
+    "readingMinutes": 26,
+    "href": "reports/en/20261204_Investment_Insight_Stock_Suppression_Law_EN.html",
+    "translationGroup": "2026-12-04-note-ime1ko",
+    "coverImage": "covers/2026-12-04-note-1k457ja.webp",
+    "shareCardImage": "covers/share/2026-12-04-note-1k457ja.jpg",
+    "coverThumbnail": "covers/2026-12-04-note-1k457ja-450.webp"
+  },
+  {
     "id": "2026-12-04-note-ime1ko",
     "type": "note",
     "typeLabel": "투자 인사이트",
