@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compare, narrative, selectDates, signed } from '../assets/asian-currency-model.mjs';
 import { computeAssetFileHash } from './asset-versions.mjs';
-import { BRAND_TAGLINE_HTML } from './editorial-header.mjs';
+import { BRAND_TAGLINE_HTML, brandCopy } from './editorial-header.mjs';
+import { researchToolsLanding } from './research-tools-landing.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const data = path.join(root, 'data/asian-currency-comparison');
 const read = file => JSON.parse(fs.readFileSync(path.join(data, file), 'utf8'));
@@ -14,6 +15,7 @@ const initial = compare(recent, ...selectDates(recent, 'week', edition.last));
 const name = 'asian-currency-comparison';
 const origin = 'https://snowshagal.com';
 const colors = `/assets/editorial-shell.css?v=${computeAssetFileHash(root, 'assets/editorial-shell.css')}`;
+const toolsStyle = `/assets/research-tools.css?v=${computeAssetFileHash(root, 'assets/research-tools.css')}`;
 const source = 'Board of Governors of the Federal Reserve System, H.10, Foreign Exchange Rates';
 const dataHome = 'https://www.federalreserve.gov/releases/h10/';
 const slug = lang => (lang === 'en' ? '/en' : '') + '/tools/';
@@ -42,7 +44,12 @@ for (const lang of ['ko', 'en']) {
 
   function document(page, pageTitle, description, html, interactive = false) {
     const canonical = origin + tools + page;
-    const assets = interactive ? '  <link rel="stylesheet" href="/assets/asian-currency.css">\n  <script type="module" src="/assets/asian-currency-page.mjs"></script>\n' : '';
+    const brand = brandCopy[lang];
+    const landingBrand = `<div class="tools-brand">
+      <a href="${en ? '/en/' : '/'}" class="fx-brand"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256">Snowshagal</a>
+      <div class="tools-brand-copy"><span class="tools-brand-scope">${brand.scope}</span><span class="tools-brand-desktop">${brand.tagline}</span><span class="tools-brand-mobile">${brand.mobileTagline}</span></div>
+    </div>`;
+    const assets = !page ? `  <link rel="stylesheet" href="${toolsStyle}">\n` : interactive ? '  <link rel="stylesheet" href="/assets/asian-currency.css">\n  <script type="module" src="/assets/asian-currency-page.mjs"></script>\n' : '';
     return `<!doctype html>
 <html lang="${lang}" data-site-lang="${lang}">
 <head>
@@ -63,9 +70,9 @@ ${alternates(page)}
   <link rel="stylesheet" href="${colors}">
   <link rel="stylesheet" href="/assets/currency-return.css">
 ${assets}</head>
-<body class="editorial-shell-page currency-return${interactive ? ' asian-currency' : ''}"${interactive ? ` data-fx-edition="${version}"` : ''}>
+<body class="editorial-shell-page currency-return${interactive ? ' asian-currency' : ' tools-landing'}"${interactive ? ` data-fx-edition="${version}"` : ''}>
   <header class="fx-header"><div class="fx-wrap fx-mast">
-    <a href="${en ? '/en/' : '/'}" class="fx-brand">Snowshagal</a><span class="fx-brandline">${BRAND_TAGLINE_HTML}</span>
+    ${page ? `<a href="${en ? '/en/' : '/'}" class="fx-brand">Snowshagal</a><span class="fx-brandline">${BRAND_TAGLINE_HTML}</span>` : landingBrand}
     <nav aria-label="${t('화면 설정', 'Display preferences')}">
       <a id="fx-language" href="${other}${page}" lang="${t('en', 'ko')}">${t('English', '한국어')}</a>
       <button id="tool-theme" type="button" aria-pressed="false" hidden>${t('다크 모드', 'Dark mode')}</button>
@@ -82,11 +89,8 @@ ${html}
   const library = document('', list + ' | Snowshagal',
     t('공식 데이터 분석과 사용자 가정 기반 계산을 제공하는 Snowshagal 리서치 도구입니다.',
       'Snowshagal research tools for analyzing official data and testing your own financial assumptions.'),
-    `    <section class="fx-intro"><h1>${list}</h1></section>
-    <section class="fx-reading">
-      <div><h2><a href="${comparePath}">${title}</a></h2><p>${t('미 연준이 발표한 실제 역사적 환율로 원화·엔화·대만달러의 달러 가치를 비교합니다.', 'Compare the dollar value of the won, yen and Taiwan dollar using observed Federal Reserve rates.')}</p></div>
-      <div><h2><a href="${tools}krw-usd-return/">${calculator}</a></h2><p>${t('자산의 수익률과 환율을 직접 입력해 달러 환산 결과를 확인합니다.', 'Enter your own asset return and exchange rate assumptions to see the result in dollars.')}</p></div>
-    </section>`);
+    researchToolsLanding(t, { list, title, calculator, comparePath, tools, dataHome }));
+
   const comparison = document(name + '/', seo, desc,
     `    <section class="fx-intro"><p class="fx-kicker"><a href="${tools}">${list}</a></p><h1>${title}</h1><p>${lead}</p></section>
     <div class="ac-controls" aria-label="${t('비교 기간', 'Comparison period')}">
