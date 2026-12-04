@@ -555,3 +555,62 @@ test('manual cover uploads and Preview publish blocking remain in place', async 
   assert.match(admin, /isPreviewHost\(location\.hostname\)/);
   assert.match(admin, /Preview와 로컬 환경에서는 실제 게시를 실행할 수 없습니다/);
 });
+
+// ---------------------------------------------------------------------------
+// A cover box that also holds the opening text, and captures far from 2:3
+// (Insight NO.56, 2026-12-04)
+// ---------------------------------------------------------------------------
+
+test('a .cv holding its cover part and the opening text is captured by the cover part', async () => {
+  const api = await generatorApi();
+  const body = node('주가를 눌러도 세금이 줄지 않는다', { visual: true, children: 7 });
+  const lower = node('이 글이 답하는 여섯 가지', { children: 1 });
+  const cv = node('표지와 소개', { visual: true, children: 2 });
+  cv.matches = s => s === '.cv';
+  cv.querySelector = s => (s === ':scope > .cv-in' ? body : s === ':scope > .cv-low' ? lower : null);
+  assert.deepEqual({ ...api.normalizeCaptureTarget(cv, '.cv', 'meta') }, { target: body, selector: '.cv-in', source: 'meta' });
+
+  // Without the opening text inside, .cv stays the cover (Insights of 2026-11-02..05).
+  const coverOnly = node('표지', { visual: true, children: 1 });
+  coverOnly.matches = s => s === '.cv';
+  coverOnly.querySelector = s => (s === ':scope > .cv-in' ? body : null);
+  assert.equal(api.normalizeCaptureTarget(coverOnly, '.cv', 'meta').selector, '.cv');
+});
+
+test('a capture more than 15% away from 2:3 is flagged, either way', async () => {
+  const api = await generatorApi();
+  for (const [width, height] of [[480, 720], [960, 1440], [1360, 2040], [1000, 1720], [1000, 1280]]) {
+    assert.equal(api.captureRatioWarning(width, height), '', `${width}×${height}`);
+  }
+  // NO.56 as published: the whole .cv, 3.67 times as tall as wide.
+  const tall = api.captureRatioWarning(960, 3528);
+  assert.match(tall, /^캡처한 표지가 세로로 깁니다 \(세로\/가로 3\.67, 2:3은 1\.50\) · 양옆에 여백이 생기고, 표지 아래 소개·목차까지 함께 잡혔을 수 있습니다/);
+  // NO.56's cover part at 680 px without the stretch: 1.22.
+  assert.match(api.captureRatioWarning(1360, 1662), /^캡처한 표지가 가로로 넓습니다 \(세로\/가로 1\.22, 2:3은 1\.50\) · 위아래에 여백이 생깁니다/);
+  assert.notEqual(api.captureRatioWarning(1000, 1730), '');
+  assert.equal(api.captureRatioWarning(0, 0), '');
+});
+
+test('a generated selector cover carries the ratio warning; a first screen never does', async () => {
+  const selectorHtml = '<head><meta name="report-cover-selector" content=".cv"></head><div class="cv"><img></div>';
+  const tall = await generatorRuntime({ respond: () => pngResponse({ 'x-cover-selector': '.cv' }), imageSize: { width: 960, height: 3528 } });
+  const flagged = await tall.api.generate({ html: selectorHtml, template: TEMPLATE_INPUT });
+  assert.equal(flagged.method, 'browser-rendering');
+  assert.match(flagged.ratioWarning, /세로\/가로 3\.67/);
+
+  const fitting = await generatorRuntime({ respond: () => pngResponse({ 'x-cover-selector': '.cv-in' }), imageSize: { width: 1360, height: 2040 } });
+  const clean = await fitting.api.generate({ html: selectorHtml, template: TEMPLATE_INPUT });
+  assert.equal(clean.selector, '.cv-in');
+  assert.equal(clean.ratioWarning, '');
+  assert.deepEqual(fitting.draws, [{ x: 0, y: 0, w: 900, h: 1350 }]);
+
+  const firstScreen = await generatorRuntime({ respond: () => pngResponse({ 'x-cover-mode': 'first-screen' }), imageSize: { width: 960, height: 2000 } });
+  assert.equal((await firstScreen.api.generate({ html: FIRST_SCREEN_DAILY, template: TEMPLATE_INPUT })).ratioWarning, '');
+});
+
+test('the publish screen shows the ratio warning in the warning colour after a successful capture', async () => {
+  const admin = await read('assets/admin.js');
+  assert.match(admin, /const ratioWarning = result\.method === 'template' \? '' : String\(result\.ratioWarning \|\| ''\)/);
+  assert.match(admin, /if \(result\.method === 'template' \|\| ratioWarning\) coverGeneratorStatus\.classList\.add\('warn'\)/);
+  assert.match(admin, /\$\{ratioWarning \? ` \$\{ratioWarning\}` : ''\}/);
+});

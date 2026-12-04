@@ -1189,11 +1189,15 @@
       const attempted = result.attemptedMode === 'first-screen'
         ? '첫 화면 480×720'
         : result.attemptedSelector;
-      if (result.method === 'template') coverGeneratorStatus.classList.add('warn');
+      // A capture far from 2:3 is a success that still needs a look: it says
+      // so in the warning colour (Insight NO.56 went out with its whole
+      // opening shrunk into the cover on 2026-12-04).
+      const ratioWarning = result.method === 'template' ? '' : String(result.ratioWarning || '');
+      if (result.method === 'template' || ratioWarning) coverGeneratorStatus.classList.add('warn');
       else coverGeneratorStatus.classList.remove('warn');
       coverGeneratorStatus.textContent = result.method === 'template'
         ? `표지 캡처 실패 · 표준 템플릿 커버로 대신 만들었습니다${attempted ? ` · 시도: ${attempted}` : ''}${result.captureError ? ` · 이유: ${result.captureError}` : ''}. 다시 시도하거나 수동 커버를 올려 주세요.`
-        : `브라우저 렌더링으로 커버를 생성했습니다${result.mode === 'first-screen' ? ' · 첫 화면 480×720' : (result.selector ? ` · ${result.selector}` : '')}.`;
+        : `브라우저 렌더링으로 커버를 생성했습니다${result.mode === 'first-screen' ? ' · 첫 화면 480×720' : (result.selector ? ` · ${result.selector}` : '')}.${ratioWarning ? ` ${ratioWarning}` : ''}`;
       if (result.method === 'template' && result.captureError) console.warn('cover capture fallback:', result.captureError);
     } catch (error) {
       if (generationVersion !== coverGenerationVersion || generationReportVersion !== reportSelectionVersion) return;
