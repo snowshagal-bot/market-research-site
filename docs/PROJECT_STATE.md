@@ -921,6 +921,12 @@ The current v1 baseline is now in normal operation. There is no predetermined ne
 - `contracts/market_funds/` — Market Funds JSON Schema, example and contract
 - `data/market-summary.js` — fallback data and editorial one-liner for the homepage TODAY strip
 - `data/tags.json` / `data/tags.js` — canonical topic tag registry
+  - **Groups.** Every tag sits in one of five groups, which only the admin tag picker shows: 시장 `market`, 업종 `sector`, 매크로·자산 `macro`, 기업·정책 `company-policy`, 국가·지역 `region`. Country and region names go in `region`.
+  - **Group required.** The admin new-tag dialog has no preset group, so a group must be chosen. Before 2026-12-05 it defaulted to 시장, which put most custom tags there.
+  - **Duplicate check.** Duplicate labels are checked with spacing ignored (`normalizeLabelKey`), so `시장입문` is the existing `시장 입문`. The check runs on the server, in the admin and in the gate.
+  - **2026-12-05 cleanup.**
+    - Merged `pharma-stocks` → `biotech-healthcare`, `data-center` → `cloud-datacenter` and `corporate-bond` → `credit-bonds`. The tag ids were replaced in the posts and search-index files.
+    - Regrouped 15 custom tags and fixed several labels (공매 → 공매도, 래버리지 → 레버리지 and others).
 - `scripts/build-search-index.mjs` — builds the search index and syncs reading time
 - `scripts/backfill-report-metadata.mjs` / `scripts/backfill-report-metadata.manifest.json` — one-off historical metadata backfill (PR C, applied in Production): compare-and-swap against the owner-approved manifest, regenerated through the canonical build; a rerun is a no-op
 - `functions/api/_search-index.js` — shared search index serializer used by the build script, publisher and manager

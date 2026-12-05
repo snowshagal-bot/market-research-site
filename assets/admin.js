@@ -181,12 +181,13 @@
     ? { ...window.TAG_REGISTRY }
     : {};
 
-  const GROUP_ORDER = ['market', 'sector', 'macro', 'company-policy'];
+  const GROUP_ORDER = ['market', 'sector', 'macro', 'company-policy', 'region'];
   const GROUP_TITLES = {
     market: '시장',
     sector: '업종',
     macro: '매크로·자산',
-    'company-policy': '기업·정책'
+    'company-policy': '기업·정책',
+    region: '국가·지역'
   };
 
   function slugifyTag(label) {
@@ -211,7 +212,8 @@
       market: [],
       sector: [],
       macro: [],
-      'company-policy': []
+      'company-policy': [],
+      region: []
     };
 
     for (const [id, info] of Object.entries(tagRegistry)) {
@@ -342,7 +344,9 @@
     if (!customTagDialog) return;
     if (newTagKo) newTagKo.value = '';
     if (newTagEn) newTagEn.value = '';
-    if (newTagGroup) newTagGroup.value = 'market';
+    // No default group: a tag left on a preset group lands in the wrong place
+    // (most custom tags once sat under 시장 that way), so one must be chosen.
+    if (newTagGroup) newTagGroup.value = '';
     if (newTagIdPreview) newTagIdPreview.textContent = '-';
     if (customTagError) {
       customTagError.hidden = true;
@@ -391,6 +395,7 @@
 
     if (!ko) return showErr('한국어 태그 이름을 입력하세요.');
     if (!en) return showErr('English 태그 이름을 입력하세요.');
+    if (!GROUP_ORDER.includes(group)) return showErr('분류를 고르세요.');
     if (ko.length > 40) return showErr('한국어 태그 이름은 최대 40자까지 가능합니다.');
     if (en.length > 60) return showErr('English 태그 이름은 최대 60자까지 가능합니다.');
     if (/<[^>]*>/i.test(ko) || /<[^>]*>/i.test(en)) return showErr('태그 이름에 HTML 태그는 사용할 수 없습니다.');
@@ -402,14 +407,16 @@
     if (tagRegistry[slug]) {
       return showErr(`이미 등록된 태그 ID입니다: '${slug}'`);
     }
-    const normKo = ko.toLowerCase().replace(/\s+/g, ' ');
-    const normEn = en.toLowerCase().replace(/\s+/g, ' ');
+    // Spacing is ignored, as on the server: 시장입문 is the existing 시장 입문.
+    const labelKey = (label) => String(label).normalize('NFC').toLowerCase().replace(/\s+/g, '');
+    const normKo = labelKey(ko);
+    const normEn = labelKey(en);
     for (const [existingId, item] of Object.entries(tagRegistry)) {
-      if (item.ko && item.ko.toLowerCase().replace(/\s+/g, ' ') === normKo) {
-        return showErr(`동일한 한국어 태그가 이미 존재합니다: '${item.ko}' (${existingId})`);
+      if (item.ko && labelKey(item.ko) === normKo) {
+        return showErr(`동일한 한국어 태그가 이미 존재합니다: '${item.ko}' (${existingId}) · 띄어쓰기만 다른 이름도 같은 태그로 봅니다. 목록에서 골라 주세요.`);
       }
-      if (item.en && item.en.toLowerCase().replace(/\s+/g, ' ') === normEn) {
-        return showErr(`동일한 English 태그가 이미 존재합니다: '${item.en}' (${existingId})`);
+      if (item.en && labelKey(item.en) === normEn) {
+        return showErr(`동일한 English 태그가 이미 존재합니다: '${item.en}' (${existingId}) · 띄어쓰기만 다른 이름도 같은 태그로 봅니다. 목록에서 골라 주세요.`);
       }
     }
 

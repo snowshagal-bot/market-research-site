@@ -5,15 +5,18 @@
  * and serialization for Snowshagal topic tags.
  */
 
-export const VALID_GROUPS = new Set(['market', 'sector', 'macro', 'company-policy']);
+// `region` holds country and region names (한국, 미국, 중국 …), which fit none
+// of the four topic groups. Added 2026-12-05 with the tag cleanup.
+export const VALID_GROUPS = new Set(['market', 'sector', 'macro', 'company-policy', 'region']);
 
-export const GROUP_ORDER = ['market', 'sector', 'macro', 'company-policy'];
+export const GROUP_ORDER = ['market', 'sector', 'macro', 'company-policy', 'region'];
 
 export const GROUP_LABELS = {
   market: '시장',
   sector: '업종',
   macro: '매크로·자산',
-  'company-policy': '기업·정책'
+  'company-policy': '기업·정책',
+  region: '국가·지역'
 };
 
 export const MAX_POST_TAGS = 5;
@@ -133,14 +136,17 @@ export function normalizeEnglishLabel(label) {
 }
 
 /**
- * Normalize label for case-insensitive and whitespace-insensitive duplicate checking.
+ * Normalize label for case-insensitive and whitespace-insensitive duplicate
+ * checking. Spaces are dropped entirely, so `시장입문` and `시장 입문` are the
+ * same label and a new tag cannot sit beside an existing one that differs
+ * only in spacing.
  */
 export function normalizeLabelKey(label) {
   return String(label || '')
     .normalize('NFC')
     .trim()
     .toLowerCase()
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, '');
 }
 
 /**
