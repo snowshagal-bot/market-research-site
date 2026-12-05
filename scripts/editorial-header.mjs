@@ -11,9 +11,9 @@ const order = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'market']
 const mobileOrder = ['all', 'note', 'research', 'basics', 'market'];
 const labels = {
   en: ['Home', 'Investment Insights', 'Research', 'Market Basics', 'Daily', 'Weekly', 'Market'],
-  ko: ['홈', '투자 인사이트', '리서치', '시장 입문서', '데일리', '위클리', '마켓']
+  ko: ['홈', '투자 인사이트', '리서치', '시장 입문', '데일리', '위클리', '마켓']
 };
-const short = { en: { note: 'Insights', basics: 'Basics' }, ko: { note: '인사이트', basics: '입문서' } };
+const short = { en: { note: 'Insights', basics: 'Basics' }, ko: { note: '인사이트', basics: '입문' } };
 const icons = {
   all:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-6h6v6"/>',
   note:'<path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/>',

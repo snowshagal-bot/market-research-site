@@ -57,8 +57,8 @@ test('official Snowshagal owl branding replaces decorative sparkles without chan
 
 test('desktop and mobile navigation match the approved labels across public hubs', async () => {
   for (const en of [false, true]) {
-    const desktop = en ? ['Home','Investment Insights','Research','Market Basics','Daily','Weekly','Market'] : ['홈','투자 인사이트','리서치','시장 입문서','데일리','위클리','마켓'];
-    const mobile = en ? ['Home','Insights','Research','Basics','Market'] : ['홈','인사이트','리서치','입문서','마켓'];
+    const desktop = en ? ['Home','Investment Insights','Research','Market Basics','Daily','Weekly','Market'] : ['홈','투자 인사이트','리서치','시장 입문','데일리','위클리','마켓'];
+    const mobile = en ? ['Home','Insights','Research','Basics','Market'] : ['홈','인사이트','리서치','입문','마켓'];
     for (const file of ['index.html', 'market/index.html', 'about/index.html', 'research/index.html']) {
       const source = await read((en ? 'en/' : '')+file);
       for (const [selector, expected] of [['main-nav', desktop], ['mobile-quick-nav', mobile]]) {
