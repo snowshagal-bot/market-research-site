@@ -37,8 +37,8 @@ export function researchToolsLanding(t, { list, title, calculator, comparePath, 
   const returnChart = `<figure class="tool-figure">
     <figcaption>${t('계산 예시 · 수수료·세금 제외', 'Worked example · Before fees and taxes')}</figcaption>
     <div class="tool-bar-chart">
-      <div class="tool-bar-row"><span>${t('원화 기준', 'In KRW')}</span><strong>${percent(returns.krwReturn)}</strong><div class="tool-bar-track" aria-hidden="true"><span></span></div></div>
-      <div class="tool-bar-row"><span>${t('달러 기준', 'In USD')}</span><strong>${percent(returns.base.usdReturn)}</strong><div class="tool-bar-track" aria-hidden="true"><span style="width:${usdBar.toFixed(2)}%"></span></div></div>
+      <div class="tool-bar-row"><span>${t('원화 기준', 'In KRW')}</span><strong>${percent(returns.krwReturn)}</strong><svg class="tool-bar-track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10"/></svg></div>
+      <div class="tool-bar-row"><span>${t('달러 기준', 'In USD')}</span><strong>${percent(returns.base.usdReturn)}</strong><svg class="tool-bar-track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${usdBar.toFixed(2)}" height="10"/></svg></div>
     </div>
   </figure>`;
   const cards = [
