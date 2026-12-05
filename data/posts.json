@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-06-basics-1ykngku",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-06",
+    "reportDate": "2026-12-06",
+    "registeredDate": "2026-12-05",
+    "registeredAt": "2026-12-05T07:40:17.128Z",
+    "legacyImport": false,
+    "title": "Why Share Prices Can Fall in a Rights Offering",
+    "seoTitle": "Rights Offerings in Korea: Ex-Rights Dates and Subscription Rights",
+    "subtitle": "",
+    "description": "Why can Korean stocks fall after a rights offering? Learn the difference between dilution, the ex-rights reference-price adjustment, and the value of tradable subscription rights, with Daedong’s offering and an interactive calculator.",
+    "summary": "Daedong announced a ₩56.3bn rights offering on Nov. 27: 15.85m new shares, 54.98% of its existing share count. The indicative price of ₩3,550 was 39% below that day's close; 80% of proceeds are for debt repayment. Shares fell 12.91% next session. Korea's ex-rights adjustment separates share value from subscription rights. Exercise or sell the rights, or let them expire. The final issue price and timetable can change, and subscription does not protect investors from losses.",
+    "tags": [
+      "market-basic",
+      "rights-offering"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/Snowshagal_Market_Basics_26_Rights_Offering_EN_v2.html",
+    "translationGroup": "2026-12-06-basics-56pasc",
+    "coverImage": "covers/2026-12-06-basics-1ykngku.webp",
+    "shareCardImage": "covers/share/2026-12-06-basics-1ykngku.jpg",
+    "coverThumbnail": "covers/2026-12-06-basics-1ykngku-450.webp"
+  },
+  {
     "id": "2026-12-06-basics-56pasc",
     "type": "basics",
     "typeLabel": "시장 입문",
