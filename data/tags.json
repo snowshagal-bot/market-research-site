@@ -188,31 +188,31 @@
   "japan": {
     "ko": "일본",
     "en": "Japan",
-    "group": "market",
+    "group": "region",
     "custom": true
   },
   "price": {
     "ko": "물가",
-    "en": "Price",
-    "group": "market",
+    "en": "Inflation",
+    "group": "macro",
     "custom": true
   },
   "pce": {
     "ko": "PCE",
     "en": "PCE",
-    "group": "market",
+    "group": "macro",
     "custom": true
   },
   "china": {
     "ko": "중국",
     "en": "China",
-    "group": "market",
+    "group": "region",
     "custom": true
   },
   "oil": {
-    "ko": "정유",
-    "en": "oil",
-    "group": "sector",
+    "ko": "유가·원유",
+    "en": "Oil",
+    "group": "macro",
     "custom": true
   },
   "etf": {
@@ -223,26 +223,26 @@
   },
   "u-s-a": {
     "ko": "미국",
-    "en": "U.S.A",
-    "group": "market",
+    "en": "U.S.",
+    "group": "region",
     "custom": true
   },
   "short-selling": {
-    "ko": "공매",
-    "en": "short selling",
+    "ko": "공매도",
+    "en": "Short Selling",
     "group": "market",
     "custom": true
   },
   "korea": {
     "ko": "한국",
     "en": "Korea",
-    "group": "market",
+    "group": "region",
     "custom": true
   },
   "treasury-stock": {
     "ko": "자사주",
-    "en": "treasury stock",
-    "group": "market",
+    "en": "Treasury Stock",
+    "group": "company-policy",
     "custom": true
   },
   "beauty": {
@@ -251,16 +251,10 @@
     "group": "sector",
     "custom": true
   },
-  "pharma-stocks": {
-    "ko": "바이오 주",
-    "en": "pharma stocks",
-    "group": "sector",
-    "custom": true
-  },
   "election": {
     "ko": "선거",
     "en": "Election",
-    "group": "market",
+    "group": "company-policy",
     "custom": true
   },
   "eco-friendly": {
@@ -272,13 +266,7 @@
   "market-basic": {
     "ko": "시장 입문",
     "en": "Market Basics",
-    "group": "company-policy",
-    "custom": true
-  },
-  "data-center": {
-    "ko": "데이터센터",
-    "en": "Data Center",
-    "group": "sector",
+    "group": "market",
     "custom": true
   },
   "utility": {
@@ -302,24 +290,24 @@
   "taiwan": {
     "ko": "대만",
     "en": "Taiwan",
-    "group": "market",
+    "group": "region",
     "custom": true
   },
   "retail": {
-    "ko": "리테일",
+    "ko": "유통",
     "en": "Retail",
-    "group": "market",
+    "group": "sector",
     "custom": true
   },
   "k-contents": {
-    "ko": "K-컨텐츠",
+    "ko": "K-콘텐츠",
     "en": "K-Contents",
     "group": "sector",
     "custom": true
   },
   "enter-stocks": {
     "ko": "엔터테인먼트",
-    "en": "Enter stocks",
+    "en": "Entertainment",
     "group": "sector",
     "custom": true
   },
@@ -332,30 +320,24 @@
   "national-pension-service": {
     "ko": "국민연금",
     "en": "National Pension Service",
-    "group": "macro",
+    "group": "market",
     "custom": true
   },
   "leveraged-etf": {
-    "ko": "래버리지 ETF",
-    "en": "leveraged ETF",
+    "ko": "레버리지 ETF",
+    "en": "Leveraged ETF",
     "group": "market",
     "custom": true
   },
   "korea-treasury-bond": {
     "ko": "국채",
-    "en": "Korea Treasury Bond",
-    "group": "market",
-    "custom": true
-  },
-  "corporate-bond": {
-    "ko": "회사채",
-    "en": "corporate bond",
-    "group": "market",
+    "en": "Korea Treasury Bonds",
+    "group": "macro",
     "custom": true
   },
   "rights-offering": {
-    "ko": "유상 증자",
-    "en": "Rights offering",
+    "ko": "유상증자",
+    "en": "Rights Offering",
     "group": "company-policy",
     "custom": true
   }

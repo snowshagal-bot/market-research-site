@@ -125,11 +125,13 @@
       </div>
       <div class="custom-tag-field">
         <label for="new-tag-group">분류 <span class="req">*</span></label>
-        <select id="new-tag-group">
+        <select id="new-tag-group" required>
+          <option value="" selected disabled>분류를 고르세요</option>
           <option value="market">시장 (Market)</option>
           <option value="sector">업종 (Sector)</option>
           <option value="macro">매크로·자산 (Macro / Asset)</option>
           <option value="company-policy">기업·정책 (Company / Policy)</option>
+          <option value="region">국가·지역 (Country / Region)</option>
         </select>
       </div>
       <div class="custom-tag-preview-id">
@@ -149,6 +151,6 @@
 <script src="/assets/cover-generator.js?v=570a72a872"></script>
 <script src="/assets/share-card.js?v=c6f34524d8"></script>
 <script src="/assets/report-metadata.js?v=bec62b8abd"></script>
-<script src="/assets/admin.js?v=9e88f2740d"></script>
+<script src="/assets/admin.js?v=6bf3967853"></script>
 </body>
 </html>

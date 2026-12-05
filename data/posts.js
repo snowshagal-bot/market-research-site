@@ -630,7 +630,7 @@ window.RESEARCH_POSTS = [
       "u-s-a",
       "china",
       "ai",
-      "pharma-stocks"
+      "biotech-healthcare"
     ],
     "readingMinutes": 25,
     "href": "reports/en/20261201_Research_NO17_Bio_Patent_Cliff_Cover_EN.html",
@@ -659,7 +659,7 @@ window.RESEARCH_POSTS = [
       "u-s-a",
       "china",
       "ai",
-      "pharma-stocks"
+      "biotech-healthcare"
     ],
     "readingMinutes": 19,
     "href": "reports/20261201_Research_NO17_Bio_Patent_Cliff_Cover.html",
@@ -741,7 +741,7 @@ window.RESEARCH_POSTS = [
     "summary": "The KOSPI fell up to 48.5% from June's peak, but Korea's 3-year AA- spread widened just 2bp to 66.1bp and narrowed in November. It hit 176.6bp in 2022. US high yield started widening at 260bp before stocks fell, later reaching 377bp; investment grade widened 25bp since June 22. Higher carry, bond demand and high-grade bias helped; government yields absorbed hikes. Yet borrowing costs rose 0.8pp YTD, net issuance turned negative and bookbuilding shrank over 40%. BBB issuance remains scarce.",
     "tags": [
       "korea",
-      "corporate-bond",
+      "credit-bonds",
       "kospi",
       "kosdaq"
     ],
@@ -769,7 +769,7 @@ window.RESEARCH_POSTS = [
     "summary": "코스피가 6월 고점 대비 최대 48.5% 빠지는 동안 한국 회사채 AA- 3년 스프레드는 iM증권 계산으로 2bp 안팎 넓어졌고(11월 27일 66.1bp), 11월 한 달엔 오히려 좁혀졌다. 2022년 11월 말엔 176.6bp까지 벌어졌던 지표다. 미국은 하이일드 OAS가 8월 말 260bp에서 377bp로 주식보다 먼저 벌어졌고, 코스피 고점 이후 투자등급도 25bp 넓어졌다. 한국 우량물이 조용한 이유는 4%대 중반 이자, 채권으로 들어온 돈, 우량 위주 시장, 금리 인상을 국채가 흡수한 점이다. 다만 기업이 내는 금리는 연초보다 0.8%p 남짓 올랐고, 일반회사채는 순상환, 공모 수요예측 모집액·주문액은 1년 전보다 40~50%대 줄었으며 BBB급은 공모에 거의 나오지 않는다. 줄어든 물량이 가격을 받쳤을 가능성도 있다. 스프레드는 조용하지만 기업의 돈줄까지 편안한 건 아니다.",
     "tags": [
       "korea",
-      "corporate-bond",
+      "credit-bonds",
       "kospi",
       "kosdaq"
     ],
@@ -4005,7 +4005,7 @@ window.RESEARCH_POSTS = [
       "semiconductors",
       "ai",
       "policy",
-      "data-center",
+      "cloud-datacenter",
       "kospi"
     ],
     "readingMinutes": 29,
@@ -4033,7 +4033,7 @@ window.RESEARCH_POSTS = [
       "semiconductors",
       "ai",
       "policy",
-      "data-center",
+      "cloud-datacenter",
       "kospi"
     ],
     "readingMinutes": 28,
@@ -4507,7 +4507,7 @@ window.RESEARCH_POSTS = [
       "kospi",
       "kosdaq",
       "valuation",
-      "pharma-stocks"
+      "biotech-healthcare"
     ],
     "readingMinutes": 15,
     "href": "reports/en/20261104_Snowshagal_Investment_Insight_No24_Biotech_Licensing_Upfront_EN.html",
@@ -4534,7 +4534,7 @@ window.RESEARCH_POSTS = [
       "kospi",
       "kosdaq",
       "valuation",
-      "pharma-stocks"
+      "biotech-healthcare"
     ],
     "readingMinutes": 15,
     "href": "reports/20261104_Investment_Insight_Biotech_Licensing_Upfront.html",

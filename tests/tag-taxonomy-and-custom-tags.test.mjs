@@ -163,6 +163,65 @@ test('Tag Helper: validateTagDefinition enforces all constraints', () => {
   assert.equal(tooShortSlug.valid, false);
 });
 
+test('Tag Helper: a new tag that differs from an existing one only in spacing, or has no group, is refused', () => {
+  const existingRegistry = JSON.parse(tagsJsonRaw);
+
+  const spacedKo = validateTagDefinition({ ko: '시장입문', en: 'Intro to Markets', group: 'market' }, existingRegistry);
+  assert.equal(spacedKo.valid, false);
+  assert.match(spacedKo.error, /한국어/);
+
+  const spacedEn = validateTagDefinition({ ko: '새 시장 태그', en: 'MarketBasics', group: 'market' }, existingRegistry);
+  assert.equal(spacedEn.valid, false);
+  assert.match(spacedEn.error, /English/);
+
+  const noGroup = validateTagDefinition({ ko: '휴머노이드 로봇', en: 'Humanoid Robotics', group: '' }, existingRegistry);
+  assert.equal(noGroup.valid, false);
+  assert.match(noGroup.error, /유효하지 않은 태그 분류/);
+
+  const region = validateTagDefinition({ ko: '베트남', en: 'Vietnam', group: 'region' }, existingRegistry);
+  assert.equal(region.valid, true);
+  assert.equal(region.tag.group, 'region');
+});
+
+test('Tag cleanup 2026-12-05: country tags in 국가·지역, duplicates merged, labels fixed', () => {
+  const tags = JSON.parse(tagsJsonRaw);
+  assert.ok(VALID_GROUPS.has('region'));
+  assert.equal(GROUP_LABELS.region, '국가·지역');
+  assert.equal(GROUP_ORDER.at(-1), 'region');
+
+  for (const id of ['korea', 'u-s-a', 'china', 'japan', 'taiwan']) assert.equal(tags[id].group, 'region', id);
+  for (const id of ['price', 'pce', 'korea-treasury-bond', 'oil']) assert.equal(tags[id].group, 'macro', id);
+  for (const id of ['treasury-stock', 'election']) assert.equal(tags[id].group, 'company-policy', id);
+  for (const id of ['national-pension-service', 'market-basic']) assert.equal(tags[id].group, 'market', id);
+  assert.equal(tags.retail.group, 'sector');
+
+  // Merged into their canonical counterparts; no post may still point at them.
+  const posts = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'posts.json'), 'utf8'));
+  for (const id of ['pharma-stocks', 'data-center', 'corporate-bond']) {
+    assert.equal(tags[id], undefined, id);
+    assert.ok(!posts.some(post => (post.tags || []).includes(id)), id + ' still on a post');
+  }
+
+  assert.equal(tags['short-selling'].ko, '공매도');
+  assert.equal(tags['leveraged-etf'].ko, '레버리지 ETF');
+  assert.equal(tags['k-contents'].ko, 'K-콘텐츠');
+  assert.equal(tags['rights-offering'].ko, '유상증자');
+  assert.equal(tags.oil.ko, '유가·원유');
+  assert.equal(tags['u-s-a'].en, 'U.S.');
+});
+
+test('Admin new-tag dialog starts with no group chosen and offers every group, 국가·지역 included', () => {
+  const html = fs.readFileSync(path.join(rootDir, 'admin', 'index.html'), 'utf8');
+  const select = /<select id="new-tag-group"[^>]*>([\s\S]*?)<\/select>/.exec(html)[1];
+  assert.deepEqual([...select.matchAll(/<option value="([^"]*)"/g)].map(m => m[1]), ['', ...GROUP_ORDER]);
+  assert.match(select, /<option value="" selected disabled>/);
+
+  const admin = fs.readFileSync(path.join(rootDir, 'assets', 'admin.js'), 'utf8');
+  assert.ok(admin.includes(`const GROUP_ORDER = [${GROUP_ORDER.map(g => `'${g}'`).join(', ')}];`));
+  assert.ok(admin.includes("newTagGroup.value = '';"));
+  assert.ok(admin.includes("if (!GROUP_ORDER.includes(group)) return showErr('분류를 고르세요.');"));
+});
+
 test('Tag Helper: parseAndValidateTags enforces max 5 tags and registry membership', () => {
   const registry = JSON.parse(tagsJsonRaw);
 

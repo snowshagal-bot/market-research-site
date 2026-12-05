@@ -192,7 +192,7 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
     throw new Error('data/tags.json and data/tags.js are not synchronized');
   }
 
-  const validGroups = new Set(['market', 'sector', 'macro', 'company-policy']);
+  const validGroups = new Set(['market', 'sector', 'macro', 'company-policy', 'region']);
   const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const koSeen = new Map();
   const enSeen = new Map();
@@ -214,8 +214,9 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
       throw new Error(`Tag '${id}' has invalid group '${def.group}'. Valid groups: ${[...validGroups].join(', ')}`);
     }
 
-    const normKo = def.ko.toLowerCase().replace(/\s+/g, ' ').trim();
-    const normEn = def.en.toLowerCase().replace(/\s+/g, ' ').trim();
+    // Spacing ignored, as in functions/_tags.js normalizeLabelKey.
+    const normKo = def.ko.toLowerCase().replace(/\s+/g, '');
+    const normEn = def.en.toLowerCase().replace(/\s+/g, '');
     if (koSeen.has(normKo)) {
       throw new Error(`Duplicate Korean tag label '${def.ko}' found in '${id}' and '${koSeen.get(normKo)}'`);
     }
