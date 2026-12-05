@@ -48,9 +48,9 @@
 .tool-bar-chart { display: grid; align-content: center; gap: .65rem; }
 .tool-bar-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem; font-size: .875rem; }
 .tool-bar-row strong { font-variant-numeric: tabular-nums; }
-.tool-bar-track { grid-column: 1 / -1; background: var(--ed-rule); }
-.tool-bar-track span { display: block; height: .45rem; background: var(--ed-gold); }
-.tool-bar-row + .tool-bar-row .tool-bar-track span { background: var(--ed-ink); }
+.tool-figure .tool-bar-track { grid-column: 1 / -1; height: .45rem; background: var(--ed-rule); }
+.tool-bar-track rect { fill: var(--ed-gold); }
+.tool-bar-row + .tool-bar-row .tool-bar-track rect { fill: var(--ed-ink); }
 .tool-card .tool-entry {
   display: inline-flex;
   align-items: center;

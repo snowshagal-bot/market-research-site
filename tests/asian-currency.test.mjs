@@ -233,3 +233,18 @@ test('tool CSP allows only same-origin data, preview stays noindex, and admin ho
   const denied = await onRequest({ request: admin, next: async () => { throw Error('must not reach assets'); }, env: {} });
   assert.equal(denied.status, 404);
 });
+
+test('research tool landing bars use CSP-safe geometry in both languages', async () => {
+  for (const prefix of ['', 'en/']) {
+    const html = await readFile(new URL('../' + prefix + 'tools/index.html', import.meta.url), 'utf8');
+    const chart = html.match(/<div class="tool-bar-chart">[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(chart);
+    assert.doesNotMatch(chart, /\sstyle\s*=|<style\b/);
+    assert.deepEqual(
+      [...chart.matchAll(/<svg class="tool-bar-track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="([\d.]+)" height="10"\/>/g)].map(match => Number(match[1])),
+      [100, 47.62]
+    );
+    assert.match(chart, /\+10\.00%/);
+    assert.match(chart, /\+4\.76%/);
+  }
+});
