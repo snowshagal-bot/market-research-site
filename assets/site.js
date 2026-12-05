@@ -326,7 +326,7 @@
   const glossaryHub = { id: 'glossary:hub', lang: locale, category: 'glossary', title: en ? 'Market Glossary' : '시장 용어 사전',
     url: (en ? '/en' : '')+'/basics/glossary/' };
   const searchTypes = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'guides', 'glossary', 'market'];
-  const searchTypeLabel = type => searchCopy[type] || (type === 'basics' ? (en ? 'Market Basics' : '시장 입문서') : categoryInfo(type).label);
+  const searchTypeLabel = type => searchCopy[type] || categoryInfo(type).label;
   const searchType = item => {
     const type = item.category || item.type;
     return type === 'basics' && /\/(?:en-)?basics-data-guide-/.test(cleanReportUrl(item.url || item.href)) ? 'guides' : type;

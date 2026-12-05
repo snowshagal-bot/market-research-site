@@ -10,7 +10,7 @@
       tools: ['Market overview', 'Investor flows', 'Market close archive', 'Sectors and themes', 'Disclosures', 'Economic calendar']
     },
     ko: {
-      note: '투자 인사이트', research: '리서치', basics: '시장 입문서', daily: '데일리', weekly: '위클리',
+      note: '투자 인사이트', research: '리서치', basics: '시장 입문', daily: '데일리', weekly: '위클리',
       featured: '대표 리포트', latest: '최신 리포트', market: '마켓 데이터·도구', more: '전체 보기',
       briefing: '데일리 · 위클리', read: '리포트 읽기', guides: '데이터 길라잡이', glossary: '용어집',
       tools: ['마켓 요약', '투자자별 수급', '마감 기록', '업종·테마', '공시', '경제 캘린더']

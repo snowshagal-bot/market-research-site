@@ -40,6 +40,7 @@ Language navigation:
 Header labels:
 
 - The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
+- Header category links use the `assets/locale.js` category labels word for word (KO `시장 입문`, not `시장 입문서`), the same names as the category page heading, footer, admin and report titles. Only the mobile quick nav shortens two of them: KO `인사이트` / `입문`, EN `Insights` / `Basics`. `tests/category-naming.test.mjs` enforces this.
 - Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The editorial masthead uses locale-specific scope text and a slogan. On phones the scope text is hidden and the slogan sits below the brand row so it clears the utility controls.
 - Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high to match its reserved space.
 
