@@ -1,5 +1,30 @@
 [
   {
+    "id": "2026-12-06-basics-56pasc",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-06",
+    "reportDate": "2026-12-06",
+    "registeredDate": "2026-12-05",
+    "registeredAt": "2026-12-05T07:38:31.713Z",
+    "legacyImport": false,
+    "title": "유상증자 하면 왜 주가가 빠지나",
+    "seoTitle": "유상증자 권리락·신주인수권 뜻: 유상증자 하면 왜 주가가 빠지나",
+    "subtitle": "",
+    "description": "유상증자는 회사가 새 주식을 팔아 돈을 모으는 일이다. 공시 직후의 주가 하락과 권리락 날의 기준가 조정은 이유가 다르다. 청약, 신주인수권증서 매도, 그냥 두기의 차이와 발행가가 정해지는 방식, 공시에서 먼저 볼 것을 대동 사례와 계산 장치로 정리했다.",
+    "summary": "2026년 11월 27일 대동은 기존 주식의 54.98%에 이르는 1,585만 주를 새로 찍어 563억 원을 모으는 주주배정 후 실권주 일반공모 유상증자를 공시했다. 예정 발행가 3,550원은 공시 날 종가보다 약 39% 낮았고, 조달액의 80%는 빚을 갚는 데 쓴다. 다음 거래일 주가는 12.91% 내렸다. 주주배정 유상증자에선 기존 주주가 새 주식을 발행가로 살 권리를 먼저 받고, 권리락 날 거래소는 그 권리 몫을 반영해 기준가를 조정한다. 주가가 권리락 이론가격에 머물고 증서를 이론값에 거래한다고 보면 청약하거나 증서를 팔 때 손익이 그대로고, 둘 다 하지 않으면 증서 값만큼 잃는다. 청약해도 새 주식 상장 전에 주가가 내리면 손실이 날 수 있다. 대동처럼 예정 발행가를 낸 경우 확정 발행가는 공시 뒤 주가를 따라 다시 계산되고, 금감원 심사로 규모와 일정이 바뀌기도 한다.",
+    "tags": [
+      "market-basic",
+      "rights-offering"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-26-rights-offering.html",
+    "coverImage": "covers/2026-12-06-basics-56pasc.webp",
+    "shareCardImage": "covers/share/2026-12-06-basics-56pasc.jpg",
+    "coverThumbnail": "covers/2026-12-06-basics-56pasc-450.webp"
+  },
+  {
     "id": "2026-12-04-note-1k457ja",
     "type": "note",
     "typeLabel": "Investment Insights",

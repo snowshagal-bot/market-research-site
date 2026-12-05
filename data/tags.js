@@ -352,5 +352,11 @@ window.TAG_REGISTRY = {
     "en": "corporate bond",
     "group": "market",
     "custom": true
+  },
+  "rights-offering": {
+    "ko": "유상 증자",
+    "en": "Rights offering",
+    "group": "company-policy",
+    "custom": true
   }
 };
