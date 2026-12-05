@@ -270,8 +270,8 @@ window.TAG_REGISTRY = {
     "custom": true
   },
   "market-basic": {
-    "ko": "시장입문",
-    "en": "Market Basic",
+    "ko": "시장 입문",
+    "en": "Market Basics",
     "group": "company-policy",
     "custom": true
   },
