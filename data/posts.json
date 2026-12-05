@@ -51,6 +51,34 @@
     "coverThumbnail": "covers/2026-12-06-basics-56pasc-450.webp"
   },
   {
+    "id": "2026-12-05-note-1weij0x",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-05",
+    "reportDate": "2026-12-05",
+    "registeredDate": "2026-12-05",
+    "registeredAt": "2026-12-05T08:07:51.976Z",
+    "legacyImport": false,
+    "title": "The yen is back near its June level. A stronger won brought 100 yen to the ₩820s.",
+    "seoTitle": "Why 100 Yen Now Costs Around 820 Won: Won Strength, Not Yen Weakness",
+    "subtitle": "",
+    "description": "On Dec. 4, 100 yen cost as little as 816.69 won, the lowest since December 2007. Won strength drove nearly all of the decline since June. Two paths to KRW 800 and their implications for investors.",
+    "summary": "JPY 100 fell from KRW 950.38 in June to 824.84 on Dec. 3; won strength explains 99.7% of the fall, while yen weakness drove the five-year decline. Korea’s $343.6bn trade surplus and SK hynix’s $26.5bn ADR issue may have helped; $20bn was reportedly bought off-market. Corporate dollar deposits ($120.3bn) are a swing factor. KRW 800 needs USD/KRW at 1,286 or USD/JPY at 165.3, other rate fixed. Both are about 3% away, not necessarily equally likely. Watch the Dec. 18 BOJ meeting and chip exports.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "japan",
+      "fx"
+    ],
+    "readingMinutes": 21,
+    "href": "reports/en/20261205_Investment_Insight_Yen_800_EN.html",
+    "translationGroup": "2026-12-05-note-1gjuh8p",
+    "coverImage": "covers/2026-12-05-note-1weij0x.webp",
+    "shareCardImage": "covers/share/2026-12-05-note-1weij0x.jpg",
+    "coverThumbnail": "covers/2026-12-05-note-1weij0x-450.webp"
+  },
+  {
     "id": "2026-12-05-note-1gjuh8p",
     "type": "note",
     "typeLabel": "투자 인사이트",
