@@ -51,6 +51,34 @@ window.RESEARCH_POSTS = [
     "coverThumbnail": "covers/2026-12-06-basics-56pasc-450.webp"
   },
   {
+    "id": "2026-12-05-weekly-104mbw8",
+    "type": "weekly",
+    "typeLabel": "Weekly",
+    "lang": "en",
+    "date": "2026-12-05",
+    "reportDate": "2026-12-05",
+    "registeredDate": "2026-12-05",
+    "registeredAt": "2026-12-05T10:31:02.464Z",
+    "legacyImport": false,
+    "title": "Four days of gains, nearly half gone in a day",
+    "subtitle": "",
+    "description": "Korean stocks, Nov. 30–Dec. 4: KOSPI +6.63%, KOSDAQ +0.34%. The KOSPI rose 12.26% in four days as stabilization fund contributions began, exports hit a record and the U.S. grid bill advanced, then fell over 5% Friday after a report of stalled OpenAI revenue growth. Next week: the Fed, derivatives expiry, Nvidia’s filing and Broadcom earnings.",
+    "summary": "KOSPI +6.63% to 5,241.55 after a 12.26% four-day rally; Friday erased 46% on news of stalled OpenAI revenue. Nov. 30 drove 94% of the week’s rise; KOSDAQ gave back 95% of its four-day rise. Chips and power equipment led. Foreign net buying: stocks ₩4.53tn, futures ₩326bn (provisional). U.S. chips −6.40% on Nvidia filing-delay and jobs news; control weaknesses disclosed after close. Next week: can KOSPI recover half its loss, both chips regain Dec. 3 levels, and foreigners buy in both markets?",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/2026-12-05_Snowshagal_Weekly_EN.html",
+    "translationGroup": "2026-12-05-weekly-npiy1a",
+    "coverImage": "covers/2026-12-05-weekly-104mbw8.webp",
+    "shareCardImage": "covers/share/2026-12-05-weekly-104mbw8.jpg",
+    "coverThumbnail": "covers/2026-12-05-weekly-104mbw8-450.webp"
+  },
+  {
     "id": "2026-12-05-weekly-npiy1a",
     "type": "weekly",
     "typeLabel": "위클리 리포트",
