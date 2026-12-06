@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-06-note-1nibzmf",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-06",
+    "reportDate": "2026-12-06",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-06T16:05:27.267Z",
+    "legacyImport": false,
+    "title": "한국 조선에는 탄소 규제보다 배값과 환율이 더 큰 변수다",
+    "seoTitle": "IMO 탄소 규제 또 연기, 한국 조선에는 배값과 환율이 더 큰 변수다",
+    "subtitle": "",
+    "description": "IMO가 12월 4일 선박 탄소 규칙 채택을 또 미뤘다. 그런데 이 규칙에 대비한 배 주문은 올해 78% 늘었고 한국의 수주 점유율은 내려갔다. IMO가 왜 조선업에 중요한지부터 한국 조선의 이익이 어디서 갈리는지까지 차례로 풀었다.",
+    "summary": "국제해사기구(IMO)는 전 세계 배에 적용할 규칙을 만드는 유엔 기구다. 탄소 규칙이 시행되면 선주는 돈을 내거나, 배를 고치거나, 대체연료 추진선을 새로 사야 해서 조선소 일감과 이어진다. IMO는 12월 4일 탄소에 값을 매기는 규칙의 채택을 두 번째로 미뤘고, 발효는 빨라야 2029년(제안)이다. 그래도 DNV 집계로 2026년 1~11월 대체연료 추진선 주문은 443척(+78%)이다. 배는 20년 넘게 쓰고 유럽은 이미 탄소 비용을 매기기 때문이다. 다만 일부 선주는 비싼 이중연료 사양을 미뤘다. 늘어난 주문은 중국이 더 많이 받아 한국의 수주 점유율은 14%로 내려갔다. 한국의 주력인 LNG 운반선은 탄소 규칙보다 LNG 수출 설비 투자에 따라 팔린다. 달러 선가는 제자리이고 원화 강세로 원화 환산 계약가는 줄었다. 한국 조선에는 탄소 규제보다 배값과 환율이 더 큰 변수라는 것이 이 글의 판단이다.",
+    "tags": [
+      "korea",
+      "china",
+      "earnings",
+      "shipbuilding"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/20261206_Investment_Insight_Shipbuilding_IMO.html",
+    "coverImage": "covers/2026-12-06-note-1nibzmf.webp",
+    "shareCardImage": "covers/share/2026-12-06-note-1nibzmf.jpg",
+    "coverThumbnail": "covers/2026-12-06-note-1nibzmf-450.webp"
+  },
+  {
     "id": "2026-12-06-basics-1ykngku",
     "type": "basics",
     "typeLabel": "Market Basics",
