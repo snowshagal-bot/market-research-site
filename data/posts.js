@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-06-note-1itutkm",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-06",
+    "reportDate": "2026-12-06",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-06T16:11:58.826Z",
+    "legacyImport": false,
+    "title": "For Korean shipbuilders, carbon rules matter less than ship prices and exchange rates.",
+    "seoTitle": "IMO Delays Carbon Rules Again: Ship Prices and Exchange Rates Matter More to Korean Shipbuilders",
+    "subtitle": "",
+    "description": "The IMO again delayed adoption of shipping emissions rules on Dec. 4, yet alternative-fuel vessel orders rose 78% this year as South Korea lost market share. Why the rules matter and what really drives Korean shipbuilders’ earnings.",
+    "summary": "IMO delayed adoption again on Dec. 4; a 2029 start is only proposed. DNV reports 443 alternative-fuel vessel orders in Jan.–Nov. 2026 (+78%): ships last decades and Europe already prices carbon. Some owners deferred costly dual-fuel specs. China captured much of the growth; Korea's share fell to 14% by CGT. LNG carrier demand hinges on export projects. Dollar newbuilding prices stalled, while a stronger won cuts won-equivalent contract values. Prices and FX matter more to Korean yards.",
+    "tags": [
+      "korea",
+      "china",
+      "earnings",
+      "shipbuilding"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/en/20261206_Investment_Insight_Shipbuilding_IMO_EN.html",
+    "translationGroup": "2026-12-06-note-1nibzmf",
+    "coverImage": "covers/2026-12-06-note-1itutkm.webp",
+    "shareCardImage": "covers/share/2026-12-06-note-1itutkm.jpg",
+    "coverThumbnail": "covers/2026-12-06-note-1itutkm-450.webp"
+  },
+  {
     "id": "2026-12-06-note-1nibzmf",
     "type": "note",
     "typeLabel": "투자 인사이트",
