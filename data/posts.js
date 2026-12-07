@@ -15,11 +15,11 @@ window.RESEARCH_POSTS = [
     "description": "A backtest of 50 Korean large caps with Buffett-style characteristics since 2008 lagged the KOSPI. Stocks with higher shareholder yields outperformed their lower-yield peers after 2015. We examine Daishin Securities' findings alongside Buffett's own dividend policy at Berkshire.",
     "summary": "AQR links Berkshire's excess returns to cheap, low-beta quality stocks and 1.7x leverage. Daishin's 50-stock Korean backtest (Mar. 2008–Nov. 2026) earned 5.0% vs. KOSPI 6.5% annually, price only. High vs. low shareholder yield: return gaps −3.5 pp through 2015, +8.1 pp in 2016–23 and +7.7 pp since 2024. Both lagged on price after 2015; with dividends reinvested, the high group earned 10.4% vs. 8.1% overall. Earnings growth showed no such pattern. Ex post design and financials tilt are caveats.",
     "tags": [
-      "korea",
-      "u-s-a",
       "kospi",
       "kosdaq",
-      "valuation"
+      "valuation",
+      "u-s-a",
+      "korea"
     ],
     "readingMinutes": 18,
     "href": "reports/en/20261207_Investment_Insight_Buffett_Shareholder_Return_EN.html",
@@ -44,17 +44,18 @@ window.RESEARCH_POSTS = [
     "description": "워런 버핏이 고르던 특성대로 한국 대형주 50종목을 골라 2008년부터 샀다면 코스피보다 덜 벌었다. 그 안에서는 2016년 이후 주주환원이 많은 쪽이 앞섰다는 대신증권 분석을 버핏 자신의 무배당 원칙과 함께 풀었다.",
     "summary": "미국 운용사 AQR 연구진은 버크셔 해서웨이의 초과수익 상당 부분이 싸고 시장을 덜 타는 우량주와 평균 1.7배 레버리지로 설명된다고 분석했다. 대신증권이 이 노출도로 한국 시가총액 상위 300종목 중 50종목을 골라 계산하니 2008년 3월~2026년 11월 주가 기준 연수익은 5.0%로 코스피(6.5%)에 못 미쳤다. 50종목을 주주환원수익률로 나누면 2015년까지는 낮은 쪽이 연 3.5%p 앞섰고, 2016~2023년에는 높은 쪽이 8.1%p, 2024년 이후 7.7%p 앞섰다. 높은 쪽도 2016년 이후 주가로는 코스피에 못 미쳤지만, 배당을 다시 투자하면 전체 기간 연 10.4%로 코스피(8.1%)를 넘었다. 이익 증가율로 나누면 같은 흐름이 없었다. 사후에 정한 구분과 금융주 쏠림이 한계다.",
     "tags": [
-      "korea",
-      "u-s-a",
       "kospi",
       "kosdaq",
-      "valuation"
+      "valuation",
+      "u-s-a",
+      "korea"
     ],
-    "readingMinutes": 17,
+    "readingMinutes": 18,
     "href": "reports/20261207_Investment_Insight_Buffett_Shareholder_Return.html",
     "coverImage": "covers/2026-12-07-note-13ejtnd.webp",
     "shareCardImage": "covers/share/2026-12-07-note-13ejtnd.jpg",
-    "coverThumbnail": "covers/2026-12-07-note-13ejtnd-450.webp"
+    "coverThumbnail": "covers/2026-12-07-note-13ejtnd-450.webp",
+    "updatedAt": "2026-12-07T15:53:11.991Z"
   },
   {
     "id": "2026-12-07-basics-1xejeo1",
