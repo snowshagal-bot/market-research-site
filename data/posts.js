@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-07-daily-81i2p8",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-07",
+    "reportDate": "2026-12-07",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-07T09:01:08.843Z",
+    "legacyImport": false,
+    "title": "엔비디아 보고서 지연에 반도체 약세, 오른 종목 69%에도 코스피 하락",
+    "subtitle": "",
+    "description": "엔비디아 분기보고서 제출 연기에 반도체 대형주가 약세 · 12월 7일 코스피 5,223.94(-0.34%) · 외국인 5,863억 순매도(잠정) · 하락 이유와 다음 거래일 확인할 것",
+    "summary": "4일(현지) 장중 엔비디아의 분기보고서 제출 지연 가능성이 보도되며 필라델피아 반도체지수가 6.40% 하락했고, 장 마감 뒤 엔비디아는 재무보고 내부통제의 중대한 결함과 대만 출하분 수출 규정 재검토를 이유로 제출 연기를 신고 · 코스피는 4일 급락 뒤 반발 매수로 1.90% 오른 5,341.38에 출발했지만 9시 25분대 하락 전환, 10시 5분대 5,128.12까지 밀렸다가 12시대 5,312.65로 되돌린 뒤 회복분의 약 절반을 반납하며 5,223.94(-0.34%) 마감 · 한국거래소 정규시장 15시 38분 집계 기준 잠정치로 외국인 5,863억·기관 3,037억 순매도, 기타법인 등은 엿새째 8천억 넘게 순매수 · 삼성전자·SK하이닉스가 지수를 약 0.79%p 끌어내렸지만(추정) 코스피 오른 종목은 4일 14.1%에서 68.9%로 늘어남 · 다음 거래일은 두 반도체 반등, 외국인 순매수 복귀, 5,223.94 위 마감을 확인",
+    "takeaway": "엔비디아 분기보고서 지연에 반도체 약세, 나머지 종목은 대체로 상승",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-07_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-07-daily-81i2p8.webp",
+    "shareCardImage": "covers/share/2026-12-07-daily-81i2p8.jpg",
+    "coverThumbnail": "covers/2026-12-07-daily-81i2p8-450.webp"
+  },
+  {
     "id": "2026-12-06-note-1itutkm",
     "type": "note",
     "typeLabel": "Investment Insights",
