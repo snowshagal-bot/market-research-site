@@ -340,5 +340,11 @@ window.TAG_REGISTRY = {
     "en": "Rights Offering",
     "group": "company-policy",
     "custom": true
+  },
+  "ipo": {
+    "ko": "IPO",
+    "en": "IPO",
+    "group": "company-policy",
+    "custom": true
   }
 };
