@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-07-note-f4m82x",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-07",
+    "reportDate": "2026-12-07",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-07T13:18:08.948Z",
+    "legacyImport": false,
+    "title": "Buffett-Style Stocks in Korea: Since 2016, Stocks With Higher Shareholder Yields Have Led",
+    "seoTitle": "Buffett-Style Investing in Korea: Stocks With Higher Shareholder Yields Have Led Since 2016",
+    "subtitle": "",
+    "description": "A backtest of 50 Korean large caps with Buffett-style characteristics since 2008 lagged the KOSPI. Stocks with higher shareholder yields outperformed their lower-yield peers after 2015. We examine Daishin Securities' findings alongside Buffett's own dividend policy at Berkshire.",
+    "summary": "AQR links Berkshire's excess returns to cheap, low-beta quality stocks and 1.7x leverage. Daishin's 50-stock Korean backtest (Mar. 2008–Nov. 2026) earned 5.0% vs. KOSPI 6.5% annually, price only. High vs. low shareholder yield: return gaps −3.5 pp through 2015, +8.1 pp in 2016–23 and +7.7 pp since 2024. Both lagged on price after 2015; with dividends reinvested, the high group earned 10.4% vs. 8.1% overall. Earnings growth showed no such pattern. Ex post design and financials tilt are caveats.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "kospi",
+      "kosdaq",
+      "valuation"
+    ],
+    "readingMinutes": 18,
+    "href": "reports/en/20261207_Investment_Insight_Buffett_Shareholder_Return_EN.html",
+    "translationGroup": "2026-12-07-note-13ejtnd",
+    "coverImage": "covers/2026-12-07-note-f4m82x.webp",
+    "shareCardImage": "covers/share/2026-12-07-note-f4m82x.jpg",
+    "coverThumbnail": "covers/2026-12-07-note-f4m82x-450.webp"
+  },
+  {
     "id": "2026-12-07-note-13ejtnd",
     "type": "note",
     "typeLabel": "투자 인사이트",
