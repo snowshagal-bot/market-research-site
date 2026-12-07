@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-07-note-13ejtnd",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-07",
+    "reportDate": "2026-12-07",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-07T13:13:41.699Z",
+    "legacyImport": false,
+    "title": "한국의 버핏형 주식은 2016년 이후 주주환원이 많은 쪽이 더 벌었다",
+    "seoTitle": "워런 버핏 방식, 한국에선 2016년 이후 주주환원 많은 쪽이 앞섰다",
+    "subtitle": "",
+    "description": "워런 버핏이 고르던 특성대로 한국 대형주 50종목을 골라 2008년부터 샀다면 코스피보다 덜 벌었다. 그 안에서는 2016년 이후 주주환원이 많은 쪽이 앞섰다는 대신증권 분석을 버핏 자신의 무배당 원칙과 함께 풀었다.",
+    "summary": "미국 운용사 AQR 연구진은 버크셔 해서웨이의 초과수익 상당 부분이 싸고 시장을 덜 타는 우량주와 평균 1.7배 레버리지로 설명된다고 분석했다. 대신증권이 이 노출도로 한국 시가총액 상위 300종목 중 50종목을 골라 계산하니 2008년 3월~2026년 11월 주가 기준 연수익은 5.0%로 코스피(6.5%)에 못 미쳤다. 50종목을 주주환원수익률로 나누면 2015년까지는 낮은 쪽이 연 3.5%p 앞섰고, 2016~2023년에는 높은 쪽이 8.1%p, 2024년 이후 7.7%p 앞섰다. 높은 쪽도 2016년 이후 주가로는 코스피에 못 미쳤지만, 배당을 다시 투자하면 전체 기간 연 10.4%로 코스피(8.1%)를 넘었다. 이익 증가율로 나누면 같은 흐름이 없었다. 사후에 정한 구분과 금융주 쏠림이 한계다.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "kospi",
+      "kosdaq",
+      "valuation"
+    ],
+    "readingMinutes": 17,
+    "href": "reports/20261207_Investment_Insight_Buffett_Shareholder_Return.html",
+    "coverImage": "covers/2026-12-07-note-13ejtnd.webp",
+    "shareCardImage": "covers/share/2026-12-07-note-13ejtnd.jpg",
+    "coverThumbnail": "covers/2026-12-07-note-13ejtnd-450.webp"
+  },
+  {
     "id": "2026-12-07-basics-1xejeo1",
     "type": "basics",
     "typeLabel": "Market Basics",
