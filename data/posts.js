@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-07-basics-1xejeo1",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-07",
+    "reportDate": "2026-12-07",
+    "registeredDate": "2026-12-07",
+    "registeredAt": "2026-12-07T09:43:38.735Z",
+    "legacyImport": false,
+    "title": "Why Buying an IPO on Day One Can Backfire",
+    "seoTitle": "Korean IPOs: First-Day Trading, Opening Prices and Equal Allocation",
+    "subtitle": "",
+    "description": "Why can Korean IPOs fall on their first trading day? Understand the offer price, 60–400% price range, equal and pro rata allocation, lock-ups and tradable shares through three November listings and an interactive calculator.",
+    "summary": "Hana Aero (Nov. 20; bookbuilding 1,051:1; offer ₩5,700) rose 98% intraday but closed +6.14%. Its lock-up ratio was 4.16% by institutional bids, 72.69% by allotment (IB Tomato). Youngkwang YKMC (1,342:1 retail) gave each applicant 1 share, 33% a second by lottery; closed −16%. Korea's first-day range: 60–400% of offer price. Of 33 IPOs by Oct. 13, 25 closed above offer on day one; all were below debut closes by Oct. 13. By end-Nov., only 4 of 54 were above offer.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "ipo"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/Snowshagal_Market_Basics_27_IPO_First_Day_EN.html",
+    "translationGroup": "2026-12-07-basics-c66lqk",
+    "coverImage": "covers/2026-12-07-basics-1xejeo1.webp",
+    "shareCardImage": "covers/share/2026-12-07-basics-1xejeo1.jpg",
+    "coverThumbnail": "covers/2026-12-07-basics-1xejeo1-450.webp"
+  },
+  {
     "id": "2026-12-07-basics-c66lqk",
     "type": "basics",
     "typeLabel": "시장 입문",
