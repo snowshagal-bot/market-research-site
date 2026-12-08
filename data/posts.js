@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-09-basics-3pysls",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-08T17:13:45.977Z",
+    "legacyImport": false,
+    "title": "올해 배당, 기준일은 어디서 보나",
+    "seoTitle": "배당기준일 확인하는 법, 12월 공시 읽기: 올해 배당 기준일은 어디서 보나",
+    "subtitle": "",
+    "description": "내 종목 배당기준일이 12월 31일인지, 이듬해로 옮겼는지 어디서 확인하나. 12월 DART 공시 두 가지(「현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정」, 「주주명부폐쇄기간또는기준일설정」)의 목적·설정사유 칸 읽는 법, 정관·사업보고서·거래소 연말 일정·앱의 예상 날짜 확인법, 기준일이 휴장일이나 토요일일 때 마지막 매수일 세는 법을 삼성전자·현대차 실제 일정으로 정리했다.",
+    "summary": "배당기준일은 그해 공시로 확인한다. 2025년 12월 삼성전자와 현대차는 둘 다 12월 31일을 기준일로 알렸지만, 삼성전자는 주주총회와 결산배당 주주를 함께 정했고 현대차는 주주총회 주주만 정했다. 현대차는 2026년 1월 29일 보통주 1주당 기말배당안 2,500원과 기준일 2월 28일(토)을 함께 정해, 배당안을 보고 2월 25일(수)까지 살 수 있었다. 공시 제목보다 목적·설정사유 칸과 주석을 읽어야 한다. 주총용 기준일 공시만으로는 배당기준일을 알 수 없고, 배당기준일이 정해져도 배당 여부와 금액은 이사회나 주총 결의로 따로 정한다. 기준일을 옮길 수 있게 정관을 고친 상장사는 2026년 3월 말 1,371곳(55.3%)이다. 12월 31일 기준일 종목의 올해 마지막 매수일은 거래소 연간 일정 기준 12월 28일(월)이다.",
+    "tags": [
+      "korea",
+      "earnings",
+      "market-basic",
+      "allocation"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-data-guide-06-dividend-record-date.html",
+    "coverImage": "covers/2026-12-09-basics-3pysls.webp",
+    "shareCardImage": "covers/share/2026-12-09-basics-3pysls.jpg",
+    "coverThumbnail": "covers/2026-12-09-basics-3pysls-450.webp"
+  },
+  {
     "id": "2026-12-08-daily-10svvyv",
     "type": "daily",
     "typeLabel": "Daily",

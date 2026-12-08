@@ -346,5 +346,11 @@ window.TAG_REGISTRY = {
     "en": "IPO",
     "group": "company-policy",
     "custom": true
+  },
+  "allocation": {
+    "ko": "배당",
+    "en": "Allocation",
+    "group": "company-policy",
+    "custom": true
   }
 };
