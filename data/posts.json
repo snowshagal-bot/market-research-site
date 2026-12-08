@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-09-note-1vnbskj",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-08T17:24:02.985Z",
+    "legacyImport": false,
+    "title": "K뷰티 수출 증가분의 64%는 북미와 유럽에서 나왔다",
+    "seoTitle": "K뷰티 수출 증가분 64%는 북미·유럽",
+    "subtitle": "",
+    "description": "화장품 수출이 1~11월 34% 늘었고 11월엔 53% 늘어 하반기로 갈수록 빨라졌다. 늘어난 몫의 64%를 채운 북미와 유럽, 물류 거점이 섞인 유럽 숫자, 중국과 주가, 미국 관세까지 키움증권 집계로 짚었다.",
+    "summary": "관세청 통계를 합산한 1~11월 화장품 수출은 132.2억 달러로 34% 늘었다. 상반기 +27%에서 하반기(7~11월) +43%로 빨라졌고, 명절이 낀 달을 묶은 9~11월 합산도 산업통상부 발표 기준 약 46% 늘었다. 늘어난 약 33.5억 달러 가운데 유럽이 34%, 북미가 30%를 채워 아시아 비중은 51%에서 42%로 내려왔다. 다만 11월 유럽 주요국 증가분의 상당 부분이 네덜란드·영국 물류 거점행이어서 판매로 이어졌는지는 아직 모른다. 중국은 7~11월 기준 4년 감소를 멈췄지만 수입시장 점유율은 13.0%로 2019년(21.5%)과 거리가 멀다. 화장품 업종 주가는 한 달 새 코스피를 23.3%p 앞섰지만 이익은 아직 확인 전이다. 12월 수출, 1월 미국 관세 공청회, 1~2월 4분기 실적에서 현지 판매와 이익으로 이어지는지 확인해야 한다.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "korea",
+      "beauty",
+      "earnings"
+    ],
+    "readingMinutes": 18,
+    "href": "reports/20261209_Investment_Insight_K_Beauty_Export_Acceleration.html",
+    "coverImage": "covers/2026-12-09-note-1vnbskj.webp",
+    "shareCardImage": "covers/share/2026-12-09-note-1vnbskj.jpg",
+    "coverThumbnail": "covers/2026-12-09-note-1vnbskj-450.webp"
+  },
+  {
     "id": "2026-12-09-basics-tiyd31",
     "type": "basics",
     "typeLabel": "Market Basics",
