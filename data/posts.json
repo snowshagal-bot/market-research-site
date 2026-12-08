@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-08-daily-10svvyv",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-08",
+    "reportDate": "2026-12-08",
+    "registeredDate": "2026-12-08",
+    "registeredAt": "2026-12-08T08:52:25.308Z",
+    "legacyImport": false,
+    "title": "KOSPI rebounds 2% despite U.S. chip selloff, closes at day’s high",
+    "subtitle": "",
+    "description": "Battery and financial stocks led a rebound as LG Energy Solution restarted 13 of 15 facilities. Dec. 8 KOSPI: 5,328.41 (+2.00%); foreigners net sold ₩1.005tn (preliminary). What drove the rally and what to watch next.",
+    "summary": "Citi cut Nvidia’s target ($240 to $190); Bernstein downgraded Micron. Dec. 7: Nvidia fell 5.72%, SOX 3.96%. KOSPI opened at 5,113.64 (−2.11%), hit 5,105.98, then rallied on batteries and financials. LG Energy Solution rose 7.95% (13/15 sites restarted); both chip giants gained. Close: session high of 5,328.41 (+2%). Preliminary KRX flows: foreign −₩1.005tn, institutions +₩308.3bn, other corporations +₩914.2bn. 79.6% rose; ~35% of Dec. 3–7 losses recovered. Watch flows and follow-through.",
+    "takeaway": "Battery and financial stocks led the rebound after the U.S. chip selloff; both chip giants joined, and the KOSPI closed at its session high.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-08_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-08-daily-b1dkgy",
+    "coverImage": "covers/2026-12-08-daily-10svvyv.webp",
+    "shareCardImage": "covers/share/2026-12-08-daily-10svvyv.jpg",
+    "coverThumbnail": "covers/2026-12-08-daily-10svvyv-450.webp"
+  },
+  {
     "id": "2026-12-08-daily-b1dkgy",
     "type": "daily",
     "typeLabel": "주식 리포트",
