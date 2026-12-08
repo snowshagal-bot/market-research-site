@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-09-basics-tiyd31",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-08T17:19:37.180Z",
+    "legacyImport": false,
+    "title": "This Year's Dividend: Where to Find the Record Date",
+    "seoTitle": "How to Find a Korean Stock's Dividend Record Date: Reading December Filings",
+    "subtitle": "",
+    "description": "Is your Korean stock's dividend record date Dec. 31, or has it moved to next year? How to read the purpose and reason lines in two December DART filings, where to check the articles, annual report, the Korea Exchange's year-end calendar and app 'expected' dates, and how to count the last day to buy when the record date is a holiday or a Saturday, with Samsung Electronics and Hyundai Motor examples.",
+    "summary": "Check the dividend record date in that year's filings. In December 2025, Samsung and Hyundai both announced a Dec. 31 record date; Samsung used it for its dividend, Hyundai only for its shareholders' meeting. Hyundai later set a ₩2,500 plan with a Saturday, Feb. 28 record date, so investors could buy by Feb. 25. Read the purpose or reason line and its footnote. 1,371 listed firms (55.3%) can now move the date. For a Dec. 31 record date this year, the last day to buy is Dec. 28.",
+    "tags": [
+      "korea",
+      "earnings",
+      "market-basic",
+      "allocation"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-data-guide-06-dividend-record-date_EN.html",
+    "translationGroup": "2026-12-09-basics-3pysls",
+    "coverImage": "covers/2026-12-09-basics-tiyd31.webp",
+    "shareCardImage": "covers/share/2026-12-09-basics-tiyd31.jpg",
+    "coverThumbnail": "covers/2026-12-09-basics-tiyd31-450.webp"
+  },
+  {
     "id": "2026-12-09-basics-3pysls",
     "type": "basics",
     "typeLabel": "시장 입문",
