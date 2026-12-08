@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-08-daily-b1dkgy",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-08",
+    "reportDate": "2026-12-08",
+    "registeredDate": "2026-12-08",
+    "registeredAt": "2026-12-08T08:33:55.499Z",
+    "legacyImport": false,
+    "title": "미국 반도체 급락 딛고 2% 반등, 코스피 하루 고가에서 마감",
+    "subtitle": "",
+    "description": "LG에너지솔루션 생산시설 15곳 중 13곳 재가동 소식과 2차전지·금융 강세로 반등 · 12월 8일 코스피 5,328.41(+2.00%) · 외국인 1조50억 순매도(잠정) · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "7일(현지) 씨티의 엔비디아 목표주가 하향(240→190달러), 번스타인의 마이크론 투자의견 하향 등이 겹치며 엔비디아 -5.72%, 필라델피아 반도체지수 -3.96% · 코스피는 2.11% 내린 5,113.64로 출발해 9시대 5,105.98까지 밀렸으나 2차전지·금융 강세로 반등 · LG에너지솔루션은 개장 전 생산시설 15곳 중 13곳 재가동 소식에 7.95% 상승 · 두 대형 반도체도 상승 마감 · 종가 5,328.41(+2.00%)이 곧 하루 고가 · 한국거래소 정규시장 집계 기준 잠정치로 외국인 1조50억 순매도, 기관 3,083억과 기타법인 등 9,142억 순매수 · 오른 종목 79.6% · 3일 이후 낙폭의 약 35% 회복 · 다음 거래일은 외국인 순매수 복귀와 반등 지속 여부를 확인",
+    "takeaway": "미국 반도체 급락 뒤 2차전지·금융 강세로 반등, 두 대형 반도체도 합류해 하루 고가 마감",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-08_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-08-daily-b1dkgy.webp",
+    "shareCardImage": "covers/share/2026-12-08-daily-b1dkgy.jpg",
+    "coverThumbnail": "covers/2026-12-08-daily-b1dkgy-450.webp"
+  },
+  {
     "id": "2026-12-07-note-f4m82x",
     "type": "note",
     "typeLabel": "Investment Insights",
