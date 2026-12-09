@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-09-basics-1bmuew8",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-09T14:44:15.270Z",
+    "legacyImport": false,
+    "title": "Why Surging Stocks in Korea Get an Investment Warning",
+    "seoTitle": "Korea's Market Alerts: Investment Caution, Warning and Risk Explained",
+    "subtitle": "",
+    "description": "Why does Korea Exchange (KRX) flag surging stocks? Learn how Investment Caution, Warning and Risk differ, what happens to margin purchases and cash deposits, when trading may be halted, and how warnings are lifted, using AXGATE, Dream Security and SK hynix.",
+    "summary": "AXGATE rose 122% in five trading days and received a KRX Investment Warning on Dec. 7, 2026. Korea's three-level alert system recorded 3,026 designations in 2025. Warnings alone do not halt trading; margin loans and collateral use are barred, and December notices require 100% cash upfront. Removal thresholds vary by designation type (45%/75% vs. 60%/100%). Of 1,548 Warning and Risk designations from 2022 to Aug. 2026, 68% had lower closes after 20 trading days.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/en/Snowshagal_Market_Basics_28_Market_Alerts_EN.html",
+    "coverImage": "covers/2026-12-09-basics-1bmuew8.webp",
+    "shareCardImage": "covers/share/2026-12-09-basics-1bmuew8.jpg",
+    "coverThumbnail": "covers/2026-12-09-basics-1bmuew8-450.webp"
+  },
+  {
     "id": "2026-12-09-basics-7a875d",
     "type": "basics",
     "typeLabel": "시장 입문",
