@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-09-daily-zjgkxo",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-09T09:34:49.872Z",
+    "legacyImport": false,
+    "title": "Chip selloff ahead of the Fed, KOSPI down 1.27%, yet most stocks rise",
+    "subtitle": "",
+    "description": "Dec. 9: KOSPI falls 1.27% to 5,260.88 as Samsung Electronics and SK hynix decline ahead of the Fed decision. Foreign net sales of ₩920.9bn (preliminary). Why the market fell and what to watch next.",
+    "summary": "Ahead of the Fed decision (~95% odds of a 25bp hike as of Dec. 7), U.S. chips fell and JPMorgan reportedly cut its 2027 base-case KOSPI forecast from 12,500 to 7,200. KOSPI fell 1.27% to 5,260.88, giving back 65% of Dec. 8’s gain. Two chipmakers contributed an estimated −1.33 pp, yet 52.5% of stocks rose. Cooling stocks rallied early after Samsung’s ₩19tn deal. Preliminary net flows: foreign −₩920.9bn, institutions −₩372.2bn, other corporations +₩949.1bn. Next: Fed and Broadcom.",
+    "takeaway": "Large chipmakers dragged the KOSPI lower ahead of the Fed decision, even as a majority of stocks advanced.",
+    "tags": [
+      "kospi",
+      "flows",
+      "foreign-investors",
+      "kosdaq",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-09_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-09-daily-1r12vqm",
+    "coverImage": "covers/2026-12-09-daily-zjgkxo.webp",
+    "shareCardImage": "covers/share/2026-12-09-daily-zjgkxo.jpg",
+    "coverThumbnail": "covers/2026-12-09-daily-zjgkxo-450.webp"
+  },
+  {
     "id": "2026-12-09-daily-1r12vqm",
     "type": "daily",
     "typeLabel": "주식 리포트",
