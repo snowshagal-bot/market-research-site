@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-09-daily-1r12vqm",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-09",
+    "reportDate": "2026-12-09",
+    "registeredDate": "2026-12-09",
+    "registeredAt": "2026-12-09T09:29:31.411Z",
+    "legacyImport": false,
+    "title": "연준 앞 반도체 매도, 코스피 1.27% 하락, 오른 종목은 절반 넘어",
+    "subtitle": "",
+    "description": "연준 금리 결정 경계와 미국 반도체 약세에 삼성전자·SK하이닉스 하락 · 12월 9일 코스피 5,260.88(-1.27%) · 외국인 9,209억 순매도(잠정) · 하락 이유와 다음 거래일 확인할 것",
+    "summary": "한국시간 10일 새벽 미국 연준 금리 결정(CME 페드워치 7일 현지 기준 0.25%p 인상 약 95%)을 앞두고 8일(현지) 나스닥은 0.84% 올랐지만 필라델피아 반도체지수는 0.65%, 엔비디아는 0.77% 내려 5거래일 연속 하락 · 8일 장 마감 뒤 JP모간의 내년 코스피 기본 전망치 하향(1만2,500→7,200) 보도도 겹쳐 코스피는 1.63% 내린 5,241.31로 출발, 고가도 8일 종가에 못 미친 채 5,260.88(-1.27%)로 마감해 8일 상승분의 약 65%를 반납 · 삼성전자 -2.46%·SK하이닉스 -3.23% 두 종목 추정 기여가 약 -1.33%p로 지수 하락보다 컸고 오른 종목은 52.5% · 삼성전자의 모덱서스 19조원 인수 계약 발표 뒤 장 초반 냉각 관련주는 강세 · 정규장 잠정치로 외국인 9,209억·기관 3,722억 순매도, 기타법인 등 9,491억 순매수 · 다음 거래일은 연준 결정과 브로드컴 실적 뒤 외국인 방향과 두 반도체 반등을 확인",
+    "takeaway": "연준 결정을 앞두고 반도체 대형주가 지수를 끌어내렸지만 오른 종목은 절반을 넘은 장",
+    "tags": [
+      "kospi",
+      "flows",
+      "foreign-investors",
+      "kosdaq",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-09_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-09-daily-1r12vqm.webp",
+    "shareCardImage": "covers/share/2026-12-09-daily-1r12vqm.jpg",
+    "coverThumbnail": "covers/2026-12-09-daily-1r12vqm-450.webp"
+  },
+  {
     "id": "2026-12-09-note-1jv192f",
     "type": "note",
     "typeLabel": "Investment Insights",
