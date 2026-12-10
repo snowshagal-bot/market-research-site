@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-note-vpcbtd",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-10T15:42:21.318Z",
+    "legacyImport": false,
+    "title": "한미 금리 차는 9월과 같은데, 원/달러는 60원 낮다",
+    "seoTitle": "연준 인상에도 원/달러는 9월보다 60원 낮다",
+    "subtitle": "",
+    "description": "연준이 9월에 이어 12월 10일(한국시간) 두 번째로 금리를 올렸지만 원/달러는 하루 1원 움직였다. 한미 금리 차는 9월 첫 인상 직후와 같은 1.00%p인데 환율은 60원 낮다. 금리 경로와 달러 수급, 남은 변수를 짚었다.",
+    "summary": "미국 연준은 12월 10일 새벽(한국시간) 기준금리 목표 범위를 4.00~4.25%로 0.25%p 올렸다. 점도표의 2027년 말 중간값은 4.6%로 두 차례 추가 인상에 해당하지만, 국내 증권사 9곳 중 다섯 곳은 그보다 적게 본다. 9월 첫 인상 날 12.8원 뛰었던 원/달러(하나은행 매매기준율)는 이날 1,321.0원으로 1.0원 오르는 데 그쳤다. 9월엔 미국 국채금리·달러·유가 상승과 외국인 대량 매도가 겹쳤다. 9월 17일과 12월 10일의 한미 금리 차는 똑같이 1.00%p인데, 그 사이 원/달러는 60.7원 내렸고 달러인덱스는 4.5% 올랐다. 역대 1·2위인 9·10월 경상흑자와 사상 최대 기업 외화예금이 외화 공급 여력을 넓혔지만, 관건은 그 외화가 실제 원화로 바뀌는지다. 같은 두 달 내국인 해외 증권투자 증가와 외국인 국내 증권투자 감소도 각각 300억 달러를 넘었다. 이어 나온 미국 11월 CPI는 예상과 같았고, 1월 인상 확률은 약 80%로 올랐다.",
+    "tags": [
+      "u-s-a",
+      "korea",
+      "fx",
+      "rates",
+      "korea-treasury-bond"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/20261211_Investment_Insight_Fed_Hike_Won_Strength.html",
+    "coverImage": "covers/2026-12-11-note-vpcbtd.webp",
+    "shareCardImage": "covers/share/2026-12-11-note-vpcbtd.jpg",
+    "coverThumbnail": "covers/2026-12-11-note-vpcbtd-450.webp"
+  },
+  {
     "id": "2026-12-11-basics-1bpzlh8",
     "type": "basics",
     "typeLabel": "Market Basics",
