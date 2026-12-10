@@ -352,5 +352,11 @@ window.TAG_REGISTRY = {
     "en": "Allocation",
     "group": "company-policy",
     "custom": true
+  },
+  "bonus-issue-of-shares": {
+    "ko": "무상증자",
+    "en": "Bonus issue of shares",
+    "group": "company-policy",
+    "custom": true
   }
 };
