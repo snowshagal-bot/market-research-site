@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-basics-1bpzlh8",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-10",
+    "registeredAt": "2026-12-10T12:25:41.505Z",
+    "legacyImport": false,
+    "title": "Free Shares in a Bonus Issue: Why Does the Price Halve?",
+    "seoTitle": "Bonus Issues in Korea: Ex-Rights Reference Prices, Record Dates and New Share Listings",
+    "subtitle": "",
+    "description": "A Korean bonus issue converts reserves into share capital without raising cash. Using ActRO's one-for-one issue, learn how the ex-rights reference price, record date, T+2 settlement, and new share listing affect the value of your holdings, and what happened to stocks after bonus issues.",
+    "summary": "ActRO's 1-for-1 bonus issue lowers the ex-rights reference price from ₩9,950 to ₩4,975. At 1:06 p.m. KST on Dec. 10, shares traded at ₩5,770 (+15.98%). No cash is raised: ₩4.786bn of share premium becomes share capital. Value includes bonus shares due, even before their scheduled Dec. 30 listing. Korea's T+2 settlement determines eligibility. In a 2022 sample, mean ex-rights day gains fell from 6.61% to 1.59% excluding limit-up stocks.",
+    "tags": [
+      "korea",
+      "bonus-issue-of-shares",
+      "rights-offering"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/en/Snowshagal_Market_Basics_29_Bonus_Issue_EN.html",
+    "translationGroup": "2026-12-11-basics-1y0bhmc",
+    "coverImage": "covers/2026-12-11-basics-1bpzlh8.webp",
+    "shareCardImage": "covers/share/2026-12-11-basics-1bpzlh8.jpg",
+    "coverThumbnail": "covers/2026-12-11-basics-1bpzlh8-450.webp"
+  },
+  {
     "id": "2026-12-11-basics-1y0bhmc",
     "type": "basics",
     "typeLabel": "시장 입문",
