@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-11-note-175lkk4",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-10T16:08:05.744Z",
+    "legacyImport": false,
+    "title": "Same U.S.–Korea rate gap as in September. USD/KRW is 60 won lower.",
+    "seoTitle": "USD/KRW Is 60 Won Lower Than in September Despite Fed Hike",
+    "subtitle": "",
+    "description": "The Fed raised rates again on Dec. 9 (Dec. 10 in Korea), yet USD/KRW rose just 1 won that day. The U.S.–Korea policy rate gap is the same as after September's first hike, at 1.00 percentage point, while USD/KRW is 60 won lower. We examine expected rate paths, dollar flows and risks to the won.",
+    "summary": "Fed target range: 4.00–4.25%. The 2027 median implies two more hikes; five of nine brokers expect fewer. USD/KRW rose just 1 to 1,321.0 on Dec. 10, down 60.7 from Sept. 17 despite a 4.5% DXY rise and the same 1 pp rate gap. Record current account surpluses and FX deposits expand potential FX supply; conversions matter. Residents added $33.53bn in foreign portfolio assets; nonresidents reduced Korean portfolio investment by $31.21bn over two months. January hike odds rose to ~80% after CPI.",
+    "tags": [
+      "u-s-a",
+      "korea",
+      "fx",
+      "rates",
+      "korea-treasury-bond"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/en/20261211_Investment_Insight_Fed_Hike_Won_Strength_EN.html",
+    "translationGroup": "2026-12-11-note-vpcbtd",
+    "coverImage": "covers/2026-12-11-note-175lkk4.webp",
+    "shareCardImage": "covers/share/2026-12-11-note-175lkk4.jpg",
+    "coverThumbnail": "covers/2026-12-11-note-175lkk4-450.webp"
+  },
+  {
     "id": "2026-12-11-note-vpcbtd",
     "type": "note",
     "typeLabel": "투자 인사이트",
