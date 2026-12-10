@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-10-daily-iqzzcv",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-10",
+    "reportDate": "2026-12-10",
+    "registeredDate": "2026-12-10",
+    "registeredAt": "2026-12-10T08:30:50.243Z",
+    "legacyImport": false,
+    "title": "KOSPI opens 3% higher on U.S. chip rebound, closes up 1.71%",
+    "subtitle": "",
+    "description": "Micron led a U.S. chip rebound, with Broadcom earnings and Nvidia’s filing adding support after hours. KOSPI closed at 5,351.09 (+1.71%); foreign net sales were ₩456.9bn (preliminary). What drove the rally and what to watch next.",
+    "summary": "A 3.29% rebound in U.S. chip stocks, Broadcom’s earnings beat and Nvidia’s filing lifted KOSPI 3.10% at the open. It closed at 5,351.09 (+1.71%), recouping Dec. 9’s loss. The Fed raised its 2027 rate projection; CPI and derivatives expiry were in focus. Two chipmakers drove ~76% of the gain; 47.4% of stocks rose. Preliminary flows: foreign −₩456.9bn (fifth day), retail −₩691.4bn, institutions +₩207.9bn, other corporations +₩940.4bn. Next: foreign flows, breadth and both chipmakers.",
+    "takeaway": "The KOSPI opened 3% higher on a U.S. chip rebound, but gains were concentrated in two chipmakers and foreign investors sold for a fifth day.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-10_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-10-daily-ex4a2v",
+    "coverImage": "covers/2026-12-10-daily-iqzzcv.webp",
+    "shareCardImage": "covers/share/2026-12-10-daily-iqzzcv.jpg",
+    "coverThumbnail": "covers/2026-12-10-daily-iqzzcv-450.webp"
+  },
+  {
     "id": "2026-12-10-daily-ex4a2v",
     "type": "daily",
     "typeLabel": "주식 리포트",
