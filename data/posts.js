@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-10-daily-ex4a2v",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-10",
+    "reportDate": "2026-12-10",
+    "registeredDate": "2026-12-10",
+    "registeredAt": "2026-12-10T08:18:56.083Z",
+    "legacyImport": false,
+    "title": "미국 반도체 반등에 3% 뛴 코스피, 상승 폭 줄여 1.71% 마감",
+    "subtitle": "",
+    "description": "마이크론 급등과 장 마감 뒤 브로드컴·엔비디아 호재에 미국 반도체 반등, 삼성전자·SK하이닉스 상승 · 12월 10일 코스피 5,351.09(+1.71%) · 외국인 4,569억 순매도(잠정) · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "9일(현지) 정규장에서 마이크론 +11.11%·엔비디아 +2.28% 등으로 필라델피아 반도체지수가 3.29% 오른 데 이어 장 마감 뒤 브로드컴 호실적과 엔비디아 분기보고서 제출이 더해지자 코스피는 3.10% 높은 5,424.23으로 출발 · 10시 45분대 +0.60%까지 밀렸다가 5,351.09(+1.71%)로 마감해 9일 하락분은 되찾음 · 내년 말 미국 금리 전망 상향과 10일 밤 소비자물가 경계, 선물·옵션 동시만기와 코스피200 정기 변경 전날이 겹친 장 · 두 반도체 추정 기여 약 +1.30%p로 상승분의 약 4분의 3, 오른 종목은 47.4% · 정규장 잠정치로 외국인 4,569억·개인 6,914억 순매도, 기관 2,079억·기타법인 등 9,404억 순매수 · 다음 거래일은 외국인 순매수 전환, 오른 종목 비율 회복, 두 반도체 이틀째 상승을 확인",
+    "takeaway": "미국 반도체 반등에 3% 뛰었지만 상승은 두 반도체에 몰리고 외국인은 닷새째 판 장",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-10_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-10-daily-ex4a2v.webp",
+    "shareCardImage": "covers/share/2026-12-10-daily-ex4a2v.jpg",
+    "coverThumbnail": "covers/2026-12-10-daily-ex4a2v-450.webp"
+  },
+  {
     "id": "2026-12-09-basics-1bmuew8",
     "type": "basics",
     "typeLabel": "Market Basics",
