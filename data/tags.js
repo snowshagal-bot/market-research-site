@@ -358,5 +358,11 @@ window.TAG_REGISTRY = {
     "en": "Bonus issue of shares",
     "group": "company-policy",
     "custom": true
+  },
+  "delisting": {
+    "ko": "상장 폐지",
+    "en": "Delisting",
+    "group": "company-policy",
+    "custom": true
   }
 };

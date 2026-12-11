@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-basics-1r53gsd",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-11T13:49:06.402Z",
+    "legacyImport": false,
+    "title": "거래정지된 내 종목, 상장폐지되나",
+    "seoTitle": "상장적격성 실질심사 뜻·절차·거래재개: 거래정지된 내 종목, 상장폐지되나",
+    "subtitle": "",
+    "description": "상장적격성 실질심사는 숫자 미달로 퇴출을 정하는 형식적 사유와 달리, 거래소가 회사의 계속성과 경영 투명성을 따져 상장유지·개선기간·상장폐지를 고르는 심사다. 대상 여부부터 기업심사위원회, 2심, 정리매매와 그 뒤까지의 관문과 기한, 오스템임플란트·신라젠·파멥신의 결말, 재개 첫날 값을 정리했다.",
+    "summary": "엔켐은 12월 9일 회생절차 개시를 신청해 거래가 멈췄다. 10일 법원의 재산보전처분이 나왔지만 개시 결정은 아니며, 이 정지는 상장적격성 실질심사와 다른 절차다. 실질심사는 횡령·배임이나 중대한 공시 위반처럼 회사의 신뢰를 흔드는 일이 생기면 거래를 멈추고, 거래소가 계속성과 투명성을 따져 상장유지·개선기간·상장폐지 가운데 하나를 고르는 절차다. 대상 여부, 기업심사위원회, 이의신청 뒤 2심을 거치며 개선기간은 코스피·코스닥 모두 합쳐 최대 1년이다. 신라젠은 892일 만에 다시 열렸지만 상한가로 마친 첫날에도 정지 전보다 10.3% 낮았다. 파멥신은 728일 뒤 정리매매 첫날 218원으로 마쳤고, 최근 5년 상장폐지 가처분은 85건 중 2건만 받아들여졌다. 상장폐지 뒤 K-OTC 거래와 공시로 내 종목의 단계를 찾는 법도 정리했다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "delisting"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/basics-30-listing-review.html",
+    "coverImage": "covers/2026-12-11-basics-1r53gsd.webp",
+    "shareCardImage": "covers/share/2026-12-11-basics-1r53gsd.jpg",
+    "coverThumbnail": "covers/2026-12-11-basics-1r53gsd-450.webp"
+  },
+  {
     "id": "2026-12-11-daily-1s4wpo4",
     "type": "daily",
     "typeLabel": "Daily",
