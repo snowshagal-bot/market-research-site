@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-daily-emnu88",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-11T08:43:09.014Z",
+    "legacyImport": false,
+    "title": "AI 자금 우려에 코스피 5.36% 급락, 저가 부근 5,064 마감",
+    "subtitle": "",
+    "description": "엔스케일의 미국 데이터센터 공사 일시 중단 계획에 AI 자금 조달 우려, 미국 반도체 급락 · 12월 11일 코스피 5,064.32(-5.36%) · 외국인 2조6,909억 순매도(잠정) · 하락 이유와 다음 거래일 확인할 것",
+    "summary": "9일(현지) 엔비디아가 투자한 영국 엔스케일이 자금 조달 미완료로 웨스트버지니아 데이터센터 공사의 단계적 일시 중단 계획을 낸 뒤 10일(현지) 미국에서 AI 자금 조달 우려에 필라델피아 반도체지수가 4.69% 내렸고, 소비자물가는 근원까지 예상과 같았지만 9일 인상 뒤 추가 인상 경계를 덜어주지 못함 · 코스피는 3.95% 낮게 출발해 9시 7분 매도 사이드카, 9시 55분대 -2.96%까지 낙폭을 줄였다가 다시 밀려 5,064.32(-5.36%)로 저가 부근 마감 · 열 종목 중 여덟 하락(오른 종목 13.0%), 대만 -5.31%·일본 -3.76% 동반 · 삼성전자 -5.89%·SK하이닉스 -8.12% 두 종목 추정 기여 약 -3.25%p · 정규장 잠정치로 외국인 2조6,909억·기관 5,392억 순매도, 개인 2조3,549억·기타법인 등 8,752억 순매수, 외국인 엿새째 순매도 · 다음 거래일은 외국인 순매수 전환, 11일 종가 위 마감, 두 반도체 반등을 확인",
+    "takeaway": "AI 인프라 자금 우려가 반도체를 끌어내리며 열 종목 중 여덟이 내린 장",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "foreign-investors",
+      "ai",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-11_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-11-daily-emnu88.webp",
+    "shareCardImage": "covers/share/2026-12-11-daily-emnu88.jpg",
+    "coverThumbnail": "covers/2026-12-11-daily-emnu88-450.webp"
+  },
+  {
     "id": "2026-12-11-note-175lkk4",
     "type": "note",
     "typeLabel": "Investment Insights",
