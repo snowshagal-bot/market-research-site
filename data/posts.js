@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-basics-1jlsusv",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-11T14:06:18.390Z",
+    "legacyImport": false,
+    "title": "Trading in my stock is suspended. Will it be delisted?",
+    "seoTitle": "Korea's Listing Eligibility Review: Trading Suspensions, Delisting and Resumption",
+    "subtitle": "",
+    "description": "How the Korea Exchange assesses continued listing eligibility, from initial screening and committee decisions to improvement periods, appeals and delisting. Three cases show how long trading suspensions can last, how reopening prices are set and what happens to shares before and after delisting.",
+    "summary": "Enchem’s Dec. 9 rehabilitation filing halted trading; the Dec. 10 court orders did not commence proceedings. Korea’s separate listing review weighs business continuity and transparency; improvement periods total at most one year. SillaJen resumed after 892 days but closed 10.3% below its pre-halt price. PharmAbcine began liquidation trading after 728 days, closing at ₩218. Courts granted only 2 of 85 delisting injunction applications in 2021–2025. Learn the review stages and K-OTC options.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "delisting"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/en/Snowshagal_Market_Basics_30_Listing_Review_EN_v2.html",
+    "translationGroup": "2026-12-11-basics-1r53gsd",
+    "coverImage": "covers/2026-12-11-basics-1jlsusv.webp",
+    "shareCardImage": "covers/share/2026-12-11-basics-1jlsusv.jpg",
+    "coverThumbnail": "covers/2026-12-11-basics-1jlsusv-450.webp"
+  },
+  {
     "id": "2026-12-11-basics-1r53gsd",
     "type": "basics",
     "typeLabel": "시장 입문",
