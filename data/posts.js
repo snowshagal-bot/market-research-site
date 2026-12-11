@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-11-daily-1s4wpo4",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-11",
+    "reportDate": "2026-12-11",
+    "registeredDate": "2026-12-11",
+    "registeredAt": "2026-12-11T09:06:49.342Z",
+    "legacyImport": false,
+    "title": "KOSPI plunges 5.36% on AI funding fears, closes near its low at 5,064",
+    "subtitle": "",
+    "description": "Nscale’s planned pause at a U.S. data center raises AI financing concerns. Chip stocks slide, the KOSPI falls 5.36% to 5,064.32 and foreign investors sell a net ₩2.69tn (preliminary). What drove the selloff and what to watch next.",
+    "summary": "Nscale’s planned construction pause stoked AI financing fears. The Philadelphia Semiconductor Index fell 4.69%; U.S. CPI met forecasts but rate hike fears persisted. KOSPI plunged 5.36% to 5,064.32, near its low. Only 13% of stocks rose. Samsung Electronics and SK hynix accounted for ~61% of the loss (est.). Sixth day of foreign net selling: ₩2.69tn; institutions −₩539.2bn, retail +₩2.35tn, other corporations +₩875.2bn (prelim.). Watch foreign buying, a higher close and both chipmakers.",
+    "takeaway": "AI infrastructure funding fears drove chip stocks lower as roughly eight in ten KOSPI stocks fell.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "foreign-investors",
+      "ai",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-11_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-11-daily-emnu88",
+    "coverImage": "covers/2026-12-11-daily-1s4wpo4.webp",
+    "shareCardImage": "covers/share/2026-12-11-daily-1s4wpo4.jpg",
+    "coverThumbnail": "covers/2026-12-11-daily-1s4wpo4-450.webp"
+  },
+  {
     "id": "2026-12-11-daily-emnu88",
     "type": "daily",
     "typeLabel": "주식 리포트",
