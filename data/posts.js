@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-12-weekly-p7dx62",
+    "type": "weekly",
+    "typeLabel": "Weekly",
+    "lang": "en",
+    "date": "2026-12-12",
+    "reportDate": "2026-12-12",
+    "registeredDate": "2026-12-12",
+    "registeredAt": "2026-12-12T10:37:32.875Z",
+    "legacyImport": false,
+    "title": "15 sectors rose, but the KOSPI fell 3.4%",
+    "subtitle": "",
+    "description": "The KOSPI fell 3.38% to 5,064.32 in the week of Dec. 7–11. Fifteen of 24 sectors rose, but Samsung Electronics and SK Hynix dragged the index lower. Next week: Oracle and Micron earnings, the BOJ and foreign selling.",
+    "summary": "KOSPI fell 3.38% to 5,064.32 after Friday’s 5.36% selloff on AI funding fears. 15 of 24 sectors rose; Samsung Electronics and SK Hynix contributed about −3.3 pp (estimate). Foreign net sales: ₩5.664tn; other corporations: +₩4.575tn. The SOX rebounded 4.24% Friday, but AI cloud stocks fell. Next week: can the KOSPI recover half of Friday’s loss, both chipmakers regain Dec. 10 closes after Micron earnings, and foreign selling stop? Oracle Dec. 15; Micron and BOJ Dec. 18 (KST).",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/en/2026-12-12_Snowshagal_Weekly_EN.html",
+    "translationGroup": "2026-12-12-weekly-1e702qh",
+    "coverImage": "covers/2026-12-12-weekly-p7dx62.webp",
+    "shareCardImage": "covers/share/2026-12-12-weekly-p7dx62.jpg",
+    "coverThumbnail": "covers/2026-12-12-weekly-p7dx62-450.webp"
+  },
+  {
     "id": "2026-12-12-weekly-1e702qh",
     "type": "weekly",
     "typeLabel": "위클리 리포트",
