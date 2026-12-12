@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-12-weekly-1e702qh",
+    "type": "weekly",
+    "typeLabel": "위클리 리포트",
+    "lang": "ko",
+    "date": "2026-12-12",
+    "reportDate": "2026-12-12",
+    "registeredDate": "2026-12-12",
+    "registeredAt": "2026-12-12T10:26:03.018Z",
+    "legacyImport": false,
+    "title": "업종 열다섯이 올랐는데 지수는 3.4% 내린 한 주",
+    "subtitle": "",
+    "description": "코스피는 12월 둘째 주 3.38% 내려 5,064.32. 업종 24개 중 15개가 올랐지만 삼성전자와 SK하이닉스가 지수를 끌어내렸습니다. 다음 주는 15일 오라클, 18일 마이크론 실적과 일본은행, 외국인 순매도를 봅니다.",
+    "summary": "목요일까지 2.09% 오른 코스피가 금요일 AI 인프라 자금 조달 우려에 5.36% 내려 한 주 -3.38%(5,064.32). 코스피 업종 24개 중 15개가 올랐지만 삼성전자 -6.83%·SK하이닉스 -7.02% 두 종목의 추정 하락 기여도가 약 -3.3%p로 지수 하락 폭과 거의 같음. 지주·2차전지·제약은 올랐고 외국인은 닷새 모두 순매도해 -5조6,640억, 기타법인 등은 +4조5,750억. 금요일 밤 미국은 필라델피아 반도체 +4.24%로 반등했지만 AI 클라우드주는 약세. 다음 주 세 질문은 코스피의 금요일 낙폭 절반 회복, 마이크론 실적 뒤 두 반도체의 10일 종가 회복, 외국인 순매도 중단. 15일 오라클, 18일 마이크론과 일본은행.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 5,
+    "href": "reports/2026-12-12_Snowshagal_Weekly.html",
+    "coverImage": "covers/2026-12-12-weekly-1e702qh.webp",
+    "shareCardImage": "covers/share/2026-12-12-weekly-1e702qh.jpg",
+    "coverThumbnail": "covers/2026-12-12-weekly-1e702qh-450.webp"
+  },
+  {
     "id": "2026-12-12-note-1fk9swv",
     "type": "note",
     "typeLabel": "Investment Insights",
