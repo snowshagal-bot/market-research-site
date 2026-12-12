@@ -364,5 +364,11 @@ window.TAG_REGISTRY = {
     "en": "Delisting",
     "group": "company-policy",
     "custom": true
+  },
+  "holding-company": {
+    "ko": "지주사",
+    "en": "Holding company",
+    "group": "company-policy",
+    "custom": true
   }
 };

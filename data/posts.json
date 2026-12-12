@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-12-note-143z0dq",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-12",
+    "reportDate": "2026-12-12",
+    "registeredDate": "2026-12-12",
+    "registeredAt": "2026-12-12T10:04:01.322Z",
+    "legacyImport": false,
+    "title": "지주사 랠리, 2~3월 배당 결의가 시험대다",
+    "seoTitle": "지주사 랠리, 2~3월 배당 결의가 시험대다",
+    "subtitle": "",
+    "description": "주가 누르기 방지법 통과 뒤 저PBR 지주회사가 이틀 새 평균 9.3% 올랐다. 한화투자증권 가정에서 순위 관련 두 예외가 가능한 곳은 37곳 중 5곳이다. 0.8배까지의 거리, PBR 위치별로 볼 것과 2~3월 배당 결의를 짚었다.",
+    "summary": "12월 2일 국회를 통과한 상속세 및 증여세법 개정안은 2028년부터 PBR 0.8배 미만 상장사 최대주주 등의 주식을 주가 대신 순자산과 이익으로 평가해, 낮은 주가로 세금을 줄이던 유인을 약하게 만들었다. 한화투자증권 가정에서 순위가 조건인 두 예외가 가능한 저PBR 지주회사는 37곳 중 5곳이고, 시행령이 지주회사를 따로 묶으면 21곳이다. 바닥에 걸린 회사라면 0.8배 아래에서 주가가 올라도 세금은 그대로고 낼 여력이 바뀐다. 배당 증액 후보 지주사 10곳 중 4곳의 PBR은 최대주주 할증 등을 가정한 모의 기준선 0.48배보다 낮았다. 2022~2025년 결산 저PBR 표본에서 배당을 다시 늘린 기업은 이듬해 지수 대비 성과가 7.7%p 높았지만, 두 집단 모두 네 해 중 세 해는 지수를 밑돌았고 미리 산 경우의 유의한 우위는 없었다. 12월 11일 지주회사 지수 ETF는 랠리 직전 가격으로 돌아갔다.",
+    "tags": [
+      "korea",
+      "policy",
+      "holding-company",
+      "governance"
+    ],
+    "readingMinutes": 19,
+    "href": "reports/20261212_Investment_Insight_Holdco_Rally_Dividend.html",
+    "coverImage": "covers/2026-12-12-note-143z0dq.webp",
+    "shareCardImage": "covers/share/2026-12-12-note-143z0dq.jpg",
+    "coverThumbnail": "covers/2026-12-12-note-143z0dq-450.webp"
+  },
+  {
     "id": "2026-12-11-basics-1jlsusv",
     "type": "basics",
     "typeLabel": "Market Basics",
