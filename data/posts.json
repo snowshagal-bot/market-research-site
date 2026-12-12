@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-12-note-1fk9swv",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-12",
+    "reportDate": "2026-12-12",
+    "registeredDate": "2026-12-12",
+    "registeredAt": "2026-12-12T10:08:37.068Z",
+    "legacyImport": false,
+    "title": "Korea's Holding Company Rally: February–March Dividend Decisions Are the Next Test",
+    "seoTitle": "Korea's Holding Company Rally: February–March Dividend Decisions Are the Next Test",
+    "subtitle": "",
+    "description": "Low-P/B Korean holding companies gained 9.3% in two days after tax reform to curb stock price suppression passed. Under Hanwha's assumptions, only five of 37 could qualify for either ranking-based valuation exception. We examine the distance to 0.8× book value, what to watch at different P/B levels, and the February–March dividend decisions.",
+    "summary": "Korea's Dec. 2 tax reform changes covered low-P/B valuations from 2028. Hanwha sees 5 of 37 holding companies potentially eligible for either ranking-based exception (21 if ranked separately). At the floor, a higher price below 0.8× eases relative tax burden, not tax due. Four of 10 dividend candidates trade below an illustrative 0.48×. Repeat dividend raisers led by 7.7 pp; both groups lagged the index in 3 of 4 years. Early buying showed no significant edge. The ETF gave back its rally.",
+    "tags": [
+      "korea",
+      "policy",
+      "holding-company",
+      "governance"
+    ],
+    "readingMinutes": 22,
+    "href": "reports/en/20261212_Investment_Insight_Holdco_Rally_Dividend_EN.html",
+    "translationGroup": "2026-12-12-note-143z0dq",
+    "coverImage": "covers/2026-12-12-note-1fk9swv.webp",
+    "shareCardImage": "covers/share/2026-12-12-note-1fk9swv.jpg",
+    "coverThumbnail": "covers/2026-12-12-note-1fk9swv-450.webp"
+  },
+  {
     "id": "2026-12-12-note-143z0dq",
     "type": "note",
     "typeLabel": "투자 인사이트",
