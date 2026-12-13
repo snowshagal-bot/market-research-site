@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-13-basics-1n8sfwz",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T11:11:58.266Z",
+    "legacyImport": false,
+    "title": "내 종목에 공개매수가 떴다, 응모해야 하나",
+    "seoTitle": "공개매수 뜻·응모 방법·세금: 내 종목에 공개매수가 떴다, 응모해야 하나",
+    "subtitle": "",
+    "description": "공개매수는 값·수량·기간을 공고하고 거래소 밖에서 주주에게 직접 주식을 사는 일이다. 공고에서 읽을 다섯 줄, 최소·최대 수량과 안분비례, 응모 절차와 마감 2영업일 전 매수, 장내 매도와 다른 세금, 한국앤컴퍼니·SM엔터테인먼트·신세계푸드의 결말을 정리했다.",
+    "summary": "지투지바이오가 메타바이오메드 주식을 1주 4,500원에 사겠다고 공고한 날, 주가는 상한가 4,620원으로 공개매수가를 넘었고, 12월 10일엔 4,475원으로 그 밑에서 마쳤다. 공개매수는 값·수량·기간을 미리 알리고 거래소 밖에서 주주에게 같은 값으로 주식을 사는 일이다. 다만 응모한 주식이 다 팔린다는 약속은 아니다. 응모가 최소 수량에 못 미치면 한 주도 사지 않는 조건이 붙기도 하고, 최대 수량을 넘으면 안분비례로 일부만 산다. 2023년 한국앤컴퍼니 공개매수는 값을 2만 4,000원으로 올리고도 응모 8.83%로 무산됐고, SM엔터테인먼트 공개매수에선 응모한 100주 가운데 44주만 팔렸다. 공개매수는 장외거래라 거래세 0.35%와 양도소득세가 붙을 수 있고, 주식은 마감 2영업일 전까지 사야 응모할 수 있다. 공고에서 읽을 다섯 줄과 응모·장내 매도·보유를 견주는 법을 정리했다.",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "market-basic"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/basics-31-tender-offer.html",
+    "coverImage": "covers/2026-12-13-basics-1n8sfwz.webp",
+    "shareCardImage": "covers/share/2026-12-13-basics-1n8sfwz.jpg",
+    "coverThumbnail": "covers/2026-12-13-basics-1n8sfwz-450.webp"
+  },
+  {
     "id": "2026-12-13-research-12ft9ez",
     "type": "research",
     "typeLabel": "Research",
