@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="color-scheme" content="only light"/>
+<title>Korea&#x27;s Short Selling Balance vs. Stock Lending Balance: Where to Find Them, How Late They Come | Snowshagal</title>
+<meta name="report-seo-title" content="Korea&#x27;s Short Selling Balance vs. Stock Lending Balance: Where to Find Them, How Late They Come | Snowshagal"/>
+<meta name="report-seo-description" content="Where to check Korea&#x27;s short-selling balance (reported net short positions) and stock lending balance, and how late each comes out. How to read the KRX Data Marketplace short-selling screens, KOFIA lending statistics and SEIBro, with T+2 reporting and same-day disclosure, using December 2026 news stories and an SK hynix example."/>
+<meta name="description" content="Where to check Korea&#x27;s short-selling balance (reported net short positions) and stock lending balance, and how late each comes out. How to read the KRX Data Marketplace short-selling screens, KOFIA lending statistics and SEIBro, with T+2 reporting and same-day disclosure, using December 2026 news stories and an SK hynix example."/>
+<meta name="report-date" content="2026-12-13"/>
+<meta name="report-summary" content="Korea&#x27;s short balance adds up net short positions that meet the reporting threshold; the lending balance counts stock loans not yet repaid. The short balance is tallied after reports due by T+2, while lending trades are disclosed the same day, as a rule. A Dec. 6 story&#x27;s short balance was as of Dec. 2, a Dec. 8 story&#x27;s lending balance as of Dec. 7. SK hynix&#x27;s reported short balance fell 97.4% on Nov. 25, its lending balance 6.9% over Nov. 24-30. Large holders are named; their balances aren&#x27;t."/>
+<meta name="report-cover-selector" content=".cover"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Snowshagal"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="&#x27;Short Balance Tops ₩22 Trillion&#x27; and &#x27;Lending Balance Falls,&#x27; Two Days Apart · Where Korea&#x27;s Short and Lending Balances Come From, and How Late"/>
+<meta property="og:description" content="Two Korean news stories, two days apart: the short balance grew in won, the lending balance fell. Their as-of dates were Dec. 2 and Dec. 7. What each number counts, where to find it and when it comes out. Data Guide, Part 7."/>
+<meta property="og:image" content="https://snowshagal.com/assets/social/basics-data-guide-07-short-balance-vs-lending_EN.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Short balance ₩22.0 trillion as of Dec. 2, 2026; lending balance ₩143.0 trillion as of Dec. 7. The short balance is tallied after T+2 reports; stock-lending trades are disclosed the same day, as a rule"/>
+<meta property="article:section" content="Market Basics"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="&#x27;Short Balance Tops ₩22 Trillion&#x27; and &#x27;Lending Balance Falls,&#x27; Two Days Apart · Where Korea&#x27;s Short and Lending Balances Come From, and How Late"/>
+<meta name="twitter:description" content="Two Korean news stories, two days apart: the short balance grew in won, the lending balance fell. Their as-of dates were Dec. 2 and Dec. 7. What each number counts, where to find it and when it comes out. Data Guide, Part 7."/>
+<meta name="twitter:image" content="https://snowshagal.com/assets/social/basics-data-guide-07-short-balance-vs-lending_EN.jpg"/>
+<meta name="twitter:image:alt" content="Short balance ₩22.0 trillion as of Dec. 2, 2026; lending balance ₩143.0 trillion as of Dec. 7. The short balance is tallied after T+2 reports; stock-lending trades are disclosed the same day, as a rule"/>
+<meta name="theme-color" content="#2A362E"/>
+<style>
+
+:root{
+  --surface-page:#ECEAE5;
+  --surface-band:#E3E0D9;
+  --surface-inner:#F1EFEA;
+  --surface-detail:#E8E5DF;
+  --surface-muted:#DAD6CE;
+  --ink:#2E2E2C;
+  --ink2:#43423E;
+  --body:#53514C;
+  --sub:#5A5751;
+  --muted:#65625B;
+  --line:#CEC9BF;
+  --line2:#DCD7CE;
+  --green:#46584D;
+  --green-dark:#2F3C34;
+  --green-soft:#DCE3DD;
+  --green-line:#AAB6AC;
+  --green-pale:#A8C6B4;
+  --stk:#3A3632;
+  --l2:#A9784A;
+  --l2-dark:#7A5A34;
+  --l2-soft:#EFE2CF;
+  --l2-line:#D2B48C;
+  --i2:#7A3F44;
+  --i2-soft:#EBDCDD;
+  --rec:#7A3F44;
+  --rec-soft:#F1E3E4;
+  --rec-line:#C29A9E;
+  --up:#B23A47;
+  --down:#3D6595;
+  --board:#2F3C34;
+  --chalk:#ECEAE3;
+  --chalk2:#B9C9BE;
+  --chalk-mark:#E6C98F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:58px;overflow-x:hidden}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--surface-page);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  line-height:1.58;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;line-break:strict;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(38px + env(safe-area-inset-bottom,0px));width:100%;position:relative}
+.up{color:var(--up)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+
+/* ── 상단바 ── */
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:rgba(236,234,229,.92);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(90,84,74,.13)}
+.tbin{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0)) 18px 9px}
+.tbin .brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tbin .brand i{font-style:normal;color:var(--green)}
+.tbin .ep{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:2px;background:rgba(90,84,74,.10)}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .1s linear}
+
+/* ── 표지 ── */
+.cover{margin:0 -16px;padding:18px 22px 15px;
+  background:linear-gradient(158deg,#36443B 0%,#2A362E 52%,#1F2721 100%);color:#EFEDE7}
+.cvkick{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#BFD2C6;border:1px solid rgba(168,198,180,.34);border-radius:999px;padding:5px 12px}
+.cvkick b{color:#EFEDE7;font-weight:800}
+.cvdate{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#9FB2A6;letter-spacing:.02em;vertical-align:middle}
+.cvtitle{margin:11px 0 0;font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#F4F2ED}
+.cvtitle span{display:block;color:var(--green-pale)}
+.cvsub{margin:11px 0 0;font-size:14px;line-height:1.58;font-weight:600;color:#C6D2CA}
+.cvmotif{margin:12px 0 0}
+.cvmotif svg{display:block;width:100%;height:auto;max-width:460px}
+.cvidx{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.cvidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:11.5px;font-weight:800;color:#D3DED7;background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,198,180,.22);border-radius:999px}
+.cvidx a b{color:var(--green-pale);font-weight:800;margin-right:5px}
+.cvstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.cvstat div{border:1px dashed rgba(236,234,227,.32);border-radius:10px;padding:8px 9px 9px;background:rgba(255,255,255,.04);min-width:0}
+.cvstat span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#9FB2A6;word-break:keep-all}
+.cvstat b{display:block;margin-top:3px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cvstat .hot b{color:#E6C98F}
+.cvstat em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#E6C98F;word-break:keep-all}
+.cvtime{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#9FB2A6}
+
+/* ── 요약 ── */
+.tldr{margin:18px 0 0;background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(46,46,44,.85);padding:13px 16px 15px}
+.tlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tlh b{font-size:21px;color:#B23A47;letter-spacing:0}
+.tlh span{font-size:12px;font-weight:800;color:var(--sub)}
+.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.pts li::before{content:"";position:absolute;left:4px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pts li b{color:var(--ink);font-weight:800}
+.pts.sm{gap:6px;margin-top:10px}
+.pts.sm li{font-size:14px;line-height:1.6;padding-left:15px}
+.pts.sm li::before{left:3px;width:5px;height:5px}
+.tiphint{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}
+.tiphint::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:3px;border-bottom:1.5px dashed #8B867E}
+
+/* ── 챕터 ── */
+.ch{margin:22px 0 8px}
+.chtop{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.chn{font-size:12px;font-weight:800;color:#EFEDE7;background:var(--ink);border-radius:4px;padding:3px 8px;letter-spacing:.04em}
+.chk{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--sub)}
+.cht{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.chrule{display:flex;height:3px;margin-top:11px;gap:2px}
+.chrule i{display:block;height:100%;flex:1}
+.chrule .r1{background:var(--stk)}
+.chrule .r2{background:var(--l2)}
+.chrule .r3{background:var(--i2)}
+.chrule .r4{background:var(--green)}
+
+/* ── 본문 ── */
+.p{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--body);font-weight:500;text-wrap:pretty}
+.p b{color:var(--ink);font-weight:800}
+.p.lead{font-size:16px;color:var(--ink2);font-weight:600}
+.hd{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.44;text-wrap:balance}
+.hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.q{margin:14px 0 0;font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.ilink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#A9784A;padding:4px 0}
+.ul{font-weight:800;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4.6 Q15 2.6 30 4.4 T60 4.2' fill='none' stroke='%23B23A47' stroke-opacity='.72' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:60px 8px;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{position:relative;margin:8px 2px 0;padding-left:16px;font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);text-wrap:pretty}
+.note::before{content:"※";position:absolute;left:0;top:0;color:var(--muted)}
+
+/* ── 배지 ── */
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;
+  color:#4A4438;background:var(--l2-soft);border:1px solid var(--l2-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ── 문제 카드 ── */
+.pop{margin:14px 0 0;background:var(--surface-inner);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--ink);color:#EDEAE4}
+.poph b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.poph .vb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D9D4CA}
+.popb{padding:13px 14px 14px}
+.popq{margin:0;font-size:15.5px;line-height:1.52;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.opts{display:grid;gap:6px;margin:12px 0 0;grid-template-columns:1fr}
+.opt{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#F7F6F2;border-radius:10px;
+  font-weight:800;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  white-space:normal;text-align:left;padding:10px 13px;font-size:14.5px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.opt:hover{border-color:var(--sub)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#F4F2ED}
+.opt.no{background:#E3E0D9;border-color:#E3E0D9;color:var(--muted);text-decoration:line-through}
+.opt.ok::before{content:"✓ "}
+.opt.no::before{content:"✗ "}
+.opt[aria-disabled="true"]{cursor:default}
+.popans{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line)}
+.popans[hidden]{display:none}
+.verdict{display:inline-block;font-size:12px;font-weight:800;color:#F4F2ED;background:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:8px;white-space:pre-line}
+.verdict:focus{outline:none}
+.verdict:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.popnote{margin:9px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.popnote b{color:var(--ink);font-weight:800}
+
+/* ── 타임라인 ── */
+.tline{list-style:none;margin:12px 0 0;padding:0}
+.tline li{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.tline time{padding-top:2px;font-size:14px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tline p{position:relative;margin:0;padding:0 0 13px 16px;border-left:2px solid #CFC9BE;font-size:15px;line-height:1.6;font-weight:600;color:var(--body)}
+.tline li:last-child p{border-left-color:transparent;padding-bottom:0}
+.tline p::before{content:"";position:absolute;left:-7px;top:.42em;width:12px;height:12px;border-radius:50%;background:#FBF8F1;border:2px solid var(--green);box-sizing:border-box}
+.tline li.hot time{color:#B23A47}
+.tline li.hot p{font-weight:800;color:var(--ink)}
+.tline li.hot p::before{background:#B23A47;border-color:#B23A47}
+
+/* ── 판서 ── */
+.board{margin:14px -16px 0;padding:15px 22px 16px;background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.04),transparent 50%)}
+.bdk{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--chalk2);margin-bottom:9px}
+.bdk:before{content:"";width:18px;height:2px;background:var(--chalk-mark);border-radius:2px}
+.bdt{position:relative;margin:0;font-size:20px;line-height:1.42;font-weight:800;letter-spacing:-.04em;color:#F6F4EE;text-wrap:balance}
+.board .bdt.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-size:26px;line-height:1.34;letter-spacing:0;font-weight:700}
+.btab{position:relative;display:grid;margin:12px 0 0;border:1px solid rgba(236,234,227,.22);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.btab span{padding:8px 8px;font-size:12.5px;font-weight:800;text-align:left;border-bottom:1px solid rgba(236,234,227,.12);color:#EDEBE4;word-break:keep-all;line-height:1.45}
+.btab span.h{font-size:10.5px;color:var(--chalk2);background:rgba(255,255,255,.05);letter-spacing:.02em}
+.btab span.l{font-size:12.3px}
+.btab span.e{border-bottom:0}
+.btab .hi{color:var(--chalk-mark)}
+.btab .term{padding:6px 3px;border-bottom:0;font-size:inherit;font-weight:inherit;color:inherit}
+.btab .term .tip{padding:9px 11px;border-bottom:0;font-size:12px;font-weight:600;line-height:1.52;color:#F2F0EB;text-align:left}
+.figh{display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;margin-bottom:9px}
+.figh b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.figh span{font-size:12px;font-weight:700;color:var(--sub)}
+.calc{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.calc span{padding:7px 9px;font-size:13px;font-weight:700;color:var(--body);background:#F7F6F2;border-bottom:1px solid var(--line2);text-align:right;word-break:keep-all;line-height:1.4}
+.calc span.h{font-size:12px;font-weight:800;color:var(--muted);background:var(--surface-detail)}
+.calc span.l{text-align:left;font-weight:800;color:var(--ink);font-size:12.5px}
+.calc span.e{border-bottom:0}
+.calc span.hot{color:#B23A47;font-weight:800}
+.calc span small{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--sub);white-space:normal}
+
+/* ── 시뮬레이터 ── */
+.sim{margin:14px -16px 0;padding:14px 16px 15px;background:var(--surface-band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.simhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+.simhd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.simhd span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.simp{margin:5px 4px 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.simp b{color:var(--ink);font-weight:800}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface-inner);border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.ddlb{margin:12px 4px 0;font-size:12px;font-weight:800;color:var(--sub)}
+.iflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.df{background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;padding:7px 4px 8px;text-align:center;transition:background .15s,border-color .15s;min-width:0}
+.df i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;line-height:1.25}
+.df b small{display:block;margin-top:2px;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df.ok{background:var(--green-soft);border-color:var(--green-line)}
+.df.ok b{color:var(--green-dark)}
+.df.no{background:var(--rec-soft);border-color:var(--rec-line)}
+.df.no b{color:var(--rec)}
+.df.ok b small,.df.no b small{color:inherit;opacity:.9}
+.simmsg{margin:0;padding:10px 12px;background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink);min-height:6.4em;text-wrap:pretty}
+.simfoot{margin:8px 4px 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+
+/* ── 접힘 ── */
+.foldwrap{margin:14px 0 0}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface-detail);margin:0 0 8px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:11px 15px;font-size:13px;font-weight:800;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";font-size:18px;font-weight:800;color:var(--green);line-height:.9}
+details.fold[open]>summary:after{content:"−"}
+details.fold .fb{padding:0 15px 14px}
+.foldwrap.more{margin-top:16px}
+.foldwrap.more summary em{font-style:normal;display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--green);border:1px solid var(--green-line);border-radius:999px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fb p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--body);font-weight:600}
+.fb p:last-child{margin-bottom:0}
+.fb p b{color:var(--ink);font-weight:800}
+.gloss{display:grid;grid-template-columns:100px 1fr;gap:7px 11px;margin:2px 0 0;font-size:12.5px}
+.gloss dt{font-weight:800;color:#4B4740}
+.gloss dd{margin:0;color:var(--body);line-height:1.52}
+.src{margin:0;padding-left:26px;display:grid;gap:5px}
+.src li{font-size:12px;line-height:1.52;color:var(--body);font-weight:600}
+.src li b{color:var(--ink)}
+.src a{color:var(--ink2);font-weight:700;text-decoration:underline;text-decoration-color:#A9A49B;text-underline-offset:3px;padding:2px 0;word-break:keep-all}
+.disc{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:12px 8px 0;font-weight:500}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:9px 0 4px;font-weight:800;letter-spacing:-.01em}
+
+/* ── 툴팁 ── */
+.term{display:inline;padding:6px 3px;margin:0 -3px;border-bottom:0;line-height:inherit;white-space:nowrap;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;font-weight:800;color:var(--ink);
+  text-decoration:underline dashed #8B867E;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:text;user-select:text;
+  touch-action:manipulation;-webkit-touch-callout:none}
+.term .tip{position:fixed;left:12px;top:0;min-width:160px;max-width:min(248px,calc(100vw - 28px));
+  background:#33322F;color:#F2F0EB;font-size:12px;font-weight:600;line-height:1.52;padding:9px 11px;border-radius:9px;
+  box-shadow:0 8px 22px rgba(0,0,0,.24);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;white-space:normal;text-align:left;text-decoration:none}
+.term .tip:after{content:"";position:absolute;top:100%;left:var(--ax,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:#33322F}
+.term .tip.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#33322F}
+.term.open .tip{opacity:1;visibility:visible;pointer-events:auto}
+.board .term{color:inherit;text-decoration-color:rgba(236,234,227,.55)}
+@media(hover:hover) and (pointer:fine){
+.term{cursor:help}
+.term:hover{text-decoration-color:var(--ink)}
+.board .term:hover{text-decoration-color:#F4F2ED}}
+
+/* ── 손그림 ── */
+.sdefs{position:absolute;width:0;height:0;overflow:hidden}
+.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-weight:700;letter-spacing:-.02em}
+.doodle{margin:14px 0 0;padding:8px 6px 4px;background:var(--surface-inner);border:1px solid var(--line);border-radius:14px}
+.doodle svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.doodle figcaption{margin:2px 8px 6px;font-size:12px;line-height:1.5;font-weight:700;color:var(--muted);text-align:center}
+
+/* ── 오답노트 ── */
+.trapwrap{margin:16px 0 0;border:1.5px solid var(--i2);border-radius:12px;overflow:hidden}
+.traphd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--i2);color:#F6EEEF}
+.traphd b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.traphd i{font-style:normal;font-size:11px;font-weight:700;color:#E5C9CC}
+.trap{display:grid;gap:1.5px;background:var(--line)}
+.trap .ti{padding:10px 13px;background:var(--surface-inner)}
+.trap .tk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.trap .tx{margin-top:3px;font-size:14px;font-weight:800;color:var(--i2);line-height:1.48;letter-spacing:-.02em}
+.trap .tx span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 5.2 Q6 2.4 12 4.8 T24 4.6 T36 5.4 T48 4.6' fill='none' stroke='%23B23A47' stroke-opacity='.6' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 60%;background-size:48px 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trap .to{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.56;text-wrap:pretty}
+.trap .to b{color:var(--ink);font-weight:800}
+
+/* ── 엔딩 ── */
+.final{margin:16px -16px 0;padding:18px 22px;background:linear-gradient(155deg,#36443B 0%,#232C26 100%);color:#EFEDE7;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-46px;bottom:-58px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,198,180,.18)}
+.final .fk{position:relative;font-size:12px;font-weight:800;letter-spacing:.13em;color:#A0B4A6;margin-bottom:10px}
+.final p{position:relative;margin:0;font-weight:800;letter-spacing:-.04em;color:#F4F2ED}
+.final .f1{font-size:19px;line-height:1.5;text-wrap:balance}
+.final .f1 b{color:var(--green-pale);background:linear-gradient(transparent 58%,rgba(230,201,143,.36) 58%,rgba(230,201,143,.36) 94%,transparent 94%);padding:0 2px}
+.final .f2{margin-top:11px;padding-top:10px;border-top:1px solid rgba(168,198,180,.22);font-size:15px;line-height:1.58;color:#DCE6DE;text-wrap:pretty}
+:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.cover :focus-visible{outline-color:#F4F2ED}
+@media(max-width:360px){
+.cvtitle{font-size:27px}
+.cvstat b{font-size:17px}
+.cvstat div{padding:7px 6px 8px}
+.q{font-size:17px}
+.final .f1{font-size:17px}
+.cht{font-size:21px}
+.btab span{padding:7px 6px;font-size:11.8px}
+.gloss{grid-template-columns:86px 1fr}
+}
+
+/* ── 데스크톱 ── */
+@media(min-width:768px){
+.app{max-width:770px;padding-left:28px;padding-right:28px}
+.topbar{margin:0 -28px}
+.cover{margin:0 -28px;padding:44px 40px 34px}
+.cvtitle{font-size:44px}
+.cvsub{font-size:15px;max-width:30em}
+.cvstat b{font-size:30px}
+.cvstat span{font-size:12px}
+.ch{margin-top:48px}
+.cht{font-size:29px}
+.q{font-size:24px}
+.p{font-size:16px}
+.pts li{font-size:16px}
+.tline p{font-size:16px}
+.board,.sim,.final{margin-left:-28px;margin-right:-28px}
+.board{padding:26px 40px}
+.bdt{font-size:24px}
+.board .bdt.hand{font-size:30px}
+.sim{padding:24px 34px}
+.final{padding:32px 40px}
+.final .f1{font-size:25px}
+.final .f2{font-size:18px}
+.trap{grid-template-columns:1fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important;animation:none!important}}
+
+/* 18편 읽기 개선: 줄 카드 */
+.rows{margin:12px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.rows .rw{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.rows .rw:first-child{border-top:0}
+.rows .rk{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+.rows .rk small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub)}
+.rows .rk .term{white-space:normal}
+.rows .rv{font-size:14.5px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.rows .rv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.rows .rw.hot .rk{color:#B23A47}
+.rows .rw.hot .rk .term{color:#B23A47}
+.rows.sm{margin:9px 0 2px;padding:0 12px}
+.rows.sm .rw{padding:7px 0;grid-template-columns:96px 1fr}
+.rows.sm .rk,.rows.sm .rv{font-size:13.5px}
+@media(min-width:768px){
+.rows{padding:4px 18px}
+.rows .rw{grid-template-columns:118px 1fr;gap:16px}
+.rows .rv{font-size:15.5px}
+.rows .rk{font-size:15px}}
+@media(max-width:360px){
+.rows{padding:2px 11px}
+.rows .rw{grid-template-columns:80px 1fr;gap:9px}
+.rows .rv{font-size:14px}
+.rows.sm .rw{grid-template-columns:88px 1fr}}
+
+/* ═════ 20편 추가 ═════ */
+/* 표지 글씨 */
+.cvstat span{font-size:11.5px}
+.cvstat em{font-size:12px}
+/* 심화 접기 안 타임라인 */
+.fb .tline{margin:4px 0 4px}
+.fb .tline p{margin:0;font-size:13.5px;line-height:1.58}
+.fb .tline li:last-child p{padding-bottom:0}
+.fb .tline time{font-size:13px}
+/* 계산기 */
+.seg{display:grid;gap:6px;margin:6px 0 0}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:5px 3px;
+  font-size:13.5px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;text-align:center}
+.seg .chip small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--sub)}
+.seg .chip.on{color:#F4F2ED}
+.seg .chip.on small{color:#CFCAC0}
+@media(max-width:360px){
+.seg .chip{font-size:12.5px;padding:5px 2px}
+.seg .chip small{font-size:10.5px}
+}
+.rows .rv b.up{color:var(--up)}
+@media(min-width:768px){
+.trap{grid-template-columns:1fr 1fr}}
+.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive}
+
+/* 붙임 쪽지 */
+.memo{position:relative;margin:16px 6px 0;padding:13px 14px 12px;background:#FBF3D5;border-radius:4px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);transform:rotate(-.4deg)}
+.memo::before{content:"";position:absolute;top:-8px;left:50%;width:62px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2.5deg);border-radius:2px}
+.memo b{display:block;font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-size:18px;font-weight:700;color:#B23A47;line-height:1.3}
+.memo p{margin:3px 0 0;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--ink2);text-wrap:pretty}
+
+/* 내 증권사 카드 */
+.pick{margin:12px 0 0}
+.pchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pchips .chip{min-height:40px;border-radius:10px;padding:5px 2px;font-size:13px;line-height:1.2;word-break:keep-all;text-align:center}
+.pchips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.pick:not(.js) .pchips{display:none}
+.pick.js:not(.all) .bcard{display:none}
+.pick.js:not(.all) .bcard.on{display:block}
+.bcards{display:grid;gap:12px;margin-top:10px}
+.bcard{background:var(--surface-inner);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--green);color:#F4F2ED}
+.bhd b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.bhd span{flex:none;padding:2px 8px;border-radius:999px;border:1px solid rgba(236,234,227,.45);font-size:11px;font-weight:800;color:#DCE6DF;white-space:nowrap}
+.bdl{margin:0;padding:2px 13px}
+.bdl > div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line);align-items:baseline}
+.bdl > div:first-child{border-top:0}
+.bdl dt{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all}
+.bdl dd{margin:0;font-size:14px;line-height:1.58;font-weight:600;color:var(--body);text-wrap:pretty}
+.bdl dd b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.bsrc{margin:0;padding:9px 13px 11px;font-size:12px;line-height:1.6;font-weight:700;color:var(--muted)}
+.bsrc a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+@media(min-width:768px){
+.pchips{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pick.all .bcards,.pick:not(.js) .bcards{grid-template-columns:1fr 1fr;align-items:start}
+.bdl > div{grid-template-columns:104px 1fr}
+.bdl dd{font-size:14.5px}
+}
+
+/* 체크리스트 */
+.cklist{margin:24px 4px 0;background:#FBF3D5;border-radius:6px;padding:13px 12px 10px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);position:relative}
+.cklist::before{content:"";position:absolute;top:-8px;left:50%;width:72px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2deg);border-radius:2px}
+.ckh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.ckh b{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-size:20px;font-weight:700;color:var(--ink);line-height:1.2}
+.ckh span{font-size:13px;font-weight:800;color:#B23A47;font-variant-numeric:tabular-nums}
+.ckb{appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:start;width:100%;margin:0;padding:8px 4px;border:0;border-top:1px dashed rgba(122,90,52,.35);background:none;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ckb::before{content:"";width:18px;height:18px;margin-top:2px;border:2px solid var(--ink2);border-radius:4px;background:#FFFDF4;box-sizing:border-box}
+.ckb[aria-pressed="true"]::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.4-6.6' fill='none' stroke='%23F4F2ED' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--green)}
+.ckb span{font-size:14px;line-height:1.5;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.ckb span b{color:var(--ink);font-weight:800}
+.ckb[aria-pressed="true"] span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(70,88,77,.5)}
+.ckdone{margin:4px 2px 0;min-height:1.5em;font-size:12.5px;font-weight:800;color:var(--green)}
+.rows .rk b.hand{display:inline-block;min-width:16px;margin-right:3px;font-size:18px;font-weight:700;color:#B23A47;line-height:1;vertical-align:-1px}
+.cvjump{display:block;margin:10px 0 0;padding:10px 12px;border:1px dashed rgba(236,234,227,.55);border-radius:10px;color:#F2E3C4;font-size:13.5px;font-weight:800;text-align:center;text-decoration:none;letter-spacing:-.01em}
+.cvjump:hover{background:rgba(236,234,227,.08)}
+
+/* 3편 · 카드 칩 여섯 개 */
+.pchips{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:768px){
+.pchips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* 5편: 기사 한 줄 읽기 */
+#tsim .seg .chip{min-height:50px}
+#tsim .seg .chip small{white-space:nowrap}
+#tsim .df b{font-size:14px}
+#tsim .df.ok i,#tsim .df.no i{color:inherit;opacity:.85}
+@media(max-width:360px){
+#tsim .df b{font-size:12.5px}
+#tsim .seg .chip small{font-size:10.5px}}
+.nfx{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.nfx b{color:var(--ink);font-weight:800}
+.tline.w2 li{grid-template-columns:74px 1fr}
+#tsim .seg .chip small{white-space:nowrap}
+.bdline{position:relative;margin:12px 0 0;padding:10px 12px;border:1.5px dashed rgba(230,201,143,.55);border-radius:10px;font-size:14.5px;line-height:1.52;font-weight:800;color:#F6F4EE;letter-spacing:-.03em}
+.bdline b{color:var(--chalk-mark)}
+.cmp2 span{text-align:left}
+.rcase{margin:14px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-left:4px solid #B23A47;border-radius:12px;padding:11px 12px 12px}
+.rcase .calc span{text-align:left}
+.btab span small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--chalk2);line-height:1.3}
+.board .bdp{position:relative;margin:9px 0 0;font-size:13px;line-height:1.62;font-weight:600;color:#CFDBD2}
+#pick .pchips .chip[data-b="all"]{grid-column:1/-1}
+
+/* English-only typographic adjustments; original illustrations, panels, and geometry preserved. */
+html[lang="en"] body{font-family:Inter,"Segoe UI",Arial,"Liberation Sans",sans-serif;letter-spacing:0;word-break:normal;line-break:auto}
+html[lang="en"] .hand,html[lang="en"] .board .bdt.hand{font-family:"Comic Sans MS","Comic Neue","Segoe Print","Liberation Sans",cursive;letter-spacing:0}
+html[lang="en"] .cvtitle,html[lang="en"] .cht,html[lang="en"] .q{letter-spacing:-.028em}
+html[lang="en"] .cvstat b{font-size:clamp(15px,4vw,22px);letter-spacing:-.028em;white-space:normal;overflow-wrap:normal}
+html[lang="en"] .cvstat span{font-size:10.5px}
+html[lang="en"] .cvstat em{font-size:10.5px}
+html[lang="en"] .rows .rk,html[lang="en"] .rows .rv{overflow-wrap:break-word}
+html[lang="en"] .tline time{font-size:12.5px}
+html[lang="en"] .tline li{grid-template-columns:58px 1fr}
+html[lang="en"] .opt{overflow-wrap:break-word}
+@media(max-width:360px){
+html[lang="en"] .cvstat div{padding:7px 5px}
+html[lang="en"] .cvstat b{font-size:15px}
+html[lang="en"] .cvstat span{font-size:9.5px}
+html[lang="en"] .cvstat em{font-size:9.5px}}
+@media(min-width:768px){
+html[lang="en"] .cvstat b{font-size:28px}
+html[lang="en"] .cvstat span{font-size:12px}}
+html[lang="en"] [lang="ko"]{word-break:keep-all}
+html[lang="en"] .rows .rv b.up{white-space:nowrap}
+.rows .rv b.up{color:var(--up)}
+html[lang="en"] .rows .rw{grid-template-columns:96px 1fr}
+@media(min-width:768px){
+html[lang="en"] .rows .rw{grid-template-columns:128px 1fr}}
+@media(max-width:360px){
+html[lang="en"] .rows .rw{grid-template-columns:84px 1fr}}
+html[lang="en"] .memo b,html[lang="en"] .ckh b{font-family:"Comic Sans MS","Comic Neue","Segoe Print","Liberation Sans",cursive;font-size:16px}
+html[lang="en"] .pchips .chip{font-size:12px}
+html[lang="en"] .bhd{flex-wrap:wrap;gap:4px 8px}
+html[lang="en"] .bhd b{font-size:15px}
+html[lang="en"] .bdl > div{grid-template-columns:82px 1fr}
+html[lang="en"] .bdl dt,html[lang="en"] .bdl dd{word-break:normal;overflow-wrap:break-word}
+html[lang="en"] .board .bdt.hand{font-size:21px}
+html[lang="en"] .seg .chip{font-size:12px}
+html[lang="en"] .seg .chip small{font-size:10px}
+html[lang="en"] .rows .rk b.hand{font-size:15px}
+@media(min-width:768px){
+html[lang="en"] .bdl > div{grid-template-columns:110px 1fr}
+html[lang="en"] .board .bdt.hand{font-size:26px}}
+html[lang="en"] .tline.w2 li{grid-template-columns:76px 1fr}
+html[lang="en"] .tline.w2 time{font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<span id="top"></span>
+<svg class="sdefs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="chalk" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#B23A47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <div class="tbin">
+    <span class="brand"><i>Data Guide</i> · Part 7</span>
+    <span class="ep" aria-hidden="true">07</span>
+  </div>
+  <div class="prog"><i id="pg"></i></div>
+</header>
+
+<main>
+<!-- ══════ Cover ══════ -->
+<div class="cover">
+  <span class="cvkick">Finding Market Data <b>07</b></span>
+  <time class="cvdate" datetime="2026-12-13">Dec.&nbsp;13, 2026 · Market Basics</time>
+  <h1 class="cvtitle">Short Balance vs. Lending Balance: <span>Where to Find Them, How Late They Come</span></h1>
+  <p class="cvsub">Two Korean news stories, Dec.&nbsp;6 and Dec.&nbsp;8.<br/>"Short balance tops ₩22 trillion,"<br/>then "Lending balance falls for a third day."</p>
+  <div class="cvstat">
+    <div><span>Short balance · as of Dec.&nbsp;2</span><b>₩22.0tn</b><em>reported by T+2 (2 trading days)</em></div>
+    <div class="hot"><span>Lending balance · as of Dec.&nbsp;7</span><b>₩143.0tn</b><em>disclosed the same day, as a rule</em></div>
+    <div><span>SK hynix reported short balance</span><b>−97%</b><em>Nov.&nbsp;25 alone · did lending fall too?</em></div>
+  </div>
+  <div class="cvmotif">
+    <svg viewBox="0 0 320 150" role="img" aria-label="Chalkboard with two news stories two days apart. Left: short balance tops 22 trillion won, as of Dec. 2. Right: lending balance down for a third day, as of Dec. 7. Below: the as-of dates are Dec. 2 and Dec. 7. A character asks, up or down?">
+      <text class="hand" x="6" y="15" font-size="11.5" fill="rgba(236,234,227,.72)">Two stories, two days apart</text>
+      <g filter="url(#chalk)" stroke-linejoin="round">
+        <rect x="6" y="24" width="148" height="84" rx="6" fill="rgba(233,169,174,.14)" stroke="rgba(236,234,227,.85)" stroke-width="1.4"/>
+        <rect x="166" y="24" width="148" height="84" rx="6" fill="rgba(168,198,180,.20)" stroke="rgba(236,234,227,.85)" stroke-width="1.4"/>
+        <path d="M18 74 H142 M178 74 H302" stroke="rgba(236,234,227,.35)" stroke-width="1.2" stroke-dasharray="3 4"/>
+      </g>
+      <g class="hand" text-anchor="middle">
+        <text x="80" y="45" font-size="12.5" fill="rgba(236,234,227,.85)">Short balance</text>
+        <text x="80" y="64" font-size="14.5" fill="#F4D5D8">Tops 22tn won</text>
+        <text x="80" y="95" font-size="12" fill="rgba(236,234,227,.75)">as of Dec 2</text>
+        <text x="240" y="45" font-size="12.5" fill="rgba(236,234,227,.85)">Lending balance</text>
+        <text x="240" y="64" font-size="14.5" fill="#CFE0D5">3rd day down</text>
+        <text x="240" y="95" font-size="12" fill="rgba(236,234,227,.75)">as of Dec 7</text>
+      </g>
+      <text class="hand" x="8" y="128" font-size="12" fill="#F2E3C4">As of</text>
+      <text class="hand" x="8" y="144" font-size="12" fill="#F2E3C4">Dec 2 and 7</text>
+      <g filter="url(#chalk)"><path d="M154 116 H236 Q242 116 242 122 V138 Q242 144 236 144 H154 Q148 144 148 138 V122 Q148 116 154 116 Z M242 128 L252 131 L242 134" fill="rgba(236,234,227,.10)" stroke="rgba(236,234,227,.85)" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text class="hand" x="195" y="135" font-size="12" fill="rgba(236,234,227,.95)" text-anchor="middle">Up or down?</text>
+      <g transform="translate(262 108) scale(0.62)"><g filter="url(#rough)"><path d="M8 30 Q20 24 32 30 L35 54 Q20 60 5 54 Z" fill="#CFE0D5" stroke="#2E2E2C" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="16" r="12.5" fill="#FBF8F1" stroke="#2E2E2C" stroke-width="1.8"/></g><ellipse cx="12.5" cy="19.5" rx="2.6" ry="1.6" fill="#E9A9AE" opacity=".75"/><ellipse cx="27.5" cy="19.5" rx="2.6" ry="1.6" fill="#E9A9AE" opacity=".75"/><circle cx="16" cy="14.5" r="1.7" fill="#2E2E2C"/><circle cx="24" cy="14.5" r="1.7" fill="#2E2E2C"/><path d="M17 22 Q20 24 23 22" fill="none" stroke="#2E2E2C" stroke-width="1.4" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <div class="cvidx">
+    <a href="#p1"><b>01</b>Two stories</a>
+    <a href="#p2"><b>02</b>Where to look</a>
+    <a href="#p3"><b>03</b>Match the dates</a>
+  </div>
+  <a class="cvjump" href="#tsim">Jump to reading a headline <span aria-hidden="true">→</span></a>
+  <p class="cvtime">All times KST · About 12 minutes · 1 quiz · 1 thing to try</p>
+</div>
+
+<div class="tldr">
+  <div class="tlh"><b class="hand">Short on time?</b><span>Three-line summary</span></div>
+  <ul class="pts">
+    <li>The <b>short balance</b> adds up <span class="term">net short positions<span class="tip">Owing more shares than you hold. The gap is the size of the position.</span></span> left after borrowing and selling, but only those that <b>meet the reporting threshold</b>. The <b>lending balance</b> counts shares lent through stock lending and not yet returned. It also includes shares borrowed for ETF creation or arbitrage.</li>
+    <li>The Korea Exchange tallies the short balance after reports due within two trading days (<b>T+2</b>). Stock-lending trades are, as a rule, <b>disclosed the same day</b> through the Korea Financial Investment Association (KOFIA).</li>
+    <li>Look for the <b>as-of date</b> before the story's date. The two figures in the Dec.&nbsp;6 and Dec.&nbsp;8 stories were as of Dec.&nbsp;2 and Dec.&nbsp;7. <span class="ul">The KOSPI swung sharply in between.</span></li>
+  </ul>
+  <p class="tiphint">Hover over or tap an underlined term to see its definition.</p>
+</div>
+
+<!-- ══════ Chapter 1 ══════ -->
+<div class="ch" id="p1">
+  <div class="chtop"><span class="chn">01</span><span class="chk">The case</span></div>
+  <h2 class="cht">Are bets on a fall<br/>up or down?</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">On Sunday, Dec.&nbsp;6, a Korean news story ran with the gist "Short balance up ₩1.6 trillion, tops ₩22 trillion." The KOSPI had rebounded 13.87% over five trading days, yet the reported short balance had grown in won terms. Two days later, on Tuesday, Dec.&nbsp;8, another story said the stock-lending balance had fallen for a third straight day. The lending balance is often called a leading indicator of short selling, so at first glance the two stories seem to say opposite things.</p>
+<p class="q">So did bets on a fall go up, or down?</p>
+<p class="p">Neither story is wrong. First we line up the dates, then look at what each number counts, then at where to find it.</p>
+
+<figure class="doodle">
+  <svg viewBox="0 0 320 182" role="img" aria-label="Calendar from Dec. 2 to Dec. 8. The short balance as of Dec. 2 was due to be reported by Dec. 4 (T+2) and appeared in a Dec. 6 story. The lending balance as of Dec. 7 appeared in a Dec. 8 story. The KOSPI fell 5.01% on Dec. 4. Read two days apart, the as-of dates are Dec. 2 and Dec. 7">
+    <rect x="142" y="24" width="86" height="128" rx="6" fill="#E9E6E0"/>
+    <rect x="100" y="24" width="36" height="128" rx="6" fill="#B23A47" opacity=".10"/>
+    <g class="hand" font-size="12" fill="#53514C" text-anchor="middle">
+      <text x="30" y="18">Wed 2</text><text x="74" y="18">Thu 3</text><text x="118" y="18">Fri 4</text><text x="162" y="18">Sat 5</text><text x="206" y="18">Sun 6</text><text x="250" y="18">Mon 7</text><text x="294" y="18">Tue 8</text>
+    </g>
+    <g class="hand" font-size="11.5" fill="#2E2E2C"><text x="8" y="42">Short balance</text><text x="8" y="104">Lending balance</text></g>
+    <g filter="url(#rough)" stroke-linecap="round">
+      <path d="M14 62 H312" stroke="#CFC9BE" stroke-width="1.2"/>
+      <path d="M14 122 H312" stroke="#CFC9BE" stroke-width="1.2"/>
+      <path d="M38 58 C70 46 92 46 110 56" fill="none" stroke="#B23A47" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M126 62 C150 70 176 70 198 64" fill="none" stroke="#65625B" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <path d="M258 122 H284" fill="none" stroke="#2F3C34" stroke-width="1.5"/>
+      <circle cx="30" cy="62" r="7" fill="#B23A47" stroke="#2E2E2C" stroke-width="1.3"/>
+      <rect x="112" y="56" width="12" height="12" rx="2" fill="#FBF8F1" stroke="#2E2E2C" stroke-width="1.3"/>
+      <rect x="199" y="55" width="14" height="15" rx="2" fill="#F2D27A" stroke="#2E2E2C" stroke-width="1.3"/>
+      <circle cx="250" cy="122" r="7" fill="#2F3C34" stroke="#2E2E2C" stroke-width="1.3"/>
+      <rect x="287" y="115" width="14" height="15" rx="2" fill="#F2D27A" stroke="#2E2E2C" stroke-width="1.3"/>
+    </g>
+    <g class="hand" font-size="11" fill="#53514C" style="paint-order:stroke" stroke="#F1EFEA" stroke-width="4" stroke-linejoin="round" text-anchor="middle">
+      <text x="30" y="86" fill="#B23A47">As of</text>
+      <text x="118" y="86">T+2</text>
+      <text x="206" y="86" fill="#7A5A34">Story</text><text x="206" y="99" fill="#7A5A34">22tn</text>
+      <text x="250" y="146">As of</text>
+      <text x="316" y="106" text-anchor="end" fill="#7A5A34">Story 143tn</text>
+      <text x="118" y="146" fill="#B23A47" font-size="10">KOSPI</text>
+      <text x="118" y="160" fill="#B23A47">-5.01%</text>
+    </g>
+    <text class="hand" x="160" y="174" font-size="11" fill="#2F3C34" text-anchor="middle">Read 2 days apart, as of Dec 2 and Dec 7</text>
+  </svg>
+  <figcaption>Short balance: Korea Exchange tally (Newsis and Yonhap, Dec.&nbsp;6). Lending balance: Korea Financial Investment Association tally (SBS Biz and Yonhap, Dec.&nbsp;8). T+2 is the reporting deadline, following the exchange screen's note that reports are due "by the second day after the reporting obligation arises."</figcaption>
+</figure>
+
+<p class="note">The ₩22 trillion in the Dec.&nbsp;6 story was as of Dec.&nbsp;2; the ₩143 trillion in the Dec.&nbsp;8 story was as of Dec.&nbsp;7. In between, on Friday, Dec.&nbsp;4, the KOSPI fell 5.01%. Read two days apart, they are still snapshots of different days.</p>
+
+<h3 class="hd">What each one counts</h3>
+<p class="p">A short seller borrows someone else's shares and sells them first. So it's easy to lump the two numbers together, but they count different things and come from different places.</p>
+<div class="calc cmp2" style="grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);margin-top:10px">
+  <span class="h"></span><span class="h">Short balance</span><span class="h">Lending balance</span>
+  <span class="l">Counts</span><span>Reported net short positions</span><span>Lent shares not yet returned, among tallied loans</span>
+  <span class="l">Leaves out</span><span>Positions below the reporting threshold<small>They don't enter the total</small></span><span>Retail stock loans from brokers<small>daeju (<span lang="ko">대주</span>)</small></span>
+  <span class="l">From</span><span>Investor reports<small>Financial Supervisory Service, KRX</small></span><span>Lending brokers<small>compiled by KOFIA</small></span>
+  <span class="l e">Published</span><span class="e hot">Tallied after T+2 reports</span><span class="e">Same day, as a rule</span>
+</div>
+
+<p class="p">On Nov.&nbsp;24, SK hynix had a lending balance of 15,525,462 shares and a reported short balance of 305,166 shares. The next day, the short balance all but vanished. If the short balance disappears, the borrowed shares should go back too, right? Take a guess first.</p>
+
+<div class="pop" id="quiz1">
+  <div class="poph"><b>Quiz · Guess first</b><span class="vb">Real numbers</span></div>
+  <div class="popb">
+    <p class="popq">On Nov.&nbsp;25 alone, the short balance fell 97.4% to 8,000 shares, and the stock fell 11.05%. What happened to the lending balance over the four trading days from Nov.&nbsp;24 to Nov.&nbsp;30?</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0">① It fell close to 97%</button>
+      <button class="opt" type="button" data-ok="1">② It fell about 7%</button>
+      <button class="opt" type="button" data-ok="0">③ It actually rose</button>
+    </div>
+    <div class="popans" hidden>
+      <span class="verdict" tabindex="-1">The answer is ②</span>
+      <p class="popnote">The lending balance fell <b>6.9%</b>, to 14,448,365 shares. <span class="term">Repayments<span class="tip">Returning borrowed shares. With no new borrowing, the lending balance falls by the amount repaid.</span></span> on Nov.&nbsp;25 alone came to 1,522,634 shares, 7.5 times the day before. Yet the balance's net drop over the four days was 1,077,097 shares (calculated). Barring other adjustments, that means new borrowing happened in between.</p>
+      <p class="popnote">The short balance fell in shares, not just in won. Did someone really buy back all those shares and return them?</p>
+    </div>
+  </div>
+</div>
+
+<figure class="doodle">
+  <svg viewBox="0 0 320 150" role="img" aria-label="Two pairs of bars, each starting at 100. SK hynix's reported short balance went from 100 on Nov. 24 to 2.6 on Nov. 25, down 97.4% in one day. The lending balance went from 100 on Nov. 24 to 93.1 on Nov. 30, down 6.9% over four trading days">
+    <text class="hand" x="12" y="16" font-size="12.5" fill="#2E2E2C">SK hynix, each start set to 100</text>
+    <g class="hand" font-size="11.5" fill="#53514C">
+      <text x="12" y="40">Short balance</text><text x="12" y="54" font-size="10.5" fill="#8A867E">Nov 24-25, 1 day</text>
+      <text x="12" y="98">Lending balance</text><text x="12" y="112" font-size="10.5" fill="#8A867E">Nov 24-30, 4 days</text>
+    </g>
+    <g filter="url(#rough)" stroke="#2E2E2C" stroke-width="1.2" stroke-linejoin="round">
+      <rect x="124" y="28" width="180" height="12" rx="3" fill="#E9A9AE"/>
+      <rect x="124" y="46" width="5" height="12" rx="2" fill="#B23A47"/>
+      <rect x="124" y="86" width="180" height="12" rx="3" fill="#DCE3DD"/>
+      <rect x="124" y="104" width="168" height="12" rx="3" fill="#2F3C34"/>
+    </g>
+    <g class="hand" font-size="11" fill="#2E2E2C">
+      <text x="300" y="38" text-anchor="end">100</text>
+      <text x="134" y="56" fill="#B23A47">2.6 (-97.4%)</text>
+      <text x="300" y="96" text-anchor="end">100</text>
+      <text x="286" y="114" text-anchor="end" fill="#FBF8F1">93.1 (-6.9%)</text>
+    </g>
+    <text class="hand" x="160" y="140" font-size="11.5" fill="#2F3C34" text-anchor="middle">Different periods; each vs. its own start</text>
+  </svg>
+  <figcaption>Short balance from the Korea Exchange, lending balance from KOFIA (Financial News, Dec.&nbsp;2). Each bar starts at 100. The short balance is not a slice of the lending balance.</figcaption>
+</figure>
+
+<h3 class="hd">Why they move separately</h3>
+<p class="p">The short balance's formal name is the "net short position balance" (<span lang="ko">공매도 순보유잔고</span>). Put simply, it counts <b>shares owed minus shares held</b>, when the result is a short position. Even without returning borrowed shares, an investor who just buys the same stock back in the market shrinks the net short position. The lending balance falls only when shares are repaid.</p>
+
+<div class="board">
+  <div class="bdk">Whiteboard · one institution's 100 shares</div>
+  <p class="bdt hand">Buy back without returning: net short is 0</p>
+  <div class="btab" style="grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr))">
+    <span class="h l">Example</span><span class="h">Held</span><span class="h">Owed</span><span class="h">Net short</span><span class="h">On loan</span>
+    <span class="l">① Borrow only</span><span>100</span><span>100</span><span class="hi">0</span><span>100</span>
+    <span class="l">② Sell</span><span>0</span><span>100</span><span class="hi">100</span><span>100</span>
+    <span class="l">③ Buy back</span><span>100</span><span>100</span><span class="hi">0</span><span>100</span>
+    <span class="l e">④ Return</span><span class="e">0</span><span class="e">0</span><span class="e hi">0</span><span class="e">0</span>
+  </div>
+  <div class="bdline">In ① and ③ there is no net short position, only a lending balance. A simple case with no other trades or contracts.</div>
+  <p class="bdp">Short-balance statistics add a net short position only when it is at or above the reporting threshold. Whether it qualifies is judged on the position at midnight, and the amount is valued at that day's closing price.</p>
+</div>
+
+<p class="p">That threshold shakes the number once more. If an investor above the threshold buys back just part of the position and drops below it, the actual position shrinks a little, but its whole share can vanish from the reported total.</p>
+<div class="calc cmp2" style="grid-template-columns:auto 1fr 1fr;margin-top:10px">
+  <span class="h">Hypothetical</span><span class="h">Day 1</span><span class="h">Day 2</span>
+  <span class="l">Actual net short</span><span>11,000 shares<small>0.011% of listed shares</small></span><span>9,000 shares<small>0.009%</small></span>
+  <span class="l">Value</span><span>₩550 million</span><span>₩450 million</span>
+  <span class="l e">In the reported total</span><span class="e">11,000 shares</span><span class="e hot">0 shares<small>dropped, below threshold</small></span>
+</div>
+<p class="note">A simple case with 100 million listed shares and a ₩50,000 share price. The actual position fell 18%, but its share of the reported total fell 100%. It doesn't say this happened at SK hynix. It shows why a smaller reported balance can't be read as that much buying back.</p>
+
+<p class="p">There are also many reasons to borrow and simply hold. Besides short selling, shares are borrowed for ETF creation, <span class="term">arbitrage<span class="tip">When two things of equal value drift apart in price, buying the cheaper one and selling the dearer one to pocket the gap.</span></span> between cash and futures, hedging, and covering settlement shortfalls. That's why on Nov.&nbsp;10, 2023, the fifth day of a near-total short-selling ban, the lending balance still stood at ₩73.72 trillion (₩89.39 trillion on Nov.&nbsp;6, the first day). Part of that was positions from before the ban and amounts for market making and liquidity provision, which were allowed as exceptions, so not all ₩73 trillion was unrelated to short selling.</p>
+<p class="p">The calendar matters too. In past years, <span class="term">recalls<span class="tip">The lender asking for its shares back before the loan ends.</span></span> rose at year-end as lenders wanted shares back for voting rights or book closing, and the lending balance tended to fall in December. But companies set different record dates for voting and dividends (<a class="ilink" href="https://snowshagal.com/reports/en/basics-data-guide-06-dividend-record-date_EN">Data Guide, Part 6</a>), and loans serve many purposes, so public data can't say how much of this December's drop is seasonal.</p>
+<p class="note">How much of SK hynix's Nov.&nbsp;25 drop came from buying back and repaying, buying back without repaying, or slipping below the threshold because of price moves and the like: not found in public data.</p>
+
+<!-- ══════ Chapter 2 ══════ -->
+<div class="ch" id="p2">
+  <div class="chtop"><span class="chn">02</span><span class="chk">Where</span></div>
+  <h2 class="cht">Each number has<br/>its own place</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">The day's short sales and the remaining short balance come from the Korea Exchange (KRX). Borrowed shares come from the Korea Financial Investment Association (KOFIA) and the Korea Securities Depository (KSD). Holders who meet the disclosure threshold are named, but their individual balances are not published. Tap a chip one at a time, or tap "All."</p>
+
+<div class="pick" id="pick">
+  <div class="pchips" role="group" aria-label="Choose where to look">
+    <button class="chip" type="button" data-b="ctrd" aria-pressed="true">Short sales</button>
+    <button class="chip" type="button" data-b="cbal" aria-pressed="false">Short balance</button>
+    <button class="chip" type="button" data-b="cwho" aria-pressed="false">Who holds it</button>
+    <button class="chip" type="button" data-b="ckof" aria-pressed="false">Lending · KOFIA</button>
+    <button class="chip" type="button" data-b="cksd" aria-pressed="false">Lending · SEIBro</button>
+    <button class="chip" type="button" data-b="capp" aria-pressed="false">Broker terminal</button>
+    <button class="chip" type="button" data-b="all" aria-pressed="false">All</button>
+  </div>
+  <div class="bcards">
+
+    <section class="bcard on" data-b="ctrd" aria-label="Short sales">
+      <div class="bhd"><b>Short sales</b><span>the day's selling · after the close</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd><a class="ilink" href="https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=en" target="_blank" rel="noopener">KRX Data Marketplace</a> › Basic Data › Short-selling › Short-selling transaction › Short-selling transaction by issue. To see one stock's sales and balance side by side by date: Short-selling summary › Summary on Short-selling by issue. Korean screens: <a class="ilink" href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT301.jsp" target="_blank" rel="noopener">[32001]</a>, <a class="ilink" href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT300.jsp" target="_blank" rel="noopener">[31001]</a></dd></div>
+        <div><dt>Read</dt><dd>Short-sale volume and value, and their share of all trading. KRX and Nextrade figures have been combined since March&nbsp;4, 2025. "Uptick rule exempt" means certain hedging and arbitrage trades, among others, exempted from the price rule under exchange regulations</dd></div>
+        <div><dt>When</dt><dd>Regular-session data after 3:40&nbsp;p.m.; the full day, including after-hours, after 8:10&nbsp;p.m. (screen note). But the <a class="ilink" href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT304.jsp" target="_blank" rel="noopener">top-50 screen</a> says after 10&nbsp;p.m. since Sept.&nbsp;14, 2026, so it varies by screen</dd></div>
+        <div><dt>Note</dt><dd>This is the day's selling, not the balance. These trade figures also feed the rules for designating an overheated short-selling stock</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT301.jsp" target="_blank" rel="noopener">KRX short-sale screen note</a> · <a href="https://www.ajunews.com/view/20250331163839226" target="_blank" rel="noopener">Aju Business Daily</a> Mar.&nbsp;31, 2025</p>
+    </section>
+
+    <section class="bcard" data-b="cbal" aria-label="Short balance">
+      <div class="bhd"><b>Short balance</b><span>net short left · 2 trading days later</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>KRX Data Marketplace › Basic Data › Short-selling › Net short position › Short position by issue (Korean screen <a class="ilink" href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT305.jsp" target="_blank" rel="noopener">[33001]</a>). The same menu has screens by industry and the top 50 by share of short position</dd></div>
+        <div><dt>Read</dt><dd>Shares, value (shares × that day's close), and ratios to listed shares and market cap</dd></div>
+        <div><dt>When</dt><dd>Reports come in through the <b>second trading day after the as-of date (T+2)</b>, so once tallied, you can see figures from two trading days earlier. The Wednesday, Dec.&nbsp;2 figure was due Friday, Dec.&nbsp;4</dd></div>
+        <div><dt>Note</dt><dd>New or corrected reports filed after 6&nbsp;p.m. on T+2 can change past figures. Positions below the threshold are left out. Data go back to June&nbsp;30, 2016</dd></div>
+      </dl>
+      <p class="bsrc">Source · KRX <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT305.jsp" target="_blank" rel="noopener">short position by issue</a> and <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT306.jsp" target="_blank" rel="noopener">by industry</a> screen notes</p>
+    </section>
+
+    <section class="bcard" data-b="cwho" aria-label="Who holds it">
+      <div class="bhd"><b>Who holds it</b><span>identity · balances not public</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>KRX Data Marketplace › Basic Data › Short-selling › Net short position › Large-scale holders of short position (Korean screen <a class="ilink" href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT307.jsp" target="_blank" rel="noopener">[33003]</a>). Posted after 6&nbsp;p.m. on the second day after the disclosure obligation arises (T+2)</dd></div>
+        <div><dt>Threshold</dt><dd>An investor's net short position in a stock is disclosed if it is <b>at least 0.01% of listed shares and at least ₩100 million, or at least ₩1 billion</b>. In force since Dec.&nbsp;1, 2024 (before that, 0.5% or more only)</dd></div>
+        <div><dt>Shown</dt><dd>Identity details such as name (or company name), nationality and address; the stock; the date the obligation arose; the first such date</dd></div>
+        <div><dt>Note</dt><dd><b>Individual investors' balances and ratios are not published.</b> The Financial Supervisory Service's report form includes shares, ratio and lending balance, but the public fields are different. So this screen can't tell you how much a given institution bought back</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://fdata.kbsec.com/agree/etcdoc39.pdf" target="_blank" rel="noopener">FSS guide to short-position disclosure and reporting</a> Dec.&nbsp;2024 · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT314.jsp" target="_blank" rel="noopener">KRX reporting and disclosure note</a> · <a href="https://www.ajunews.com/view/20241106172022603" target="_blank" rel="noopener">Aju Business Daily</a> Nov.&nbsp;6, 2024</p>
+    </section>
+
+    <section class="bcard" data-b="ckof" aria-label="Lending balance, KOFIA">
+      <div class="bhd"><b>Lending balance · KOFIA</b><span>by market and stock · same day, as a rule</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>KOFIA's statistics site <a class="ilink" href="https://freesis.kofia.or.kr/" target="_blank" rel="noopener">FreeSIS</a> › Stocks › Securities lending (<span lang="ko">주식 › 대차거래</span>). Market-wide trend: <span lang="ko">대차거래추이</span> (lending trend); by stock: <span lang="ko">대차거래내역</span> (lending trades); top stocks: <span lang="ko">대차거래 상위 10종목</span> (top 10). Stories citing "according to KOFIA" draw their numbers from here</dd></div>
+        <div><dt>Read</dt><dd>Shares on loan and their value. Value is that day's shares on loan times the closing price</dd></div>
+        <div><dt>When</dt><dd>Korea's capital markets decree requires stock-lending trades to be <b>disclosed the same day through KOFIA</b>. In this case, the Monday, Dec.&nbsp;7 figure was cited in a Tuesday, Dec.&nbsp;8 story</dd></div>
+        <div><dt>Note</dt><dd>When the KOFIA screen actually updates: not found in public data. The Financial Services Commission's API on Korea's Public Data Portal, per its detailed notes, updates after 1&nbsp;p.m. on the business day after the as-of date</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000930608" target="_blank" rel="noopener">Capital markets decree, Art.&nbsp;182</a> · <a href="https://law.kofia.or.kr/service/law/detailArticlePrint.do?contentSeq=304342&amp;historySeq=1780&amp;seq=136" target="_blank" rel="noopener">KOFIA rules, Art.&nbsp;7-31</a> · <a href="https://www.data.go.kr/data/15124865/openapi.do" target="_blank" rel="noopener">Public Data Portal, stock lending data</a></p>
+    </section>
+
+    <section class="bcard" data-b="cksd" aria-label="Lending balance, SEIBro">
+      <div class="bhd"><b>Lending balance · SEIBro</b><span>KSD-brokered loans only</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>KSD's <a class="ilink" href="https://seibro.or.kr/" target="_blank" rel="noopener">SEIBro</a> › Securities lending › Stock lending (<span lang="ko">증권대차 › 주식대차</span>) › <span lang="ko">종목별대차거래현황</span> (one stock, by date) or <span lang="ko">대차종목순위</span> (one day's top stocks)</dd></div>
+        <div><dt>Read</dt><dd>New loans, repayments, shares on loan, closing price. The ranking screen splits repayments into recalls and voluntary repayments. Units are shares and millions of won</dd></div>
+        <div><dt>When</dt><dd>Check the screen's latest as-of date yourself. On the evening of Wednesday, Dec.&nbsp;9 it had Dec.&nbsp;8 data; on the evening of Saturday, Dec.&nbsp;12, data through Thursday, Dec.&nbsp;10</dd></div>
+        <div><dt>Note</dt><dd>As the screen notes say, <b>these are not market-wide figures</b></dd></div>
+      </dl>
+      <p class="bsrc">Source · SEIBro <a href="https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/loan/BIP_CNTS08003V.xml&amp;menuNo=222" target="_blank" rel="noopener">lending by stock</a> and <a href="https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/loan/BIP_CNTS08002V.xml&amp;menuNo=221" target="_blank" rel="noopener">lending rankings</a>, checked Dec.&nbsp;12</p>
+    </section>
+
+    <section class="bcard" data-b="capp" aria-label="Broker terminal">
+      <div class="bhd"><b>Broker terminal</b><span>find it by screen number</span></div>
+      <dl class="bdl">
+        <div><dt>Example</dt><dd>Kiwoom Securities' Hero4 (PC): [1060] lending trades, [1061] lending trend (market or one stock), [1062] top 10 lending stocks, [0189] short-selling ranking by period (trade basis)</dd></div>
+        <div><dt>Read</dt><dd>[0189] ranks short <b>sales</b>, not balances. As-of dates and sources can differ by screen, so check the date next to the number first</dd></div>
+        <div><dt>Note</dt><dd>PC screen numbers may differ from the mobile app. Kiwoom's help pages don't say where the lending screens' data come from or when they update</dd></div>
+      </dl>
+      <p class="bsrc">Source · Kiwoom help <a href="https://download.kiwoom.com/hero4_help_new/1061.htm" target="_blank" rel="noopener">[1061]</a>, <a href="https://download.kiwoom.com/hero4_help_new/0189.htm" target="_blank" rel="noopener">[0189]</a> · <a href="https://download.kiwoom.com/hero4_help_new/whgdata/whlstt17.htm" target="_blank" rel="noopener">lending menu</a></p>
+    </section>
+
+  </div>
+</div>
+<p class="note">The English menus may ask you to sign in. The Korean screen links in brackets open each screen with its notes.</p>
+
+<div class="rcase">
+  <div class="figh"><b>Reading one SEIBro row</b><span>SK hynix · Dec.&nbsp;10 · in shares</span></div>
+  <div class="calc" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <span class="h">New loans</span><span class="h">Recalls</span><span class="h">Voluntary</span>
+    <span>124,590<small>newly borrowed</small></span><span>0<small>called back by lender</small></span><span>712,820<small>returned by borrower</small></span>
+    <span class="hot e" style="grid-column:1/-1">Balance 13,178,607 shares<small>shares on loan</small></span>
+  </div>
+  <p class="nfx">New loans minus both kinds of repayment come to <b>−588,230 shares</b> (calculated). If nothing else changed, the balance fell by that much. Returns were more than five times new loans, and all were classed as voluntary repayments. The screen doesn't say why. These 13.18 million shares differ from KOFIA's tally (14,448,365 shares on Nov.&nbsp;30) in both scope and date, so the two can't be compared directly.</p>
+</div>
+
+<div class="memo">
+  <b class="hand">When a number doesn't match the story</b>
+  <p>Check scope and units first. The exchange screens show won; SEIBro's ranking screen shows amounts in millions of won (1,000,000 = ₩1 trillion); Korean stories round to jo (<span lang="ko">조</span>, trillion) and eok (<span lang="ko">억</span>, 100 million). Whether a short balance covers the KOSPI alone or adds the KOSDAQ also varies by story.</p>
+</div>
+
+<!-- ══════ Chapter 3 ══════ -->
+<div class="ch" id="p3">
+  <div class="chtop"><span class="chn">03</span><span class="chk">Practice</span></div>
+  <h2 class="cht">Match by as-of date,<br/>not the story's date</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">Back to the two stories. The three measures come out at different speeds. Find the story's "as of" date first, and use the release schedule only to judge whether that figure is the latest. A story may pick an older figure, so you can't work out the as-of date from the story's date alone.</p>
+
+<div class="calc cmp2" style="grid-template-columns:auto 1fr 1fr 1fr;margin-top:10px">
+  <span class="h"></span><span class="h">As of</span><span class="h">Released</span><span class="h">This case</span>
+  <span class="l">Short sales</span><span>That day</span><span>After that day's close</span><span>—</span>
+  <span class="l">Short balance</span><span>T</span><span class="hot">After T+2 reports</span><span>Dec 2 → Dec 6 story</span>
+  <span class="l e">Lending balance</span><span class="e">T</span><span class="e">Same day, as a rule</span><span class="e">Dec 7 → Dec 8 story</span>
+</div>
+<p class="note">Even if you check both on the same day, the short balance's as-of date can be earlier than the lending balance's because of the reporting and tallying lag.</p>
+
+<h3 class="hd">The two stories, placed by as-of date</h3>
+<ol class="tline w2">
+  <li><time>Wed 12/2</time><p>Short balance as-of date. KOSPI ₩15.22 trillion, KOSDAQ ₩6.82 trillion, total ₩22.04 trillion.</p></li>
+  <li><time>Thu 12/3</time><p>KOSPI short balance ₩15.65 trillion. This figure appeared in another outlet's Dec.&nbsp;8 story.</p></li>
+  <li class="hot"><time>Fri 12/4</time><p>KOSPI down 5.01%. Reporting deadline (T+2) for the Dec.&nbsp;2 short balance.</p></li>
+  <li><time>Sun 12/6</time><p>"Short balance tops ₩22 trillion" story.</p></li>
+  <li><time>Mon 12/7</time><p>Lending balance ₩142.997 trillion, third straight decline. Reporting deadline for the Dec.&nbsp;3 short balance.</p></li>
+  <li><time>Tue 12/8</time><p>Story on the lending balance as of Dec.&nbsp;7. KOSPI up 2.00%.</p></li>
+  <li><time>Wed 12/9</time><p>Reporting deadline for the Dec.&nbsp;7 short balance. Once tallied, the Dec.&nbsp;7 short balance can be seen too.</p></li>
+</ol>
+<p class="p">The short balance was a figure from the rebound before the Dec.&nbsp;4 plunge; the lending balance was from after it. Even with dates matched, the two count different things, so one can't prove the other's direction. Compare the short balance with past short balances, and the lending balance with past lending balances, over the same period, the same scope and in shares. "Up" and "down" didn't clash; they came from two different ledgers.</p>
+
+<div class="sim" id="tsim">
+  <div class="simhd"><b>Reading a headline</b><span>practice with real story summaries</span></div>
+  <p class="simp">Pick a story summary to see what to check first.</p>
+  <p class="ddlb">Story you saw</p>
+  <div class="seg s2" role="group" aria-label="Choose a story">
+    <button class="chip on" type="button" data-d="c1" aria-pressed="true">Short balance tops ₩22tn<small>Dec 6 story</small></button>
+    <button class="chip" type="button" data-d="c2" aria-pressed="false">Lending down 3rd day<small>Dec 8 story</small></button>
+    <button class="chip" type="button" data-d="c3" aria-pressed="false">SK hynix short −97%<small>Dec 2 story</small></button>
+    <button class="chip" type="button" data-d="c4" aria-pressed="false">₩73tn on loan despite ban<small>Nov 13, 2023 story</small></button>
+  </div>
+  <div class="iflow">
+    <div class="df ok" id="ts1"><i>As of</i><b>Dec 2 (Wed)</b></div>
+    <div class="df" id="ts2"><i>Measure · unit</i><b>Short balance · won</b></div>
+    <div class="df" id="ts3"><i>Check first</i><b>Shares · market scope</b></div>
+  </div>
+  <p class="simmsg" id="tmsg" aria-live="polite">The net short position balance for the KOSPI and KOSDAQ combined, in won. Value is shares times the closing price, so it grows when prices rise even if the share count stays put. But you can't strip out the index gain to get the change in shares: the stocks with big short balances aren't the ones that lifted the index.</p>
+  <p class="simfoot">Stories: Newsis and Yonhap (Dec.&nbsp;6), Yonhap and SBS Biz (Dec.&nbsp;8), Financial News (Dec.&nbsp;2), Newsis (Nov.&nbsp;13, 2023). Button text summarizes each story and may differ from the actual headline.</p>
+</div>
+
+<div class="trapwrap">
+  <div class="traphd"><b>Common misreadings</b><i>five lines that sound right but aren't</i></div>
+  <div class="trap">
+    <div class="ti">
+      <div class="tk">Misreading 01</div>
+      <div class="tx"><span>"₩143 trillion on loan: that much short selling could pour in"</span></div>
+      <div class="to">Shares are borrowed for many purposes, and <b>re-lending</b>, when borrowed shares are lent on again, can be counted twice. It is not the same as shares ready to be shorted.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 02</div>
+      <div class="tx"><span>"The lending balance fell, so short selling fell"</span></div>
+      <div class="to">Returning shares borrowed for ETFs or arbitrage also lowers the lending balance. Check changes in short selling separately, with <b>the reported short balance in shares over the same period</b>.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 03</div>
+      <div class="tx"><span>"The short balance in today's story is yesterday's figure"</span></div>
+      <div class="to">The short balance is tallied after <b>T+2 reports</b>. The Dec.&nbsp;6 story carried the Dec.&nbsp;2 figure.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 04</div>
+      <div class="tx"><span>"The reported short balance fell 97%, so that much was bought back and returned"</span></div>
+      <div class="to">SK hynix's lending balance fell 6.9% over four trading days. Just buying back shrinks the net short position, and a position that drops <b>below the threshold</b> also leaves the reported total.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 05</div>
+      <div class="tx"><span>"SEIBro's lending balance is the market-wide figure"</span></div>
+      <div class="to">SEIBro counts <b>only loans the KSD brokered</b>. To match news stories, use KOFIA's figure.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cklist" id="cklist">
+  <div class="ckh"><b class="hand">Five boxes for short-selling news</b><span id="ckn">0/5</span></div>
+  <button class="ckb" type="button" aria-pressed="false"><span>I found the <b>as-of date</b>, not just the story's date</span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>I told apart the short balance, the lending balance and the day's <b>sales</b></span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>If it was in won, I also checked <b>shares</b></span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>I checked KOSPI alone or <b>with KOSDAQ</b>, and KOFIA total or SEIBro</span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>I compared changes with <b>the same measure's past figures</b>, over the same period</span></button>
+  <p class="ckdone" id="ckdone" aria-live="polite"></p>
+</div>
+
+<div class="foldwrap more">
+<details class="fold">
+  <summary><span><em>Go deeper</em>How the short balance is reported</span></summary>
+  <div class="fb">
+    <p>When a net short position meets the reporting threshold, the investor reports it to the Financial Supervisory Service without delay <b>after the close on the second business day (T+2)</b>. Even if a position briefly crosses the threshold during the session, it isn't reportable if it's back below by midnight. Positions for market making and liquidity provision under exchange rules are excluded from reporting.</p>
+    <p>Price moves alone can shift the line. Hold a net short of 9,000 shares (0.009%) in a company with 100 million listed shares: at ₩120,000 a share it's worth ₩1.08 billion and over the threshold; at ₩100,000 it's ₩900 million and below (hypothetical). The share count stays the same, yet whether it counts in the reported total changes.</p>
+  </div>
+</details>
+</div>
+
+<h3 class="hd">More from Snowshagal</h3>
+<div class="rows sm">
+  <div class="rw"><span class="rk">Won vs. shares</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Reading_the_Market_08_Short_Selling_EN">Reading the Market, Ep.&nbsp;8: Does Short Selling Drive the Drop—or Follow It?</a></span></div>
+  <div class="rw"><span class="rk">The day's sales</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_25_Short_Selling_Bans_EN">Market Basics, Ep.&nbsp;25: When Short Selling Surges</a></span></div>
+  <div class="rw"><span class="rk">Reading late data</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/basics-data-guide-04-margin-call-stats_EN">Data Guide, Part 4: Where Do Korea's Forced-Sale Figures Come From, and How Late Are They?</a></span></div>
+</div>
+
+<div class="final">
+  <div class="fk">Part 7 in one sentence</div>
+  <p class="f1">The short balance is <b>reported net short positions</b>; the lending balance is <b>stock loans not yet repaid</b>.</p>
+  <p class="f2">When they seem to clash, match dates, units and scope first, then read each one's change on its own.</p>
+</div>
+
+<div class="foldwrap">
+<details class="fold">
+  <summary>Terms you'll see, in one line each</summary>
+  <div class="fb">
+    <dl class="gloss">
+      <dt>Net short position balance</dt><dd>Shares owed minus shares held, when the result is short. Only positions at or above the reporting threshold are added up and published (<span lang="ko">공매도 순보유잔고</span>)</dd>
+      <dt>Stock lending</dt><dd>Lending shares for a fee, mostly between institutions and foreign investors. Brokered by the KSD, Korea Securities Finance and brokerages (<span lang="ko">대차거래</span>)</dd>
+      <dt>Lending balance</dt><dd>Shares borrowed through stock lending and not yet returned. Re-lending can be counted twice (<span lang="ko">대차잔고</span>)</dd>
+      <dt>Retail stock loan</dt><dd>A margin service in which individuals borrow shares from a brokerage. Counted apart from the lending balance (<span lang="ko">대주</span>)</dd>
+      <dt>New loan · repayment</dt><dd>In stock lending, a new loan is newly borrowed shares; a repayment is shares returned</dd>
+      <dt>Recall</dt><dd>Shares returned because the lender asked for them</dd>
+      <dt>Voluntary repayment</dt><dd>Shares the borrower returned on its own</dd>
+      <dt>As-of date</dt><dd>The date whose trades or balance a figure describes. Not the same as the story's date</dd>
+      <dt>T+2</dt><dd>Two trading days after the as-of date. The reporting deadline for short positions</dd>
+      <dt>Reporting threshold</dt><dd>A net short position of at least 0.01% of listed shares and ₩100 million together, or at least ₩1 billion in value. Positions below it stay out of the reported total</dd>
+      <dt>Large-holder disclosure</dt><dd>The rule that publishes the identity of holders whose short positions meet the threshold. Individual balances are not published</dd>
+    </dl>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Notes on the numbers</summary>
+  <div class="fb">
+    <p><b>₩22 trillion</b> · The KOSPI and KOSDAQ short balances in the Newsis report, added together (reports differ by ₩100–200 million in the last digits). It is 8.2% above Nov.&nbsp;25's ₩20.3655 trillion, but that doesn't mean the share count rose 8.2%.</p>
+    <p><b>SK hynix</b> · The short balance is the exchange's figure and the lending balance and repayments are KOFIA's, as compiled by Financial News. The bar values 2.6 and 93.1 are calculated; the short balance change is over one trading day, the lending balance change over four. Dividing one share count by the other does not give the share of loans used for short selling.</p>
+    <p><b>The SEIBro row</b> · Screen values as of the evening of Dec.&nbsp;12. The −588,230 shares is calculated: 124,590 new loans minus 712,820 repaid. How the ranking screen values its amount column: not found in public data.</p>
+    <p><b>November 2023</b> · Korea banned short selling from Nov.&nbsp;6, 2023 to Mar.&nbsp;30, 2025, and reopened it on Mar.&nbsp;31.</p>
+    <p><b>Short selling now</b> · As of Dec.&nbsp;13, 2026, short selling is not banned in Korea. On Nov.&nbsp;22, the government announced three months of intensive monitoring for illegal short selling and ruled out a ban.</p>
+    <p><b>December repayments</b> · The year-end drop in lending balances comes from past brokerage analyses (Eugene Investment &amp; Securities 2010, KB Investment &amp; Securities 2015 and others).</p>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Sources and data basis</summary>
+  <div class="fb">
+    <p>Sources are in Korean unless noted.</p>
+    <ol class="src">
+      <li><b>Dec.&nbsp;2 short balance: KOSPI ₩15.2192 trillion, KOSDAQ ₩6.8162 trillion, total ₩22.0354 trillion; from Nov.&nbsp;25, five trading days, KOSPI +13.87% and KOSDAQ +12.54%</b> · <a href="https://www.newsis.com/view/NISX20261206_0003897428" target="_blank" rel="noopener">Newsis, "KOSPI back above 5,000, yet short balance grows ₩1.6 trillion to top ₩22 trillion"</a> Dec.&nbsp;6 · Yonhap <a href="https://m.news.nate.com/view/20261206n06062" target="_blank" rel="noopener">Dec.&nbsp;6</a></li>
+      <li><b>Dec.&nbsp;3 KOSPI short balance ₩15.6471 trillion</b> · <a href="https://www.ekoreanews.co.kr/news/articleView.html?idxno=89644" target="_blank" rel="noopener">eKoreaNews</a> Dec.&nbsp;8</li>
+      <li><b>Dec.&nbsp;7 lending balance ₩142.997 trillion, third straight decline; KOSPI Dec.&nbsp;4 −5.01%, Dec.&nbsp;7 −0.34%, Dec.&nbsp;8 +2.00%</b> · <a href="https://www.yna.co.kr/view/AKR20261208147600008" target="_blank" rel="noopener">Yonhap</a> Dec.&nbsp;8 · <a href="https://biz.sbs.co.kr/article/20000351515" target="_blank" rel="noopener">SBS Biz</a> Dec.&nbsp;8</li>
+      <li><b>SK hynix net short position 305,166 shares on Nov.&nbsp;24 → 8,000 on Nov.&nbsp;25; lending balance 15,525,462 shares on Nov.&nbsp;24 → 14,448,365 on Nov.&nbsp;30; Nov.&nbsp;25 repayments 1,522,634 shares; Nov.&nbsp;25 share price −11.05%</b> · <a href="https://www.fnnews.com/news/202612011549562578" target="_blank" rel="noopener">Financial News</a> Dec.&nbsp;2</li>
+      <li><b>Short-position reporting threshold (0.01% or more, excluding under ₩100 million; or ₩1 billion or more), T+2 reporting, value = shares × close, corrections after 6&nbsp;p.m., data from June&nbsp;30, 2016</b> · KRX Data Marketplace screen notes, <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT305.jsp" target="_blank" rel="noopener">by issue</a> and <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT306.jsp" target="_blank" rel="noopener">by industry</a> · <b>regular session after 3:40&nbsp;p.m., full day after 8:10&nbsp;p.m., KRX and NXT combined since Mar.&nbsp;4, 2025, uptick-rule exemptions</b> · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT301.jsp" target="_blank" rel="noopener">[32001] short-selling transaction by issue</a> · <b>the day's trades after 10&nbsp;p.m. since Sept.&nbsp;14, 2026</b> · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT304.jsp" target="_blank" rel="noopener">[32004] top 50 in short-selling transaction</a> · <b>large-holder public fields, posted after 6&nbsp;p.m. on T+2</b> · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT307.jsp" target="_blank" rel="noopener">[33003] large-scale holders of short position</a> · <b>English menu names</b> · <a href="https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=en" target="_blank" rel="noopener">KRX Data Marketplace (English)</a>, all checked Dec.&nbsp;13</li>
+      <li><b>Definition of the net short position, reporting and disclosure thresholds and deadlines, midnight test, report fields (shares, ratio, lending balance), public fields (identity; no balance ratio), market-making and liquidity-provision exclusion</b> · <a href="https://fdata.kbsec.com/agree/etcdoc39.pdf" target="_blank" rel="noopener">Financial Supervisory Service guide to short-position disclosure and reporting</a> Dec.&nbsp;2024</li>
+      <li><b>Disclosure threshold from 0.5% to 0.01% and ₩1 billion, effective Dec.&nbsp;1, 2024</b> · <a href="https://www.fsc.go.kr/no010101/83328" target="_blank" rel="noopener">Financial Services Commission</a> Nov.&nbsp;5, 2024 · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT314.jsp" target="_blank" rel="noopener">KRX reporting and disclosure note</a> · <b>large-holder and top-50 menus</b> · <a href="https://www.ajunews.com/view/20241106172022603" target="_blank" rel="noopener">Aju Business Daily</a> Nov.&nbsp;6, 2024</li>
+      <li><b>Stock lending also serves ETF creation, securities for repo deals and settlement shortfalls; re-lending and further re-lending are counted twice, so the lending balance can be overstated</b> · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT317.jsp" target="_blank" rel="noopener">KRX [35007] short-selling Q&amp;A</a>, "Misconception 6," checked Dec.&nbsp;13 · <b>arbitrage and hedging purposes, distinct from retail stock loans</b> · <a href="https://kbthink.com/dictionary/view.html?dictId=KED-00004804" target="_blank" rel="noopener">Hankyung dictionary (KB Think)</a></li>
+      <li><b>Lending balance ₩89.3887 trillion on Nov.&nbsp;6, 2023, ₩73.7224 trillion on Nov.&nbsp;10</b> · Newsis (<a href="https://www.blockmedia.co.kr/archives/406739" target="_blank" rel="noopener">via Blockmedia</a>) Nov.&nbsp;13, 2023</li>
+      <li><b>Stock-lending trades disclosed the same day through KOFIA</b> · <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000930608" target="_blank" rel="noopener">Enforcement Decree of the Financial Investment Services and Capital Markets Act, Art.&nbsp;182(1)3</a> · <a href="https://law.kofia.or.kr/service/law/detailArticlePrint.do?contentSeq=304342&amp;historySeq=1780&amp;seq=136" target="_blank" rel="noopener">KOFIA rules on financial investment companies' business, Art.&nbsp;7-31</a> · <b>lending data fields (trades, trend, by participant), value = shares on loan × close, API updated once a day after 1&nbsp;p.m. on the business day after the as-of date (detailed notes; the same page's basic-info box says "real time")</b> · <a href="https://www.data.go.kr/data/15124865/openapi.do" target="_blank" rel="noopener">Public Data Portal, FSC stock lending data</a>, checked Dec.&nbsp;13</li>
+      <li><b>SEIBro securities-lending screens: KSD-brokered loans only, market totals disclosed by KOFIA, column names and units, SK hynix new loans, repayments and balance on Dec.&nbsp;10</b> · <a href="https://seibro.or.kr/websquare/control.jsp?w2xPath=/IPORTAL/user/loan/BIP_CNTS08002V.xml&amp;menuNo=221" target="_blank" rel="noopener">SEIBro</a>, checked Dec.&nbsp;9 and 12</li>
+      <li><b>December drop in lending balances (voting rights, dividends, more recalls)</b> · <a href="https://www.eugenefn.com/common/files/amail/20101223_B_sckang_273.pdf" target="_blank" rel="noopener">Eugene Investment &amp; Securities, Short sell Monitoring</a> Dec.&nbsp;23, 2010 · <a href="https://www.etoday.co.kr/news/view/1253188" target="_blank" rel="noopener">eToday</a> Dec.&nbsp;15, 2015 (KB Investment &amp; Securities analysis) · <b>ban ruled out, intensive monitoring of illegal short selling</b> · <a href="https://www.fnnews.com/news/202611231559079171" target="_blank" rel="noopener">Financial News</a> Nov.&nbsp;23 · <a href="https://www.news1.kr/finance/general-stock/6372529" target="_blank" rel="noopener">News1</a> Dec.&nbsp;2</li>
+      <li><b>Kiwoom Hero4 lending and short-selling screens</b> · <a href="https://download.kiwoom.com/hero4_help_new/whgdata/whlstt17.htm" target="_blank" rel="noopener">help menu</a>, <a href="https://download.kiwoom.com/hero4_help_new/1061.htm" target="_blank" rel="noopener">[1061]</a>, <a href="https://download.kiwoom.com/hero4_help_new/0189.htm" target="_blank" rel="noopener">[0189]</a> (trade basis)</li>
+      <li>The date strip and bars simplify the numbers in these sources. The threshold examples are hypothetical.</li>
+    </ol>
+  </div>
+</details>
+</div>
+</main>
+
+<p class="disc">This guide explains how to find and read market data. Short-selling and stock-lending statistics can change with corrections or late reports. It does not recommend buying or selling any stock; investment decisions and their results rest with the investor.</p>
+<p class="foot">Data Guide · 07</p>
+
+</div>
+
+<script>
+(function(){
+  if(window.__dataGuide07) return; window.__dataGuide07 = true;
+
+  /* 진행 막대 */
+  var pg=document.getElementById('pg');
+  function updateProg(){
+    if(!pg) return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var y=window.scrollY||window.pageYOffset||0;
+    pg.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProg,{passive:true});
+  window.addEventListener('resize',updateProg);
+  updateProg();
+
+  /* 툴팁 */
+  var openedAt=0;
+  function resetTip(el){ var tp=el.querySelector('.tip'); if(tp){ tp.classList.remove('below'); tp.removeAttribute('style'); } }
+  function clampTip(t){
+    var tip=t.querySelector('.tip'); if(!tip) return;
+    var vw=window.innerWidth, pad=12;
+    var w=Math.min(248, vw-2*pad);
+    tip.style.position='fixed'; tip.style.bottom='auto'; tip.style.transform='none';
+    tip.style.width=w+'px'; tip.style.left='0px'; tip.style.top='0px';
+    var tr=t.getBoundingClientRect();
+    var th=tip.getBoundingClientRect().height;
+    var left=tr.left+tr.width/2-w/2;
+    if(left<pad) left=pad;
+    if(left+w>vw-pad) left=vw-pad-w;
+    var top=tr.top-th-9, below=false;
+    if(top<pad+50){ top=tr.bottom+9; below=true; }
+    var vh=window.innerHeight;
+    if(top+th>vh-pad){ top=vh-pad-th; }
+    if(top<pad){ top=pad; }
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(top)+'px';
+    var tb=tip.getBoundingClientRect();
+    var dx=tb.left-left, dy=tb.top-top;
+    if(dx||dy){ tip.style.left=Math.round(left-dx)+'px'; tip.style.top=Math.round(top-dy)+'px'; }
+    tip.classList.toggle('below', below);
+    var ax=tr.left+tr.width/2-left;
+    ax=Math.max(12, Math.min(w-12, ax));
+    tip.style.setProperty('--ax', Math.round(ax)+'px');
+  }
+  var tipSeq=0;
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function closeTerms(except){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++){ if(open[i]!==except){ open[i].classList.remove('open'); open[i].setAttribute('aria-expanded','false'); resetTip(open[i]); } }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function(t){
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+    var tp0=t.querySelector('.tip');
+    if(tp0){
+      var nm=''; for(var c=t.firstChild;c;c=c.nextSibling){ if(c!==tp0) nm+=c.textContent; }
+      tipSeq++; tp0.id='tip'+tipSeq; tp0.setAttribute('role','tooltip');
+      t.setAttribute('aria-label',nm.replace(/\s+/g,' ').trim()); t.setAttribute('aria-describedby',tp0.id);
+    }
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } if(e.key==='Escape'){ closeTerms(null); } });
+    t.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var willOpen=canHover?true:!t.classList.contains('open');
+      closeTerms(t);
+      t.classList.toggle('open', willOpen);
+      t.setAttribute('aria-expanded', willOpen?'true':'false');
+      if(willOpen){ openedAt=Date.now(); clampTip(t); }
+    });
+    t.setAttribute('aria-expanded','false');
+    if(canHover){
+      t.addEventListener('mouseenter', function(){ closeTerms(t); t.classList.add('open'); t.setAttribute('aria-expanded','true'); openedAt=Date.now(); clampTip(t); });
+      t.addEventListener('mouseleave', function(){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); });
+    }
+    t.addEventListener('focusout', function(){ if(t.classList.contains('open')){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); } });
+  });
+  document.addEventListener('click', function(){ closeTerms(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeTerms(null); });
+  window.addEventListener('scroll', function(){ if(Date.now()-openedAt>700) closeTerms(null); }, {passive:true});
+  window.addEventListener('resize', function(){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++) clampTip(open[i]);
+  });
+
+  /* 문제 카드 */
+  Array.prototype.forEach.call(document.querySelectorAll('.pop'), function(card){
+    var opts=card.querySelectorAll('.opt'), ans=card.querySelector('.popans');
+    var done=false;
+    Array.prototype.forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if(done) return; done=true;
+        Array.prototype.forEach.call(opts, function(o){
+          o.setAttribute('aria-disabled','true');
+          if(o.getAttribute('data-ok')==='1') o.classList.add('ok');
+          else if(o===b) o.classList.add('no');
+        });
+        b.setAttribute('aria-pressed','true');
+        if(ans){
+          ans.hidden=false;
+          var v=ans.querySelector('.verdict');
+          if(v){ v.textContent=(b.getAttribute('data-ok')==='1'?'Correct · ':'Not quite · ')+v.textContent; try{ v.focus({preventScroll:true}); }catch(e){ v.focus(); } }
+        }
+      });
+    });
+  });
+
+
+
+  /* 기사 한 줄 읽기 */
+  var ts=document.getElementById('tsim');
+  if(ts){
+    var TT={"c1": {"v": [["Dec 2 (Wed)", "As of"], ["Short balance · won", "Measure · unit"], ["Shares · market scope", "Check first"]], "c": ["ok", "", ""], "m": "The net short position balance for the KOSPI and KOSDAQ combined, in won. Value is shares times the closing price, so it grows when prices rise even if the share count stays put. But you can't strip out the index gain to get the change in shares: the stocks with big short balances aren't the ones that lifted the index."}, "c2": {"v": [["Dec 7 (Mon)", "As of"], ["Lending balance · won", "Measure · unit"], ["Past lending balance", "Compare with"]], "c": ["ok", "", ""], "m": "KOFIA's tally of the stock-lending balance. A fall doesn't mean short selling fell by that much."}, "c3": {"v": [["Nov 25 (Wed)", "As of"], ["Reported balance · shares", "Measure · unit"], ["Threshold · lending", "Check first"]], "c": ["ok", "", "no"], "m": "Not just the won value: the share count fell sharply. Still, how much was actually bought back isn't in public data. The lending balance fell 6.9% over Nov. 24-30, a different period, too."}, "c4": {"v": [["Nov 10, 2023 (Fri)", "As of"], ["Lending balance · won", "Measure · unit"], ["₩73.72tn", "Ban's fifth day"]], "c": ["ok", "", "no"], "m": "Even with short selling mostly banned, this much stayed on loan. Read all of it as \"shares ready to be shorted\" and you inflate it badly."}};
+    var tmsg=document.getElementById('tmsg');
+    function tdraw(k){
+      var d=TT[k]; if(!d) return;
+      ['ts1','ts2','ts3'].forEach(function(id,i){
+        var el=document.getElementById(id), b=el.querySelector('b');
+        b.firstChild.nodeValue=d.v[i][0]; el.querySelector('i').textContent=d.v[i][1];
+        el.classList.remove('ok','no'); if(d.c[i]) el.classList.add(d.c[i]);
+      });
+      tmsg.textContent=d.m;
+    }
+    Array.prototype.forEach.call(ts.querySelectorAll('.chip'),function(b){
+      b.addEventListener('click',function(){
+        Array.prototype.forEach.call(ts.querySelectorAll('.chip'),function(o){ var on=(o===b); o.classList.toggle('on',on); o.setAttribute('aria-pressed',on?'true':'false'); });
+        tdraw(b.getAttribute('data-d'));
+      });
+    });
+  }
+
+  /* 어디서 보나 카드 */
+  var pk=document.getElementById('pick');
+  if(pk){
+    pk.classList.add('js');
+    var pchips=pk.querySelectorAll('.pchips .chip'), pcards=pk.querySelectorAll('.bcard');
+    Array.prototype.forEach.call(pchips,function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-b');
+        Array.prototype.forEach.call(pchips,function(o){ var on=(o===b); o.classList.toggle('on',on); o.setAttribute('aria-pressed',on?'true':'false'); });
+        pk.classList.toggle('all',id==='all');
+        Array.prototype.forEach.call(pcards,function(c){ c.classList.toggle('on',c.getAttribute('data-b')===id); });
+      });
+    });
+    Array.prototype.forEach.call(pchips,function(o){ if(o.getAttribute('aria-pressed')==='true') o.classList.add('on'); });
+  }
+
+  /* 체크리스트 */
+  var ckl=document.getElementById('cklist');
+  if(ckl){
+    var ckbs=ckl.querySelectorAll('.ckb'), ckn=document.getElementById('ckn'), ckd=document.getElementById('ckdone');
+    Array.prototype.forEach.call(ckbs,function(b){
+      b.addEventListener('click',function(){
+        b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+        var n=ckl.querySelectorAll('.ckb[aria-pressed="true"]').length;
+        ckn.textContent=n+'/'+ckbs.length;
+        ckd.textContent=(n===ckbs.length)?"All five checked. Now you can read each number on its own ledger.":'';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

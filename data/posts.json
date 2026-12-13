@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-13-basics-1hn4gh6",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T09:19:13.733Z",
+    "legacyImport": false,
+    "title": "Short Balance vs. Lending Balance: Where to Find Them, How Late They Come",
+    "seoTitle": "Korea's Short Selling Balance vs. Stock Lending Balance: Where to Find Them, How Late They Come",
+    "subtitle": "",
+    "description": "Where to check Korea's short-selling balance (reported net short positions) and stock lending balance, and how late each comes out. How to read the KRX Data Marketplace short-selling screens, KOFIA lending statistics and SEIBro, with T+2 reporting and same-day disclosure, using December 2026 news stories and an SK hynix example.",
+    "summary": "Korea's short balance adds up net short positions that meet the reporting threshold; the lending balance counts stock loans not yet repaid. The short balance is tallied after reports due by T+2, while lending trades are disclosed the same day, as a rule. A Dec. 6 story's short balance was as of Dec. 2, a Dec. 8 story's lending balance as of Dec. 7. SK hynix's reported short balance fell 97.4% on Nov. 25, its lending balance 6.9% over Nov. 24-30. Large holders are named; their balances aren't.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "short-selling",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/basics-data-guide-07-short-balance-vs-lending_EN.html",
+    "translationGroup": "2026-12-13-basics-15vfk5x",
+    "coverImage": "covers/2026-12-13-basics-1hn4gh6.webp",
+    "shareCardImage": "covers/share/2026-12-13-basics-1hn4gh6.jpg",
+    "coverThumbnail": "covers/2026-12-13-basics-1hn4gh6-450.webp"
+  },
+  {
     "id": "2026-12-13-basics-15vfk5x",
     "type": "basics",
     "typeLabel": "시장 입문",
