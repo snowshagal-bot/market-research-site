@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-13-research-12ft9ez",
+    "type": "research",
+    "typeLabel": "Research",
+    "lang": "en",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T10:12:07.361Z",
+    "legacyImport": false,
+    "title": "Who Pays for AI Data Centers’ Electricity?",
+    "seoTitle": "Who Pays for AI Data Centers' Electricity? A New U.S. Federal Law and Korea's Siting Policy",
+    "subtitle": "",
+    "description": "Who pays for new power infrastructure, higher market prices and stranded costs from canceled AI data center projects? The U.S. has tied incremental costs to data center contracts. South Korea is tightening grid assessments in the Seoul metropolitan area and planning support elsewhere.",
+    "summary": "BAAJA, signed Dec. 3, bars utilities from shifting data centers' retail incremental costs to other customers. It covers new connections regardless of size and requires financial assurances and continued cost recovery after exit. PJM's market monitor estimates $29.4bn in additional capacity payments over four delivery years. South Korea has tightened grid assessments in the Seoul metropolitan area; proposed regional exemptions and data center tariffs remain unsettled.",
+    "tags": [
+      "u-s-a",
+      "korea",
+      "ai",
+      "policy"
+    ],
+    "readingMinutes": 34,
+    "href": "reports/en/20261213_Research_NO18_Datacenter_Power_Bill_Cover_EN.html",
+    "translationGroup": "2026-12-13-research-1abg4rl",
+    "coverImage": "covers/2026-12-13-research-12ft9ez.webp",
+    "shareCardImage": "covers/share/2026-12-13-research-12ft9ez.jpg",
+    "coverThumbnail": "covers/2026-12-13-research-12ft9ez-450.webp"
+  },
+  {
     "id": "2026-12-13-research-1abg4rl",
     "type": "research",
     "typeLabel": "비정기 리서치",
