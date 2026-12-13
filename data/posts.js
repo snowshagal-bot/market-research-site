@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-13-basics-15vfk5x",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T09:03:47.454Z",
+    "legacyImport": false,
+    "title": "공매도 잔고와 대차잔고는 어디서, 며칠 늦게 나오나",
+    "seoTitle": "공매도 잔고·대차잔고 조회 방법: 어디서, 며칠 늦게 나오나",
+    "subtitle": "",
+    "description": "공매도 순보유잔고와 대차잔고를 어디서 보고 기준일을 어떻게 맞추나. 한국거래소 정보데이터시스템 공매도 통계(거래·순보유잔고·대량보유자), 금융투자협회 대차거래 통계, 세이브로 대차 화면 읽는 법과 T+2 보고·당일 공시 원칙 등 화면별 시차를 2026년 12월 공매도 잔고·대차잔고 기사와 SK하이닉스 사례로 정리했다.",
+    "summary": "공매도 순보유잔고는 보고 기준에 해당하는 순매도 포지션의 합계이고, 대차잔고는 아직 상환되지 않은 대차거래 주식이다. 거래소 공매도 잔고는 2거래일 뒤 보고(T+2)를 거쳐 집계되고, 협회 대차거래는 그날 공시가 원칙이다. 12월 6일 기사 속 공매도 잔고는 2일 기준, 8일 기사 속 대차잔고는 7일 기준이며 그 사이 4일 코스피가 5.01% 빠졌다. SK하이닉스 공개 공매도 잔고는 11월 24~25일 97.4% 줄었지만 대차잔고는 24~30일 6.9% 줄었다. 공개 잔고 감소만으로 실제로 되산 규모는 알 수 없다. 대량보유자 공시는 인적사항 등을 공개하지만 개별 잔고 수량·비율은 공개하지 않으며, 세이브로 대차잔고는 예탁결제원 중개분만 센다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "short-selling",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/basics-data-guide-07-short-balance-vs-lending.html",
+    "coverImage": "covers/2026-12-13-basics-15vfk5x.webp",
+    "shareCardImage": "covers/share/2026-12-13-basics-15vfk5x.jpg",
+    "coverThumbnail": "covers/2026-12-13-basics-15vfk5x-450.webp"
+  },
+  {
     "id": "2026-12-12-weekly-p7dx62",
     "type": "weekly",
     "typeLabel": "Weekly",
