@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-13-basics-rtge1l",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T11:14:39.239Z",
+    "legacyImport": false,
+    "title": "A tender offer for your shares. Should you take it?",
+    "seoTitle": "Tender Offers in South Korea: Terms, Taxes and How to Tender",
+    "subtitle": "",
+    "description": "A guide to South Korean cash tender offers: minimum conditions, proration, tender deadlines under T+2 settlement, off-market tax treatment and what happens to untendered shares. Cases include Meta Biomed, Hankook & Company, SM Entertainment, Douzone Bizon and Shinsegae Food.",
+    "summary": "G2GBIO offered ₩4,500 for Meta Biomed; the stock closed at ₩4,620 on announcement day and ₩4,475 on Dec. 10. Korean tender offers may fail below a minimum or be prorated above a maximum. MBK’s 2023 bid for Hankook & Company failed at 8.83% tendered despite a ₩24,000 offer; Kakao accepted about 44 of 100 SM shares tendered. Off-market sales incur 0.35% transaction tax and may incur capital gains tax. Buy at least two business days before cutoff. Compare tendering, exchange sales and holding.",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "market-basic"
+    ],
+    "readingMinutes": 18,
+    "href": "reports/en/Snowshagal_Market_Basics_31_Tender_Offer_EN.html",
+    "translationGroup": "2026-12-13-basics-1n8sfwz",
+    "coverImage": "covers/2026-12-13-basics-rtge1l.webp",
+    "shareCardImage": "covers/share/2026-12-13-basics-rtge1l.jpg",
+    "coverThumbnail": "covers/2026-12-13-basics-rtge1l-450.webp"
+  },
+  {
     "id": "2026-12-13-basics-1n8sfwz",
     "type": "basics",
     "typeLabel": "시장 입문",
