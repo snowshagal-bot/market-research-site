@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-13-research-1abg4rl",
+    "type": "research",
+    "typeLabel": "비정기 리서치",
+    "lang": "ko",
+    "date": "2026-12-13",
+    "reportDate": "2026-12-13",
+    "registeredDate": "2026-12-13",
+    "registeredAt": "2026-12-13T10:10:17.759Z",
+    "legacyImport": false,
+    "title": "AI 데이터센터 전기값은 누가 내나",
+    "seoTitle": "AI 데이터센터 전기값은 누가 내나, 미국 연방법과 한국 입지 정책 비교",
+    "subtitle": "",
+    "description": "데이터센터에 전기를 대려고 새로 짓는 설비, 함께 오르는 시장가격, 계획이 취소된 뒤 남는 비용은 누가 내나. 미국은 12월 3일 서명된 연방법으로 새 설비 비용과 취소 위험을 데이터센터 계약에 묶었다. 한국은 수도권 문턱과 지방 지원으로 입지를 바꾸려 한다. 투자자가 볼 숫자를 정리했다.",
+    "summary": "12월 3일 서명된 미국 연방법(BAAJA)은 데이터센터에 전기를 대려고 새로 생긴 공급비를 다른 고객 요금에 넣지 못하게 했다. 규모 기준은 없고, 착공 전 보증과 떠난 뒤 회수를 담았으며 12월 3일부터 접속하는 곳에 적용된다. 송전요금은 연방에너지규제위원회(FERC)가 2027년 3월 3일까지 규칙안을 낸다. 용량시장 경매 가격 자체는 바꾸지 않았다. 미국 동부 전력시장 PJM의 시장감시인은 데이터센터 수요 때문에 2025/26~2028/29년 용량 대금이 294억달러 늘었다고 추정한다. 오리건 PGE에선 비용을 다시 나누자 데이터센터 요금은 평균 29% 오르고 주택 요금은 1.3% 내렸다. 한국은 수도권 데이터센터의 계통영향평가 통과 점수를 75점으로 높이고, 특별법으로 지방 AI 데이터센터에 평가 면제와 특구 지원 근거를 만들었다. 전용요금이 원가를 회수하는지가 남은 변수다.",
+    "tags": [
+      "u-s-a",
+      "korea",
+      "ai",
+      "policy"
+    ],
+    "readingMinutes": 25,
+    "href": "reports/20261213_Research_NO18_Datacenter_Power_Bill_Cover.html",
+    "coverImage": "covers/2026-12-13-research-1abg4rl.webp",
+    "shareCardImage": "covers/share/2026-12-13-research-1abg4rl.jpg",
+    "coverThumbnail": "covers/2026-12-13-research-1abg4rl-450.webp"
+  },
+  {
     "id": "2026-12-13-basics-1hn4gh6",
     "type": "basics",
     "typeLabel": "Market Basics",
