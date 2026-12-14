@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-15-note-ivu5oc",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-15",
+    "reportDate": "2026-12-15",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-14T15:16:52.231Z",
+    "legacyImport": false,
+    "title": "미 해군 해외 건조 법은 그대로. 유류수송선 예산은 1척분.",
+    "seoTitle": "미 해군 유류수송선 예산은 1척분",
+    "subtitle": "",
+    "description": "미 국방수권법 협상 문안은 군함 해외 건조 규정을 바꾸지 않았고 대통령 예외는 원래 법에 있던 조항이다. 해군이 해외 건조를 검토한 유류수송선의 2027회계연도 예산은 1척분 4.5억달러이고 하원 세출위는 3.5억달러로 깎았다.",
+    "summary": "12월 10일 국내 언론은 미국 의회가 군함 해외 건조를 허락할 대통령 권한을 남겨 한국 조선소에 기회가 될 수 있다고 전했다. 법안과 예산표를 확인한 결과는 세 가지다. 첫째, 12월 8일 공개된 2027회계연도 국방수권법 협상 문안에서 빠진 것은 새로 넣으려던 조항 세 가지이고 대통령 국가안보 예외는 지금 법에 원래 있었다. 둘째, 실제 돈을 정하는 세출법안에서 해군이 해외 건조를 검토한 유류수송선 예산은 1척 4.5억달러 요청이 하원 세출위 3.5억달러, 상원 세출위 초안 0으로 줄었고 두 안 모두 해외 건조에 이 돈을 쓰는 것을 제한한다. 셋째, 해군의 5년 계획 다섯 척(약 23억달러)을 다 합쳐도 한화오션의 LNG 운반선 10척 계약 한 건보다 작다. 지금까지 한국 회사의 미 해군 일감은 미국 조선소 건조와 한국 조선소 정비 쪽에 있다.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "shipbuilding",
+      "policy"
+    ],
+    "readingMinutes": 20,
+    "href": "reports/20261215_Investment_Insight_US_Navy_Ship_Budget.html",
+    "coverImage": "covers/2026-12-15-note-ivu5oc.webp",
+    "shareCardImage": "covers/share/2026-12-15-note-ivu5oc.jpg",
+    "coverThumbnail": "covers/2026-12-15-note-ivu5oc-450.webp"
+  },
+  {
     "id": "2026-12-15-basics-1dchxr2",
     "type": "basics",
     "typeLabel": "Market Basics",
