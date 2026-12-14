@@ -28,8 +28,16 @@ const GA4_INITIALIZER = String.raw`(function initializeGoogleAnalytics(measureme
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
+    // Keep only the five campaign keys so GA4 can attribute tagged links.
+    // Every other query value (filters, search terms, tokens) and the fragment
+    // are still dropped.
+    const keep = new URLSearchParams();
+    for (const [k, v] of new URLSearchParams(location.search)) {
+      if (/^utm_(source|medium|campaign|content|term)$/.test(k)) keep.set(k, v);
+    }
+    const q = String(keep);
     window.gtag('set', {
-      page_location: location.origin + location.pathname,
+      page_location: location.origin + location.pathname + (q ? '?' + q : ''),
       page_referrer: referrer,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
