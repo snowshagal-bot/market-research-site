@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-14-daily-10dxw4p",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-14",
+    "reportDate": "2026-12-14",
+    "registeredDate": "2026-12-14",
+    "registeredAt": "2026-12-14T10:12:59.684Z",
+    "legacyImport": false,
+    "title": "KOSPI rises 1.32% on U.S. chip rebound; foreign net selling continues for a seventh day",
+    "subtitle": "",
+    "description": "Oil prices plunged on hopes of easing Middle East tensions, while U.S. chip stocks rebounded. Dec. 14 KOSPI: 5,131.24 (+1.32%); foreign net sales of ₩964.3bn (preliminary). Market drivers and what to watch next.",
+    "summary": "U.S. chip stocks rebounded (SOX +4.24%); WTI fell 5.75%. KOSPI rose 1.32% to 5,131.24 after peaking at +2.54%, recouping 23% of Friday’s loss; KOSDAQ (+3.71%) fully recovered its loss. 70.4% of KOSPI stocks rose. Samsung Electronics (−0.23%) was the top foreign net sale; SK hynix (+2.23%) the top purchase. Preliminary flows: foreign −₩964.3bn, retail −₩392.2bn, other corporations +₩938.2bn, institutions +₩418.3bn. Watch for foreign net buying, a higher close and gains in both chip stocks.",
+    "takeaway": "Seven in ten KOSPI stocks rose as U.S. chip shares rebounded and oil prices plunged. Foreign investors remained net sellers.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-14_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-14-daily-ygwhd1",
+    "coverImage": "covers/2026-12-14-daily-10dxw4p.webp",
+    "shareCardImage": "covers/share/2026-12-14-daily-10dxw4p.jpg",
+    "coverThumbnail": "covers/2026-12-14-daily-10dxw4p-450.webp"
+  },
+  {
     "id": "2026-12-14-daily-ygwhd1",
     "type": "daily",
     "typeLabel": "주식 리포트",
