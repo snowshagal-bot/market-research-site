@@ -33,10 +33,10 @@ If the site later introduces an actual SPA router, revise this policy together w
 
 ## Data minimization and attribution
 
-- The explicitly supplied `page_location` is the current origin + public pathname. Every query parameter (including search, email, tokens, UTM and click IDs) and fragment is omitted. Reports retain their distinct public canonical paths and language prefixes.
+- The explicitly supplied `page_location` is the current origin + public pathname, plus only the five campaign keys `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_term` when present. Every other query parameter (filters, search, email, tokens, click IDs such as `gclid`/`fbclid`, other `utm_*` keys) and the fragment is omitted. Reports retain their distinct public canonical paths and language prefixes.
 - `page_referrer` is the referring HTTP(S) **origin only**, without credentials, path, query or fragment. Search-engine/referral domains remain available for acquisition classification, without their search terms or private path details. A missing referrer stays empty; do not fabricate one.
 - No `user_id`, user properties, comment content, nicknames, passwords, form values, custom search events or private admin events are sent by this integration. Do not add personal data to public report URLs or titles.
-- GA4's normal browser/cookie-based visitor and session measurement still applies; blocking, missing referrers and user/browser privacy settings can limit counts. Removing all URL queries intentionally prevents campaign-level UTM/click-ID reporting. Organic/referral domain measurement does not require forwarding those query values. Search keywords/impressions require Search Console; they are not sent from the visitor's URL.
+- GA4's normal browser/cookie-based visitor and session measurement still applies; blocking, missing referrers and user/browser privacy settings can limit counts. Click IDs are still removed, so ad-platform auto-tagging is not reported; campaign reporting relies on the five forwarded `utm_*` keys. Organic/referral domain measurement does not require forwarding other query values. Search keywords/impressions require Search Console; they are not sent from the visitor's URL.
 - This does not alter SEO titles/canonicals, data payloads, Core collection, Market APIs, publishing transactions, report interactions or the existing engagement tracker. It adds one small inline bootstrap and one asynchronously loaded third-party script; that script has a real network/CPU cost. No absolute zero-performance-impact claim is made.
 
 ## Property settings changed on 2026-11-08 (owner-approved, GA UI only)
@@ -61,7 +61,7 @@ The owner approved each item in chat. Each was saved in the GA Admin UI and appe
   - No internal-traffic IP rule was defined, so the existing `Internal Traffic` data filter stays in *Testing* and owner visits are still counted.
   - The Search Console report collection is not published in the Reports library yet.
   - Display currency (USD) is unchanged; the site has no revenue events.
-- **Campaign tags.** UTM tags on promotional links still never reach GA, because `page_location` omits every query (see Data minimization). Campaign-level reporting needs an approved code change that forwards only `utm_*` keys.
+- **Campaign tags.** Until 2026-12-14, UTM tags on promotional links never reached GA because `page_location` omitted every query; 12/7~12/13 promotional visits therefore appear mostly as `(direct) / (none)`. Since the 2026-12-14 change the five `utm_*` keys are forwarded (see Data minimization). Promotional links use `utm_medium=social` for `linkedin`, `threads`, `x` and `utm_medium=blog` for `naver_blog`, `tistory`. QA visits use `utm_source=qa_test`; exclude that source when reading acquisition reports.
 
 ## Repository and response checks
 
@@ -73,7 +73,7 @@ Validation on 2026-10-23 after the bundle correction: `node scripts/verify.mjs` 
 
 1. Use a clean browser profile without a tracking blocker. Open a public page on `https://snowshagal.com`; in DevTools → Network, filter `gtag/js` and confirm one loader for `G-L3XBBY93CG`. Then filter `collect`, inspect the payload (including batched request bodies), and count events with `en=page_view` and `tid=G-L3XBBY93CG`: expect **one event for each full page load**, not necessarily one HTTP request overall. GA4 may send separate session/engagement events.
 2. Check `/`, `/en/`, `/market/`, `/en/market/`, and one KO and EN report from each category. Use View Source/response HTML to find one `data-snowshagal-ga4` bootstrap in `<head>`; Elements will also show the one dynamically inserted async Google script.
-3. Inspect the event's `dl` (page location) and `dr` (referrer): no queries, fragments or credentials; `dr` contains only a referring origin. Use harmless synthetic query values when testing, never actual personal data or secrets. No `view_search_results`, `form_start`, `form_submit`, outbound `click` or `file_download` should appear with Enhanced measurement off.
+3. Inspect the event's `dl` (page location) and `dr` (referrer): no fragments or credentials, and no query keys other than the five `utm_*` keys; `dr` contains only a referring origin. UTM check: open a report with `?utm_source=qa_test&utm_medium=qa` and confirm Realtime/DebugView shows session source/medium `qa_test / qa`; open `?utm_source=qa_test&foo=1` and confirm `dl` has no `foo`. Use harmless synthetic query values when testing, never actual personal data or secrets. No `view_search_results`, `form_start`, `form_submit`, outbound `click` or `file_download` should appear with Enhanced measurement off.
 4. On HOME, change a category/year/month filter; on MARKET, switch date/range, then use Back/Forward. These actions must add **zero** pageviews. Follow a real KO/EN/category/report link; its new document must add exactly one pageview. Returning via browser back-forward cache is not a fresh document load and does not trigger an extra manual event.
 5. Open GA4 → Reports → Realtime, select the correct property, and inspect active users, page titles and `page_view` events for this test session. Counts should appear within a few minutes; this PR does not claim actual GA4 receipt before an approved deployment or access to that report. For DebugView, use Google's Tag Assistant in an explicit QA session rather than leaving `debug_mode` enabled for all users.
 6. After processing (allow 24–48 hours), check Reports → Acquisition → Traffic acquisition with **Session default channel group** / **Session source / medium** for `Organic Search` and referrals; use Engagement → Pages and screens for per-path traffic. A direct test visit should not be expected to appear as organic. For an organic test, follow an actual indexed result in a search engine and verify its referrer domain; do not inject a fake referrer.
@@ -89,7 +89,7 @@ Official references:
 - [User-provided data collection and how to disable it](https://support.google.com/analytics/answer/14077171?hl=en)
 ## Asian Currency Comparison measurement plan
 
-The tool currently exits the HTML middleware before GA4 injection. The tool's CSP and referrer policy constrain both integration and attribution. The existing initializer strips URL queries and fragments from page locations and reduces referrers to origin. Enhanced measurement remains off. Below are the smallest measurement changes for a future separate approval.
+The tool currently exits the HTML middleware before GA4 injection. The tool's CSP and referrer policy constrain both integration and attribution. The existing initializer strips URL queries (except the five `utm_*` campaign keys) and fragments from page locations and reduces referrers to origin. Enhanced measurement remains off. Below are the smallest measurement changes for a future separate approval.
 
 |Measure|Available with current settings|Potential event or report after approval|
 |---|---|---|
