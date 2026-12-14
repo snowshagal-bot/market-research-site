@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="only light" name="color-scheme"/>
+<title>Convertible Bonds in Korea: Conversion Prices, Resets and Dilution | Snowshagal</title>
+<meta content="How convertible bonds work in South Korea: conversion prices, reset clauses and the 70% floor, conversion filings, additional listings, dilution and repayment risk, illustrated with three listed-company cases." name="description"/>
+<meta content="2026-12-15" name="report-date"/>
+<meta content="On Dec. 7, OrganoidSciences cut its conversion price 30% to ₩16,470, increasing potential shares by 42.9% without raising cash. From Nov. 2 to Dec. 2, 50 downward reset filings added 22.59 million potential shares. This guide explains Korea’s 70% reset floor, conversion restrictions, filings, dilution and repayment risk. Lightron’s ₩11 billion CB increased its listed share count by 15.1%; Sangji Construction illustrates why a bondholder’s actual cost can exceed the conversion price." name="report-summary"/>
+<meta content=".cover" name="report-cover-selector"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="Snowshagal" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="A 30% conversion price cut means 43% more potential shares. Why convertible bonds can weigh on a stock" property="og:title"/>
+<meta content="Convertible bonds in Korea: conversion price resets and the 70% floor, conversion filings, additional listings, dilution and repayment risk. Market Basics, Part 32." property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="A 30% conversion price cut means 43% more potential shares. Why convertible bonds can weigh on a stock" name="twitter:title"/>
+<meta content="Convertible bonds in Korea: conversion price resets and the 70% floor, conversion filings, additional listings, dilution and repayment risk. Market Basics, Part 32." name="twitter:description"/>
+<meta content="#24131A" name="theme-color"/>
+<style>
+
+
+:root{
+  --surface-page:#ECEAE5;
+  --surface-band:#E3E0D9;
+  --surface-inner:#F1EFEA;
+  --surface-detail:#E8E5DF;
+  --surface-muted:#DAD6CE;
+  --ink:#2E2E2C;
+  --ink2:#43423E;
+  --body:#53514C;
+  --sub:#5A5751;
+  --muted:#65625B;
+  --line:#CEC9BF;
+  --line2:#DCD7CE;
+  --green:#46584D;
+  --green-dark:#2F3C34;
+  --green-soft:#DCE3DD;
+  --green-line:#AAB6AC;
+  --green-pale:#A8C6B4;
+  --stk:#3A3632;
+  --l2:#A9784A;
+  --l2-dark:#7A5A34;
+  --l2-soft:#EFE2CF;
+  --l2-line:#D2B48C;
+  --i2:#7A3F44;
+  --i2-soft:#EBDCDD;
+  --rec:#7A3F44;
+  --rec-soft:#F1E3E4;
+  --rec-line:#C29A9E;
+  --up:#B23A47;
+  --down:#3D6595;
+  --board:#2F3C34;
+  --chalk:#ECEAE3;
+  --chalk2:#B9C9BE;
+  --chalk-mark:#E6C98F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:58px;overflow-x:hidden}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--surface-page);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  line-height:1.58;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;line-break:strict;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(38px + env(safe-area-inset-bottom,0px));width:100%;position:relative}
+
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+
+
+
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:rgba(236,234,229,.92);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(90,84,74,.13)}
+.tbin{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0)) 18px 9px}
+.tbin .brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tbin .brand i{font-style:normal;color:var(--green)}
+.tbin .ep{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:2px;background:rgba(90,84,74,.10)}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .1s linear}
+
+
+.cover{margin:0 -16px;padding:18px 22px 15px;
+  background:linear-gradient(158deg,#36443B 0%,#2A362E 52%,#1F2721 100%);color:#EFEDE7}
+.cvkick{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#BFD2C6;border:1px solid rgba(168,198,180,.34);border-radius:999px;padding:5px 12px}
+.cvkick b{color:#EFEDE7;font-weight:800}
+.cvdate{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#9FB2A6;letter-spacing:.02em;vertical-align:middle}
+.cvtitle{margin:11px 0 0;font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#F4F2ED}
+.cvtitle span{display:block;color:var(--green-pale)}
+.cvsub{margin:11px 0 0;font-size:14px;line-height:1.58;font-weight:600;color:#C6D2CA}
+.cvmotif{margin:12px 0 0}
+.cvmotif svg{display:block;width:100%;height:auto;max-width:460px}
+.cvidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:11.5px;font-weight:800;color:#D3DED7;background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,198,180,.22);border-radius:999px}
+.cvstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.cvstat div{border:1px dashed rgba(236,234,227,.32);border-radius:10px;padding:8px 9px 9px;background:rgba(255,255,255,.04);min-width:0}
+.cvstat span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#9FB2A6;word-break:keep-all}
+.cvstat b{display:block;margin-top:3px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cvstat .hot b{color:#E6C98F}
+.cvstat em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#E6C98F;word-break:keep-all}
+.cvtime{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#9FB2A6}
+
+
+.tldr{margin:18px 0 0;background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(46,46,44,.85);padding:13px 16px 15px}
+.tlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tlh b{font-size:21px;color:#B23A47;letter-spacing:0}
+.tlh span{font-size:12px;font-weight:800;color:var(--sub)}
+.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.pts li::before{content:"";position:absolute;left:4px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pts li b{color:var(--ink);font-weight:800}
+.pts.sm{gap:6px;margin-top:10px}
+.pts.sm li{font-size:14px;line-height:1.6;padding-left:15px}
+.pts.sm li::before{left:3px;width:5px;height:5px}
+.tiphint{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}
+.tiphint::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:3px;border-bottom:1.5px dashed #8B867E}
+
+
+.ch{margin:22px 0 8px}
+.chtop{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.chn{font-size:12px;font-weight:800;color:#EFEDE7;background:var(--ink);border-radius:4px;padding:3px 8px;letter-spacing:.04em}
+.chk{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--sub)}
+.cht{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.chrule .r1{background:var(--stk)}.chrule .r2{background:var(--l2)}.chrule .r3{background:var(--i2)}.chrule .r4{background:var(--green)}
+
+
+.p{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--body);font-weight:500;text-wrap:pretty}
+.p b{color:var(--ink);font-weight:800}
+.p.lead{font-size:16px;color:var(--ink2);font-weight:600}
+.hd{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.44;text-wrap:balance}
+.hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.q{margin:14px 0 0;font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.ilink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#A9784A;padding:4px 0}
+.ul{font-weight:800;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4.6 Q15 2.6 30 4.4 T60 4.2' fill='none' stroke='%23B23A47' stroke-opacity='.72' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:60px 8px;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{position:relative;margin:8px 2px 0;padding-left:16px;font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);text-wrap:pretty}
+.note::before{content:"※";position:absolute;left:0;top:0;color:var(--muted)}
+
+
+
+
+
+
+
+
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;
+  color:#4A4438;background:var(--l2-soft);border:1px solid var(--l2-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+
+.ans{margin:14px -16px 0;padding:14px 22px;background:var(--green);color:#EFEDE7;position:relative;overflow:hidden}
+.ans:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green-pale)}
+.ans .ak{font-size:12px;font-weight:800;letter-spacing:.14em;color:#C2D2C7;margin-bottom:8px}
+.ans .av{font-size:19px;line-height:1.46;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;text-wrap:balance}
+
+
+
+.pop{margin:14px 0 0;background:var(--surface-inner);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--ink);color:#EDEAE4}
+.poph b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.poph .vb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D9D4CA}
+.popb{padding:13px 14px 14px}
+.popq{margin:0;font-size:15.5px;line-height:1.52;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.opts{display:grid;gap:6px;margin:12px 0 0;grid-template-columns:1fr}
+.opt{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#F7F6F2;border-radius:10px;
+  font-weight:800;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  white-space:normal;text-align:left;padding:10px 13px;font-size:14.5px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.opt:hover{border-color:var(--sub)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#F4F2ED}
+.opt.no{background:#E3E0D9;border-color:#E3E0D9;color:var(--muted);text-decoration:line-through}
+.opt.ok::before{content:"✓ "}
+.opt.no::before{content:"✗ "}
+.opt[aria-disabled="true"]{cursor:default}
+.popans{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line)}
+.popans[hidden]{display:none}
+.verdict{display:inline-block;font-size:12px;font-weight:800;color:#F4F2ED;background:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:8px;white-space:pre-line}
+.verdict:focus{outline:none}
+.verdict:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.popnote{margin:9px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.popnote b{color:var(--ink);font-weight:800}
+
+
+
+
+.board{margin:14px -16px 0;padding:15px 22px 16px;background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.04),transparent 50%)}
+.bdk{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--chalk2);margin-bottom:9px}
+.bdk:before{content:"";width:18px;height:2px;background:var(--chalk-mark);border-radius:2px}
+.bdt{position:relative;margin:0;font-size:20px;line-height:1.42;font-weight:800;letter-spacing:-.04em;color:#F6F4EE;text-wrap:balance}
+.btab{position:relative;display:grid;margin:12px 0 0;border:1px solid rgba(236,234,227,.22);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.btab span{padding:8px 8px;font-size:12.5px;font-weight:800;text-align:left;border-bottom:1px solid rgba(236,234,227,.12);color:#EDEBE4;word-break:keep-all;line-height:1.45}
+.btab span.h{font-size:10.5px;color:var(--chalk2);background:rgba(255,255,255,.05);letter-spacing:.02em}
+.btab span.l{font-size:12.3px}
+.btab span.e{border-bottom:0}
+.btab .hi{color:var(--chalk-mark)}
+.btab .term{padding:6px 3px;border-bottom:0;font-size:inherit;font-weight:inherit;color:inherit}
+.btab .term .tip{padding:9px 11px;border-bottom:0;font-size:12px;font-weight:600;line-height:1.52;color:#F2F0EB;text-align:left}
+
+
+
+
+.sim{margin:14px -16px 0;padding:14px 16px 15px;background:var(--surface-band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.simhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+.simhd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.simhd span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.simp{margin:5px 4px 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.simp b{color:var(--ink);font-weight:800}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface-inner);border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.ddlb{margin:12px 4px 0;font-size:12px;font-weight:800;color:var(--sub)}
+
+
+
+
+
+.iflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.df{background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;padding:7px 4px 8px;text-align:center;transition:background .15s,border-color .15s;min-width:0}
+.df i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;line-height:1.25}
+.df b small{display:block;margin-top:2px;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df.ok{background:var(--green-soft);border-color:var(--green-line)}.df.ok b{color:var(--green-dark)}
+.df.no{background:var(--rec-soft);border-color:var(--rec-line)}.df.no b{color:var(--rec)}
+.df.ok b small,.df.no b small{color:inherit;opacity:.9}
+.simmsg{margin:0;padding:10px 12px;background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink);min-height:6.4em;text-wrap:pretty}
+.simfoot{margin:8px 4px 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+
+
+.foldwrap{margin:14px 0 0}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface-detail);margin:0 0 8px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:11px 15px;font-size:13px;font-weight:800;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";font-size:18px;font-weight:800;color:var(--green);line-height:.9}
+details.fold[open]>summary:after{content:"−"}
+details.fold .fb{padding:0 15px 14px}
+
+
+.fb p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--body);font-weight:600}
+.fb p:last-child{margin-bottom:0}
+.fb p b{color:var(--ink);font-weight:800}
+.gloss{display:grid;grid-template-columns:100px 1fr;gap:7px 11px;margin:2px 0 0;font-size:12.5px}
+.gloss dt{font-weight:800;color:#4B4740}
+.gloss dd{margin:0;color:var(--body);line-height:1.52}
+
+
+
+.src{margin:0;padding-left:26px;display:grid;gap:5px}
+.src li{font-size:12px;line-height:1.52;color:var(--body);font-weight:600}
+.src li b{color:var(--ink)}
+.src a{color:var(--ink2);font-weight:700;text-decoration:underline;text-decoration-color:#A9A49B;text-underline-offset:3px;padding:2px 0;word-break:keep-all}
+.disc{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:12px 8px 0;font-weight:500}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:9px 0 4px;font-weight:800;letter-spacing:-.01em}
+
+
+.term{display:inline;padding:6px 3px;margin:0 -3px;border-bottom:0;line-height:inherit;white-space:nowrap;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;font-weight:800;color:var(--ink);
+  text-decoration:underline dashed #8B867E;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:text;user-select:text;
+  touch-action:manipulation;-webkit-touch-callout:none}
+.term .tip{position:fixed;left:12px;top:0;min-width:160px;max-width:min(248px,calc(100vw - 28px));
+  background:#33322F;color:#F2F0EB;font-size:12px;font-weight:600;line-height:1.52;padding:9px 11px;border-radius:9px;
+  box-shadow:0 8px 22px rgba(0,0,0,.24);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;white-space:normal;text-align:left;text-decoration:none}
+.term .tip:after{content:"";position:absolute;top:100%;left:var(--ax,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:#33322F}
+.term .tip.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#33322F}
+.term.open .tip{opacity:1;visibility:visible;pointer-events:auto}
+.board .term,.ans .term{color:inherit;text-decoration-color:rgba(236,234,227,.55)}
+@media(hover:hover) and (pointer:fine){.term{cursor:help}.term:hover{text-decoration-color:var(--ink)}.board .term:hover{text-decoration-color:#F4F2ED}}
+
+
+.sdefs{position:absolute;width:0;height:0;overflow:hidden}
+.doodle{margin:14px 0 0;padding:8px 6px 4px;background:var(--surface-inner);border:1px solid var(--line);border-radius:14px}
+.doodle svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.doodle figcaption{margin:2px 8px 6px;font-size:12px;line-height:1.5;font-weight:700;color:var(--muted);text-align:center}
+
+
+.chk4{margin:12px 0 0;display:grid;gap:18px}
+.ck{position:relative;padding:14px 14px 12px;background:#FBF3D5;border-radius:4px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);transform:rotate(-.5deg)}
+.ck:nth-child(even){background:#EAF1EA;transform:rotate(.45deg)}
+.ck::before{content:"";position:absolute;top:-8px;left:50%;width:62px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2.5deg);border-radius:2px}
+.ck .ct{margin:1px 0 0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4;text-wrap:balance}
+.ck .ct i{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-style:normal;font-size:18px;font-weight:700;color:#B23A47;letter-spacing:0;margin-right:8px;vertical-align:-1px}
+.ck .cd{margin:5px 0 0;font-size:13.5px;line-height:1.52;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.ck .cd b{color:var(--ink)}
+
+
+.trapwrap{margin:16px 0 0;border:1.5px solid var(--i2);border-radius:12px;overflow:hidden}
+.traphd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--i2);color:#F6EEEF}
+.traphd b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.traphd i{font-style:normal;font-size:11px;font-weight:700;color:#E5C9CC}
+.trap{display:grid;gap:1.5px;background:var(--line)}
+.trap .ti{padding:10px 13px;background:var(--surface-inner)}
+.trap .tk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.trap .tx{margin-top:3px;font-size:14px;font-weight:800;color:var(--i2);line-height:1.48;letter-spacing:-.02em}
+.trap .tx span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 5.2 Q6 2.4 12 4.8 T24 4.6 T36 5.4 T48 4.6' fill='none' stroke='%23B23A47' stroke-opacity='.6' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 60%;background-size:48px 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trap .to{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.56;text-wrap:pretty}
+.trap .to b{color:var(--ink);font-weight:800}
+
+
+.final{margin:16px -16px 0;padding:18px 22px;background:linear-gradient(155deg,#36443B 0%,#232C26 100%);color:#EFEDE7;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-46px;bottom:-58px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,198,180,.18)}
+.final .fk{position:relative;font-size:12px;font-weight:800;letter-spacing:.13em;color:#A0B4A6;margin-bottom:10px}
+.final p{position:relative;margin:0;font-weight:800;letter-spacing:-.04em;color:#F4F2ED}
+.final .f1{font-size:19px;line-height:1.5;text-wrap:balance}
+.final .f1 b{color:var(--green-pale);background:linear-gradient(transparent 58%,rgba(230,201,143,.36) 58%,rgba(230,201,143,.36) 94%,transparent 94%);padding:0 2px}
+.final .f2{margin-top:11px;padding-top:10px;border-top:1px solid rgba(168,198,180,.22);font-size:15px;line-height:1.58;color:#DCE6DE;text-wrap:pretty}
+
+
+
+
+
+
+
+:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.cover :focus-visible{outline-color:#F4F2ED}
+
+
+@media(max-width:360px){
+  .cvtitle{font-size:27px}
+  .cvstat b{font-size:19px}
+  .cvstat div{padding:7px 6px 8px}
+  .q{font-size:17px}
+  .ans .av{font-size:17.5px}
+  .final .f1{font-size:17px}
+  .cht{font-size:21px}
+  .btab span{padding:7px 6px;font-size:11.8px}
+  .gloss{grid-template-columns:86px 1fr}
+}
+
+
+@media(min-width:768px){
+  .app{max-width:770px;padding-left:28px;padding-right:28px}
+  .topbar{margin:0 -28px}
+  .cover{margin:0 -28px;padding:44px 40px 34px}
+  .cvtitle{font-size:44px}
+  .cvsub{font-size:15px;max-width:30em}
+  .cvstat b{font-size:30px}.cvstat span{font-size:12px}
+  .ch{margin-top:48px}
+  .cht{font-size:29px}
+  .q{font-size:24px}
+  .p{font-size:16px}
+  .pts li{font-size:16px}
+  .ans,.board,.sim,.final{margin-left:-28px;margin-right:-28px}
+  .ans{padding:26px 40px}
+  .ans .av{font-size:23px}
+  .board{padding:26px 40px}
+  .bdt{font-size:24px}
+  .sim{padding:24px 34px}
+  .final{padding:32px 40px}
+  .final .f1{font-size:25px}
+  .final .f2{font-size:18px}
+  .chk4{grid-template-columns:1fr 1fr;gap:14px 20px}
+  
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+.rows{margin:12px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.rows .rw{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.rows .rw:first-child{border-top:0}
+.rows .rk{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+.rows .rk small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub)}
+.rows .rk .term{white-space:normal}
+.rows .rv{font-size:14.5px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.rows .rv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.rows .rw.hot .rk{color:#B23A47}
+.rows .rw.hot .rk .term{color:#B23A47}
+.rows.sm{margin:9px 0 2px;padding:0 12px}
+.rows.sm .rw{padding:7px 0;grid-template-columns:96px 1fr}
+.rows.sm .rk,.rows.sm .rv{font-size:13.5px}
+@media(min-width:768px){.rows{padding:4px 18px}.rows .rw{grid-template-columns:118px 1fr;gap:16px}.rows .rv{font-size:15.5px}.rows .rk{font-size:15px}}
+@media(max-width:360px){.rows{padding:2px 11px}.rows .rw{grid-template-columns:80px 1fr;gap:9px}.rows .rv{font-size:14px}.rows.sm .rw{grid-template-columns:88px 1fr}}
+
+
+
+.cvstat span{font-size:11.5px}
+.cvstat em{font-size:12px}
+
+
+.seg{display:grid;gap:6px;margin:6px 0 0}
+
+.seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:5px 3px;
+  font-size:13.5px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;text-align:center}
+.seg .chip small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--sub)}
+.seg .chip.on{color:#F4F2ED}
+.seg .chip.on small{color:#CFCAC0}
+
+@media(max-width:360px){
+  .seg .chip{font-size:12.5px;padding:5px 2px}
+  .seg .chip small{font-size:10.5px}
+  
+}
+
+
+.ck .cl{margin:4px 0 6px;padding-left:18px}
+.ck .cl li{font-size:13.5px;line-height:1.5;font-weight:700;color:var(--ink2);margin:1px 0}
+.ck .cl li::marker{color:#B23A47}
+
+
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media(min-width:768px){.trap{grid-template-columns:1fr 1fr}.trap .ti:last-child:nth-child(odd){grid-column:span 2}}
+
+
+
+
+#bsim .ddlb{margin-top:11px}
+#bsim .iflow{margin-top:12px}
+#bsim .df b{font-size:14px}
+#bsim .simmsg{min-height:8.8em}
+@media(max-width:380px){#bsim .seg.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.paths{margin:13px 0 0;padding-top:11px;border-top:1.5px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.paths>b{grid-column:1/-1;font-size:19px;line-height:1.2;color:var(--ink)}
+.paths a{display:block;padding:8px 10px 9px;border:1.5px solid var(--ink);border-radius:11px;background:var(--surface-inner);text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 rgba(46,46,44,.7)}
+.paths a i{display:block;font-style:normal;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.paths a span{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.4;word-break:keep-all}
+.paths a:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(46,46,44,.7)}
+.hd.qh{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;margin-top:26px}
+.hd.qh i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#F4F2ED;font-style:normal;font-size:19px;line-height:1}
+.qa{margin:7px 0 0;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.55;font-weight:800;color:var(--green-dark);word-break:keep-all}
+.qa b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-soft);border:1.5px solid var(--green-line);color:var(--green-dark);font-size:19px;line-height:1;font-weight:400}
+.cd0.buy{background:var(--green-soft);border:1.5px solid var(--green)}.cd0.buy b{color:var(--green-dark)}
+.cd0.ex{background:var(--rec-soft);border:1.5px solid #B23A47}.cd0.ex b,.cd0.ex i{color:#B23A47}
+.cd0.rec,.cd0.list,.cd0.sell{border:1.5px solid var(--ink);background:#F7F1E1}.cd0.rec b,.cd0.list b,.cd0.sell b{color:var(--ink)}
+.cd0.off{background:transparent;border-style:dashed}.cd0.off i{color:var(--muted)}
+.pts.sm li b{font-weight:800;color:var(--ink)}
+.kcards{margin:12px 0 0;display:grid;gap:8px}
+.kc{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner)}
+.kc.hot{border:2px solid var(--ink);background:#FFFDF7}
+.kc p{margin:0}
+.kc .kh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.kc .kh b{font-size:15.5px;font-weight:800;color:var(--ink)}
+.kc .kh b small{margin-left:4px;font-size:11.5px;font-weight:700;color:var(--sub)}
+.kc .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.kc .tg.no{background:var(--surface-muted);color:var(--sub)}
+.kc .tg.ok{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .kb{margin-top:5px;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--body)}
+.kc .kv{margin-top:4px;font-size:12.8px;line-height:1.5;font-weight:600;color:var(--sub)}
+.kc .kv i{font-style:normal;font-weight:800;color:var(--ink);margin-right:6px}
+@media(min-width:768px){.kcards{grid-template-columns:1fr 1fr}.kc.hot{grid-column:1/-1}.paths{grid-template-columns:repeat(4,1fr)}.ph .phv{font-size:20px}.cd0{min-height:70px}.cd0 i{font-size:12.5px}}
+@media(max-width:340px){.ph .phv{font-size:15.5px}.ph .phx i{font-size:14.5px}.cd0 i{font-size:10.5px}}
+
+
+:root{
+  --surface-page:#F8F6F6;--surface-band:#F2EEEF;--surface-inner:#FFFFFF;--surface-detail:#F3EFF0;--surface-muted:#EBE5E7;
+  --ink:#1F1A1C;--ink2:#2D2629;--body:#3E383B;--sub:#63595D;--muted:#71676C;--line:#E6E0E2;--line2:#EFEAEC;
+  --green:#0E7C72;--green-dark:#0A5A53;--green-soft:#E4F5F2;--green-line:#A8DDD5;--green-pale:#3CCFC0;
+  --rec:#B4372F;--rec-soft:#FBEAE8;--rec-line:#EFB3AC;--i2:#B4372F;--i2-soft:#FBEAE8;
+  --go:#3D6595;--go-soft:#E6EEF7;--go-line:#B5C9E2;
+  --board:#24131A;--chalk:#F6F1F3;--chalk2:#BFA7B1;--chalk-mark:#3CCFC0;
+  --dk:#24131A;--ac:#3CCFC0;--dim:#BFA7B1;
+  --mono:"SF Mono","Roboto Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+body{counter-reset:fig}
+
+.topbar{background:rgba(36,19,26,.96);border-bottom:0}
+.tbin .brand{color:#F2F5F3;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;font-weight:700}
+.tbin .brand i{color:var(--ac)}
+.tbin .ep{color:var(--dim);font-family:var(--mono)}
+.prog{background:rgba(255,255,255,.10)}.prog i{background:var(--ac)}
+
+.cover{background:var(--surface-page);color:var(--ink);padding:20px 20px 6px}
+.cvkick{border:0;padding:0;border-radius:0;color:var(--green);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+.cvkick b{color:var(--green)}
+.cvdate{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.04em;margin-left:10px}
+.cvmotif{margin:14px 0 0;padding:14px 10px 8px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.cvtitle{color:var(--ink);font-size:33px;line-height:1.24;margin-top:18px;letter-spacing:-.055em}
+.cvtitle span{display:inline-block;max-width:100%;color:var(--ink);background:linear-gradient(transparent 60%,#BDEBE5 60%,#BDEBE5 94%,transparent 94%);padding:0 3px;margin-left:-3px}
+.cvsub{color:var(--body);font-size:15px;line-height:1.7;margin-top:13px}
+.cvstat{grid-template-columns:1fr;gap:9px;margin-top:20px}
+.cvstat div{position:relative;overflow:hidden;background:var(--dk);border:0;border-radius:18px;padding:15px 18px 15px}
+.cvstat div:after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(60,207,192,.22)}
+.cvstat span{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.cvstat b{margin-top:7px;font-size:34px;color:var(--ac);letter-spacing:-.03em}
+.cvstat .hot b{color:#fff}
+.cvstat em{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16);color:#E9DCE1;font-size:13px;font-weight:600}
+.cvtime{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.02em;margin-top:14px}
+
+.tldr{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;padding:16px 18px 8px;margin-top:16px}
+.tlh b{font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.tlh span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.tldr>.pts{counter-reset:n;gap:0;margin-top:10px}
+.tldr>.pts li{counter-increment:n;padding:12px 0 12px 36px;border-top:1px solid var(--line);font-size:15px}
+.tldr>.pts li::before{content:"0" counter(n);left:0;top:14px;width:auto;height:auto;border-radius:0;background:none;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green)}
+.paths{margin-top:0;padding-top:14px;border-top:1px solid var(--ink);grid-template-columns:1fr;gap:0}
+.paths>b{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--green);padding-bottom:6px}
+.paths a{padding:11px 26px 11px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;position:relative;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline}
+.paths a:after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-4px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg)}
+.paths a i{font-size:14.5px;color:var(--ink)}
+.paths a span{margin-top:0;font-size:13px;color:var(--sub)}
+.tiphint{margin:0;padding:11px 0 6px;border-top:1px solid var(--line)}
+
+.ch{position:relative;overflow:hidden;margin:44px -16px 16px;padding:40px 22px 30px;background:var(--dk);border:0}
+.ch:after{content:attr(data-n);position:absolute;right:10px;top:-14px;font-size:118px;line-height:1;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(60,207,192,.30);pointer-events:none}
+.chtop{position:relative;gap:10px;margin-bottom:12px;align-items:center}
+.chtop:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.chn{font-family:var(--mono);font-size:12px;line-height:1;color:var(--ac);background:none;padding:0;border-radius:0;letter-spacing:.18em;font-weight:700}
+.chn:before{content:"CHAPTER "}
+.chk{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+.cht{position:relative;color:#fff;font-size:28px;line-height:1.28}
+
+.p{font-size:15.5px;line-height:1.76;margin-top:12px}
+.p.lead{font-size:17px;line-height:1.68;color:var(--ink)}
+.q{font-size:22px;margin-top:22px}
+.ilink{text-decoration-color:var(--green)}
+.rows{border-radius:16px}
+.rows .rw.hot .rk,.rows .rw.hot .rk .term{color:var(--rec)}
+.hd{font-size:18px;margin-top:26px}
+.hd.qh{grid-template-columns:26px 1fr;gap:9px;margin-top:30px}
+.hd.qh i{width:26px;height:26px;margin-top:1px;border-radius:7px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:13px;font-weight:700}
+.qa{margin-top:10px;padding:11px 14px 12px;grid-template-columns:auto 1fr;gap:9px;background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 12px 12px 0;color:var(--green-dark)}
+.qa b{width:auto;height:auto;display:block;border:0;border-radius:0;background:none;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1.8;color:var(--green)}
+
+.doodle{position:relative;counter-increment:fig;background:#fff;border-radius:18px;padding-top:36px}
+.doodle:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+
+.ans{background:var(--dk);color:#fff;border-radius:18px;margin-left:0;margin-right:0;padding:18px 20px 19px 22px}
+.ans:before{width:4px;background:var(--ac)}
+.ans .ak{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.ans .av{color:#fff}
+
+.pop{border-radius:18px;border:1px solid var(--line)}
+.poph{background:var(--dk)}
+.poph b{font-family:var(--mono);color:var(--ac);letter-spacing:.12em}
+.opt{background:var(--surface-page);border-color:var(--line);border-radius:12px}
+
+.board{border-radius:18px;margin-left:0;margin-right:0;padding:18px 16px 17px}
+.board:after{display:none}
+.bdk{font-family:var(--mono)}
+
+.sim{background:#fff;border:1px solid var(--line);border-radius:18px;margin-left:0;margin-right:0;padding:16px 14px}
+.simhd span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.simmsg{border-radius:12px;background:var(--surface-page)}
+
+.cd0.ex{background:var(--rec-soft);border-color:var(--rec)}.cd0.ex b,.cd0.ex i{color:var(--rec)}
+.cd0.rec b,.cd0.list b,.cd0.sell b{color:#fff}.cd0.rec i,.cd0.list i,.cd0.sell i{color:var(--ac)}
+.kc{border-radius:16px}
+.kc.hot{border:1.5px solid var(--ink);background:#fff}
+.kc .tg.no{background:var(--surface-muted)}
+.kc .kv i{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green)}
+
+.chk4{gap:10px}
+.ck,.ck:nth-child(even){background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;transform:none;padding:14px 16px 13px}
+.ck::before{display:none}
+.ck .ct i{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green);margin-right:9px;vertical-align:0}
+.ck .cl li::marker{color:var(--green)}
+
+.trapwrap{border-radius:18px;border:1px solid var(--line)}
+.traphd{background:var(--dk);color:#fff}
+.traphd b{font-family:var(--mono);color:var(--ac);letter-spacing:.1em}
+.traphd i{color:var(--dim)}
+.trap .ti{background:#fff}
+.trap .tk{font-family:var(--mono);color:var(--rec)}
+
+.final{background:var(--dk);border-radius:0;margin:28px -16px 0;padding:34px 22px 34px}
+.final:before{display:none}
+.final .fk{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.final .f1{font-size:21px}
+.final .f1 b{color:var(--ac);background:none;padding:0}
+.final .f2{color:#E9DCE1;border-top-color:rgba(255,255,255,.16)}
+details.fold>summary:after{color:var(--green)}
+@media(min-width:768px){
+  .cover{padding:36px 40px 10px}
+  .cvtitle{font-size:44px}
+  .cvstat{grid-template-columns:repeat(3,1fr)}.cvstat b{font-size:30px}
+  .ch{margin-left:-28px;margin-right:-28px;padding:54px 40px 40px}.ch:after{font-size:170px;right:24px}
+  .cht{font-size:34px}
+  .ans,.board,.sim{margin-left:0;margin-right:0}
+  .final{margin-left:-28px;margin-right:-28px;padding:44px 40px}
+  .paths{grid-template-columns:1fr 1fr;column-gap:28px}
+  .chk4{gap:12px}
+}
+@media(max-width:340px){.cvtitle{font-size:29px}.cvstat b{font-size:30px}.cht{font-size:25px}.paths a{grid-template-columns:104px 1fr}}
+
+
+.cvmotif.hero{margin:14px 0 0;padding:0;background:none;border:0;border-radius:0}
+.cvmotif.hero svg{max-width:none;border-radius:22px}
+.cvtitle{margin-top:20px}
+.essay{margin:16px -16px 4px;padding:18px 16px 14px;background:var(--green-soft)}
+.essay svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.essay figcaption{margin:8px 6px 0;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--green-dark);text-align:center;word-break:keep-all}
+.doodle svg text,.essay svg text,.cvmotif.hero svg text{font-family:var(--sans)}
+.doodle{padding-top:38px}
+@media(min-width:768px){.essay{margin-left:-28px;margin-right:-28px;padding:26px 28px 20px}}
+.cvmotif.hero svg{overflow:hidden}
+.cvstat div{background:#fff;border:1px solid var(--line)}
+.cvstat div:after{display:none}
+.cvstat span{color:var(--muted)}
+.cvstat b{color:var(--green)}
+.cvstat .hot b{color:var(--ink)}
+.cvstat em{color:var(--body);border-top-color:var(--line)}
+
+
+.kc .tg.am,.csh .tg.am{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .tg.go,.csh .tg.go{background:var(--go-soft);color:var(--go);border:1px solid var(--go-line)}
+.kc .tg.st,.csh .tg.st{background:var(--rec-soft);color:var(--rec);border:1px solid var(--rec-line)}
+.kcards.two .kc.hot{grid-column:auto}
+.board .bdt{font-size:19px;line-height:1.48;letter-spacing:-.03em;color:var(--chalk)}
+.btab b.hi{font-weight:800}
+
+.cases{display:grid;gap:10px;margin:14px 0 0}
+.cs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px}
+.cs.go{border-top:4px solid var(--go)}
+.cs.st{border-top:4px solid var(--rec)}
+.csh{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.csh b{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.csh .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.cst{list-style:none;margin:9px 0 0;padding:0}
+.cst li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13.8px;line-height:1.5;font-weight:600;color:var(--body)}
+.cst li:first-child{border-top:0}
+.cst time{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted);padding-top:2px;white-space:nowrap}
+.cst li.g span{color:var(--go);font-weight:800}
+.cst li.s span{color:var(--rec);font-weight:800}
+.csk{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body)}
+.csk i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--green);margin-bottom:2px}
+@media(max-width:360px){.cst li{grid-template-columns:56px 1fr}}
+
+
+.cvdate,.cvtime{color:var(--sub)}
+.doodle figcaption{color:var(--sub)}
+.cvstat.two{grid-template-columns:1fr 1fr}
+.cvstat.two div{padding:13px 13px 13px}
+.cvstat.two span{font-size:10.5px;letter-spacing:.04em;line-height:1.4}
+.cvstat.two b{font-size:30px}
+.cvstat.two em{font-size:12px;line-height:1.45}
+@media(min-width:768px){.cvstat.two{grid-template-columns:1fr 1fr}.cvstat.two b{font-size:34px}.paths a:last-child{grid-column:1/-1}}
+@media(max-width:340px){.cvstat.two b{font-size:26px}.cvstat.two div{padding:11px 10px}}
+
+
+.cs.am{border-top:4px solid var(--green)}
+.cs .cse{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--sub)}
+.cs.st .cse{color:var(--rec)}.cs.am .cse{color:var(--green)}.cs.go .cse{color:var(--go)}
+.cs .doodle{margin:10px 0 0;border:1px solid var(--line)}
+.rows .rv i.up{font-style:normal;font-weight:800;color:var(--go)}
+
+.notice{position:relative;counter-increment:fig;margin:14px 0 0;padding:42px 12px 12px;background:var(--green-soft);border-radius:18px}
+.notice:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.notice .nt-h{position:absolute;left:66px;top:12px;margin:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.nt-doc{background:#fff;border:1.5px solid var(--ink);border-radius:6px 6px 14px 14px;box-shadow:4px 4px 0 var(--green-line);overflow:hidden}
+.nt-t{margin:0;padding:10px 13px 10px;background:var(--dk);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.nt-t small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.nt-r{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:11px 12px 12px;border-top:1px dashed var(--line)}
+.nt-r>i{display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700}
+.nt-r p{margin:0}
+.nt-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.nt-v{margin-top:1px !important;font-size:16.5px;line-height:1.38;font-weight:800;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
+.nt-v small{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+.nt-n{margin-top:6px !important;padding:7px 10px 8px;border-radius:9px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body);text-wrap:pretty}
+.nt-n:before{content:"HOW TO READ IT";display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--green);margin-bottom:1px}
+.notice figcaption{margin:12px 2px 0;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--green-dark);text-wrap:pretty}
+
+.how{display:grid;gap:8px;margin:12px 0 0;counter-reset:h}
+.how .hw{counter-increment:h;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px 13px 56px}
+.how .hw:before{content:"0" counter(h);position:absolute;left:14px;top:11px;font-family:var(--mono);font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.04em}
+.how b{display:block;font-size:15px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.how p{margin:3px 0 0;font-size:13.8px;line-height:1.56;font-weight:600;color:var(--body);text-wrap:pretty}
+@media(min-width:768px){.how{grid-template-columns:repeat(3,1fr)}.how .hw{padding:46px 14px 14px}}
+
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#csim .ddlb{margin-top:11px}
+.cmp{margin:14px 0 0;display:grid;gap:7px}
+.cb{position:relative;overflow:hidden;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px 10px;background:#fff}
+.cb .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--surface-detail);transition:width .25s}
+.cb p{position:relative;margin:0}
+.cb .cn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.cb .cn b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cb .cn b small{display:none;margin-left:6px;padding:1px 7px 2px;border-radius:999px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
+.cb .cn em{font-style:normal;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cb .cx{margin-top:3px;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--sub)}
+.cb.top{border-color:var(--green)}.cb.top .bar{background:var(--green-soft)}.cb.top .cn b small{display:inline-block}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+.board .btab.c3{grid-template-columns:.78fr 1fr 1.25fr}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+
+
+.cvmotif.hero svg{display:block;width:100%;height:auto}
+.essay svg{display:block;width:100%;height:auto}
+#csim .ddlb{margin-top:11px}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+#csim .seg.s3 .chip{min-height:46px}
+.sstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 0}
+.sstat>div{border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;background:var(--surface-page);min-width:0}
+.sstat span{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.35}
+.sstat b{display:block;margin-top:4px;font-size:16.5px;line-height:1.25;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.sstat em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;line-height:1.4;font-weight:600;color:var(--sub);word-break:keep-all}
+.sstat .hot{background:var(--dk);border-color:var(--dk)}
+.sstat .hot span{color:var(--dim)}.sstat .hot b{color:var(--ac)}.sstat .hot em{color:#E9DCE1}
+.sstat.no .hot{background:#fff;border-color:var(--line)}
+.sstat.no .hot span{color:var(--sub)}.sstat.no .hot b{color:var(--ink)}.sstat.no .hot em{color:var(--sub)}
+.board .btab.c3{grid-template-columns:.9fr 1fr 1.2fr}
+@media(max-width:360px){.sstat b{font-size:14.5px}.sstat{gap:5px}.sstat>div{padding:8px 7px 9px}}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+@media(max-width:420px){
+  .sstat{grid-template-columns:1fr;gap:6px}
+  .sstat>div{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:8px 12px 9px}
+  .sstat span{grid-column:1;grid-row:1}
+  .sstat b{grid-column:2;grid-row:1;margin-top:0;font-size:16px;text-align:right}
+  .sstat em{grid-column:1/-1;grid-row:2}
+}
+
+.ctabw{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner);overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ctab th,.ctab td{padding:9px 8px;text-align:left;vertical-align:top;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.ctab tbody th{white-space:nowrap}
+.ctab thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:13px;font-weight:800;color:var(--ink);padding-top:11px}
+.ctab thead th:first-child,.ctab tbody th{width:66px}
+.ctab tbody tr:first-child th,.ctab tbody tr:first-child td{border-top:0}
+.ctab tbody th{font-size:12.5px;font-weight:800;color:var(--sub)}
+.ctab td{font-weight:600;color:var(--body)}
+.ctab td b{display:block;color:var(--ink);font-weight:800}
+.ctab td small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.ctab tr.hot th{color:var(--rec)}
+.ctab tr.hot td{color:var(--ink);font-weight:700}
+.tnote{margin:8px 2px 0;font-size:12.5px;line-height:1.6;font-weight:600;color:var(--sub)}
+@media (max-width:380px){
+  .ctab th,.ctab td{padding:8px 5px;font-size:12.5px}
+  .ctab thead th:first-child,.ctab tbody th{width:58px}
+  .ctab tbody th{font-size:12px}
+  .ctab thead th{font-size:12px}
+  .ctab td small{font-size:11.5px}
+}
+
+/* English typography: preserve the original visual system while allowing natural line wrapping. */
+body{word-break:normal;line-break:auto;letter-spacing:-.01em;overflow-wrap:break-word}
+.term{white-space:normal;overflow-wrap:normal}
+.btab span,.ctab th,.ctab td,.cvstat span,.cvstat em,.nt-v,.paths a span,.rows .rk,.opt,.qa,.seg .chip,.sstat b,.sstat em,.essay figcaption,.src a{word-break:normal;overflow-wrap:break-word}
+.cvstat.two b{white-space:nowrap}
+.cvstat.two span{font-family:var(--sans);letter-spacing:0}
+.cvstat.two em{font-variant-numeric:tabular-nums}
+.cvtitle{letter-spacing:-.045em}
+.tbin .brand{letter-spacing:.01em}
+.gloss{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.gloss dt,.gloss dd{min-width:0;overflow-wrap:break-word}
+.ctab tbody th{white-space:normal}
+.ctab thead th:first-child,.ctab tbody th{width:82px}
+.ctab th,.ctab td{hyphens:manual}
+.nt-h{right:8px}
+.nt-k{letter-spacing:.04em}
+.kc .tg{white-space:normal}
+@media(max-width:480px){.cvstat.two b{font-size:26px}.cvstat.two em{font-size:11px}.ctab thead th:first-child,.ctab tbody th{width:62px}.ctab th,.ctab td{padding:8px 4px;font-size:12px}.ctab td small{font-size:11px}.ctab thead th{font-size:11px}.ctab tbody th{font-size:11px}.ctab{min-width:0}.paths a i{overflow-wrap:break-word}.board .btab.c3{grid-template-columns:1fr .85fr 1.15fr}.btab span{padding:7px 5px;font-size:11.8px}.btab span.l{font-size:11.5px}.btab span.h{font-size:10px}.gloss{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}.cvdate{margin-left:0;display:block;margin-top:6px}.sstat b{overflow-wrap:normal}}
+@media(min-width:481px) and (max-width:767px){.ctab thead th:first-child,.ctab tbody th{width:70px}}
+/* Small screens: stack each metric label over the three comparison cells. */
+@media(max-width:480px){
+.ctab,.ctab thead,.ctab tbody{display:block;width:100%}
+.ctab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctab thead th:first-child{display:none}
+.ctab thead th{font-size:11.5px;min-width:0;line-height:1.35;padding:10px 7px;border-bottom:2px solid var(--ink);overflow-wrap:normal}
+.ctab tbody th{grid-column:1/-1;width:auto;font-size:11px;line-height:1.3;letter-spacing:.02em;padding:7px 9px;background:var(--surface-page);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctab td{padding:8px 7px;min-width:0;font-size:11.5px;overflow-wrap:normal;word-break:normal;hyphens:auto;border-top:0}
+.ctab td+td{border-left:1px solid var(--line)}
+.ctab td small{font-size:10.5px;line-height:1.35;overflow-wrap:normal}
+.ctab td b{font-size:11.5px;white-space:nowrap}
+.ctab tbody tr:first-child th{border-top:0}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<span id="top"></span>
+<header class="topbar">
+<div class="tbin">
+<span class="brand"><i>Reading the Markets</i> · Part 32</span>
+<span aria-hidden="true" class="ep">32</span>
+</div>
+<div class="prog"><i id="pg"></i></div>
+</header>
+<main>
+
+<div class="cover">
+<span class="cvkick">STOCK MARKET BASICS <b>32</b></span>
+<time class="cvdate" datetime="2026-12-15">Dec. 15, 2026 · Data through Dec. 14 · Market Basics</time>
+<div class="cvmotif hero">
+<svg aria-label="Illustration: Series 1 convertible bond with ₩24 billion principal. Conversion price falls from ₩23,528 to ₩16,470. Potential shares grow from 1.02 million to 1.457 million; the roughly 437,000 additional shares are in teal. No new cash raised." role="img" viewbox="0 0 360 214">
+<rect fill="#24131A" height="214" rx="22" width="360"></rect>
+<g transform="rotate(-5 98 108)">
+<rect fill="#FBF4EE" height="140" rx="9" width="152" x="22" y="34"></rect>
+<path d="M22 64 V43 a9 9 0 0 1 9 -9 H165 a9 9 0 0 1 9 9 V64 Z" fill="#7A2E45"></path>
+<text fill="#FBF4EE" font-size="8.5" font-weight="800" letter-spacing="0" x="34" y="54">SERIES 1 CB</text>
+<text fill="#24131A" font-size="25" font-weight="800" letter-spacing="-.8" x="34" y="94">₩24bn</text>
+<path d="M34 104 H162" stroke="#7A2E45" stroke-dasharray="3 3" stroke-opacity=".35" stroke-width="1.2"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" letter-spacing="0" x="34" y="120">CONVERSION PRICE</text>
+<text fill="#7A6F74" font-size="15" font-weight="700" x="34" y="139">₩23,528</text>
+<path d="M32 134 H104" stroke="#B4372F" stroke-linecap="round" stroke-width="2.2"></path>
+<text fill="#0E7C72" font-size="23" font-weight="800" letter-spacing="-.8" x="34" y="163">₩16,470</text>
+</g>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="178"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="168"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="158"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="148"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="138"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="128"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="118"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="108"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="98"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="204" y="88"></rect>
+<rect fill="#6B4B57" height="2" rx="1" width="50" x="204" y="84"></rect>
+<text fill="#E9DCE1" font-size="12.5" font-weight="800" text-anchor="middle" x="229.0" y="78">1.02m</text>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="178"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="168"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="158"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="148"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="138"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="128"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="118"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="108"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="98"></rect>
+<rect fill="#6B4B57" height="8" rx="2" width="50" x="282" y="88"></rect>
+<rect fill="#3CCFC0" height="8" rx="2" width="50" x="282" y="78"></rect>
+<rect fill="#3CCFC0" height="8" rx="2" width="50" x="282" y="68"></rect>
+<rect fill="#3CCFC0" height="8" rx="2" width="50" x="282" y="58"></rect>
+<rect fill="#3CCFC0" height="8" rx="2" width="50" x="282" y="48"></rect>
+<rect fill="#3CCFC0" height="4.6" rx="1.5" width="50" x="282" y="40.3"></rect>
+<text fill="#3CCFC0" font-size="14" font-weight="800" text-anchor="middle" x="307.0" y="34">1.457m</text>
+<text fill="#3CCFC0" font-size="10" font-weight="800" text-anchor="end" x="276" y="53">+437k</text>
+<path d="M259 132 H274" stroke="#E9DCE1" stroke-width="1.6"></path><path d="M270 128 l5 4 l-5 4" fill="none" stroke="#E9DCE1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M196 188 H342" stroke="rgba(255,255,255,.22)" stroke-width="1"></path>
+<text fill="#BFA7B1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="229.0" y="203">Before</text>
+<text fill="#BFA7B1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="307.0" y="203">After</text>
+<text fill="#BFA7B1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0" x="24" y="203">New cash: ₩0</text>
+</svg>
+</div>
+<h1 class="cvtitle">Why can convertible bonds <span>put pressure on share prices?</span></h1>
+<p class="cvsub">A convertible bond is a loan to a company with the right to convert the bond into its shares at a specified price. If a falling share price triggers a cut in the conversion price, more shares can eventually be issued. If the share price rises above the conversion price, conversion becomes more attractive. Bonds that are not converted remain repayable at maturity or on early redemption. Using actual Korean filings, we explain how these bonds work, how their conversion prices change, how to read conversion disclosures and how much existing shareholders' ownership can be diluted.</p>
+<div class="cvstat two">
+<div><span>OrganoidSciences conversion price</span><b>−30%</b><em>₩23,528 → ₩16,470<br/>Reset disclosed Dec. 7</em></div>
+<div class="hot"><span>Potential conversion shares</span><b>+42.9%</b><em>1.02m → 1.457m shares<br/>No new cash raised</em></div>
+</div>
+<p class="cvtime">~11 min read · 3 quizzes · 1 interactive exercise</p>
+</div>
+<div class="tldr">
+<div class="tlh"><b>The essentials</b><span>THREE KEY POINTS</span></div>
+<ul class="pts">
+<li>A convertible bond (CB) can be converted into the issuer's shares at a specified conversion price. During the conversion period, a share price above that price makes conversion more attractive. Otherwise, bondholders retain their contractual right to repayment.</li>
+<li>Many Korean CBs have a clause that lowers the conversion price when the stock falls. The principal stays the same, so more shares can be issued in the future. No shares are issued on the reset date itself. Under Korean rules, the general floor for market-price resets is 70% of the initial conversion price, adjusted for any relevant capital events.</li>
+<li>Conversion brings no new cash into the company. <span class="ul">It increases the number of issued shares, dilutes existing shareholders' ownership and creates shares that may be sold on the market.</span> In return, the company no longer has to repay the converted debt.</li>
+</ul>
+<div class="paths">
+<b>START WITH YOUR QUESTION</b>
+<a href="#s-what"><i>New to convertible bonds?</i><span>The right to convert debt into stock</span></a>
+<a href="#s-refix"><i>A price reset was announced</i><span>Why the potential share count grows</span></a>
+<a href="#s-notice"><i>A conversion was disclosed</i><span>Five fields to check</span></a>
+<a href="#s-why"><i>Why might the stock fall?</i><span>Dilution and potential selling pressure</span></a>
+<a href="#csim"><i>How much ownership could I lose?</i><span>Try nine scenarios</span></a>
+</div>
+<p class="tiphint">Hover over or tap dotted-underlined terms for definitions.</p>
+</div>
+
+<div class="ch" data-n="01" id="p1">
+<div class="chtop"><span class="chn">01</span><span class="chk">THE EVENT AND THE QUESTION</span></div>
+<h2 class="cht">A 30% cut in the conversion price<br/>means 43% more potential shares</h2>
+</div>
+<p class="p lead">On Dec. 7, OrganoidSciences disclosed a 30% reduction in the <span class="term">conversion price<span class="tip">The price assigned to each share when bonds are converted. Divide the principal being converted by this price to find the number of shares, subject to rounding and the contract terms.</span></span> of its ₩24 billion convertible bond issued in May, from ₩23,528 to ₩16,470. The number of shares obtainable on conversion rose from 1,020,061 to 1,457,194, an increase of 42.9% (about 43%). The company raised no new cash in the process.</p>
+<p class="p">OrganoidSciences is not alone. From Nov. 2 to Dec. 2, listed companies filed 50 disclosures lowering CB conversion prices in response to falling stock prices. Those resets added about 22.59 million potential shares.</p>
+<figure class="doodle">
+<svg aria-label="Bar chart: monthly filings of downward conversion price resets due to falling share prices in 2026: May 15, June 39, July 47, August 44, September 43, October 32, November 47. Nov. 2 to Dec. 2: 50 filings." role="img" viewbox="0 0 320 214">
+<text fill="#1F1A1C" font-size="11.3" font-weight="800" x="16" y="14">Downward conversion price resets · 2026</text>
+<rect fill="#CDBFC5" height="37.5" rx="3" width="24" x="34" y="138.5"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="46" y="132.5">15</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="46" y="192">May</text>
+<rect fill="#CDBFC5" height="97.5" rx="3" width="24" x="74" y="78.5"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="86" y="72.5">39</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="86" y="192">Jun</text>
+<rect fill="#CDBFC5" height="117.5" rx="3" width="24" x="114" y="58.5"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="126" y="52.5">47</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="126" y="192">Jul</text>
+<rect fill="#CDBFC5" height="110.0" rx="3" width="24" x="154" y="66.0"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="166" y="60.0">44</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="166" y="192">Aug</text>
+<rect fill="#CDBFC5" height="107.5" rx="3" width="24" x="194" y="68.5"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="206" y="62.5">43</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="206" y="192">Sep</text>
+<rect fill="#CDBFC5" height="80.0" rx="3" width="24" x="234" y="96.0"></rect>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="246" y="90.0">32</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="246" y="192">Oct</text>
+<rect fill="#0E7C72" height="117.5" rx="3" width="24" x="274" y="58.5"></rect>
+<text fill="#0E7C72" font-size="11" font-weight="800" text-anchor="middle" x="286" y="52.5">47</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="286" y="192">Nov</text>
+<path d="M24 176 H304" stroke="#E6E0E2" stroke-width="1.4"></path>
+<text fill="#0E7C72" font-size="10.5" font-weight="800" text-anchor="end" x="304" y="34">Nov. 2–Dec. 2: 50 filings</text>
+<text fill="#63595D" font-size="9.3" font-weight="700" text-anchor="end" x="304" y="207">Source: FSS filings, via The Herald Business</text>
+</svg>
+<figcaption>The figures come from The Herald Business, which compiled disclosures from the Financial Supervisory Service (FSS) electronic filing system. The bars show calendar months; the 50 filings cover Nov. 2 to Dec. 2. Three more were filed on Dec. 1 and 2.</figcaption>
+</figure>
+<p class="p">If stock prices recover, some of these shares may eventually reach the market. In November alone, conversion requests covered ₩220.8 billion in convertible bonds, representing about 42.2 million shares.</p>
+<p class="note">A reset disclosure does not create new shares by itself. New shares are issued when bondholders exercise their conversion rights. The figure labeled “number of shares issuable on conversion” refers to how many shares would be created if all the remaining bonds were converted.</p>
+<p class="p">Shareholders need to understand three things.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Structure</span><span class="rv">What makes a bond convertible, and why a lower stock price can increase the number of potential shares</span></div>
+<div class="rw hot"><span class="rk">Timing</span><span class="rv">When bondholders exercise conversion rights and when the new shares are listed</span></div>
+<div class="rw"><span class="rk">Scale</span><span class="rv">How the additional shares affect existing shareholders' ownership and may affect the stock price</span></div>
+</div>
+<h3 class="q">Why can bond conversions<br/>put pressure on a stock?</h3>
+<div class="ans">
+<div class="ak">THE SHORT ANSWER</div>
+<div class="av">The share count rises without a new cash inflow. Your ownership percentage falls, and the recipients of the new shares may sell them on the market. The trade-off is that the company has less debt to repay.</div>
+</div>
+
+<div class="ch" data-n="02" id="p2">
+<div class="chtop"><span class="chn">02</span><span class="chk">HOW IT WORKS</span></div>
+<h2 class="cht">A bond with the right<br/>to convert into shares</h2>
+</div>
+<p class="p lead">When a company issues a convertible bond (CB), it borrows money and gives the bondholder the right to exchange that debt for its shares at a specified price. The number of shares obtainable is the principal divided by the conversion price.</p>
+<figure class="essay">
+<svg aria-label="Illustration: a ₩10 billion bond with principal and interest due at maturity, plus the right to convert it into one million shares at ₩10,000 per share." role="img" viewbox="0 0 360 170">
+<text fill="#0E7C72" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0" x="20" y="16">Convertible bond = debt + conversion right</text>
+<rect fill="#FBF4EE" height="122" rx="8" stroke="#1F1A1C" stroke-width="2.2" width="206" x="20" y="30"></rect>
+<path d="M20 58 H226" stroke="#1F1A1C" stroke-opacity=".25" stroke-width="1.2"></path>
+<text fill="#7A2E45" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing=".8" x="34" y="50">BOND</text>
+<text fill="#1F1A1C" font-size="24" font-weight="800" letter-spacing="-.8" x="34" y="90">₩10bn</text>
+<text fill="#63595D" font-size="12" font-weight="700" x="34" y="114">Principal + interest at maturity</text>
+<text fill="#63595D" font-size="12" font-weight="700" x="34" y="134">Early redemption dates</text>
+<path d="M232 30 V152" stroke="#1F1A1C" stroke-dasharray="4 4" stroke-width="1.6"></path>
+<rect fill="#3CCFC0" height="122" rx="8" stroke="#1F1A1C" stroke-width="2.2" width="102" x="238" y="30"></rect>
+<circle cx="238" cy="91" fill="#fff" r="7" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#24131A" font-size="11" font-weight="800" x="252" y="52">Right to</text>
+<text fill="#24131A" font-size="11" font-weight="800" x="252" y="67">convert</text>
+<text fill="#24131A" font-size="10.5" font-weight="700" x="249" y="98">₩10,000/share</text>
+<text fill="#24131A" font-size="15" font-weight="800" letter-spacing="-.6" x="249" y="130">1m shares</text>
+</svg>
+<figcaption>Consider a hypothetical ₩10 billion CB with a conversion price of ₩10,000. The investor can receive principal and interest at maturity or request conversion into one million shares during the conversion period.</figcaption>
+</figure>
+<h3 class="hd qh" id="s-what"><i>Q</i>When does a bondholder convert?</h3>
+<p class="qa"><b>A</b>Usually when the stock is above the conversion price and the conversion window is open. If it is below that price, contractual principal and interest are worth more than the conversion shares, assuming the issuer pays as promised.</p>
+<figure class="doodle">
+<svg aria-label="Line chart: share price from ₩0 to ₩16,000 on the horizontal axis, payoff from a ₩10 billion CB on the vertical axis. Below ₩10,000, repayment of ₩10 billion principal is worth more. At ₩6,000 per share, conversion shares are worth ₩6 billion; at ₩12,000, they are worth ₩12 billion. Assumes repayment as agreed; excludes interest." role="img" viewbox="0 0 320 232">
+<text fill="#1F1A1C" font-size="11" font-weight="800" x="16" y="14">Maturity payoff · ₩10,000 conversion price</text>
+<path d="M44 144.5 H304" stroke="#E6E0E2" stroke-width="1"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="40" y="148.0">₩5bn</text>
+<path d="M44 97.0 H304" stroke="#E6E0E2" stroke-width="1"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="40" y="100.5">₩10bn</text>
+<path d="M44 49.5 H304" stroke="#E6E0E2" stroke-width="1"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="40" y="53.0">₩15bn</text>
+<path d="M44 192 H304" stroke="#1F1A1C" stroke-width="1.4"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="start" x="44.0" y="206">0</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="109.0" y="206">4,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="174.0" y="206">8,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="239.0" y="206">12,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="304.0" y="206">16,000</text>
+<text fill="#63595D" font-size="10" font-weight="700" text-anchor="end" x="304" y="222">Share price (KRW)</text>
+<path d="M206.5 192 V44" stroke="#0E7C72" stroke-dasharray="3 3" stroke-width="1.2"></path>
+<text fill="#0E7C72" font-size="10" font-weight="800" text-anchor="middle" x="206.5" y="38">Conversion: ₩10,000</text>
+<path d="M44.0 192.0 L206.5 97.0" stroke="#9A8E93" stroke-dasharray="4 3" stroke-width="1.6"></path>
+<path d="M44 97.0 H206.5" stroke="#1F1A1C" stroke-linecap="round" stroke-width="3"></path>
+<path d="M206.5 97.0 L304.0 40.0" stroke="#0E7C72" stroke-linecap="round" stroke-width="3"></path>
+<path d="M206.5 97.0 H304" stroke="#1F1A1C" stroke-dasharray="2 3" stroke-opacity=".45" stroke-width="1.2"></path>
+<circle cx="141.5" cy="97.0" fill="#1F1A1C" r="4.5"></circle>
+<circle cx="141.5" cy="135.0" fill="#fff" r="4" stroke="#9A8E93" stroke-width="1.8"></circle>
+<text fill="#1F1A1C" font-size="10.5" font-weight="800" text-anchor="middle" x="141.5" y="88.0">₩10bn cash</text>
+<text fill="#63595D" font-size="10.5" font-weight="700" text-anchor="middle" x="148.5" y="151.0">₩6bn in shares</text>
+<circle cx="239.0" cy="78.0" fill="#0E7C72" r="4.5"></circle>
+<text fill="#0E7C72" font-size="10.5" font-weight="800" text-anchor="end" x="304" y="112.0">₩12bn in shares</text>
+<text fill="#1F1A1C" font-size="10" font-weight="800" x="52" y="52">Stock &lt; conversion price</text>
+<text fill="#63595D" font-size="10" font-weight="700" x="52" y="66">Take principal</text>
+<text fill="#0E7C72" font-size="10" font-weight="800" text-anchor="end" x="300" y="168">Stock &gt; conversion price</text>
+<text fill="#63595D" font-size="10" font-weight="700" text-anchor="end" x="300" y="181">Convert to shares</text>
+</svg>
+<figcaption>This simplified example assumes the investor chooses just before maturity and the company repays as promised. Below ₩10,000, the conversion shares are worth less than the principal; above ₩10,000, they are worth more. Interest, taxes, credit risk and early redemption terms are excluded.</figcaption>
+</figure>
+<p class="p">Because of the conversion right, CBs are often issued at lower interest rates than ordinary corporate bonds. The ₩40.5 billion CB issued by HLB Innovation in May carried a <span class="term">coupon rate<span class="tip">The annual rate of interest paid on scheduled dates while the bond is held.</span></span> of 0% and a <span class="term">contractual maturity yield<span class="tip">The annualized return specified in the bond terms if it is held to maturity and repaid as agreed. The redemption premium in this example is paid at maturity along with the principal.</span></span> of 2%. South Korea's Financial Services Commission (FSC) views convertible bonds as an important source of funding for SMEs and venture companies.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Interest</span><span class="rv">0% coupon, 2% contractual maturity yield. The bond terms provide for repayment of about 106.2% of principal at maturity.</span></div>
+<div class="rw"><span class="rk">Conversion price</span><span class="rv">₩25,885. Full conversion would create 1,564,612 shares, equivalent to 4.93% of issued shares at the disclosed reference point.</span></div>
+<div class="rw hot"><span class="rk">Conversion period</span><span class="rv">From May 15, 2027. Under Korea's securities issuance and disclosure regulations, listed companies' CBs are generally subject to a one-year minimum period before conversion; qualifying public offerings may shorten it to one month.</span></div>
+<div class="rw"><span class="rk">Early redemption</span><span class="rv">A right to request repayment before maturity (a <span class="term">put option<span class="tip">A contractual right of the bondholder to require the issuer to repay principal plus any specified redemption premium before maturity. Also called an early redemption right.</span></span>). The issuance filing specifies whether it is included and the dates on which it can be exercised.</span></div>
+</div>
+<p class="note">Contractual principal and interest are payable only if the issuer can meet its obligations. OrganoidSciences’ bonds, for example, are unsecured and unguaranteed, so repayment may be delayed or impaired if the company runs into financial trouble. Check the bond type in the issuance decision filing for collateral and guarantees.</p>
+<h3 class="hd qh" id="s-refix"><i>Q</i>Why can a falling stock price create more potential shares?</h3>
+<p class="qa"><b>A</b>Some bonds contain a clause that lowers the conversion price in line with the stock price. The principal stays fixed while the denominator gets smaller.</p>
+<p class="p">This is a <span class="term">conversion price reset<span class="tip">A contractual adjustment of the conversion price under a prescribed market-price formula: downward when the stock falls and upward when the specified conditions are met. Korean regulators call this refixing.</span></span>, known as refixing in Korea. On scheduled reset dates, a benchmark is calculated from recent trading prices; if it is below the current conversion price, the price can be lowered, subject to the floor and the contract terms. Reset intervals vary: monthly, quarterly or, in OrganoidSciences’ case, every seven months. Dividing its ₩24 billion principal by the new conversion price of ₩16,470 gives 1,457,194 whole shares.</p>
+<div class="pop" id="quiz1">
+<div class="poph"><b>QUIZ 1</b><span class="vb">Take a guess</span></div>
+<div class="popb">
+<p class="popq">A ₩10 billion bond's conversion price falls 20%, from ₩10,000 to ₩8,000. How many shares can now be obtained on conversion?</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① 1.2 million shares. A 20% price cut means 20% more shares.</button>
+<button class="opt" data-ok="1" type="button">② 1.25 million shares</button>
+<button class="opt" data-ok="0" type="button">③ 1 million shares. The principal has not changed.</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ②</span>
+<p class="popnote">₩10 billion divided by ₩8,000 is 1.25 million shares. A 20% cut in the conversion price means 25% more shares. The lower the denominator, the greater the proportional increase.</p>
+</div>
+</div>
+</div>
+<figure class="doodle">
+<svg aria-label="Bar chart: potential shares from a ₩10 billion CB. At ₩10,000: one million shares; at ₩9,000: 1.111 million (+11%); at ₩8,000: 1.25 million (+25%); at the 70% floor of ₩7,000: 1.429 million (+43%)." role="img" viewbox="0 0 320 236">
+<text fill="#1F1A1C" font-size="11" font-weight="800" x="16" y="14">Shares issuable on conversion of a ₩10bn bond</text>
+<rect fill="#CDBFC5" height="100" rx="3" width="52" x="34" y="92"></rect>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="60" y="85.0">1.00m</text>
+<text fill="#1F1A1C" font-size="11.5" font-weight="800" text-anchor="middle" x="60" y="208">₩10,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="60" y="223">Initial</text>
+<rect fill="#CDBFC5" height="100" rx="3" width="52" x="104" y="92"></rect>
+<rect fill="#3CCFC0" height="11.1" rx="3" width="52" x="104" y="80.9"></rect>
+<rect fill="#3CCFC0" height="3" width="52" x="104" y="89"></rect>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="130" y="73.9">1.111m</text>
+<text fill="#0E7C72" font-size="11" font-weight="800" text-anchor="middle" x="130" y="58.9">+11%</text>
+<text fill="#1F1A1C" font-size="11.5" font-weight="800" text-anchor="middle" x="130" y="208">₩9,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="130" y="223">−10%</text>
+<rect fill="#CDBFC5" height="100" rx="3" width="52" x="174" y="92"></rect>
+<rect fill="#3CCFC0" height="25.0" rx="3" width="52" x="174" y="67.0"></rect>
+<rect fill="#3CCFC0" height="3" width="52" x="174" y="89"></rect>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="200" y="60.0">1.250m</text>
+<text fill="#0E7C72" font-size="11" font-weight="800" text-anchor="middle" x="200" y="45.0">+25%</text>
+<text fill="#1F1A1C" font-size="11.5" font-weight="800" text-anchor="middle" x="200" y="208">₩8,000</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="200" y="223">−20%</text>
+<rect fill="#CDBFC5" height="100" rx="3" width="52" x="244" y="92"></rect>
+<rect fill="#3CCFC0" height="42.9" rx="3" width="52" x="244" y="49.1"></rect>
+<rect fill="#3CCFC0" height="3" width="52" x="244" y="89"></rect>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="270" y="42.1">1.429m</text>
+<text fill="#0E7C72" font-size="11" font-weight="800" text-anchor="middle" x="270" y="27.1">+43%</text>
+<text fill="#1F1A1C" font-size="11.5" font-weight="800" text-anchor="middle" x="270" y="208">₩7,000</text>
+<text fill="#B4372F" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="270" y="223">−30% · Floor</text>
+<path d="M24 192 H306" stroke="#1F1A1C" stroke-width="1.4"></path>
+<text fill="#63595D" font-size="9.5" font-weight="700" x="16" y="34">Gray: original 1m · Teal: extra shares</text>
+</svg>
+<figcaption>The share count is principal divided by conversion price, so it increases by more than the percentage cut in the conversion price. A 30% cut gives 1 ÷ 0.7, or about 1.43 times the original number of shares.</figcaption>
+</figure>
+<p class="note">A lower conversion price leaves the principal unchanged. Neither the cash already received by the company nor its contractual maturity payment changes merely because of the reset. What changes is the number of shares the holder can receive upon conversion.</p>
+<h3 class="hd qh"><i>Q</i>How far can the conversion price fall?</h3>
+<p class="qa"><b>A</b>For a reset triggered by a falling share price, Korea’s general floor is 70% of the initial conversion price (as adjusted for relevant capital events).</p>
+<p class="p">Article 5-23 of Korea’s Regulations on Securities Issuance and Disclosure sets this floor. To set a lower floor, the issuer’s articles of incorporation must provide for a special resolution, and the minimum reset price and bond amount must be specified for each issuance through a <span class="term">special shareholders' resolution<span class="tip">A resolution requiring approval from at least two-thirds of the voting rights represented at the meeting and at least one-third of the total issued shares, under Korea's Commercial Act.</span></span>. This requirement took effect on Dec. 1, 2024; previously, a provision in the articles alone could allow an exception. The statutory market-price benchmark also applies. OrganoidSciences’ ₩16,470 is the rounded contractual floor of 70% of its initial ₩23,528 conversion price.</p>
+<p class="p">There is also a rule for a recovery in the share price. Privately placed Korean CBs that allow downward market-price resets must also provide for upward resets when the stock recovers. The price is raised on scheduled reset dates according to the contractual formula, up to the original conversion price (as adjusted for subsequent capital events, if applicable). The rule has been in effect since December 2021.</p>
+<p class="note">If the stock rises before the next reset date, a bondholder may still convert at the lower price, provided the conversion window is open and the contract does not prohibit it.</p>
+
+<div class="ch" data-n="03" id="p3">
+<div class="chtop"><span class="chn">03</span><span class="chk">FILINGS AND MARKET IMPACT</span></div>
+<h2 class="cht">Reading a conversion disclosure:<br/>when new shares enter the market</h2>
+</div>
+<p class="p lead">When a conversion request meets Korea's disclosure threshold, the issuer files an “Exercise of Conversion Rights” disclosure. It specifies how many shares are being issued and when they are expected to be listed. Smaller requests below the threshold may only become visible in subsequent listing notices.</p>
+<h3 class="hd qh" id="s-notice"><i>Q</i>What should you check in a conversion disclosure?</h3>
+<p class="qa"><b>A</b>Five fields: principal submitted and conversion price, share count, scheduled listing date, remaining principal and related filings.</p>
+<figure aria-label="Five fields from Lightron’s Series 13 conversion rights exercise filing (May 22, 2026): principal ₩3.01 billion at ₩744 per share; 4,045,693 shares, 4.13% of 97,901,539 issued shares; listing date originally June 10, amended June 2 to June 12; remaining principal ₩3.44 billion at filing, zero after final request June 12; issuance decision May 2025 and conversion price reset Nov. 20, 2025." class="notice" role="group">
+<p class="nt-h">Five fields to check</p>
+<div class="nt-doc">
+<p class="nt-t">EXERCISE OF CONVERSION RIGHTS<small>Lightron Series 13 · May 22, 2026</small></p>
+<div class="nt-r"><i>1</i><div><p class="nt-k">PRINCIPAL SUBMITTED · CONVERSION PRICE</p><p class="nt-v">₩3.01 billion <small>₩744 per share</small></p><p class="nt-n">Divide the principal submitted for conversion by the conversion price to estimate the new share count. This series was privately placed.</p></div></div>
+<div class="nt-r"><i>2</i><div><p class="nt-k">SHARES TO BE ISSUED</p><p class="nt-v">4,045,693 shares <small>4.13% of issued shares</small></p><p class="nt-n">The denominator is the 97,901,539 issued shares reported in the filing; it excludes shares covered by the previous day's conversion request. ₩3.01 billion divided by ₩744 yields 4,045,698 whole shares, five more than disclosed. Treatment of fractional shares and other factors may explain the discrepancy. Use the filed share count.</p></div></div>
+<div class="nt-r"><i>3</i><div><p class="nt-k">SCHEDULED LISTING DATE</p><p class="nt-v">June 12, 2026 <small>Originally June 10 · amended June 2</small></p><p class="nt-n">The scheduled date may change through amended filings. The new shares can trade once additionally listed. Under Korean rules, after the additional listing notice, an investor may be able to sell before the listing date if the shares will be available for delivery by settlement (normally T+2). Such a sale is not treated as a short sale under the stated conditions. Confirm operational deadlines with your broker or custodian.</p></div></div>
+<div class="nt-r"><i>4</i><div><p class="nt-k">REMAINING PRINCIPAL</p><p class="nt-v">₩3.44 billion <small>At filing · convertible into 4,623,655 shares</small></p><p class="nt-n">This was the remaining unconverted principal on the filing date. The final ₩3 billion conversion request on June 12 brought the unconverted balance of this series to zero.</p></div></div>
+<div class="nt-r"><i>5</i><div><p class="nt-k">RELATED FILINGS</p><p class="nt-v">Issuance decision, May 2025 <small>Conversion price reset, Nov. 20, 2025</small></p><p class="nt-n">These filings show how the current conversion price was reached. Track other bond series issued by the same company separately.</p></div></div>
+</div>
+<figcaption>Adapted from a filing on the Korea Exchange (KRX) disclosure system, KIND. Lightron Fiber-Optic Devices Inc. (069540) retains its official English name Lightron, although its Korean name changed to 빛과전자. The issuance decision on DART, the Financial Supervisory Service’s electronic disclosure system, provides the terms of each series.</figcaption>
+</figure>
+<figure class="essay">
+<svg aria-label="Timeline: Lightron’s ₩11 billion Series 13 CB was issued in May 2025. No conversion for one year. Four requests from May 21 to June 12, 2026 converted the entire principal. The 14,790,358 shares were listed in three batches on June 2, 12 and 30." role="img" viewbox="0 0 360 160">
+<defs><pattern height="6" id="h32" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><path d="M0 0 V6" stroke="#CDBFC5" stroke-width="3"></path></pattern></defs>
+<text fill="#0E7C72" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0" x="20" y="16">From bond issuance to new shares</text>
+<rect fill="url(#h32)" height="11" width="90" x="50" y="56"></rect>
+<text fill="#63595D" font-size="10.5" font-weight="800" text-anchor="middle" x="95.0" y="50">1-year wait</text>
+<text fill="#0E7C72" font-size="10.5" font-weight="800" text-anchor="middle" x="184.0" y="63">4 requests</text>
+<text fill="#63595D" font-size="10.5" font-weight="800" text-anchor="middle" x="271.0" y="63">Listing phase</text>
+<path d="M50 72 H314" stroke="#1F1A1C" stroke-width="2.2"></path>
+<circle cx="50" cy="72" fill="#1F1A1C" r="7" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="12.5" font-weight="800" text-anchor="middle" x="50" y="98">Issuance</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="50" y="113">May 2025</text>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="50" y="131">₩11bn</text>
+<text fill="#63595D" font-size="11" font-weight="600" text-anchor="middle" x="50" y="147">Cash raised</text>
+<circle cx="140" cy="72" fill="#3CCFC0" r="7" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="140" y="98">First request</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.2" font-weight="700" text-anchor="middle" x="140" y="113">May 21, 2026</text>
+<text fill="#1F1A1C" font-size="12" font-weight="800" text-anchor="middle" x="140" y="131">1 of 4</text>
+<text fill="#63595D" font-size="11" font-weight="600" text-anchor="middle" x="140" y="147">After 1 year</text>
+<circle cx="228" cy="72" fill="#0E7C72" r="7" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="228" y="98">Final request</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="228" y="113">Jun. 12</text>
+<text fill="#0E7C72" font-size="12" font-weight="800" text-anchor="middle" x="228" y="131">₩0 left</text>
+<text fill="#63595D" font-size="11" font-weight="600" text-anchor="middle" x="228" y="147">All converted</text>
+<circle cx="314" cy="72" fill="#fff" r="7" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="11" font-weight="800" text-anchor="middle" x="314" y="98">Final listing</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" x="314" y="113">Jun. 30</text>
+<text fill="#0E7C72" font-size="12" font-weight="800" text-anchor="middle" x="314" y="131">14.79m</text>
+<text fill="#63595D" font-size="11" font-weight="600" text-anchor="middle" x="314" y="147">In 3 batches</text>
+</svg>
+<figcaption>How Lightron's ₩11 billion Series 13 CB became equity. The first conversion request and the last additional listing were 40 days apart.</figcaption>
+</figure>
+<h3 class="hd qh"><i>Q</i>Does the company receive cash when a bond converts?</h3>
+<div class="pop" id="quiz2">
+<div class="poph"><b>QUIZ 2</b><span class="vb">Take a guess</span></div>
+<div class="popb">
+<p class="popq">When ₩3.01 billion of Lightron's bonds converted into 4,045,693 shares, how much new cash entered the company's bank account?</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① ₩3.01 billion, because new shares were issued.</button>
+<button class="opt" data-ok="0" type="button">② That day's stock price multiplied by 4,045,693 shares.</button>
+<button class="opt" data-ok="1" type="button">③ ₩0</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ③</span>
+<p class="popnote">The company received ₩11 billion when it issued the bonds in 2025. Conversion removes its obligation to repay the converted bonds and creates shares; it brings in no new cash.</p>
+</div>
+</div>
+</div>
+<div class="board">
+<div class="bdk">ON THE BOARD · FOUR TYPES OF FILING</div>
+<p class="bdt">Cash, share issuance<br/>and trading happen at different times</p>
+<div class="btab c3">
+<span class="h">Filing</span><span class="h">New cash to issuer</span><span class="h">Issued shares</span>
+<span class="l">Equity issuance for cash</span><span>Cash raised</span><span>Increase the day after payment<br/>Trade after listing</span>
+<span class="l">CB issuance</span><span>Cash raised<br/>As debt</span><span>Unchanged</span>
+<span class="l">Conversion price reset</span><span>None</span><span>Unchanged<br/>More potential shares</span>
+<span class="l e">Exercise of conversion rights</span><span class="e">None<br/>Debt becomes equity</span><span class="e"><b class="hi">Increase on conversion request</b><br/>Trade after additional listing</span>
+</div>
+</div>
+<p class="note">Under Korea’s Commercial Act, conversion takes legal effect when the holder submits a conversion request. The issuer no longer needs to repay the converted debt, reducing its repayment burden. The reduction in accounting liabilities depends on how the bond was accounted for. For what happens when new shares are issued for cash, see <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_26_Rights_Offering_EN_v2">Part 26</a>.</p>
+<h3 class="hd qh" id="s-why"><i>Q</i>Why can the stock come under pressure without new cash being raised?</h3>
+<p class="qa"><b>A</b>Your ownership percentage falls, and more shares may become available for sale.</p>
+<div class="kcards two">
+<div class="kc"><p class="kh"><b>Your stake gets smaller</b><span class="tg no">DILUTION</span></p><p class="kb">More shares represent the same company. When Lightron’s entire ₩11 billion Series 13 CB converted, its listed share count rose 15.1%, from about 97.90 million to 112.69 million. A shareholder who kept every share saw a 1% stake fall to about 0.869%.</p><p class="kv"><i>CALCULATION</i>97.90m ÷ 112.69m ≈ 0.869</p></div>
+<div class="kc"><p class="kh"><b>More shares may be sold</b><span class="tg st">POTENTIAL SUPPLY</span></p><p class="kb">The recipients of conversion shares may sell them. Whether they do depends on what they paid for the bonds, the current stock price and the contract terms. Shares that may come onto the market in the future are known as a share overhang.</p><p class="kv"><i>WHAT TO CHECK</i>Additional listing notices and shares issuable from remaining bonds</p></div>
+</div>
+<p class="p">A reduction in ownership percentage does not translate mechanically into an equal decline in the value of each share. Conversion also eliminates the debt obligation. The actual market reaction depends on whether selling occurs all at once and how much investors had already priced in.</p>
+<p class="p">Some bondholders keep the shares they receive. In contrast, in April 2025, Sangji Construction fell to the lower price limit in after-hours trading following a disclosure of conversion rights covering 2.3 million new shares, equivalent to 57.76% of its then-issued shares.</p>
+<p class="note">If substantial unconverted principal remains and the stock trades well above the conversion price, more conversion requests may follow. Look at the remaining potential share count, not just one disclosure.</p>
+<h3 class="hd qh"><i>Q</i>What if the bond is not converted?</h3>
+<p class="qa"><b>A</b>The holder is entitled to the agreed principal and interest at maturity or, if an early redemption right exists, can request repayment during the specified windows. Repayment requires cash from the issuer.</p>
+<p class="p">If the stock remains below the conversion price, investors may prefer cash repayment to conversion. According to Daily Pharm, pharmaceutical and biotech companies filed 20 notices of <span class="term">acquisition of CBs before maturity<span class="tip">An issuer's acquisition of its own bonds before maturity, whether through a bondholder's put, the issuer's call or a negotiated transaction.</span></span> in the month through Sept. 14. Bizwatch reported that Keeps Biopharma extended the maturity of its bonds by a year in July and raised the contractual maturity yield from 0% to 7%.</p>
+<p class="p">A company can cancel bonds it has bought back or resell them to another investor. Resold bonds can still give rise to new shares if their new holders exercise conversion rights. Since December 2024, Korean issuers acquiring their bonds before maturity have had to disclose the reason and their plans for cancellation or resale in a material event report.</p>
+<p class="note">An “Acquisition of Convertible Bonds Before Maturity” filing has different implications depending on whether it results from a bondholder's put or the exercise of a <span class="term">call option<span class="tip">A right for the issuer or its designated purchaser to require a holder to sell the bond. In Korea, shares acquired through this right by the largest shareholder and related parties cannot exceed their respective ownership percentages at issuance.</span></span> . Start with the stated reason for the acquisition.</p>
+<h3 class="hd qh" id="s-cost"><i>Q</i>Is the conversion price what the investor actually paid per share?</h3>
+<p class="qa"><b>A</b>No. It determines how many shares are issued. What the investor actually paid depends on the bond's purchase price.</p>
+<div class="pop" id="quiz3">
+<div class="poph"><b>QUIZ 3</b><span class="vb">Take a guess</span></div>
+<div class="popb">
+<p class="popq">How much did investors who bought Sangji Construction's bonds and converted them into shares pay per share on average? The conversion price was ₩5,000.</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① ₩5,000, because that was the conversion price.</button>
+<button class="opt" data-ok="1" type="button">② About ₩6,375</button>
+<button class="opt" data-ok="0" type="button">③ About ₩3,000, because the company sold the bonds at a discount.</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ②</span>
+<p class="popnote">The buyers paid ₩15.3 billion for bonds with a face value of ₩12 billion and received 2.4 million shares on conversion. ₩15.3 billion divided by 2.4 million equals ₩6,375 per share on average. Individual buyers paid different amounts, ranging from ₩6,000 to about ₩6,429 per share.</p>
+</div>
+</div>
+</div>
+<figure class="essay">
+<svg aria-label="Timeline: Sangji Construction’s Series 20 CB. Issued in 2022 for ₩12 billion; repurchased November 2023 for approximately ₩13.2 billion including redemption premium; resale decision April 4, 2025 for ₩15.3 billion to four buyers; conversion requests April 18 and 21 for 2.4 million shares at ₩5,000; additional listing May 22. The conversion price was ₩5,000, but buyers paid about ₩6,375 per resulting share (₩15.3 billion divided by 2.4 million shares)." role="img" viewbox="0 0 360 352">
+<text fill="#0E7C72" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0" x="16" y="16">Sangji Construction · Series 20 CB, ₩12bn</text>
+<path d="M92 48 V216" stroke="#1F1A1C" stroke-width="2"></path>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="end" x="78" y="52">2022</text>
+<circle cx="92" cy="48" fill="#1F1A1C" r="6.5" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="108" y="49">Issuance</text>
+<text fill="#63595D" font-size="11" font-weight="600" x="108" y="65">Cash raised</text>
+<text fill="#1F1A1C" font-size="14" font-weight="800" letter-spacing="-.3" text-anchor="end" x="344" y="53">₩12bn</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="end" x="78" y="94">Nov. 2023</text>
+<circle cx="92" cy="90" fill="#1F1A1C" r="6.5" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="108" y="91">Issuer buyback</text>
+<text fill="#63595D" font-size="10" font-weight="600" x="108" y="107">Principal + redemption premium</text>
+<text fill="#1F1A1C" font-size="14" font-weight="800" letter-spacing="-.3" text-anchor="end" x="344" y="95">₩13.2bn</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.2" font-weight="700" text-anchor="end" x="78" y="136">Apr. 4, 2025</text>
+<circle cx="92" cy="132" fill="#0E7C72" r="6.5" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="108" y="133">Resale to 4 buyers</text>
+<text fill="#63595D" font-size="11" font-weight="600" x="108" y="149">Cash raised</text>
+<text fill="#0E7C72" font-size="14" font-weight="800" letter-spacing="-.3" text-anchor="end" x="344" y="137">₩15.3bn</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.3" font-weight="700" text-anchor="end" x="78" y="178">Apr. 18 / 21</text>
+<circle cx="92" cy="174" fill="#0E7C72" r="6.5" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="108" y="175">Conversion</text>
+<text fill="#63595D" font-size="11" font-weight="600" x="108" y="191">Conversion: ₩5,000</text>
+<text fill="#0E7C72" font-size="14" font-weight="800" letter-spacing="-.3" text-anchor="end" x="344" y="179">2.4m shares</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" text-anchor="end" x="78" y="220">May 22</text>
+<circle cx="92" cy="216" fill="#fff" r="6.5" stroke="#1F1A1C" stroke-width="2"></circle>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="108" y="217">Additional listing</text>
+<text fill="#63595D" font-size="11" font-weight="600" x="108" y="233">New shares listed</text>
+<text fill="#1F1A1C" font-size="14" font-weight="800" letter-spacing="-.3" text-anchor="end" x="344" y="221">Trading starts</text>
+<path d="M16 246 H344" stroke="#CDBFC5" stroke-dasharray="3 3" stroke-width="1"></path>
+<text fill="#0E7C72" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1" x="16" y="264">PER SHARE</text>
+<text fill="#1F1A1C" font-size="10.2" font-weight="800" x="16" y="294">Conversion price</text>
+<rect fill="#CDBFC5" height="20" stroke="#1F1A1C" stroke-width="1.6" width="103.5" x="118" y="280"></rect>
+<text fill="#1F1A1C" font-size="13" font-weight="800" x="229.5" y="295">₩5,000</text>
+<text fill="#1F1A1C" font-size="11.2" font-weight="800" x="16" y="328">Buyers’ cost</text>
+<rect fill="#0E7C72" height="20" stroke="#1F1A1C" stroke-width="1.6" width="132.0" x="118" y="314"></rect>
+<text fill="#0E7C72" font-size="13" font-weight="800" x="258.0" y="329">≈ ₩6,375</text>
+<text fill="#63595D" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" x="16" y="348">₩15.3bn ÷ 2.4m shares ≈ ₩6,375</text>
+</svg>
+<figcaption>The life of Sangji Construction's Series 20 CB. Requests to convert the entire series came just over two weeks after the resale decision.</figcaption>
+</figure>
+<p class="p">Sangji Construction issued its ₩12 billion Series 20 CB in 2022. In November 2023, it repurchased the entire series for ₩13.248 billion, including the redemption premium. On April 4, 2025, it resolved to resell the bonds to four buyers for ₩15.3 billion. Those buyers submitted commitments to convert the entire principal rather than exercise early redemption rights. Immediately after paying the remaining purchase price, they submitted conversion requests on April 18 and 21 for a total of 2.4 million shares.</p>
+<p class="note">The converting investors' gains or losses depend on what they paid for the bonds and what they receive when they sell the shares. Even if the stock trades above the conversion price, paying a premium for the bond reduces their return.</p>
+
+<div class="ch" data-n="04" id="p4">
+<div class="chtop"><span class="chn">04</span><span class="chk">PUT IT INTO PRACTICE</span></div>
+<h2 class="cht">If new shares are issued,<br/>how much is my stake diluted?</h2>
+</div>
+<p class="p lead">Two divisions are all you need. Calculate the new share count, then divide your holdings by the enlarged total share count.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">New shares</span><span class="rv">Principal being converted ÷ conversion price. This example rounds down to whole shares.</span></div>
+<div class="rw"><span class="rk">My stake</span><span class="rv">My shares ÷ (existing issued shares + new shares)</span></div>
+<div class="rw hot"><span class="rk">Incentive to convert</span><span class="rv">Conversion becomes attractive when the stock trades above the conversion price during the conversion period. The actual decision depends on contract terms and the bondholder. Unconverted bonds remain repayable obligations.</span></div>
+</div>
+<div class="sim" id="csim">
+<div class="simhd"><b>A ₩10bn CB: nine scenarios</b><span>INTERACTIVE EXERCISE</span></div>
+<p class="simp">Imagine a company with 10 million issued shares. You own 100,000, or 1%. The company has issued a ₩10 billion CB with an initial conversion price of ₩10,000. Choose the conversion price and the current market price.</p>
+<p class="ddlb">Conversion price</p>
+<div aria-label="Conversion price" class="seg s3" role="group">
+<button aria-pressed="true" class="chip sv on" data-k="c" data-v="a" type="button">₩10,000<small>Initial price</small></button>
+<button aria-pressed="false" class="chip sv" data-k="c" data-v="b" type="button">₩8,500<small>After one reset</small></button>
+<button aria-pressed="false" class="chip sv" data-k="c" data-v="c" type="button">₩7,000<small>70% floor</small></button>
+</div>
+<p class="ddlb">Current share price</p>
+<div aria-label="Current share price" class="seg s3" role="group">
+<button aria-pressed="false" class="chip sv" data-k="p" data-v="l" type="button">₩6,000</button>
+<button aria-pressed="false" class="chip sv" data-k="p" data-v="m" type="button">₩9,000</button>
+<button aria-pressed="true" class="chip sv on" data-k="p" data-v="h" type="button">₩12,000</button>
+</div>
+<div class="cmp" id="cmp">
+<div class="cb" id="cb-cash"><span class="bar" style="width:58.3%"></span><p class="cn"><b>Contractual principal<small>Higher value</small></b><em>₩10.00bn</em></p><p class="cx">Assumes repayment as agreed · excludes interest</p></div>
+<div class="cb top" id="cb-conv"><span class="bar" style="width:70%"></span><p class="cn"><b>Value of conversion shares<small>Higher value</small></b><em>₩12.00bn</em></p><p class="cx">1,000,000 shares × ₩12,000</p></div>
+</div>
+<div class="sstat" id="sstat">
+<div><span>Potential new shares</span><b id="s-new">1,000,000</b><em id="s-newp">+10.0% if fully converted</em></div>
+<div><span>Your stake if fully converted</span><b id="s-mine">0.909%</b><em>1.000% if not converted</em></div>
+<div class="hot"><span>Conversion value</span><b id="s-go">Above principal</b><em id="s-gox">Stock &gt; conversion price</em></div>
+</div>
+<p aria-live="polite" class="simmsg" id="cmsg">The stock price of ₩12,000 exceeds the conversion price of ₩10,000. At today’s price, the conversion shares are worth ₩12.00bn, ₩2.00bn more than the principal, creating an incentive to convert if the window is open. Full conversion would add 1,000,000 shares, increasing the issued share count by 10.0% and reducing your 1% stake to 0.909%.</p>
+<p class="simfoot">Assumes the issuer repays as agreed and the conversion period is open. Interest, credit risk, taxes and fees are excluded. The conversion value marks the new shares at the current stock price; there is a delay between requesting conversion and being able to sell, and a large sale may depress the price. For a privately placed CB with a market-price reset clause, a recovery in the stock price may trigger an upward reset on the next scheduled date (up to the initial ₩10,000 price in this example).</p>
+</div>
+<h3 class="hd">Back to OrganoidSciences</h3>
+<p class="p">Here is what the Dec. 7 reset disclosure and the third-quarter report tell us.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">What is known</span><span class="rv">The ₩24 billion Series 1 CB was issued on May 7. Its new conversion price, ₩16,470, is the contractual floor of 70% of the initial price; it is convertible into 1,457,194 shares. Convertible preferred shares issued alongside it were reset to the same price on Dec. 8, increasing the number of common shares issuable on their conversion from 255,009 to 364,289.</span></div>
+<div class="rw"><span class="rk">How large is it?</span><span class="rv">The 1,457,194 potential shares equal about 22% of the 6,585,760 common shares issued as of the end of September.</span></div>
+<div class="rw"><span class="rk">Benchmark price</span><span class="rv">₩6,215 is the reset benchmark calculated from weighted average trading prices through Dec. 4, not the closing price. The new conversion price of ₩16,470 is 2.65 times that benchmark.</span></div>
+<div class="rw"><span class="rk">Conversion window</span><span class="rv">May 7, 2027 to April 7, 2031. The conversion price is reviewed every seven months, with the next reset date in July 2027.</span></div>
+<div class="rw"><span class="rk">Can it fall further?</span><span class="rv">The price has reached the contractual floor, so a further decline in the market price cannot lower it under the market-price reset clause. Separate anti-dilution adjustments can apply to events such as equity issuances for cash.</span></div>
+<div class="rw hot"><span class="rk">What is not known</span><span class="rv">Whether the stock will trade above the conversion price when the window opens, and whether bondholders will choose cash repayment instead.</span></div>
+</div>
+<p class="note">The 1,457,194 shares will only be created if holders request conversion on or after May 7, 2027. If none of the bonds are converted, ₩24 billion in principal remains to be repaid. The CB has a 0% coupon and a contractual maturity yield of 1%, with maturity on May 7, 2031. Holders may request early redemption every three months starting May 7, 2028.</p>
+<h3 class="hd">Three companies, three CB cases</h3>
+<div aria-label="Comparison of convertible bonds at OrganoidSciences, Lightron and Sangji Construction" class="ctabw" role="region" tabindex="0">
+<table class="ctab">
+<thead><tr><th scope="col"></th><th scope="col">Organoid<br/>Sciences</th><th scope="col">Lightron</th><th scope="col">Sangji Construction</th></tr></thead>
+<tbody>
+<tr><th scope="row">Principal</th><td>₩24bn<small>Issued May 2026</small></td><td>₩11bn<small>Issued May 2025</small></td><td>₩12bn<small>Issued 2022</small></td></tr>
+<tr><th scope="row">What happened</th><td>Conversion price cut 30%</td><td>Fully converted in four requests</td><td>Repurchased bonds resold and fully converted</td></tr>
+<tr><th scope="row">Conversion price</th><td><b>₩16,470</b><small>Initial: ₩23,528</small></td><td><b>₩743–744</b><small>Varied by request</small></td><td><b>₩5,000</b><small>Buyers' cost: ~₩6,375/share</small></td></tr>
+<tr><th scope="row">New shares</th><td><b>1,457,194</b><small>Not yet eligible for conversion</small></td><td><b>14,790,358</b><small>Listed in 3 batches</small></td><td><b>2.4m</b><small>Listed May 22, 2025</small></td></tr>
+<tr><th scope="row">Existing holders</th><td>Potential new shares equal ~22% of common shares</td><td>A 1% stake fell to 0.869%</td><td>Hit after-hours lower limit after disclosure</td></tr>
+<tr class="hot"><th scope="row">What to watch</th><td>Share price from May 7, 2027</td><td>Other outstanding series</td><td>Notices of resale of repurchased bonds</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">Lightron's ownership example assumes a shareholder who originally held 1% keeps the same number of shares. Sangji Construction's ₩6,375 is the average purchase cost per share: ₩15.3 billion divided by 2.4 million shares.</p>
+<h3 class="hd">How to track remaining convertible bonds</h3>
+<div class="how">
+<div class="hw"><b>Check the balance by series in periodic reports</b><p>Annual, semiannual and quarterly reports list unredeemed CBs by series. These figures do not reflect changes after the reporting date.</p></div>
+<div class="hw"><b>Update the balances using subsequent filings</b><p>Look for “Adjustment of Conversion Price,” “Exercise of Conversion Rights,” “Acquisition of Convertible Bonds Before Maturity” and new issuance filings. Check whether repurchased bonds were canceled or resold. Track three categories separately: bonds held by investors, bonds repurchased by the issuer and conversion shares not yet listed. Conversion and additional listing notices cover the same shares; do not count them twice.</p></div>
+<div class="hw"><b>Record the relevant dates</b><p>The issuance decision for each series gives the conversion period, the dates when holders can request early redemption, and the call option window.</p></div>
+</div>
+<h3 class="hd" id="chk">Four things to check in a stock with CBs</h3>
+<div class="chk4">
+<div class="ck"><p class="ct"><i>01</i>Remaining bonds</p><div class="cd">Check the unconverted principal and shares issuable on conversion for each series.<ul class="cl"><li>Add the potential share counts across series to gauge the future supply.</li><li>Include shares issuable from bonds with warrants and convertible preferred shares, if any.</li></ul></div></div>
+<div class="ck"><p class="ct"><i>02</i>Conversion price vs. stock price</p><div class="cd">Conversion requests may follow if the stock trades above the conversion price.<ul class="cl"><li>Has the price changed in a reset filing?</li><li>Has it reached the 70% floor?</li></ul></div></div>
+<div class="ck"><p class="ct"><i>03</i>Dates</p><div class="cd">Check the opening of the conversion window and scheduled additional listing dates.<ul class="cl"><li>In Korea, CBs issued by listed companies generally cannot be converted until one year after issuance.</li><li>After the additional listing notice, sales may take place even before listing if the shares can be delivered by settlement.</li></ul></div></div>
+<div class="ck"><p class="ct"><i>04</i>Cash repayment risk</p><div class="cd">If the stock price is low, the issuer is more likely to face a cash repayment obligation rather than conversion.<ul class="cl"><li>Early redemption dates, maturity and available cash</li><li>Reasons for bond buybacks and plans for the repurchased bonds</li></ul></div></div>
+</div>
+<div class="trapwrap">
+<div class="traphd"><b>COMMON MISCONCEPTIONS</b><i>Plausible but misleading claims</i></div>
+<div class="trap">
+<div class="ti">
+<div class="tk">MYTH 01</div>
+<div class="tx"><span>“A conversion price reset immediately creates new shares.”</span></div>
+<div class="to">The reset changes only the number of shares issuable on conversion. New shares are created when a bondholder exercises conversion rights, and trade on the exchange after additional listing.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 02</div>
+<div class="tx"><span>“A conversion request brings cash into the company.”</span></div>
+<div class="to">The cash came in when the bonds were issued. Conversion exchanges a debt obligation for shares.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 03</div>
+<div class="tx"><span>“A 30% cut in the conversion price means 30% more shares.”</span></div>
+<div class="to">When the denominator falls to 0.7 of its original value, the share count rises to about 1.43 times the original. OrganoidSciences' potential shares increased 42.9%.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 04</div>
+<div class="tx"><span>“The conversion price can keep falling as long as the stock falls.”</span></div>
+<div class="to">Under Korean rules, the general floor for market-price resets is 70% of the initial price, as adjusted for capital events. A lower floor requires a provision in the articles and a special shareholders’ resolution for each issuance under the regulatory exception.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 05</div>
+<div class="tx"><span>“If the stock is below the conversion price, CBs no longer matter.”</span></div>
+<div class="to">Instead of new shares, early redemption or maturity repayment may drain the issuer's cash. Even bonds repurchased by the issuer can become shares if resold and converted, as Sangji Construction illustrates.</div>
+</div>
+</div>
+</div>
+<div class="final">
+<div class="fk">PART 32 IN ONE LINE</div>
+<p class="f1">The number of shares issued on conversion is the principal converted divided by the <b>conversion price</b>; unconverted bonds remain a debt the company must repay.</p>
+<p class="f2">For a stock with convertible bonds, check remaining principal, conversion prices, conversion and redemption dates, and additional listing notices together.</p>
+</div>
+<div class="foldwrap">
+<details class="fold">
+<summary>Deeper dive · Figures and regulations</summary>
+<div class="fb">
+<ul class="pts sm">
+<li><b>Quarterly exercise activity</b> · According to the Korea Securities Depository (KSD), there were 432 exercises of rights attached to equity-linked bonds in Q3 2026, worth ₩425.4 billion. The count fell 67.8% and the value 71.0% from Q2. CBs accounted for 254 exercises totaling ₩219.4 billion.</li>
+<li><b>Bonds with warrants (BWs) and exchangeable bonds (EBs)</b> · A BW gives the investor a separate right to subscribe for new shares. Exercising that right with cash brings new money into the company; some contracts also allow the bond to be used as payment. An EB is exchangeable for shares the issuer already holds (its own treasury shares or shares of another company), so the issued share count does not increase. Delivering treasury shares does increase the number of shares in circulation.</li>
+<li><b>The same rules apply to convertible preferred shares</b> · Since May 2023, Korea's reset and call option rules for CBs have also applied to convertible preferred shares and redeemable convertible preferred shares issued by listed companies.</li>
+<li><b>Adjustments for capital events</b> · Separately from market-price resets, a conversion price may be adjusted for events that dilute the value of the conversion right, such as equity issuances for cash or stock dividends. Since December 2024, the price cannot be lowered beyond the amount justified by the dilutive effect under the prescribed formula.</li>
+<li><b>Pricing reference date for privately placed CBs</b> · Since December 2024, if at least one month elapses between the board resolution and payment date, the initial conversion price for a third-party placement must also reflect the VWAP on the third trading day before actual payment. The rule prevents issuers from avoiding the use of current market prices by delaying payment.</li>
+<li><b>How CBs can swing net income</b> · If the conversion option is classified as a derivative liability, changes in its fair value as the share price moves affect net income. A sharp increase in the share price can increase the value of the obligation to issue shares at a lower price, producing a fair-value loss. Net income can fall or turn negative even when operating performance improves. Such a loss is noncash; it does not itself require an equivalent cash outflow. Meta Biomed, discussed in <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_31_Tender_Offer_EN">Part 31</a>, also experienced earnings volatility because of its Series 8 CB. According to reports in March 2026, most of that series had been converted into shares.</li>
+</ul>
+</div>
+</details>
+<details class="fold">
+<summary>Key terms and definitions</summary>
+<div class="fb">
+<dl class="gloss">
+<dt>Convertible bond (CB)</dt><dd>A bond carrying the right to convert into shares of the issuer at a specified price.</dd>
+<dt>Conversion price</dt><dd>The price per share used to calculate the number of shares on conversion.</dd>
+<dt>Exercise of conversion rights</dt><dd>A bondholder's request to convert bonds into shares; also the title of a Korean disclosure.</dd>
+<dt>Conversion period</dt><dd>The window during which conversion can be requested. For CBs issued by Korean listed companies, it generally starts at least one year after issuance.</dd>
+<dt>Conversion price reset (refixing)</dt><dd>An adjustment under a prescribed formula: downward when the stock falls and upward under specified conditions.</dd>
+<dt>Special shareholders' resolution</dt><dd>A resolution approved by at least two-thirds of the voting rights represented at the meeting and at least one-third of total issued shares. Required for a reset floor below 70% under the Korean exception.</dd>
+<dt>Minimum reset price (floor)</dt><dd>The lowest price under the market-price reset clause. Generally 70% of the initial conversion price (as adjusted for capital events); a lower floor requires a provision in the articles and a special shareholders’ resolution for each issuance under the Korean exception.</dd>
+<dt>Upward reset</dt><dd>Raising a previously lowered conversion price on a scheduled adjustment date when the stock recovers. Mandatory for privately placed Korean CBs with downward market-price reset clauses, up to the initial price (adjusted for capital events as applicable).</dd>
+<dt>Unconverted principal</dt><dd>The principal of bonds not yet converted into shares.</dd>
+<dt>Shares issuable on conversion</dt><dd>The number of shares that would be created if all remaining bonds converted at the current conversion price.</dd>
+<dt>Additional listing</dt><dd>The exchange procedure that admits newly issued shares to trading.</dd>
+<dt>Coupon rate / contractual maturity yield</dt><dd>The interest rate paid while the bond is held, and the annualized return specified for repayment at maturity, respectively.</dd>
+<dt>Early redemption right (put option)</dt><dd>The holder's contractual right to demand repayment before maturity.</dd>
+<dt>Call option</dt><dd>The issuer’s or its designated purchaser’s contractual right to require a holder to sell the bond, rather than an option to buy the underlying stock directly.</dd>
+<dt>Acquisition before maturity</dt><dd>The issuer's acquisition of its own bonds before maturity, through a holder put, call exercise or agreement.</dd>
+<dt>Share overhang</dt><dd>Potential future supply of shares for sale. Whether the shares will actually be sold is uncertain.</dd>
+<dt>Ownership dilution</dt><dd>A decline in an existing shareholder's percentage ownership because the issued share count increases.</dd>
+<dt>Korean filing keywords</dt><dd>전환사채 (convertible bond) · 전환가액 (conversion price) · 전환가액의 조정 (price reset/refixing) · 전환청구권 행사 (exercise of conversion rights) · 추가상장 (additional listing) · 만기전 취득 (acquisition before maturity) · 조기상환청구권 (put option) · 지분 희석 (ownership dilution) · 오버행 (overhang).</dd>
+</dl>
+</div>
+</details>
+<details class="fold">
+<summary>How to read the figures and dates</summary>
+<div class="fb">
+<p><b>Scope</b> · Covers CBs issued by listed companies in South Korea. Convertible bonds in other markets, BWs and EBs have different detailed rules. Amounts are in Korean won (₩ or KRW).</p>
+<p><b>Information cutoff</b> · Based on filings and reports available through Dec. 14, 2026.</p>
+<p><b>50 filings and 22.59 million potential shares</b> · The Herald Business compiled the downward market-price reset disclosures from Nov. 2 to Dec. 2. The monthly bars are from the same report. These are counts of filings, not distinct issuers; multiple series reset by one company can count more than once.</p>
+<p><b>OrganoidSciences</b> · Conversion price from the Dec. 7 filing. The ₩6,215 benchmark is based on the one-month, one-week and most recent day's volume-weighted average prices as of Dec. 4 (₩6,214.10 rounded up). Common share count, conversion window, maturity and put dates come from the Q3 report as of Sept. 30. The 22% figure is 1,457,194 ÷ 6,585,760; 2.65 times is ₩16,470 ÷ ₩6,215. The July 2027 reset date is calculated from the issuance date and the seven-month interval.</p>
+<p><b>Lightron</b> · The May 22 filing's 4.13% uses its stated denominator of 97,901,539 issued shares. The 14,790,358 shares, 15.1% increase and 0.869% stake are calculated from the share counts and series-specific figures in the May 22 and June 12 filings (97,901,539 → 112,691,897). Adding the May 26 request for 591,396 shares to Edaily's August figure of 14,198,962 shares over three months yields 14,790,358.</p>
+<p><b>Sangji Construction</b> · ₩6,375 is the average of ₩15.3 billion in purchase consideration divided by 2.4 million conversion shares. Three buyers each paid ₩4.5 billion for ₩3.5 billion face value, or about ₩6,429 per share; one paid ₩1.8 billion for ₩1.5 billion face value, or ₩6,000 per share. The sale terms and commitments are from Sangji Construction's amended securities registration statement filed in June 2026.</p>
+<p><b>30% and 43%</b> · 1 ÷ 0.7 = 1.4286. A 10% conversion price cut increases the share count by about 11.1%, while a 20% cut increases it by 25%.</p>
+<p><b>Nine scenarios</b> · A hypothetical exercise. Fractional shares are rounded down; monetary results are rounded to the nearest ₩10 million (₩0.01 billion).</p>
+</div>
+</details>
+<details class="fold">
+<summary>Sources and data notes (mostly Korean-language materials)</summary>
+<div class="fb">
+<ol class="src">
+<li><b>OrganoidSciences Series 1 CB (issued May 2026, ₩24bn): Dec. 7 conversion price cut from ₩23,528 to ₩16,470 (−30.0%, contractual floor); shares issuable rose from 1,020,061 to 1,457,194 (+42.9%); benchmark ₩6,215. Twelve pharmaceutical and biotech firms, including Genexine and BioPlus, had lowered conversion prices since November.</b> · <a href="https://dailypharm.com/user/news/345508" hreflang="ko" rel="noopener" target="_blank">Daily Pharm, Dec. 9, 2026</a></li>
+<li><b>Monthly downward reset counts (press compilation, not this publication's own DART tally): May 15, June 39, July 47, August 44, September 43, October 32, November 47. Nov. 2–Dec. 2: 50 filings, about 22.59m additional potential shares. November conversion requests: ₩220.8bn, about 42.2m shares. General floor for market-price resets: 70% of initial conversion price (Article 5-23 of the securities issuance and disclosure regulations).</b> · <a href="https://biz.heraldcorp.com/article/10958286" hreflang="en" rel="noopener" target="_blank">The Herald Business, Dec. 3, 2026 (English)</a></li>
+<li><b>CB rule changes (effective Dec. 1, 2024): exceptions below the 70% floor require a special shareholders' resolution for each issuance; adjustments for equity issuances and stock dividends must not exceed the prescribed dilution effect; initial pricing of private placements must reflect the benchmark based on actual payment when applicable; designation or transfer of call option rights and acquisition before maturity (reason and cancellation/resale plans) require material event reports.</b> · <a href="https://www.fsc.go.kr/no010101/83400" hreflang="ko" rel="noopener" target="_blank">FSC press release, Nov. 13, 2024</a></li>
+<li><b>October 2021 amendments (effective December 2021): private CBs with downward resets must also reset upward when the stock rises; call option exercise by the largest shareholder and related parties is limited to their ownership percentage at issuance. Upward reset capped at the initial conversion price, subject to capital-event adjustments. Same regulations extended to (redeemable) convertible preferred shares from May 1, 2023.</b> · <a href="https://www.fsc.go.kr/no010101/78478" hreflang="ko" rel="noopener" target="_blank">FSC press release, Sept. 7, 2022</a> · <a href="https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=78479&amp;insttCode=A260302&amp;type=N" hreflang="en" rel="noopener" target="_blank">Official English release</a> · <a href="https://www.shinkim.com/kor/media/newsletter/2068" hreflang="ko" rel="noopener" target="_blank">Shin &amp; Kim newsletter, April 11, 2023</a> · <a href="https://www.newstomato.com/ReadNews.aspx?no=1313634" hreflang="ko" rel="noopener" target="_blank">IB Tomato (filing analysis)</a></li>
+<li><b>CBs with call and reset provisions are an important fundraising tool for SMEs and venture companies.</b> · <a href="https://www.fsc.go.kr/po010105/81540" hreflang="ko" rel="noopener" target="_blank">FSC, Plan to Improve the Soundness of the Convertible Bond Market, Jan. 23, 2024</a> · <a href="https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=81537&amp;insttCode=A260302&amp;type=N" hreflang="en" rel="noopener" target="_blank">Official English release</a></li>
+<li><b>HLB Innovation Series 4 CB: ₩40.5bn; 0% coupon, 2% contractual maturity yield; repayment of about 106.2% of principal at maturity; conversion price ₩25,885; 1,564,612 shares (4.93%); conversion period begins May 15, 2027.</b> · <a href="https://dealsite.co.kr/articles/161347" hreflang="ko" rel="noopener" target="_blank">Dealsite, May 2026</a></li>
+<li><b>Reset formula and frequency: on each reset date, a benchmark based on one-month, one-week and latest-day VWAPs is used if below the current conversion price (monthly example); quarterly examples and timing of upward resets.</b> · <a href="https://kind.krx.co.kr/external/2023/06/14/000231/20230614000694/11324.htm" hreflang="ko" rel="noopener" target="_blank">Amended CB issuance decision (KIND, June 14, 2023)</a> · <a href="https://www.ajunews.com/view/20240610143352540" hreflang="ko" rel="noopener" target="_blank">Aju Business Daily, June 10, 2024</a> · <a href="https://newstomato.com/ReadNews.aspx?no=1292107" hreflang="ko" rel="noopener" target="_blank">IB Tomato, Feb. 25, 2026</a></li>
+<li><b>Lightron Series 13 private-placement CB (₩11bn face value): May 22 conversion request, ₩3.01bn at ₩744, 4,045,693 shares, 4.13% of 97,901,539 issued shares (excluding the shares in this request), scheduled listing June 10, remaining unconverted principal ₩3.44bn (4,623,655 shares). Related filings: May 2025 issuance decision and Nov. 20, 2025 reset. June 2 amendment moved the listing to June 12. June 12 request: ₩3bn at ₩743, 4,037,684 shares, scheduled listing June 30; issued shares 108,654,213 (excluding the shares in this request); unconverted balance zero.</b> · <a href="https://kind.krx.co.kr/external/2026/05/22/000918/20260522000533/70109.htm" hreflang="ko" rel="noopener" target="_blank">Conversion rights exercise disclosure, May 22 (KIND)</a> · <a href="https://samara.kr/disclosure/20260602900804" hreflang="ko" rel="noopener" target="_blank">Amended filing, June 2 (reproduction of DART filing)</a> · <a href="https://samara.kr/disclosure/20260612901153" hreflang="ko" rel="noopener" target="_blank">Conversion rights exercise disclosure, June 12 (reproduction of DART filing)</a> · <a href="https://ibtomato.com/View.aspx?no=18054&amp;type=1" hreflang="ko" rel="noopener" target="_blank">IB Tomato, April 20, 2026 (₩11bn Series 13 issued in 2025)</a> · <a href="https://kind.krx.co.kr/external/2026/05/15/001955/20260515004330/11013.htm" hreflang="ko" rel="noopener" target="_blank">Lightron quarterly report (former Korean name: Lightron)</a></li>
+<li><b>Lightron: requests for roughly 14.79m shares from May to Aug. 21, 2026; issued shares 112,691,897. The article's three-month figure of 14,198,962 plus 591,396 shares requested May 26 gives 14,790,358.</b> · <a href="https://en.edaily.co.kr/news/eda202608245524" hreflang="en" rel="noopener" target="_blank">Edaily, Aug. 24, 2026 (English)</a></li>
+<li><b>OrganoidSciences Series 1 CB, Dec. 7 reset: reference date Dec. 4; one-month VWAP ₩5,510.14, one-week ₩5,986.86, reference-day ₩6,214.10; calculated benchmark ₩6,215; contractual minimum ₩16,470 applied; reset every seven months from issuance. Related filings: April 29, 2026 issuance decision and May 7 issuance results. Dec. 8 reset of convertible preferred shares (issued May 8, 2026): ₩23,528 to ₩16,470; common shares issuable rose from 255,009 to 364,289.</b> · <a href="https://samara.kr/disclosure/20261207900529" hreflang="ko" rel="noopener" target="_blank">Conversion price reset, Dec. 7 (reproduction of DART filing)</a> · <a href="https://samara.kr/disclosure/20261208900429" hreflang="ko" rel="noopener" target="_blank">Convertible share price reset, Dec. 8 (reproduction of DART filing)</a></li>
+<li><b>OrganoidSciences Q3 report (Sept. 30, 2026): 6,585,760 common shares and 255,009 convertible preferred shares; Series 1 unsecured, unguaranteed, privately placed bearer CB, ₩24bn face value, conversion price ₩23,528, 1,020,061 shares issuable; conversion window May 7, 2027–April 7, 2031; 0% coupon, 1% contractual maturity yield; maturity May 7, 2031; early redemption every three months from May 7, 2028.</b> · <a href="https://samara.kr/disclosure/20261116000381" hreflang="ko" rel="noopener" target="_blank">OrganoidSciences quarterly report, Nov. 16, 2026 (reproduction of DART filing)</a></li>
+<li><b>Korean listed-company CB conversion restriction (Article 5-21, “Restrictions on CB Issuance and Conversion Prohibition Period,” version effective Dec. 9, 2026): one year after issuance (one month for qualifying public offerings).</b> · <a href="https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A6%9D%EA%B6%8C%EC%9D%98%20%EB%B0%9C%ED%96%89%20%EB%B0%8F%20%EA%B3%B5%EC%8B%9C%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%A0%95" hreflang="ko" rel="noopener" target="_blank">Korean Law Information Center, administrative regulation</a></li>
+<li><b>A sale of shares to be acquired through exercise of equity-linked bond rights is not treated as a short sale if the shares are listed and available for delivery by settlement (sale after additional listing procedures and notice).</b> · <a href="https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT312.jsp" hreflang="ko" rel="noopener" target="_blank">KRX guide to short selling</a></li>
+<li><b>Conversion takes effect upon request (Commercial Act, Article 350 as applied by Article 516(2)); subscribers for new shares become shareholders on the day after the payment date (Article 423).</b> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95/%EC%A0%9C350%EC%A1%B0" hreflang="ko" rel="noopener" target="_blank">Commercial Act, Article 350</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95/%EC%A0%9C516%EC%A1%B0" hreflang="ko" rel="noopener" target="_blank">Article 516</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95/%EC%A0%9C423%EC%A1%B0" hreflang="ko" rel="noopener" target="_blank">Article 423</a></li>
+<li><b>Conversion rights are usually exercised when the stock exceeds the conversion price. Debt-to-equity conversion can improve the financial structure; sales to realize gains can create short-term pressure, and unconverted potential shares create an overhang.</b> · <a href="https://www.dailypharm.com/user/news/3929" hreflang="ko" rel="noopener" target="_blank">Daily Pharm, July 19, 2025</a></li>
+<li><b>Sangji Construction Series 20 private CB (₩12bn, issued 2022): Nov. 24, 2023, acquired in full from Meritz Securities for ₩13.248bn (₩12bn principal + ₩1.248bn redemption premium); April 4, 2025 resale decision for ₩15.3bn (valuation of ₩15.26086bn by Ichon Accounting Corporation rounded up to the nearest ₩10m). Three buyers (Yeongpa (영파), Global No. 1 Association (글로벌 제1호조합) and MJ &amp; Lee (엠제이앤리)) each bought ₩3.5bn face value for ₩4.5bn; TDM Investment Association No. 1 (티디엠 투자조합 1호) bought ₩1.5bn face value for ₩1.8bn. Buyers committed to full conversion without exercising put options. Final payments April 16 and 17. April 18: ₩11.5bn converted into 2.3m shares, 57.76% of 3,981,814 issued shares; April 21: remaining ₩500m converted into 100,000 shares. Conversion price ₩5,000; listing May 22. Stock hit the lower limit in after-hours trading following the April 18 disclosure.</b> · <a href="https://samara.kr/disclosure/20260605000572" hreflang="ko" rel="noopener" target="_blank">Sangji Construction amended securities registration statement, June 5, 2026 (reproduction of DART filing)</a> · <a href="https://www.hankyung.com/article/202504192335i" hreflang="ko" rel="noopener" target="_blank">The Korea Economic Daily, April 19, 2025</a> · <a href="https://economist.co.kr/article/view/ecn202504210039" hreflang="ko" rel="noopener" target="_blank">The Economist (Korea), April 21, 2025</a> · <a href="https://www.smarttoday.co.kr/ko-kr/articles/78605" hreflang="ko" rel="noopener" target="_blank">Smart Today, April 20, 2025</a></li>
+<li><b>HLB Innovation 1-for-5 reverse stock split (announced March 5, 2026); issued shares after the split: 34,645,068 as of Dec. 3, 2026.</b> · <a href="https://dealsite.co.kr/articles/158247" hreflang="ko" rel="noopener" target="_blank">Dealsite, March 11, 2026</a> · <a href="https://dealsite.co.kr/articles/174046" hreflang="ko" rel="noopener" target="_blank">Dealsite, Dec. 3, 2026</a></li>
+<li><b>CB acquisitions before maturity: 20 pharma/biotech filings in the month through Sept. 14; early redemption requests; different implications of puts and calls. Keeps Biopharma extended maturity one year on July 6 and raised the contractual maturity yield from 0% to 7%.</b> · <a href="https://m.dailypharm.com/user/news/342419" hreflang="ko" rel="noopener" target="_blank">Daily Pharm, Sept. 14, 2026</a> · <a href="https://dailypharm.com/user/news/336155" hreflang="ko" rel="noopener" target="_blank">Daily Pharm, March 4, 2026</a> · <a href="https://news.bizwatch.co.kr/article/healthcare/2026/07/10/0027" hreflang="ko" rel="noopener" target="_blank">Bizwatch, July 13, 2026</a></li>
+<li><b>Information on outstanding equity-linked bonds in periodic reports and the table of unredeemed equity-linked debt securities in CB issuance decisions.</b> · <a href="https://news.bizwatch.co.kr/article/market/2021/04/02/0009" hreflang="ko" rel="noopener" target="_blank">Bizwatch, April 2, 2021 (outstanding balances in annual reports)</a> · <a href="https://financialreports.eu/filings/quantumon-co-ltd/capitalfinancing-update/2024/8071893/" hreflang="en" rel="noopener" target="_blank">Reproduced amended CB issuance filing (Oct. 2, 2024)</a></li>
+<li><b>Q3 2026 exercises of rights attached to equity-linked bonds: 432 (−67.8% QoQ), ₩425.4bn (−71.0%); CBs: 254 exercises totaling ₩219.4bn.</b> · <a href="https://biz.sbs.co.kr/amp/article/20000340085" hreflang="ko" rel="noopener" target="_blank">SBS Biz, Oct. 15, 2026 (Korea Securities Depository)</a></li>
+<li><b>Meta Biomed Series 8 CB: most of the bonds that had caused net income volatility had converted into shares.</b> · <a href="https://ibtomato.com/View.aspx?no=17768&amp;type=1" hreflang="ko" rel="noopener" target="_blank">IB Tomato, March 24, 2026</a></li>
+<li>The 30% and 43% figures, Lightron's 15.1% and 0.869%, Sangji Construction's ₩6,375, ₩6,429 and ₩6,000 per share, OrganoidSciences' 22% and 2.65 times, and the nine hypothetical ₩10bn CB scenarios are calculations based on the figures above.</li>
+</ol>
+</div>
+</details>
+</div>
+</main>
+<p class="disc">This article is educational material explaining financial and stock market terms and how to interpret them. It is not a recommendation to buy or sell any security. Investors are responsible for their own investment decisions. Confirm CB terms and schedules against the original issuance decisions, conversion price reset filings and conversion rights exercise disclosures.</p>
+<p class="foot">Reading the Markets · 32</p>
+</div>
+<script>
+
+(function(){
+  if(window.__mwWords32) return; window.__mwWords32 = true;
+
+  
+  var pg=document.getElementById('pg');
+  function updateProg(){
+    if(!pg) return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var y=window.scrollY||window.pageYOffset||0;
+    pg.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProg,{passive:true});
+  window.addEventListener('resize',updateProg);
+  updateProg();
+
+  
+  var openedAt=0;
+  function resetTip(el){ var tp=el.querySelector('.tip'); if(tp){ tp.classList.remove('below'); tp.removeAttribute('style'); } }
+  function clampTip(t){
+    var tip=t.querySelector('.tip'); if(!tip) return;
+    var vw=window.innerWidth, pad=12;
+    var w=Math.min(248, vw-2*pad);
+    tip.style.position='fixed'; tip.style.bottom='auto'; tip.style.transform='none';
+    tip.style.width=w+'px'; tip.style.left='0px'; tip.style.top='0px';
+    var tr=t.getBoundingClientRect();
+    var th=tip.getBoundingClientRect().height;
+    var left=tr.left+tr.width/2-w/2;
+    if(left<pad) left=pad;
+    if(left+w>vw-pad) left=vw-pad-w;
+    var top=tr.top-th-9, below=false;
+    if(top<pad+50){ top=tr.bottom+9; below=true; }
+    var vh=window.innerHeight;
+    if(top+th>vh-pad){ top=vh-pad-th; }
+    if(top<pad){ top=pad; }
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(top)+'px';
+    var tb=tip.getBoundingClientRect();
+    var dx=tb.left-left, dy=tb.top-top;
+    if(dx||dy){ tip.style.left=Math.round(left-dx)+'px'; tip.style.top=Math.round(top-dy)+'px'; }
+    tip.classList.toggle('below', below);
+    var ax=tr.left+tr.width/2-left;
+    ax=Math.max(12, Math.min(w-12, ax));
+    tip.style.setProperty('--ax', Math.round(ax)+'px');
+  }
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function closeTerms(except){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++){ if(open[i]!==except){ open[i].classList.remove('open'); open[i].setAttribute('aria-expanded','false'); resetTip(open[i]); } }
+  }
+  var tipN=0;
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function(t){
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+    var tp=t.querySelector('.tip'); if(tp){ tp.id='tip'+(++tipN); tp.setAttribute('role','tooltip'); t.setAttribute('aria-describedby',tp.id); }
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } if(e.key==='Escape'){ closeTerms(null); } });
+    t.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var willOpen=canHover?true:!t.classList.contains('open');
+      closeTerms(t);
+      t.classList.toggle('open', willOpen);
+      t.setAttribute('aria-expanded', willOpen?'true':'false');
+      if(willOpen){ openedAt=Date.now(); clampTip(t); }
+    });
+    t.setAttribute('aria-expanded','false');
+    if(canHover){
+      t.addEventListener('mouseenter', function(){ closeTerms(t); t.classList.add('open'); t.setAttribute('aria-expanded','true'); openedAt=Date.now(); clampTip(t); });
+      t.addEventListener('mouseleave', function(){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); });
+    }
+    t.addEventListener('focusout', function(){ if(t.classList.contains('open')){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); } });
+  });
+  document.addEventListener('click', function(){ closeTerms(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeTerms(null); });
+  window.addEventListener('scroll', function(){ if(Date.now()-openedAt>700) closeTerms(null); }, {passive:true});
+  window.addEventListener('resize', function(){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++) clampTip(open[i]);
+  });
+
+  
+  Array.prototype.forEach.call(document.querySelectorAll('.pop'), function(card){
+    var opts=card.querySelectorAll('.opt'), ans=card.querySelector('.popans');
+    var done=false;
+    Array.prototype.forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if(done) return; done=true;
+        Array.prototype.forEach.call(opts, function(o){
+          o.setAttribute('aria-disabled','true');
+          if(o.getAttribute('data-ok')==='1') o.classList.add('ok');
+          else if(o===b) o.classList.add('no');
+        });
+        b.setAttribute('aria-pressed','true');
+        if(ans){
+          ans.hidden=false;
+          var v=ans.querySelector('.verdict');
+          if(v){ v.textContent=(b.getAttribute('data-ok')==='1'?'Correct · ':'Not quite · ')+v.textContent; try{ v.focus({preventScroll:true}); }catch(e){ v.focus(); } }
+        }
+      });
+    });
+  });
+
+
+  
+  var CS={c:'a', p:'h'};
+  var CONV={a:10000, b:8500, c:7000}, PRICE={l:6000, m:9000, h:12000};
+  var FACE=10000000000, BASE=10000000, MINE=100000, FULL=17142857000*1.0;
+  function grp(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function eok(n){ return '₩'+(Math.round(n/1e7)/100).toFixed(2)+'bn'; }
+  function man(n){ return grp(n); }
+  function setCb(id, total, text, top){
+    var el=document.getElementById(id); if(!el) return;
+    el.classList.toggle('top', top);
+    var bar=el.querySelector('.bar'); if(bar) bar.style.width=Math.min(100, Math.round(total/FULL*1000)/10)+'%';
+    var em=el.querySelector('em'); if(em) em.textContent=eok(total);
+    var cx=el.querySelector('.cx'); if(cx) cx.textContent=text;
+  }
+  function setTxt(id, t){ var el=document.getElementById(id); if(el) el.textContent=t; }
+  function crender(){
+    Array.prototype.forEach.call(document.querySelectorAll('#csim .chip.sv'),function(b){
+      var on=(CS[b.getAttribute('data-k')]===b.getAttribute('data-v')); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=CONV[CS.c], p=PRICE[CS.p];
+    var n=Math.floor(FACE/c), val=n*p, go=p>c;
+    var pct=(Math.round(n/BASE*1000)/10).toFixed(1);
+    var mine=(Math.round(MINE/(BASE+n)*100000)/1000).toFixed(3);
+    setCb('cb-cash', FACE, 'Assumes repayment as agreed · excludes interest', !go);
+    setCb('cb-conv', val, grp(n)+' shares × ₩'+grp(p), go);
+    setTxt('s-new', man(n));
+    setTxt('s-newp', '+'+pct+'% if fully converted');
+    setTxt('s-mine', mine+'%');
+    var st=document.getElementById('sstat'); if(st) st.classList.toggle('no', !go);
+    setTxt('s-go', go? 'Above principal' : 'Below principal');
+    setTxt('s-gox', go? 'Stock > conversion price' : 'Stock < conversion price');
+    var msg;
+    if(go){
+      msg='The stock price of ₩'+grp(p)+' exceeds the conversion price of ₩'+grp(c)+'. At today’s price, the conversion shares are worth '+eok(val)+', '+eok(val-FACE)+' more than the principal, creating an incentive to convert if the window is open. '
+        +'Full conversion would add '+grp(n)+' shares, increasing the issued share count by '+pct+'% and reducing your 1% stake to '+mine+'%.';
+      if(c<10000) msg+=' If the CB is privately placed with a market-price reset clause, a higher conversion price on the next reset date may strengthen the incentive to convert beforehand.';
+    }else{
+      msg='The stock price of ₩'+grp(p)+' is below the conversion price of ₩'+grp(c)+'. At today’s price, the conversion shares are worth '+eok(val)+', less than the ₩10 billion principal, so conversion is less attractive. If no bonds convert, your stake stays at 1%, '
+        +'and the issuer remains obliged to repay the debt at maturity or on early redemption. If all bonds were converted, your stake would fall to '+mine+'%.';
+      if(c===7000) msg+=' The conversion price is already at the floor, so a further market-price decline cannot lower it under the market-price reset clause.';
+    }
+    setTxt('cmsg', msg);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#csim .chip.sv'),function(b){
+    b.addEventListener('click',function(){ CS[b.getAttribute('data-k')]=b.getAttribute('data-v'); crender(); });
+  });
+  crender();
+})();
+</script>
+</body>
+</html>

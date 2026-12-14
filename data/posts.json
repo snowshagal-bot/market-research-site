@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-15-basics-1dchxr2",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-15",
+    "reportDate": "2026-12-15",
+    "registeredDate": "2026-12-14",
+    "registeredAt": "2026-12-14T14:44:31.403Z",
+    "legacyImport": false,
+    "title": "Why can convertible bonds put pressure on share prices?",
+    "seoTitle": "Convertible Bonds in Korea: Conversion Prices, Resets and Dilution",
+    "subtitle": "",
+    "description": "How convertible bonds work in South Korea: conversion prices, reset clauses and the 70% floor, conversion filings, additional listings, dilution and repayment risk, illustrated with three listed-company cases.",
+    "summary": "On Dec. 7, OrganoidSciences cut its conversion price 30% to ₩16,470, increasing potential shares by 42.9% without raising cash. From Nov. 2 to Dec. 2, 50 downward reset filings added 22.59 million potential shares. This guide explains Korea’s 70% reset floor, conversion restrictions, filings, dilution and repayment risk. Lightron’s ₩11 billion CB increased its listed share count by 15.1%; Sangji Construction illustrates why a bondholder’s actual cost can exceed the conversion price.",
+    "tags": [
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/en/Snowshagal_Market_Basics_32_Convertible_Bond_EN.html",
+    "translationGroup": "2026-12-15-basics-1e5zuzt",
+    "coverImage": "covers/2026-12-15-basics-1dchxr2.webp",
+    "shareCardImage": "covers/share/2026-12-15-basics-1dchxr2.jpg",
+    "coverThumbnail": "covers/2026-12-15-basics-1dchxr2-450.webp"
+  },
+  {
     "id": "2026-12-15-basics-1e5zuzt",
     "type": "basics",
     "typeLabel": "시장 입문",
