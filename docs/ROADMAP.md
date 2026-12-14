@@ -10,6 +10,7 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Next action
 
+- **GA4 UTM attribution (2026-12-14)**. `functions/_ga4.js` now keeps only `utm_source` / `utm_medium` / `utm_campaign` / `utm_content` / `utm_term` in `page_location`. Manual step after the owner-approved Production deploy: run the UTM check in [`GA4.md`](GA4.md) (After deployment, step 3) and confirm `qa_test / qa` in GA4 Realtime.
 - **Phase 4D**. The bilingual Asian Currency Comparison is in Production. The [H.10 Draft publication runner](H10_PUBLICATION.md) is prepared for separate approval and the first real scheduled run. Production merge and deployment still require owner review. [H.10 data contract](../contracts/asian_currency/ASIAN_CURRENCY_CONTRACT.md)
 - **Phase 4B**. The bilingual KRW to USD Investment Return Calculator is in Production. The owner-approved editorial correction Verification Gate [#857](https://github.com/snowshagal-bot/market-research-site/actions/runs/46377233986) passed.
 
