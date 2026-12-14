@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-14-daily-ygwhd1",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-14",
+    "reportDate": "2026-12-14",
+    "registeredDate": "2026-12-14",
+    "registeredAt": "2026-12-14T10:02:37.927Z",
+    "legacyImport": false,
+    "title": "미국 반도체 반등에 코스피 1.32% 상승, 외국인 7거래일째 매도",
+    "subtitle": "",
+    "description": "중동 긴장 완화 기대에 국제유가 급락, 미국 반도체 반등에 반발 매수 · 12월 14일 코스피 5,131.24(+1.32%) · 외국인 9,643억 순매도(잠정) · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "11일(현지) 미국에서 10일 급락 뒤 반발 매수로 필라델피아 반도체지수가 4.24% 올랐고, 10일(현지) 이스라엘 네타냐후 총리 퇴진과 미국 하원의 대이란 군사 행동 제한 결의안에 중동 긴장 완화 기대가 커진 데다 미국 원유 재고 증가·경기 둔화 우려가 겹쳐 11일 WTI가 5.75% 하락 · 코스피는 1.95% 높게 출발해 10시 5분대 +2.54%까지 올랐다가 AI 실적 경계와 외국인 매도에 오름폭을 줄여 5,131.24(+1.32%) 마감, 11일 낙폭의 23% 회복(코스닥은 +3.71%로 낙폭 전부 회복) · 오른 종목 70.4% · 외국인 순매도 1위 삼성전자, 순매수 1위 SK하이닉스, 주가도 -0.23%·+2.23%로 엇갈림 · 정규장 잠정치로 외국인 9,643억·개인 3,922억 순매도, 기타법인 등 9,382억·기관 4,183억 순매수 · 다음 거래일은 외국인 순매수 전환, 14일 종가 위 마감, 두 반도체 동반 상승을 확인",
+    "takeaway": "미국 반도체 반등과 유가 급락에 열 종목 중 일곱이 오른 장",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-14_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-14-daily-ygwhd1.webp",
+    "shareCardImage": "covers/share/2026-12-14-daily-ygwhd1.jpg",
+    "coverThumbnail": "covers/2026-12-14-daily-ygwhd1-450.webp"
+  },
+  {
     "id": "2026-12-13-basics-rtge1l",
     "type": "basics",
     "typeLabel": "Market Basics",
