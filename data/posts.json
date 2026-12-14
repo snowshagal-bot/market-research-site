@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-15-note-12eigaz",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-15",
+    "reportDate": "2026-12-15",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-14T15:33:43.267Z",
+    "legacyImport": false,
+    "title": "U.S. Navy foreign construction rules are unchanged. The tanker request covers one ship.",
+    "seoTitle": "U.S. Navy Tanker Funding Request: One Ship",
+    "subtitle": "",
+    "description": "The FY2027 NDAA compromise leaves foreign shipbuilding law unchanged. The Navy requested $450 million for one bulk fuel vessel; House appropriators cut it to $350 million.",
+    "summary": "The FY2027 NDAA compromise leaves the existing presidential waiver for foreign shipbuilding intact. The Navy requested $450 million for one bulk fuel vessel; House appropriators cut it to $350 million and the Senate draft omits it. Both appropriations proposals restrict foreign construction. The Navy's five-ship, $2.3 billion plan is smaller than Hanwha Ocean's latest 10-LNG-carrier contract. Korean firms' Navy contracts are for U.S.-based construction and maintenance in Korea.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "shipbuilding",
+      "policy"
+    ],
+    "readingMinutes": 21,
+    "href": "reports/en/20261215_Investment_Insight_US_Navy_Ship_Budget_EN.html",
+    "translationGroup": "2026-12-15-note-ivu5oc",
+    "coverImage": "covers/2026-12-15-note-12eigaz.webp",
+    "shareCardImage": "covers/share/2026-12-15-note-12eigaz.jpg",
+    "coverThumbnail": "covers/2026-12-15-note-12eigaz-450.webp"
+  },
+  {
     "id": "2026-12-15-note-ivu5oc",
     "type": "note",
     "typeLabel": "투자 인사이트",
