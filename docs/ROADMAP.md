@@ -310,6 +310,7 @@ The core site architecture, bilingual structure, SEO/clean URLs, category discov
 
 ### Open follow-ups
 
+- **GA4 campaign tags (2026-12-14)** — `functions/_ga4.js` now keeps only the five `utm_` keys in `page_location` (other queries and fragments still dropped; see [GA4](GA4.md)). Manual steps left: owner-approved merge and Production deployment, then the live QA in GA4.md step 3 (`?utm_source=qa_test&utm_medium=qa` shows `qa_test / qa`; `foo=1` is absent from `dl`).
 - **Search asset capacity** — The Phase 3 audit measured the source search index at
   13,412,010 bytes against the Pages single-asset limit of 26,214,400 bytes. Review
   capacity around 500 reports or when the source reaches 20 MiB, whichever comes

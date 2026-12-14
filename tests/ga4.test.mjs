@@ -36,7 +36,7 @@ async function render(path, html = shell, { origin = 'https://snowshagal.com', s
   });
 }
 
-function browser({ url = 'https://snowshagal.com/reports/example?email=reader%40example.com&token=secret&q=private&utm_source=private#secret', referrer = 'https://www.google.com/search?q=private&email=reader@example.com#secret', readyState = 'complete', existingScript = false, existingGtag = false, dataLayer } = {}) {
+function browser({ url = 'https://snowshagal.com/reports/example?email=reader%40example.com&token=secret&q=private&utm_source=linkedin#secret', referrer = 'https://www.google.com/search?q=private&email=reader@example.com#secret', readyState = 'complete', existingScript = false, existingGtag = false, dataLayer } = {}) {
   const scripts = [];
   const listeners = [];
   const document = {
@@ -48,7 +48,7 @@ function browser({ url = 'https://snowshagal.com/reports/example?email=reader%40
   };
   const window = { document, dataLayer };
   if (existingGtag) window.gtag = () => assert.fail('must not configure another tag');
-  const context = vm.createContext({ window, document, location: new URL(url), URL, Date });
+  const context = vm.createContext({ window, document, location: new URL(url), URL, URLSearchParams, Date });
   const run = () => vm.runInContext(bootstrap, context);
   const commands = () => Array.from(window.dataLayer || [], entry => Array.from(entry));
   return { window, document, scripts, listeners, run, commands };
@@ -111,7 +111,7 @@ test('one async official loader and one automatic pageview config survive repeat
 test('queries, fragments, search terms, referrer paths and advertising signals are not passed to gtag', () => {
   const page = browser(); page.run();
   const settings = page.commands().find(command => command[0] === 'set')[1];
-  assert.equal(settings.page_location, 'https://snowshagal.com/reports/example');
+  assert.equal(settings.page_location, 'https://snowshagal.com/reports/example?utm_source=linkedin');
   assert.equal(settings.page_referrer, 'https://www.google.com/');
   assert.equal(settings.allow_google_signals, false);
   assert.equal(settings.allow_ad_personalization_signals, false);
@@ -119,6 +119,24 @@ test('queries, fragments, search terms, referrer paths and advertising signals a
   for (const referrer of ['', 'javascript:alert(1)', 'not a URL', 'https://user:password@example.com/private?email=secret#private']) {
     const other = browser({ referrer }); other.run();
     assert.doesNotMatch(JSON.stringify(other.commands()), /password|secret|private|alert/);
+  }
+});
+
+test('only the five utm_ campaign keys are kept in page_location', () => {
+  const cases = [
+    ['https://snowshagal.com/reports/a?utm_source=linkedin&utm_medium=social', 'https://snowshagal.com/reports/a?utm_source=linkedin&utm_medium=social'],
+    ['https://snowshagal.com/reports/a?utm_source=qa_test&foo=1', 'https://snowshagal.com/reports/a?utm_source=qa_test'],
+    ['https://snowshagal.com/notes/?cat=note&utm_campaign=c&utm_content=x&utm_term=t&utm_id=9&utm_source_platform=p&gclid=g&fbclid=f#top', 'https://snowshagal.com/notes/?utm_campaign=c&utm_content=x&utm_term=t'],
+    ['https://snowshagal.com/reports/a?UTM_SOURCE=upper&email=reader%40example.com', 'https://snowshagal.com/reports/a'],
+    ['https://snowshagal.com/market/?range=1y&date=2026-12-11', 'https://snowshagal.com/market/'],
+    ['https://snowshagal.com/en/', 'https://snowshagal.com/en/'],
+    ['https://snowshagal.com/reports/a?utm_source=naver_blog&utm_source=dup&utm_medium=blog', 'https://snowshagal.com/reports/a?utm_source=dup&utm_medium=blog'],
+    ['https://snowshagal.com/reports/a?utm_source=%ED%95%9C%EA%B8%80%20x', 'https://snowshagal.com/reports/a?utm_source=%ED%95%9C%EA%B8%80+x']
+  ];
+  for (const [url, expected] of cases) {
+    const page = browser({ url, referrer: '' }); page.run();
+    const settings = page.commands().find(command => command[0] === 'set')[1];
+    assert.equal(settings.page_location, expected, url);
   }
 });
 
