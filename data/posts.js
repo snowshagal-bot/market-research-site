@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-16-note-13otvo5",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-16",
+    "reportDate": "2026-12-16",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-15T14:20:34.434Z",
+    "legacyImport": false,
+    "title": "기름값이 내려도 근원물가는 2%대 중반. 한은 전망은 2028년 2.2%.",
+    "seoTitle": "기름값 내려도 근원물가 2%대 중반",
+    "subtitle": "",
+    "description": "석유류 물가가 11월 수준을 유지하면 석유류의 소비자물가 기여도는 2027년 4~6월 가장 낮아진다. 그래도 생필품 가격 인상은 2027년에도 예년보다 잦고, 한은은 근원물가를 2027년 하반기 2.4%, 2028년 2.2%로 본다.",
+    "summary": "12월 12일 정유사 공급가격 상한이 리터당 60원 내려 3월 첫 값으로 돌아왔고, 15일 한국은행은 2027년 수요 압력이 커진다고 밝혔다. 기름값이 내리면 물가 상승률이 언제 얼마나 낮아지는지 확인한 결과는 세 가지다. 첫째, 국가데이터처 기여도 산식으로 계산하면 석유류 물가가 11월 수준일 때 석유류 기여도는 11월 +0.44%p에서 2027년 4~6월 평균 −0.28%p로 가장 낮아진다. 전체 물가가 아니라 석유류 몫이다. 둘째, 한은 미시자료 분석에서 생필품의 가격 인상 빈도는 2026년 1~10월 9.1%로 예년(6.6%)보다 높았고, 기본 시나리오에서 생활용품은 2027년 2분기까지, 가공식품은 2027년 내내 예년보다 잦다. 셋째, 한은은 누적된 비용 전가와 수요 압력으로 근원물가가 2027년 하반기 2.4%, 2028년 2.2%로 천천히 내려온다고 본다.",
+    "tags": [
+      "korea",
+      "price",
+      "oil"
+    ],
+    "readingMinutes": 26,
+    "href": "reports/20261216_Investment_Insight_Oil_Down_Korea_Core_Inflation.html",
+    "coverImage": "covers/2026-12-16-note-13otvo5.webp",
+    "shareCardImage": "covers/share/2026-12-16-note-13otvo5.jpg",
+    "coverThumbnail": "covers/2026-12-16-note-13otvo5-450.webp"
+  },
+  {
     "id": "2026-12-16-basics-13mka2v",
     "type": "basics",
     "typeLabel": "Market Basics",
