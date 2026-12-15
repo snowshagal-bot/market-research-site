@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="only light" name="color-scheme"/>
+<title>Covered Call ETFs in Korea: Distributions, Ex-Distribution Dates and Yields | Snowshagal</title>
+<meta content="A guide to Korean covered call ETFs: what funds monthly distributions, how the ex-distribution reference price is set, why distribution yield differs from return, and how option strategies shape gains and losses." name="description"/>
+<meta content="2026-12-16" name="report-date"/>
+<meta content="KODEX 200 Target Weekly Covered Call announced a ₩312 December payout (2.06% of the Dec. 10 close). NAV falls by the payout on the ex-date, all else equal. Distributions can draw on dividends, option premiums, trading gains or principal. Covered calls surrender upside for a limited downside cushion. This guide explains Korean ETF settlement, ex-date reference prices and taxation, total return, exposure mismatch and a 30-scenario calculator." name="report-summary"/>
+<meta content=".cover" name="report-cover-selector"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="Snowshagal" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="Where Do Monthly ETF Distributions Come From? A Korean Covered Call Case" property="og:title"/>
+<meta content="What a ₩312 payout tells investors about distributions, ex-dates, yields, total return and covered call risk in Korea. Market Basics 33." property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Where Do Monthly ETF Distributions Come From? A Korean Covered Call Case" name="twitter:title"/>
+<meta content="What a ₩312 payout tells investors about distributions, ex-dates, yields, total return and covered call risk in Korea. Market Basics 33." name="twitter:description"/>
+<meta content="#16213A" name="theme-color"/>
+<style>
+
+
+:root{
+  --surface-page:#ECEAE5;
+  --surface-band:#E3E0D9;
+  --surface-inner:#F1EFEA;
+  --surface-detail:#E8E5DF;
+  --surface-muted:#DAD6CE;
+  --ink:#2E2E2C;
+  --ink2:#43423E;
+  --body:#53514C;
+  --sub:#5A5751;
+  --muted:#65625B;
+  --line:#CEC9BF;
+  --line2:#DCD7CE;
+  --green:#46584D;
+  --green-dark:#2F3C34;
+  --green-soft:#DCE3DD;
+  --green-line:#AAB6AC;
+  --green-pale:#A8C6B4;
+  --stk:#3A3632;
+  --l2:#A9784A;
+  --l2-dark:#7A5A34;
+  --l2-soft:#EFE2CF;
+  --l2-line:#D2B48C;
+  --i2:#7A3F44;
+  --i2-soft:#EBDCDD;
+  --rec:#7A3F44;
+  --rec-soft:#F1E3E4;
+  --rec-line:#C29A9E;
+  --up:#B23A47;
+  --down:#3D6595;
+  --board:#2F3C34;
+  --chalk:#ECEAE3;
+  --chalk2:#B9C9BE;
+  --chalk-mark:#E6C98F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:58px;overflow-x:hidden}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--surface-page);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  line-height:1.58;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;line-break:strict;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(38px + env(safe-area-inset-bottom,0px));width:100%;position:relative}
+
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+
+
+/* Layout */
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:rgba(236,234,229,.92);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(90,84,74,.13)}
+.tbin{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0)) 18px 9px}
+.tbin .brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tbin .brand i{font-style:normal;color:var(--green)}
+.tbin .ep{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:2px;background:rgba(90,84,74,.10)}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .1s linear}
+
+/* Layout */
+.cover{margin:0 -16px;padding:18px 22px 15px;
+  background:linear-gradient(158deg,#36443B 0%,#2A362E 52%,#1F2721 100%);color:#EFEDE7}
+.cvkick{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#BFD2C6;border:1px solid rgba(168,198,180,.34);border-radius:999px;padding:5px 12px}
+.cvkick b{color:#EFEDE7;font-weight:800}
+.cvdate{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#9FB2A6;letter-spacing:.02em;vertical-align:middle}
+.cvtitle{margin:11px 0 0;font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#F4F2ED}
+.cvtitle span{display:block;color:var(--green-pale)}
+.cvsub{margin:11px 0 0;font-size:14px;line-height:1.58;font-weight:600;color:#C6D2CA}
+.cvmotif{margin:12px 0 0}
+.cvmotif svg{display:block;width:100%;height:auto;max-width:460px}
+.cvidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:11.5px;font-weight:800;color:#D3DED7;background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,198,180,.22);border-radius:999px}
+.cvstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.cvstat div{border:1px dashed rgba(236,234,227,.32);border-radius:10px;padding:8px 9px 9px;background:rgba(255,255,255,.04);min-width:0}
+.cvstat span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#9FB2A6;word-break:keep-all}
+.cvstat b{display:block;margin-top:3px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cvstat .hot b{color:#E6C98F}
+.cvstat em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#E6C98F;word-break:keep-all}
+.cvtime{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#9FB2A6}
+
+/* Layout */
+.tldr{margin:18px 0 0;background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(46,46,44,.85);padding:13px 16px 15px}
+.tlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tlh b{font-size:21px;color:#B23A47;letter-spacing:0}
+.tlh span{font-size:12px;font-weight:800;color:var(--sub)}
+.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.pts li::before{content:"";position:absolute;left:4px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pts li b{color:var(--ink);font-weight:800}
+.pts.sm{gap:6px;margin-top:10px}
+.pts.sm li{font-size:14px;line-height:1.6;padding-left:15px}
+.pts.sm li::before{left:3px;width:5px;height:5px}
+.tiphint{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}
+.tiphint::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:3px;border-bottom:1.5px dashed #8B867E}
+
+/* Layout */
+.ch{margin:22px 0 8px}
+.chtop{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.chn{font-size:12px;font-weight:800;color:#EFEDE7;background:var(--ink);border-radius:4px;padding:3px 8px;letter-spacing:.04em}
+.chk{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--sub)}
+.cht{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.chrule .r1{background:var(--stk)}.chrule .r2{background:var(--l2)}.chrule .r3{background:var(--i2)}.chrule .r4{background:var(--green)}
+
+/* Layout */
+.p{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--body);font-weight:500;text-wrap:pretty}
+.p b{color:var(--ink);font-weight:800}
+.p.lead{font-size:16px;color:var(--ink2);font-weight:600}
+.hd{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.44;text-wrap:balance}
+.hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.q{margin:14px 0 0;font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.ilink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#A9784A;padding:4px 0}
+.ul{font-weight:800;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4.6 Q15 2.6 30 4.4 T60 4.2' fill='none' stroke='%23B23A47' stroke-opacity='.72' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:60px 8px;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{position:relative;margin:8px 2px 0;padding-left:16px;font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);text-wrap:pretty}
+.note::before{content:"※";position:absolute;left:0;top:0;color:var(--muted)}
+
+
+
+
+
+
+
+/* Layout */
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;
+  color:#4A4438;background:var(--l2-soft);border:1px solid var(--l2-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* Layout */
+.ans{margin:14px -16px 0;padding:14px 22px;background:var(--green);color:#EFEDE7;position:relative;overflow:hidden}
+.ans:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green-pale)}
+.ans .ak{font-size:12px;font-weight:800;letter-spacing:.14em;color:#C2D2C7;margin-bottom:8px}
+.ans .av{font-size:19px;line-height:1.46;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;text-wrap:balance}
+
+
+/* Layout */
+.pop{margin:14px 0 0;background:var(--surface-inner);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--ink);color:#EDEAE4}
+.poph b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.poph .vb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D9D4CA}
+.popb{padding:13px 14px 14px}
+.popq{margin:0;font-size:15.5px;line-height:1.52;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.opts{display:grid;gap:6px;margin:12px 0 0;grid-template-columns:1fr}
+.opt{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#F7F6F2;border-radius:10px;
+  font-weight:800;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  white-space:normal;text-align:left;padding:10px 13px;font-size:14.5px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.opt:hover{border-color:var(--sub)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#F4F2ED}
+.opt.no{background:#E3E0D9;border-color:#E3E0D9;color:var(--muted);text-decoration:line-through}
+.opt.ok::before{content:"✓ "}
+.opt.no::before{content:"✗ "}
+.opt[aria-disabled="true"]{cursor:default}
+.popans{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line)}
+.popans[hidden]{display:none}
+.verdict{display:inline-block;font-size:12px;font-weight:800;color:#F4F2ED;background:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:8px;white-space:pre-line}
+.verdict:focus{outline:none}
+.verdict:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.popnote{margin:9px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.popnote b{color:var(--ink);font-weight:800}
+
+/* Layout */
+
+/* Layout */
+.board{margin:14px -16px 0;padding:15px 22px 16px;background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.04),transparent 50%)}
+.bdk{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--chalk2);margin-bottom:9px}
+.bdk:before{content:"";width:18px;height:2px;background:var(--chalk-mark);border-radius:2px}
+.bdt{position:relative;margin:0;font-size:20px;line-height:1.42;font-weight:800;letter-spacing:-.04em;color:#F6F4EE;text-wrap:balance}
+.btab{position:relative;display:grid;margin:12px 0 0;border:1px solid rgba(236,234,227,.22);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.btab span{padding:8px 8px;font-size:12.5px;font-weight:800;text-align:left;border-bottom:1px solid rgba(236,234,227,.12);color:#EDEBE4;word-break:keep-all;line-height:1.45}
+.btab span.h{font-size:10.5px;color:var(--chalk2);background:rgba(255,255,255,.05);letter-spacing:.02em}
+.btab span.l{font-size:12.3px}
+.btab span.e{border-bottom:0}
+.btab .hi{color:var(--chalk-mark)}
+.btab .term{padding:6px 3px;border-bottom:0;font-size:inherit;font-weight:inherit;color:inherit}
+.btab .term .tip{padding:9px 11px;border-bottom:0;font-size:12px;font-weight:600;line-height:1.52;color:#F2F0EB;text-align:left}
+
+/* Layout */
+
+/* Layout */
+.sim{margin:14px -16px 0;padding:14px 16px 15px;background:var(--surface-band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.simhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+.simhd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.simhd span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.simp{margin:5px 4px 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.simp b{color:var(--ink);font-weight:800}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface-inner);border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.ddlb{margin:12px 4px 0;font-size:12px;font-weight:800;color:var(--sub)}
+
+
+
+
+
+.iflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.df{background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;padding:7px 4px 8px;text-align:center;transition:background .15s,border-color .15s;min-width:0}
+.df i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;line-height:1.25}
+.df b small{display:block;margin-top:2px;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df.ok{background:var(--green-soft);border-color:var(--green-line)}.df.ok b{color:var(--green-dark)}
+.df.no{background:var(--rec-soft);border-color:var(--rec-line)}.df.no b{color:var(--rec)}
+.df.ok b small,.df.no b small{color:inherit;opacity:.9}
+.simmsg{margin:0;padding:10px 12px;background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink);min-height:6.4em;text-wrap:pretty}
+.simfoot{margin:8px 4px 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+
+/* Layout */
+.foldwrap{margin:14px 0 0}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface-detail);margin:0 0 8px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:11px 15px;font-size:13px;font-weight:800;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";font-size:18px;font-weight:800;color:var(--green);line-height:.9}
+details.fold[open]>summary:after{content:"−"}
+details.fold .fb{padding:0 15px 14px}
+
+
+.fb p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--body);font-weight:600}
+.fb p:last-child{margin-bottom:0}
+.fb p b{color:var(--ink);font-weight:800}
+.gloss{display:grid;grid-template-columns:100px 1fr;gap:7px 11px;margin:2px 0 0;font-size:12.5px}
+.gloss dt{font-weight:800;color:#4B4740}
+.gloss dd{margin:0;color:var(--body);line-height:1.52}
+
+
+
+.src{margin:0;padding-left:26px;display:grid;gap:5px}
+.src li{font-size:12px;line-height:1.52;color:var(--body);font-weight:600}
+.src li b{color:var(--ink)}
+.src a{color:var(--ink2);font-weight:700;text-decoration:underline;text-decoration-color:#A9A49B;text-underline-offset:3px;padding:2px 0;word-break:keep-all}
+.disc{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:12px 8px 0;font-weight:500}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:9px 0 4px;font-weight:800;letter-spacing:-.01em}
+
+/* Layout */
+.term{display:inline;padding:6px 3px;margin:0 -3px;border-bottom:0;line-height:inherit;white-space:nowrap;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;font-weight:800;color:var(--ink);
+  text-decoration:underline dashed #8B867E;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:text;user-select:text;
+  touch-action:manipulation;-webkit-touch-callout:none}
+.term .tip{position:fixed;left:12px;top:0;min-width:160px;max-width:min(248px,calc(100vw - 28px));
+  background:#33322F;color:#F2F0EB;font-size:12px;font-weight:600;line-height:1.52;padding:9px 11px;border-radius:9px;
+  box-shadow:0 8px 22px rgba(0,0,0,.24);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;white-space:normal;text-align:left;text-decoration:none}
+.term .tip:after{content:"";position:absolute;top:100%;left:var(--ax,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:#33322F}
+.term .tip.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#33322F}
+.term.open .tip{opacity:1;visibility:visible;pointer-events:auto}
+.board .term,.ans .term{color:inherit;text-decoration-color:rgba(236,234,227,.55)}
+@media(hover:hover) and (pointer:fine){.term{cursor:help}.term:hover{text-decoration-color:var(--ink)}.board .term:hover{text-decoration-color:#F4F2ED}}
+
+/* Layout */
+.sdefs{position:absolute;width:0;height:0;overflow:hidden}
+.doodle{margin:14px 0 0;padding:8px 6px 4px;background:var(--surface-inner);border:1px solid var(--line);border-radius:14px}
+.doodle svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.doodle figcaption{margin:2px 8px 6px;font-size:12px;line-height:1.5;font-weight:700;color:var(--muted);text-align:center}
+
+/* Layout */
+.chk4{margin:12px 0 0;display:grid;gap:18px}
+.ck{position:relative;padding:14px 14px 12px;background:#FBF3D5;border-radius:4px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);transform:rotate(-.5deg)}
+.ck:nth-child(even){background:#EAF1EA;transform:rotate(.45deg)}
+.ck::before{content:"";position:absolute;top:-8px;left:50%;width:62px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2.5deg);border-radius:2px}
+.ck .ct{margin:1px 0 0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4;text-wrap:balance}
+.ck .ct i{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-style:normal;font-size:18px;font-weight:700;color:#B23A47;letter-spacing:0;margin-right:8px;vertical-align:-1px}
+.ck .cd{margin:5px 0 0;font-size:13.5px;line-height:1.52;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.ck .cd b{color:var(--ink)}
+
+/* Layout */
+.trapwrap{margin:16px 0 0;border:1.5px solid var(--i2);border-radius:12px;overflow:hidden}
+.traphd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--i2);color:#F6EEEF}
+.traphd b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.traphd i{font-style:normal;font-size:11px;font-weight:700;color:#E5C9CC}
+.trap{display:grid;gap:1.5px;background:var(--line)}
+.trap .ti{padding:10px 13px;background:var(--surface-inner)}
+.trap .tk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.trap .tx{margin-top:3px;font-size:14px;font-weight:800;color:var(--i2);line-height:1.48;letter-spacing:-.02em}
+.trap .tx span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 5.2 Q6 2.4 12 4.8 T24 4.6 T36 5.4 T48 4.6' fill='none' stroke='%23B23A47' stroke-opacity='.6' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 60%;background-size:48px 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trap .to{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.56;text-wrap:pretty}
+.trap .to b{color:var(--ink);font-weight:800}
+
+/* Layout */
+.final{margin:16px -16px 0;padding:18px 22px;background:linear-gradient(155deg,#36443B 0%,#232C26 100%);color:#EFEDE7;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-46px;bottom:-58px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,198,180,.18)}
+.final .fk{position:relative;font-size:12px;font-weight:800;letter-spacing:.13em;color:#A0B4A6;margin-bottom:10px}
+.final p{position:relative;margin:0;font-weight:800;letter-spacing:-.04em;color:#F4F2ED}
+.final .f1{font-size:19px;line-height:1.5;text-wrap:balance}
+.final .f1 b{color:var(--green-pale);background:linear-gradient(transparent 58%,rgba(230,201,143,.36) 58%,rgba(230,201,143,.36) 94%,transparent 94%);padding:0 2px}
+.final .f2{margin-top:11px;padding-top:10px;border-top:1px solid rgba(168,198,180,.22);font-size:15px;line-height:1.58;color:#DCE6DE;text-wrap:pretty}
+
+/* Layout */
+
+/* Layout */
+
+/* Layout */
+
+:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.cover :focus-visible{outline-color:#F4F2ED}
+
+
+@media(max-width:360px){
+  .cvtitle{font-size:27px}
+  .cvstat b{font-size:19px}
+  .cvstat div{padding:7px 6px 8px}
+  .q{font-size:17px}
+  .ans .av{font-size:17.5px}
+  .final .f1{font-size:17px}
+  .cht{font-size:21px}
+  .btab span{padding:7px 6px;font-size:11.8px}
+  .gloss{grid-template-columns:86px 1fr}
+}
+
+/* Layout */
+@media(min-width:768px){
+  .app{max-width:770px;padding-left:28px;padding-right:28px}
+  .topbar{margin:0 -28px}
+  .cover{margin:0 -28px;padding:44px 40px 34px}
+  .cvtitle{font-size:44px}
+  .cvsub{font-size:15px;max-width:30em}
+  .cvstat b{font-size:30px}.cvstat span{font-size:12px}
+  .ch{margin-top:48px}
+  .cht{font-size:29px}
+  .q{font-size:24px}
+  .p{font-size:16px}
+  .pts li{font-size:16px}
+  .ans,.board,.sim,.final{margin-left:-28px;margin-right:-28px}
+  .ans{padding:26px 40px}
+  .ans .av{font-size:23px}
+  .board{padding:26px 40px}
+  .bdt{font-size:24px}
+  .sim{padding:24px 34px}
+  .final{padding:32px 40px}
+  .final .f1{font-size:25px}
+  .final .f2{font-size:18px}
+  .chk4{grid-template-columns:1fr 1fr;gap:14px 20px}
+  
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Layout */
+.rows{margin:12px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.rows .rw{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.rows .rw:first-child{border-top:0}
+.rows .rk{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+.rows .rk small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub)}
+.rows .rk .term{white-space:normal}
+.rows .rv{font-size:14.5px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.rows .rv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.rows .rw.hot .rk{color:#B23A47}
+.rows .rw.hot .rk .term{color:#B23A47}
+.rows.sm{margin:9px 0 2px;padding:0 12px}
+.rows.sm .rw{padding:7px 0;grid-template-columns:96px 1fr}
+.rows.sm .rk,.rows.sm .rv{font-size:13.5px}
+@media(min-width:768px){.rows{padding:4px 18px}.rows .rw{grid-template-columns:118px 1fr;gap:16px}.rows .rv{font-size:15.5px}.rows .rk{font-size:15px}}
+@media(max-width:360px){.rows{padding:2px 11px}.rows .rw{grid-template-columns:80px 1fr;gap:9px}.rows .rv{font-size:14px}.rows.sm .rw{grid-template-columns:88px 1fr}}
+
+/* Layout */
+/* Layout */
+.cvstat span{font-size:11.5px}
+.cvstat em{font-size:12px}
+/* Layout */
+/* Layout */
+.seg{display:grid;gap:6px;margin:6px 0 0}
+
+.seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:5px 3px;
+  font-size:13.5px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;text-align:center}
+.seg .chip small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--sub)}
+.seg .chip.on{color:#F4F2ED}
+.seg .chip.on small{color:#CFCAC0}
+
+@media(max-width:360px){
+  .seg .chip{font-size:12.5px;padding:5px 2px}
+  .seg .chip small{font-size:10.5px}
+  
+}
+
+/* Layout */
+.ck .cl{margin:4px 0 6px;padding-left:18px}
+.ck .cl li{font-size:13.5px;line-height:1.5;font-weight:700;color:var(--ink2);margin:1px 0}
+.ck .cl li::marker{color:#B23A47}
+
+
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media(min-width:768px){.trap{grid-template-columns:1fr 1fr}.trap .ti:last-child:nth-child(odd){grid-column:span 2}}
+
+/* Layout */
+
+/* Layout */
+#bsim .ddlb{margin-top:11px}
+#bsim .iflow{margin-top:12px}
+#bsim .df b{font-size:14px}
+#bsim .simmsg{min-height:8.8em}
+@media(max-width:380px){#bsim .seg.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Layout */
+.paths{margin:13px 0 0;padding-top:11px;border-top:1.5px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.paths>b{grid-column:1/-1;font-size:19px;line-height:1.2;color:var(--ink)}
+.paths a{display:block;padding:8px 10px 9px;border:1.5px solid var(--ink);border-radius:11px;background:var(--surface-inner);text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 rgba(46,46,44,.7)}
+.paths a i{display:block;font-style:normal;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.paths a span{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.4;word-break:keep-all}
+.paths a:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(46,46,44,.7)}
+.hd.qh{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;margin-top:26px}
+.hd.qh i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#F4F2ED;font-style:normal;font-size:19px;line-height:1}
+.qa{margin:7px 0 0;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.55;font-weight:800;color:var(--green-dark);word-break:keep-all}
+.qa b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-soft);border:1.5px solid var(--green-line);color:var(--green-dark);font-size:19px;line-height:1;font-weight:400}
+.cd0.buy{background:var(--green-soft);border:1.5px solid var(--green)}.cd0.buy b{color:var(--green-dark)}
+.cd0.ex{background:var(--rec-soft);border:1.5px solid #B23A47}.cd0.ex b,.cd0.ex i{color:#B23A47}
+.cd0.rec,.cd0.list,.cd0.sell{border:1.5px solid var(--ink);background:#F7F1E1}.cd0.rec b,.cd0.list b,.cd0.sell b{color:var(--ink)}
+.cd0.off{background:transparent;border-style:dashed}.cd0.off i{color:var(--muted)}
+.pts.sm li b{font-weight:800;color:var(--ink)}
+.kcards{margin:12px 0 0;display:grid;gap:8px}
+.kc{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner)}
+.kc.hot{border:2px solid var(--ink);background:#FFFDF7}
+.kc p{margin:0}
+.kc .kh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.kc .kh b{font-size:15.5px;font-weight:800;color:var(--ink)}
+.kc .kh b small{margin-left:4px;font-size:11.5px;font-weight:700;color:var(--sub)}
+.kc .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.kc .tg.no{background:var(--surface-muted);color:var(--sub)}
+.kc .tg.ok{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .kb{margin-top:5px;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--body)}
+.kc .kv{margin-top:4px;font-size:12.8px;line-height:1.5;font-weight:600;color:var(--sub)}
+.kc .kv i{font-style:normal;font-weight:800;color:var(--ink);margin-right:6px}
+@media(min-width:768px){.kcards{grid-template-columns:1fr 1fr}.kc.hot{grid-column:1/-1}.paths{grid-template-columns:repeat(4,1fr)}.ph .phv{font-size:20px}.cd0{min-height:70px}.cd0 i{font-size:12.5px}}
+@media(max-width:340px){.ph .phv{font-size:15.5px}.ph .phx i{font-size:14.5px}.cd0 i{font-size:10.5px}}
+
+/* Layout */
+:root{
+  --surface-page:#F8F7F3;--surface-band:#F1EFE8;--surface-inner:#FFFFFF;--surface-detail:#F3F1EA;--surface-muted:#E9E6DC;
+  --ink:#1B1D24;--ink2:#272A33;--body:#3A3D46;--sub:#5D616C;--muted:#6B6F7A;--line:#E3E2DC;--line2:#EEEDE8;
+  --green:#8A5A00;--green-dark:#6A4500;--green-soft:#FBF1DC;--green-line:#EBCB86;--green-pale:#F2B640;
+  --rec:#B4372F;--rec-soft:#FBEAE8;--rec-line:#EFB3AC;--i2:#B4372F;--i2-soft:#FBEAE8;
+  --go:#3D6595;--go-soft:#E6EEF7;--go-line:#B5C9E2;
+  --board:#16213A;--chalk:#F3F2EE;--chalk2:#A9B2C7;--chalk-mark:#F2B640;
+  --dk:#16213A;--ac:#F2B640;--dim:#A9B2C7;
+  --mono:"SF Mono","Roboto Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+body{counter-reset:fig}
+/* Layout */
+.topbar{background:rgba(22,33,58,.96);border-bottom:0}
+.tbin .brand{color:#F2F5F3;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;font-weight:700}
+.tbin .brand i{color:var(--ac)}
+.tbin .ep{color:var(--dim);font-family:var(--mono)}
+.prog{background:rgba(255,255,255,.10)}.prog i{background:var(--ac)}
+/* Layout */
+.cover{background:var(--surface-page);color:var(--ink);padding:20px 20px 6px}
+.cvkick{border:0;padding:0;border-radius:0;color:var(--green);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+.cvkick b{color:var(--green)}
+.cvdate{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.04em;margin-left:10px}
+.cvmotif{margin:14px 0 0;padding:14px 10px 8px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.cvtitle{color:var(--ink);font-size:33px;line-height:1.24;margin-top:18px;letter-spacing:-.055em}
+.cvtitle span{display:inline-block;max-width:100%;color:var(--ink);background:linear-gradient(transparent 60%,#F5E3B8 60%,#F5E3B8 94%,transparent 94%);padding:0 3px;margin-left:-3px}
+.cvsub{color:var(--body);font-size:15px;line-height:1.7;margin-top:13px}
+.cvstat{grid-template-columns:1fr;gap:9px;margin-top:20px}
+.cvstat div{position:relative;overflow:hidden;background:var(--dk);border:0;border-radius:18px;padding:15px 18px 15px}
+.cvstat div:after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(242,182,64,.22)}
+.cvstat span{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.cvstat b{margin-top:7px;font-size:34px;color:var(--ac);letter-spacing:-.03em}
+.cvstat .hot b{color:#fff}
+.cvstat em{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16);color:#DCDFE8;font-size:13px;font-weight:600}
+.cvtime{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.02em;margin-top:14px}
+/* Layout */
+.tldr{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;padding:16px 18px 8px;margin-top:16px}
+.tlh b{font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.tlh span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.tldr>.pts{counter-reset:n;gap:0;margin-top:10px}
+.tldr>.pts li{counter-increment:n;padding:12px 0 12px 36px;border-top:1px solid var(--line);font-size:15px}
+.tldr>.pts li::before{content:"0" counter(n);left:0;top:14px;width:auto;height:auto;border-radius:0;background:none;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green)}
+.paths{margin-top:0;padding-top:14px;border-top:1px solid var(--ink);grid-template-columns:1fr;gap:0}
+.paths>b{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--green);padding-bottom:6px}
+.paths a{padding:11px 26px 11px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;position:relative;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline}
+.paths a:after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-4px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg)}
+.paths a i{font-size:14.5px;color:var(--ink)}
+.paths a span{margin-top:0;font-size:13px;color:var(--sub)}
+.tiphint{margin:0;padding:11px 0 6px;border-top:1px solid var(--line)}
+/* Layout */
+.ch{position:relative;overflow:hidden;margin:44px -16px 16px;padding:40px 22px 30px;background:var(--dk);border:0}
+.ch:after{content:attr(data-n);position:absolute;right:10px;top:-14px;font-size:118px;line-height:1;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(242,182,64,.30);pointer-events:none}
+.chtop{position:relative;gap:10px;margin-bottom:12px;align-items:center}
+.chtop:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.chn{font-family:var(--mono);font-size:12px;line-height:1;color:var(--ac);background:none;padding:0;border-radius:0;letter-spacing:.18em;font-weight:700}
+.chn:before{content:"CHAPTER "}
+.chk{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+.cht{position:relative;color:#fff;font-size:28px;line-height:1.28}
+/* Layout */
+.p{font-size:15.5px;line-height:1.76;margin-top:12px}
+.p.lead{font-size:17px;line-height:1.68;color:var(--ink)}
+.q{font-size:22px;margin-top:22px}
+.ilink{text-decoration-color:var(--green)}
+.rows{border-radius:16px}
+.rows .rw.hot .rk,.rows .rw.hot .rk .term{color:var(--rec)}
+.hd{font-size:18px;margin-top:26px}
+.hd.qh{grid-template-columns:26px 1fr;gap:9px;margin-top:30px}
+.hd.qh i{width:26px;height:26px;margin-top:1px;border-radius:7px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:13px;font-weight:700}
+.qa{margin-top:10px;padding:11px 14px 12px;grid-template-columns:auto 1fr;gap:9px;background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 12px 12px 0;color:var(--green-dark)}
+.qa b{width:auto;height:auto;display:block;border:0;border-radius:0;background:none;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1.8;color:var(--green)}
+/* Layout */
+.doodle{position:relative;counter-increment:fig;background:#fff;border-radius:18px;padding-top:36px}
+.doodle:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+/* Layout */
+.ans{background:var(--dk);color:#fff;border-radius:18px;margin-left:0;margin-right:0;padding:18px 20px 19px 22px}
+.ans:before{width:4px;background:var(--ac)}
+.ans .ak{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.ans .av{color:#fff}
+/* Layout */
+.pop{border-radius:18px;border:1px solid var(--line)}
+.poph{background:var(--dk)}
+.poph b{font-family:var(--mono);color:var(--ac);letter-spacing:.12em}
+.opt{background:var(--surface-page);border-color:var(--line);border-radius:12px}
+/* Layout */
+.board{border-radius:18px;margin-left:0;margin-right:0;padding:18px 16px 17px}
+.board:after{display:none}
+.bdk{font-family:var(--mono)}
+/* Layout */
+.sim{background:#fff;border:1px solid var(--line);border-radius:18px;margin-left:0;margin-right:0;padding:16px 14px}
+.simhd span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.simmsg{border-radius:12px;background:var(--surface-page)}
+/* Layout */
+.cd0.ex{background:var(--rec-soft);border-color:var(--rec)}.cd0.ex b,.cd0.ex i{color:var(--rec)}
+.cd0.rec b,.cd0.list b,.cd0.sell b{color:#fff}.cd0.rec i,.cd0.list i,.cd0.sell i{color:var(--ac)}
+.kc{border-radius:16px}
+.kc.hot{border:1.5px solid var(--ink);background:#fff}
+.kc .tg.no{background:var(--surface-muted)}
+.kc .kv i{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green)}
+/* Layout */
+.chk4{gap:10px}
+.ck,.ck:nth-child(even){background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;transform:none;padding:14px 16px 13px}
+.ck::before{display:none}
+.ck .ct i{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green);margin-right:9px;vertical-align:0}
+.ck .cl li::marker{color:var(--green)}
+/* Layout */
+.trapwrap{border-radius:18px;border:1px solid var(--line)}
+.traphd{background:var(--dk);color:#fff}
+.traphd b{font-family:var(--mono);color:var(--ac);letter-spacing:.1em}
+.traphd i{color:var(--dim)}
+.trap .ti{background:#fff}
+.trap .tk{font-family:var(--mono);color:var(--rec)}
+/* Layout */
+.final{background:var(--dk);border-radius:0;margin:28px -16px 0;padding:34px 22px 34px}
+.final:before{display:none}
+.final .fk{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.final .f1{font-size:21px}
+.final .f1 b{color:var(--ac);background:none;padding:0}
+.final .f2{color:#DCDFE8;border-top-color:rgba(255,255,255,.16)}
+details.fold>summary:after{color:var(--green)}
+@media(min-width:768px){
+  .cover{padding:36px 40px 10px}
+  .cvtitle{font-size:44px}
+  .cvstat{grid-template-columns:repeat(3,1fr)}.cvstat b{font-size:30px}
+  .ch{margin-left:-28px;margin-right:-28px;padding:54px 40px 40px}.ch:after{font-size:170px;right:24px}
+  .cht{font-size:34px}
+  .ans,.board,.sim{margin-left:0;margin-right:0}
+  .final{margin-left:-28px;margin-right:-28px;padding:44px 40px}
+  .paths{grid-template-columns:1fr 1fr;column-gap:28px}
+  .chk4{gap:12px}
+}
+@media(max-width:340px){.cvtitle{font-size:29px}.cvstat b{font-size:30px}.cht{font-size:25px}.paths a{grid-template-columns:104px 1fr}}
+
+/* Layout */
+.cvmotif.hero{margin:14px 0 0;padding:0;background:none;border:0;border-radius:0}
+.cvmotif.hero svg{max-width:none;border-radius:22px}
+.cvtitle{margin-top:20px}
+.essay{margin:16px -16px 4px;padding:18px 16px 14px;background:var(--green-soft)}
+.essay svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.essay figcaption{margin:8px 6px 0;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--green-dark);text-align:center;word-break:keep-all}
+.doodle svg text,.essay svg text,.cvmotif.hero svg text{font-family:var(--sans)}
+.doodle{padding-top:38px}
+@media(min-width:768px){.essay{margin-left:-28px;margin-right:-28px;padding:26px 28px 20px}}
+.cvmotif.hero svg{overflow:hidden}
+.cvstat div{background:#fff;border:1px solid var(--line)}
+.cvstat div:after{display:none}
+.cvstat span{color:var(--muted)}
+.cvstat b{color:var(--green)}
+.cvstat .hot b{color:var(--ink)}
+.cvstat em{color:var(--body);border-top-color:var(--line)}
+
+/* Layout */
+.kc .tg.am,.csh .tg.am{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .tg.go,.csh .tg.go{background:var(--go-soft);color:var(--go);border:1px solid var(--go-line)}
+.kc .tg.st,.csh .tg.st{background:var(--rec-soft);color:var(--rec);border:1px solid var(--rec-line)}
+.kcards.two .kc.hot{grid-column:auto}
+.board .bdt{font-size:19px;line-height:1.48;letter-spacing:-.03em;color:var(--chalk)}
+.btab b.hi{font-weight:800}
+/* Layout */
+.cases{display:grid;gap:10px;margin:14px 0 0}
+.cs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px}
+.cs.go{border-top:4px solid var(--go)}
+.cs.st{border-top:4px solid var(--rec)}
+.csh{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.csh b{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.csh .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.cst{list-style:none;margin:9px 0 0;padding:0}
+.cst li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13.8px;line-height:1.5;font-weight:600;color:var(--body)}
+.cst li:first-child{border-top:0}
+.cst time{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted);padding-top:2px;white-space:nowrap}
+.cst li.g span{color:var(--go);font-weight:800}
+.cst li.s span{color:var(--rec);font-weight:800}
+.csk{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body)}
+.csk i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--green);margin-bottom:2px}
+@media(max-width:360px){.cst li{grid-template-columns:56px 1fr}}
+
+/* Layout */
+.cvdate,.cvtime{color:var(--sub)}
+.doodle figcaption{color:var(--sub)}
+.cvstat.two{grid-template-columns:1fr 1fr}
+.cvstat.two div{padding:13px 13px 13px}
+.cvstat.two span{font-size:10.5px;letter-spacing:.04em;line-height:1.4}
+.cvstat.two b{font-size:30px}
+.cvstat.two em{font-size:12px;line-height:1.45}
+@media(min-width:768px){.cvstat.two{grid-template-columns:1fr 1fr}.cvstat.two b{font-size:34px}.paths a:last-child{grid-column:1/-1}}
+@media(max-width:340px){.cvstat.two b{font-size:26px}.cvstat.two div{padding:11px 10px}}
+
+/* Layout */
+.cs.am{border-top:4px solid var(--green)}
+.cs .cse{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--sub)}
+.cs.st .cse{color:var(--rec)}.cs.am .cse{color:var(--green)}.cs.go .cse{color:var(--go)}
+.cs .doodle{margin:10px 0 0;border:1px solid var(--line)}
+.rows .rv i.up{font-style:normal;font-weight:800;color:var(--go)}
+/* Layout */
+.notice{position:relative;counter-increment:fig;margin:14px 0 0;padding:42px 12px 12px;background:var(--green-soft);border-radius:18px}
+.notice:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.notice .nt-h{position:absolute;left:66px;top:12px;margin:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.nt-doc{background:#fff;border:1.5px solid var(--ink);border-radius:6px 6px 14px 14px;box-shadow:4px 4px 0 var(--green-line);overflow:hidden}
+.nt-t{margin:0;padding:10px 13px 10px;background:var(--dk);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.nt-t small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.nt-r{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:11px 12px 12px;border-top:1px dashed var(--line)}
+.nt-r>i{display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700}
+.nt-r p{margin:0}
+.nt-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.nt-v{margin-top:1px !important;font-size:16.5px;line-height:1.38;font-weight:800;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
+.nt-v small{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+.nt-n{margin-top:6px !important;padding:7px 10px 8px;border-radius:9px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body);text-wrap:pretty}
+.nt-n:before{content:"HOW TO READ IT";display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--green);margin-bottom:1px}
+.notice figcaption{margin:12px 2px 0;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--green-dark);text-wrap:pretty}
+/* Layout */
+.how{display:grid;gap:8px;margin:12px 0 0;counter-reset:h}
+.how .hw{counter-increment:h;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px 13px 56px}
+.how .hw:before{content:"0" counter(h);position:absolute;left:14px;top:11px;font-family:var(--mono);font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.04em}
+.how b{display:block;font-size:15px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.how p{margin:3px 0 0;font-size:13.8px;line-height:1.56;font-weight:600;color:var(--body);text-wrap:pretty}
+@media(min-width:768px){.how{grid-template-columns:repeat(3,1fr)}.how .hw{padding:46px 14px 14px}}
+/* Layout */
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#csim .ddlb{margin-top:11px}
+.cmp{margin:14px 0 0;display:grid;gap:7px}
+.cb{position:relative;overflow:hidden;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px 10px;background:#fff}
+.cb .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--surface-detail);transition:width .25s}
+.cb p{position:relative;margin:0}
+.cb .cn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.cb .cn b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cb .cn b small{display:none;margin-left:6px;padding:1px 7px 2px;border-radius:999px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
+.cb .cn em{font-style:normal;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cb .cx{margin-top:3px;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--sub)}
+.cb.top{border-color:var(--green)}.cb.top .bar{background:var(--green-soft)}.cb.top .cn b small{display:inline-block}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+.board .btab.c3{grid-template-columns:.78fr 1fr 1.25fr}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+
+/* Layout */
+.cvmotif.hero svg{display:block;width:100%;height:auto}
+.essay svg{display:block;width:100%;height:auto}
+#csim .ddlb{margin-top:11px}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+#csim .seg.s3 .chip{min-height:46px}
+.sstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 0}
+.sstat>div{border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;background:var(--surface-page);min-width:0}
+.sstat span{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.35}
+.sstat b{display:block;margin-top:4px;font-size:16.5px;line-height:1.25;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.sstat em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;line-height:1.4;font-weight:600;color:var(--sub);word-break:keep-all}
+.sstat .hot{background:var(--dk);border-color:var(--dk)}
+.sstat .hot span{color:var(--dim)}.sstat .hot b{color:var(--ac)}.sstat .hot em{color:#DCDFE8}
+.sstat.no .hot{background:#fff;border-color:var(--line)}
+.sstat.no .hot span{color:var(--sub)}.sstat.no .hot b{color:var(--ink)}.sstat.no .hot em{color:var(--sub)}
+.board .btab.c3{grid-template-columns:.9fr 1fr 1.2fr}
+@media(max-width:360px){.sstat b{font-size:14.5px}.sstat{gap:5px}.sstat>div{padding:8px 7px 9px}}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+@media(max-width:420px){
+  .sstat{grid-template-columns:1fr;gap:6px}
+  .sstat>div{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:8px 12px 9px}
+  .sstat span{grid-column:1;grid-row:1}
+  .sstat b{grid-column:2;grid-row:1;margin-top:0;font-size:16px;text-align:right}
+  .sstat em{grid-column:1/-1;grid-row:2}
+}
+/* Layout */
+.ctabw{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner);overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ctab th,.ctab td{padding:9px 8px;text-align:left;vertical-align:top;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.ctab tbody th{white-space:nowrap}
+.ctab thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:13px;font-weight:800;color:var(--ink);padding-top:11px}
+.ctab thead th:first-child,.ctab tbody th{width:66px}
+.ctab tbody tr:first-child th,.ctab tbody tr:first-child td{border-top:0}
+.ctab tbody th{font-size:12.5px;font-weight:800;color:var(--sub)}
+.ctab td{font-weight:600;color:var(--body)}
+.ctab td b{display:block;color:var(--ink);font-weight:800}
+.ctab td small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.ctab tr.hot th{color:var(--rec)}
+.ctab tr.hot td{color:var(--ink);font-weight:700}
+.tnote{margin:8px 2px 0;font-size:12.5px;line-height:1.6;font-weight:600;color:var(--sub)}
+@media (max-width:380px){
+  .ctab th,.ctab td{padding:8px 5px;font-size:12.5px}
+  .ctab thead th:first-child,.ctab tbody th{width:58px}
+  .ctab tbody th{font-size:12px}
+  .ctab thead th{font-size:12px}
+  .ctab td small{font-size:11.5px}
+}
+
+/* Layout */
+.seg.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#csim .seg.s5 .chip{min-height:42px;font-variant-numeric:tabular-nums}
+#csim .seg.s2 .chip{min-height:46px}
+.ctab.src4 thead th:first-child,.ctab.src4 tbody th{width:84px;white-space:normal}
+.ctab.src4 td:last-child,.ctab.src4 thead th:last-child{width:84px}
+.ctab.yr thead th:first-child,.ctab.yr tbody th{width:auto;white-space:normal;color:var(--ink);font-size:13.5px;word-break:keep-all}
+.ctab.yr tbody th small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45}
+.ctab.yr td:last-child,.ctab.yr thead th:last-child{width:92px;text-align:right;white-space:nowrap}
+.ctab.yr td:last-child b{font-family:var(--mono);font-size:13.5px}
+.ctab.yr tr.hot td:last-child b{color:var(--rec)}
+@media (max-width:380px){
+  .ctab.src4 thead th:first-child,.ctab.src4 tbody th{width:66px}
+  .ctab.src4 td:last-child,.ctab.src4 thead th:last-child{width:70px}
+  .ctab.yr thead th:first-child,.ctab.yr tbody th{font-size:12.5px}
+  .ctab.yr td:last-child,.ctab.yr thead th:last-child{width:80px}
+  .ctab.yr td:last-child b{font-size:12.5px}
+  #csim .seg.s5 .chip{font-size:12px;padding:5px 1px}
+}
+
+/* Layout */
+.mdl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mdl li{position:relative;padding-left:15px;font-size:15px;line-height:1.64;font-weight:500;color:var(--body);text-wrap:pretty}
+.mdl li::before{content:"";position:absolute;left:4px;top:.76em;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.mdl li b{font-weight:800;color:var(--ink)}
+.mdl.sm{gap:3px}
+.mdl.sm li{font-size:14px;line-height:1.58;padding-left:13px}
+.mdl.sm li::before{left:3px;width:4px;height:4px;top:.74em}
+.board+.mdl{margin-top:10px}
+.popans .mdl{margin-top:8px}
+.srcw{container-type:inline-size;margin:12px 0 0}
+.srcg{display:grid;grid-template-columns:1fr;gap:8px}
+@container (min-width:470px){.srcg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:980px){.srcg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sg{border:1px solid var(--line);border-radius:14px;background:var(--surface-inner);padding:11px 13px 12px;min-width:0}
+.sgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+.sgh b{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tx{flex:none;font-size:11.5px;font-weight:800;line-height:1;padding:5px 8px 5px;border-radius:999px;white-space:nowrap}
+.tx.on{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.tx.off{background:var(--surface-detail);color:var(--sub);border:1px solid var(--line)}
+.tx.na{background:#FFFFFF;color:var(--rec);border:1px solid #E7B8B3}
+.sg .mdl{margin-top:7px}
+.sg.hot{border-color:#E7B8B3;background:#FFFAF9}
+.sg.hot .sgh b{color:var(--rec)}
+.kbox{margin:10px 0 0;padding:11px 14px 12px;border-radius:14px;background:var(--surface-detail);border:1px solid var(--line)}
+.kbt{margin:0;font-size:14px;font-weight:800;color:var(--ink)}
+.kbn{margin:7px 0 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+.kbox .mdl{margin-top:6px}
+.rows .rv b{font-weight:800}
+@media(min-width:768px){
+  .mdl li{font-size:16px}
+  .mdl.sm li{font-size:14.5px}
+  .sg{padding:13px 16px 14px}
+  .kbox{padding:14px 18px 15px}
+}
+.mdl li .k{font-weight:700;color:var(--ink)}
+
+/* English edition: keep the original layout and make longer labels readable. */
+body {word-break:normal;line-break:auto;overflow-wrap:break-word;letter-spacing:-.012em}
+.cvtitle {letter-spacing:-.045em;text-wrap:balance}
+.cvdate {margin-left:0;display:block;margin-top:6px}
+.cvstat span,.cvstat em,.rows .rk,.opt,.sstat b,.sstat em,.paths a span,.qa,.essay figcaption,.src a,.ctab th,.ctab td,.ctab.yr tbody th,.btab span {word-break:normal;overflow-wrap:anywhere}
+.term {white-space:normal}
+.term .tip {overflow-wrap:break-word;word-break:normal}
+.paths a {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px}
+.paths a i {line-height:1.35}
+.sgh {flex-wrap:wrap;justify-content:space-between}
+.srcg .tx {font-size:10.5px}
+.trap .tx {white-space:normal;padding:0;border-radius:0;overflow-wrap:anywhere}
+.trap {grid-template-columns:minmax(0,1fr)}
+.trap .ti {min-width:0}
+@media(min-width:768px){.trap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cvstat.two b {font-size:clamp(24px,7vw,34px)}
+.cvstat.two span {letter-spacing:0}
+.btab.c3 {grid-template-columns:1fr 1fr 1.1fr}
+.btab span {min-width:0}
+.gloss {grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);overflow-wrap:anywhere}
+.sstat span {letter-spacing:0}
+.sstat b {font-size:15px}
+.sstat>div {min-width:0}
+#csim .seg .chip small {word-break:normal;overflow-wrap:anywhere}
+#csim .cmp .cn em {white-space:nowrap}
+@media(max-width:420px){.btab span{font-size:11.5px;padding:7px 5px}.btab span.h{font-size:10px}.btab span.l{font-size:11px}.sstat>div{grid-template-columns:minmax(0,1fr) auto}.sstat b{font-size:14px}.paths a{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gloss{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.ctab.yr td:last-child,.ctab.yr thead th:last-child{width:82px}.cvstat.two div{padding:11px 10px}}
+@media(min-width:768px){.cvstat.two b{font-size:34px}.paths a{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.gloss{grid-template-columns:180px 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<span id="top"></span>
+<header class="topbar">
+<div class="tbin">
+<span class="brand"><i>Market Basics</i> · Part 33</span>
+<span aria-hidden="true" class="ep">33</span>
+</div>
+<div class="prog"><i id="pg"></i></div>
+</header>
+<main>
+<!-- Section -->
+<div class="cover">
+<span class="cvkick">A Guide to Markets &amp; Investing<b>33</b></span>
+<time class="cvdate" datetime="2026-12-16">Dec. 16, 2026 · Data through Dec. 15 · Korea</time>
+<div class="cvmotif hero">
+<svg aria-label="Illustration of one ETF share before and after the December distribution. A gold segment worth ₩312 is removed from the first bar. The second bar is shorter by that amount, with the removed segment shown as a dashed outline. A gold coin represents ₩312 in cash due Dec. 17. All else equal, NAV per share falls by ₩312 and the investor becomes entitled to a ₩312 distribution." role="img" viewbox="0 0 360 240">
+<rect fill="#16213A" height="240" rx="22" width="360"></rect>
+<text fill="#F2B640" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1" x="22" y="30">ONE ETF SHARE · DECEMBER PAYOUT</text>
+<text fill="#DCDFE8" font-size="12.5" font-weight="800" text-anchor="middle" x="74" y="58">Before</text>
+<rect fill="#33456B" height="106" rx="4" width="72" x="38" y="90"></rect>
+<rect fill="#F2B640" height="24" rx="4" width="72" x="38" y="66"></rect>
+<text fill="#16213A" font-size="13" font-weight="800" text-anchor="middle" x="74" y="82">₩312</text>
+<text fill="#DCDFE8" font-size="12.5" font-weight="800" text-anchor="middle" x="74" y="145.0">ETF</text>
+<text fill="#DCDFE8" font-size="8.5" font-weight="700" letter-spacing="-.25" text-anchor="middle" x="74" y="161.0">Stocks &amp; options</text>
+<path d="M122 134 H164" stroke="#F2B640" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M158 128 L166 134 L158 140" fill="none" stroke="#F2B640" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path>
+<text fill="#DCDFE8" font-size="9" font-weight="700" text-anchor="middle" x="143" y="124">Ex-date</text>
+<text fill="#DCDFE8" font-size="12.5" font-weight="800" text-anchor="middle" x="214" y="58">After</text>
+<rect fill="none" height="24" rx="4" stroke="#F2B640" stroke-dasharray="4 3" stroke-width="1.6" width="72" x="178" y="66"></rect>
+<rect fill="#33456B" height="106" rx="4" width="72" x="178" y="90"></rect>
+<text fill="#DCDFE8" font-size="12.5" font-weight="800" text-anchor="middle" x="214" y="145.0">ETF</text>
+<text fill="#F2B640" font-size="11" font-weight="700" text-anchor="middle" x="214" y="161.0">−₩312</text>
+<circle cx="300" cy="162" fill="#F2B640" r="30"></circle>
+<circle cx="300" cy="162" fill="none" r="23" stroke="#16213A" stroke-opacity=".35" stroke-width="1.4"></circle>
+<text fill="#16213A" font-size="11" font-weight="700" text-anchor="middle" x="300" y="158">Cash</text>
+<text fill="#16213A" font-size="14" font-weight="800" text-anchor="middle" x="300" y="174">₩312</text>
+<text fill="#DCDFE8" font-size="10.5" font-weight="800" text-anchor="middle" x="300" y="122">Due Dec. 17</text>
+<path d="M28 196 H332" stroke="#DCDFE8" stroke-opacity=".35" stroke-width="1"></path>
+<text fill="#DCDFE8" font-size="10.5" font-weight="700" letter-spacing="-.2" text-anchor="middle" x="180" y="222">NAV falls by ₩312; investors are owed ₩312.</text>
+</svg>
+</div>
+<h1 class="cvtitle">Monthly-paying ETFs:<span>Where does the cash come from?</span></h1>
+<p class="cvsub">Monthly-paying ETFs aim to make regular cash distributions. The money comes from the fund itself: each distribution reduces net asset value (NAV) per share by the amount paid, all else equal. Using the December payout of South Korea's largest covered call ETF by net assets at the time of the announcement, this guide explains ex-distribution dates, distribution yields and covered call returns. The strategy is widely used around the world, but the settlement, reference-price and tax rules discussed here are Korean.</p>
+<div class="cvstat two">
+<div><span>KODEX 200 Target Weekly Covered Call · December distribution</span><b>₩312</b><em>Per share · 2.06% distribution yield<br/>Based on the Dec. 10 close</em></div>
+<div class="hot"><span>Korean covered call ETFs · Fund principal</span><b>₩25.9tn</b><em>End of Oct. 2026<br/>About 4× the end-2024 figure</em></div>
+</div>
+<p class="cvtime">About 9 min · 3 quizzes · 1 interactive example</p>
+</div>
+<div class="tldr">
+<div class="tlh"><b>The essentials</b><span>THREE KEY POINTS</span></div>
+<ul class="pts">
+<li>A distribution comes out of the ETF's assets. All else equal, NAV per share falls by the amount of the payout on the ex-distribution date.</li>
+<li>Distribution yield divides the payout by a specified reference price.<span class="ul"> Your investment return also depends on the change in the ETF's value.</span></li>
+<li>Covered call ETFs use premiums from selling call options to fund distributions. The strategy gives up some upside and provides only a limited cushion against losses.</li>
+</ul>
+<div class="paths">
+<b>START WITH YOUR QUESTION</b>
+<a href="#s-what"><i>New to distributions?</i><span>Four sources of cash</span></a>
+<a href="#s-ex"><i>Price down on the ex-date?</i><span>Has your investment lost value?</span></a>
+<a href="#s-rate"><i>A high distribution yield?</i><span>Yield versus investment return</span></a>
+<a href="#s-cc"><i>New to covered calls?</i><span>How selling calls changes returns</span></a>
+<a href="#csim"><i>What happens to ₩10m?</i><span>Explore 30 scenarios</span></a>
+</div>
+<p class="tiphint">Hover over or tap a dashed-underlined term for its definition.</p>
+</div>
+<!-- Section -->
+<div class="ch" data-n="01" id="p1">
+<div class="chtop"><span class="chn">01</span><span class="chk">THE CASE</span></div>
+<h2 class="cht">To pay out ₩312,<br/>the fund takes ₩312 from its assets</h2>
+</div>
+<p class="p lead">On Dec. 11, Samsung Asset Management announced the December distribution for KODEX 200 Target Weekly Covered Call (498400), Korea's largest<span class="term"> covered call ETF<span class="tip">An exchange-traded fund (ETF) that holds stocks and sells call options, using the premiums to help fund distributions. Neither the amount nor the payment of a distribution is guaranteed. An ETF trades on an exchange like a stock.</span></span> by net assets at the time of the announcement.</p>
+<div class="rows sm">
+<div class="rw hot"><span class="rk">December payout</span><span class="rv">₩312 per share · 2.06% yield (Dec. 10 close)</span></div>
+<div class="rw"><span class="rk">November payout</span><span class="rv">₩266 · 1.75% yield (Nov. 10 close)</span></div>
+<div class="rw"><span class="rk">Net assets</span><span class="rv">₩5.2542 trillion</span></div>
+<div class="rw"><span class="rk">YTD retail net buying</span><span class="rv">₩3.3412 trillion</span></div>
+</div>
+<p class="tnote">Net assets and net buying figures are from the Dec. 11 announcement.</p>
+<p class="p">To qualify, investors had to buy by Friday, Dec. 11. The KOSPI fell 5.36% that day. For someone buying that day, the entry price and subsequent price movements mattered more to the investment outcome than the ₩312 payout.</p>
+<figure class="doodle">
+<svg aria-label="December 2026 Korean ETF distribution schedule: Fri., Dec. 11, last day to buy; Dec. 12–13, weekend; Mon., Dec. 14, ex-distribution date (₩312 adjustment); Tue., Dec. 15, record date; Wed., Dec. 16; Thu., Dec. 17, scheduled payment of ₩312. A Dec. 11 purchase settles two business days later, on Dec. 15." role="img" viewbox="0 0 360 168">
+<text fill="#8A5A00" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1" x="14" y="18">DECEMBER 2026 · DISTRIBUTION SCHEDULE</text>
+<rect fill="none" height="44" rx="3" stroke="#C9CCD4" stroke-dasharray="3 3" width="14" x="74" y="46"></rect>
+<text fill="#5D616C" font-size="9.5" font-weight="700" text-anchor="middle" x="81" y="110">W/E</text>
+<rect fill="#fff" height="56" rx="9" stroke="#8A5A00" stroke-width="2.2" width="56" x="14" y="40"></rect>
+<text fill="#1B1D24" font-size="22" font-weight="800" letter-spacing="-.5" text-anchor="middle" x="42.0" y="70">11</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="42.0" y="87">Fri</text>
+<text fill="#8A5A00" font-size="9.5" font-weight="800" text-anchor="middle" x="42.0" y="116">Last day</text>
+<text fill="#5D616C" font-size="9.5" font-weight="700" text-anchor="middle" x="42.0" y="131">to buy</text>
+<rect fill="#FBEAE8" height="56" rx="9" stroke="#B4372F" stroke-width="2.2" width="56" x="92" y="40"></rect>
+<text fill="#1B1D24" font-size="22" font-weight="800" letter-spacing="-.5" text-anchor="middle" x="120.0" y="70">14</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="120.0" y="87">Mon</text>
+<text fill="#B4372F" font-size="9.5" font-weight="800" text-anchor="middle" x="120.0" y="116">Ex-date</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="120.0" y="131">−₩312</text>
+<rect fill="#16213A" height="56" rx="9" stroke="#16213A" stroke-width="2.2" width="56" x="158" y="40"></rect>
+<text fill="#fff" font-size="22" font-weight="800" letter-spacing="-.5" text-anchor="middle" x="186.0" y="70">15</text>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="186.0" y="87">Tue</text>
+<text fill="#1B1D24" font-size="9.5" font-weight="800" text-anchor="middle" x="186.0" y="116">Record</text>
+<text fill="#5D616C" font-size="9.5" font-weight="700" text-anchor="middle" x="186.0" y="131">Eligibility set</text>
+<rect fill="#fff" height="56" rx="9" stroke="#E3E2DC" stroke-width="1.2" width="56" x="224" y="40"></rect>
+<text fill="#1B1D24" font-size="22" font-weight="800" letter-spacing="-.5" text-anchor="middle" x="252.0" y="70">16</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="252.0" y="87">Wed</text>
+<rect fill="#F2B640" height="56" rx="9" stroke="#F2B640" stroke-width="2.2" width="56" x="290" y="40"></rect>
+<text fill="#1B1D24" font-size="22" font-weight="800" letter-spacing="-.5" text-anchor="middle" x="318.0" y="70">17</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="318.0" y="87">Thu</text>
+<text fill="#8A5A00" font-size="9.5" font-weight="800" text-anchor="middle" x="318.0" y="116">Pay date*</text>
+<text fill="#5D616C" font-size="11" font-weight="700" text-anchor="middle" x="318.0" y="131">+₩312</text>
+<path d="M42.0 148 H186.0" stroke="#8A5A00" stroke-dasharray="4 3" stroke-width="1.8"></path>
+<path d="M180.0 143 L186.0 148 L180.0 153" fill="none" stroke="#8A5A00" stroke-width="1.8"></path>
+<text fill="#8A5A00" font-size="9" font-weight="700" x="194" y="152">Buy Dec. 11 → settle Dec. 15</text>
+</svg>
+<figcaption>In Korea, ETFs, like stocks, settle two business days after the trade (T+2). A purchase on Dec. 11 settles by the Dec. 15 record date. Selling on Dec. 14 does not forfeit this distribution. The date calculation follows the same principle as in<a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Reading_the_Market_10_Dividend_Record_Dates_EN"> Part 10: When Should You Buy to Receive a Dividend?</a>. *Payment is scheduled for Dec. 17.</figcaption>
+</figure>
+<div class="pop" id="quiz1">
+<div class="poph"><b>QUIZ 1</b><span class="vb">Try it first</span></div>
+<div class="popb">
+<p class="popq">You buy one share just before the close on Dec. 11 and receive ₩312 on Dec. 17. Assume there is no change in value or price apart from the ex-distribution adjustment, and no taxes or costs. How much wealth did the distribution itself create?</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① ₩312, because I received the cash</button>
+<button class="opt" data-ok="0" type="button">② 2.06% of the purchase price, the distribution yield</button>
+<button class="opt" data-ok="1" type="button">③ ₩0</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ③</span>
+<p class="popnote">Before trading opened on Dec. 14, NAV per share was reduced by ₩312. The cash you are due to receive was already part of your share of the fund's assets. If some of the distribution is taxable, your combined after-tax value will be slightly lower.</p>
+</div>
+</div>
+</div>
+<p class="p">The reason for the larger December payout also lies within the fund. It is distributing proceeds from<span class="term"> special dividends<span class="tip">An additional corporate dividend paid separately from regular dividends.</span></span>.</p>
+<ul class="mdl">
+<li><span class="k">Samsung Electronics special dividend</span> — Split equally between the November and December ETF distributions</li>
+<li><span class="k">SK hynix special dividend</span> — Entitlement arose in late November; included in the December distribution</li>
+</ul>
+<p class="p">A larger distribution also means a larger ex-distribution adjustment.</p>
+<p class="p">Capital invested in covered call ETFs has grown rapidly. Korea's Financial Supervisory Service (FSS) reported the following amounts of<span class="term"> fund principal<span class="tip">The fund's subscribed principal (known as 설정액 in Korean). Unlike net assets, this measure excludes gains and losses from changes in asset values.</span></span>:</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">End of 2024</span><span class="rv">₩6.5 trillion</span></div>
+<div class="rw"><span class="rk">End of 2025</span><span class="rv">₩14 trillion</span></div>
+<div class="rw hot"><span class="rk">End of Oct. 2026</span><span class="rv">₩25.9 trillion</span></div>
+</div>
+<p class="p">The FSS issued an investor advisory dated Dec. 2, warning that monthly distributions do not guarantee stable investment returns.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Sources</span><span class="rv">Which parts of a fund's assets finance its distributions?</span></div>
+<div class="rw hot"><span class="rk">Ex-date</span><span class="rv">What happens to fund value and distribution entitlement on the ex-date?</span></div>
+<div class="rw"><span class="rk">Yield</span><span class="rv">How does distribution yield differ from return, and how does selling calls affect payouts?</span></div>
+</div>
+<h3 class="q">Where does a monthly-paying ETF<br/>get the money for its distributions?</h3>
+<div class="ans">
+<div class="ak">THE SHORT ANSWER</div>
+<div class="av">Distributions can come from dividends, interest, option premiums and trading gains. When a fund distributes more than its accumulated earnings, it draws down its principal.</div>
+</div>
+<!-- Section -->
+<div class="ch" data-n="02" id="p2">
+<div class="chtop"><span class="chn">02</span><span class="chk">HOW DISTRIBUTIONS WORK</span></div>
+<h2 class="cht">A distribution comes<br/>out of the fund itself</h2>
+</div>
+<p class="p lead">An ETF's total net assets (assets minus liabilities), divided by the number of units outstanding, give its<span class="term"> net asset value (NAV) per share<span class="tip">Total net assets (assets minus liabilities) divided by units outstanding. Trading screens commonly call a unit a share. The exchange-traded price usually stays near NAV but can trade at a premium or discount.</span></span>. A distribution reduces the fund's net assets by the amount distributed.</p>
+<h3 class="hd qh" id="s-what"><i>Q</i>What funds a distribution?</h3>
+<p class="qa"><b>A</b>Four sources: dividends and interest, option transactions, trading gains, and the fund's principal.</p>
+<div class="srcw">
+<div aria-label="Four sources of ETF distributions and their Korean tax treatment" class="srcg" role="list">
+<div class="sg" role="listitem">
+<p class="sgh"><b>Dividends &amp; interest</b><span class="tx on">Taxable</span></p>
+<ul class="mdl sm"><li>Stock dividends and interest on cash or bonds</li><li>Securities lending fees</li><li>December's payout includes special dividends</li></ul>
+</div>
+<div class="sg" role="listitem">
+<p class="sgh"><b>Option transactions</b><span class="tx off">Generally exempt*</span></p>
+<ul class="mdl sm"><li>Premiums from selling calls</li><li>Subsequent option gains or losses depend on index movements</li></ul>
+</div>
+<div class="sg" role="listitem">
+<p class="sgh"><b>Trading gains</b><span class="tx off">Generally exempt*</span></p>
+<ul class="mdl sm"><li>The profit from selling stocks above their purchase price</li><li>Not the entire sale proceeds</li></ul>
+</div>
+<div class="sg hot" role="listitem">
+<p class="sgh"><b>Fund principal</b><span class="tx na">Separate tax treatment</span></p>
+<ul class="mdl sm"><li>Declines if distributions exceed accumulated earnings</li><li>Known as distributions in excess of earnings</li></ul>
+</div>
+</div>
+</div>
+<div class="kbox">
+<p class="kbt">How Korean taxes work</p>
+<ul class="mdl sm">
+<li>Only the taxable portion of a distribution is subject to tax.</li>
+<li>For funds subject to Korea's holding-period taxation rules, such as KODEX 200 Target Weekly Covered Call, 15.4% is levied on the lesser of the distribution and the increase during the holding period in the<span class="term"> tax base price<span class="tip">A separate per-unit value used for Korean tax calculations (과표기준가). It reflects only taxable gains and losses and is distinct from the market price and NAV.</span></span>.</li>
+<li>If the tax base price has not increased, there is no taxable amount under this calculation.</li>
+<li>Taxable earnings are distributed first. In months with large dividend inflows, the entire distribution may be taxable.</li>
+</ul>
+<p class="kbn">*Tax treatment shown here applies to a Korean-resident individual using a regular taxable account and a domestic covered call ETF based on the KOSPI 200. Nonresidents and tax-advantaged accounts follow different rules.</p>
+</div>
+<h3 class="hd qh" id="s-ex"><i>Q</i>Why does an ETF's price fall on the ex-distribution date?</h3>
+<p class="qa"><b>A</b>Investors buying on or after the ex-distribution date are not entitled to the upcoming payout. Before the market opens on that date, the distribution is deducted from NAV.</p>
+<div class="board">
+<div class="bdk">WORKED EXAMPLE · ASSUME A PRE-DISTRIBUTION CLOSE AND NAV OF ₩14,000</div>
+<p class="bdt">The ₩312 deducted from NAV<br/>becomes a distribution receivable</p>
+<div class="btab c3">
+<span class="h">Per share</span><span class="h">Before</span><span class="h">Ex-date adjustment</span>
+<span class="l">NAV</span><span>₩14,000</span><span>₩13,688</span>
+<span class="l">Distribution due<br/>(before tax)</span><span>₩0</span><span>₩312<br/>Due Dec. 17</span>
+<span class="l">NAV + distribution</span><span>₩14,000</span><span><b class="hi">₩14,000 (unchanged)</b></span>
+<span class="l e">KRX reference price</span><span class="e">—</span><span class="e">₩13,690</span>
+</div>
+</div>
+<ul class="mdl sm">
+<li>₩14,000 is an illustrative assumption. Other changes in value, taxes and costs are excluded.</li>
+<li>Under Korea Exchange (KRX) rules, the reference price is the closing price two trading days before the record date (Dec. 11 in this example) minus the distribution. The result, ₩13,688, is rounded up to the nearest permitted tick of ₩5, giving ₩13,690.</li>
+<li>The reference price is the benchmark for measuring the day's price change, not an actual transaction price.</li>
+</ul>
+<p class="p">With no other changes, the displayed daily return on the ex-distribution date should therefore be close to zero. Comparing the market price directly with the previous close may instead show an apparent decline of roughly the distribution amount. Brokers and financial portals may use different conventions.</p>
+<p class="note">The FSS noted that for someone who buys just before the ex-date at a price that includes the right to the distribution, the payout can effectively be a return of the investor's own money.</p>
+<h3 class="hd qh" id="s-rate"><i>Q</i>Does a 2% distribution yield mean a 2% monthly return?</h3>
+<p class="qa"><b>A</b>No. The distribution yield leaves out the change in the ETF's value over that period.</p>
+<div class="kcards two">
+<div class="kc"><p class="kh"><b>Distribution yield</b><span class="tg st">Payout ÷ price</span></p><p class="kb">The month's distribution divided by the price on a specified date. December's 2.06% is ₩312 divided by the Dec. 10 close. It does not use your actual entry price.</p><p class="kv"><i>SOURCE</i>Fund manager's distribution notice</p></div>
+<div class="kc"><p class="kh"><b>Your return</b><span class="tg no">Gain or loss ÷ entry price</span></p><p class="kb">(Distributions received + current value − purchase price) ÷ purchase price. Published performance assuming reinvestment of each distribution is known as<span class="term"> total return<span class="tip">Returns compounded over successive periods, assuming distributions are reinvested in the ETF as soon as they are received.</span></span> on a reinvested basis.</p><p class="kv"><i>SOURCE</i>Fund product page or Koscom's ETF CHECK</p></div>
+</div>
+<p class="p">Fund managers in Korea also use different conventions to report distribution yields, according to a May report by the Seoul Economic Daily:</p>
+<ul class="mdl">
+<li>Annualize a single month's distribution yield</li>
+<li>Report the cumulative distributions over the preceding 12 months</li>
+<li>Report only the current month's distribution yield</li>
+</ul>
+<p class="p">Some managers have changed product names containing numerical targets. In 2024, Korea Investment Management renamed its ACE US 500 15% Premium Distribution (Synthetic) ETF to ACE US 500 Daily Target Covered Call (Synthetic), citing the potential for misunderstanding.</p>
+<p class="note">The FSS warns that a target distribution yield is not a guaranteed return. When investment earnings are insufficient, distributions can draw on fund principal. Its July 2024 consumer alert included an example reported in the media: invest ₩10,000 in an ETF targeting a 12% annual distribution. Even if it meets its target rate, the annual cash payout could amount to only ₩919 if NAV keeps declining.</p>
+<!-- Section -->
+<div class="ch" data-n="03" id="p3">
+<div class="chtop"><span class="chn">03</span><span class="chk">COVERED CALLS</span></div>
+<h2 class="cht">Selling calls generates cash<br/>for distributions</h2>
+</div>
+<p class="p lead">A covered call ETF holds stocks and typically sells<span class="term"> call options<span class="tip">A contractual right to buy at a specified price at the time permitted by the contract. With cash settlement at expiration, the buyer profits if the settlement amount exceeds the premium paid. The seller receives the premium upfront.</span></span> on the same underlying asset. The buyer acquires the right to buy at a specified price, known as the<span class="term"> strike price<span class="tip">The price at which an option can be exercised. For a call, it is the price at which the holder has the right to buy.</span></span>. In exchange, the seller receives an<span class="term"> option premium<span class="tip">The price paid by an option buyer to the seller.</span></span>, a major source of funding for distributions.</p>
+<div class="pop" id="quiz2">
+<div class="poph"><b>QUIZ 2</b><span class="vb">Try it first</span></div>
+<div class="popb">
+<p class="popq">The word “premium” often appears in the name or advertising of a Korean covered call ETF. What does it mean?</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① A label for a high-end product</button>
+<button class="opt" data-ok="1" type="button">② The price received for selling call options</button>
+<button class="opt" data-ok="0" type="button">③ A bonus added to your principal</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ②</span>
+<p class="popnote">An option premium is the price of an option. In its 2024 consumer alert, the FSS specifically noted that “premium” in a fund name does not mean a superior or high-end product.</p>
+</div>
+</div>
+</div>
+<h3 class="hd qh" id="s-cc"><i>Q</i>How does selling calls change returns?</h3>
+<p class="qa"><b>A</b>Receiving a premium does not lock in a profit. The final gain or loss on the option depends on settlement at expiration or closing the position earlier.</p>
+<p class="p">Suppose the fund holds a portfolio tracking the KOSPI 200 worth 100 and sells a one-month call with a strike of 100 for a premium of 1.</p>
+<ul class="mdl">
+<li><span class="k">Immediately after selling</span> — Cash rises by 1 and an option liability of 1 is recognized. Assuming fair-value execution and no costs, net assets are unchanged.</li>
+<li><span class="k">During the holding period</span> — All else equal, a higher index creates a mark-to-market loss on the short call; a lower index creates a gain.</li>
+<li><span class="k">At expiration</span> — For cash-settled KOSPI 200 options, the seller pays the difference if the index finishes above the strike. No settlement payment is due at or below the strike.</li>
+</ul>
+<p class="p">If the position is held to expiration, the outcomes are:</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Rises to 110</span><span class="rv">Stocks +10, option settlement −10, premium +1. Net +1</span></div>
+<div class="rw"><span class="rk">Stays at 100</span><span class="rv">Stocks 0, settlement 0, premium +1. Net +1</span></div>
+<div class="rw hot"><span class="rk">Falls to 85</span><span class="rv">Stocks −15, no settlement payment, premium +1. Net −14</span></div>
+</div>
+<p class="p">A “100% overwrite” means selling calls with a total notional value equal to that of the underlying portfolio. The fund continues to hold its stocks.</p>
+<figure class="doodle">
+<svg aria-label="Line chart of one-month returns including distributions, with index return from −20% to +20% on the horizontal axis. One-month ATM calls, same underlying. Gray dashed line: index only. Dark line: full overwrite, premium 1%; 1 percentage point above the index for negative index returns, capped at +1% for positive returns. Gold line: half overwrite, premium 0.5%; retains half of the index upside. Marked full-overwrite outcomes: +1% when the index rises 10%; −14% when the index falls 15%." role="img" viewbox="0 0 360 270">
+<text fill="#8A5A00" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0" x="14" y="16">ONE-MONTH RETURN · INCLUDING DISTRIBUTIONS</text>
+<path d="M50 226.0 H340" stroke="#E3E2DC" stroke-width="1"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="44" y="230.0">−20%</text>
+<path d="M50 178.0 H340" stroke="#E3E2DC" stroke-width="1"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="44" y="182.0">−10%</text>
+<path d="M50 130.0 H340" stroke="#C9CCD4" stroke-width="1.4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="44" y="134.0">0%</text>
+<path d="M50 82.0 H340" stroke="#E3E2DC" stroke-width="1"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="44" y="86.0">+10%</text>
+<path d="M50 34.0 H340" stroke="#E3E2DC" stroke-width="1"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="44" y="38.0">+20%</text>
+<path d="M50.0 226 V230" stroke="#C9CCD4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="start" x="50.0" y="243">−20%</text>
+<path d="M122.5 226 V230" stroke="#C9CCD4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="122.5" y="243">−10%</text>
+<path d="M195.0 226 V230" stroke="#C9CCD4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="195.0" y="243">0%</text>
+<path d="M267.5 226 V230" stroke="#C9CCD4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" x="267.5" y="243">+10%</text>
+<path d="M340.0 226 V230" stroke="#C9CCD4"></path>
+<text fill="#5D616C" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="end" x="340.0" y="243">+20%</text>
+<text fill="#5D616C" font-size="11.5" font-weight="700" text-anchor="middle" x="195.0" y="260">One-month index return</text>
+<path d="M50.0 226.0 L340.0 34.0" stroke="#C9CCD4" stroke-dasharray="5 4" stroke-width="2"></path>
+<path d="M50.0 223.6 L195.0 127.6 L340.0 79.6" fill="none" stroke="#F2B640" stroke-linejoin="round" stroke-width="2.6"></path>
+<path d="M50.0 221.2 L195.0 125.2 L340.0 125.2" fill="none" stroke="#1B1D24" stroke-linejoin="round" stroke-width="2.6"></path>
+<path d="M58 40 H80" stroke="#C9CCD4" stroke-dasharray="5 4" stroke-width="2.6"></path>
+<text fill="#1B1D24" font-size="11.5" font-weight="700" x="86" y="44">Index only</text>
+<path d="M58 57 H80" stroke="#F2B640" stroke-width="2.6"></path>
+<text fill="#1B1D24" font-size="11.5" font-weight="700" x="86" y="61">50% overwrite</text>
+<path d="M58 74 H80" stroke="#1B1D24" stroke-width="2.6"></path>
+<text fill="#1B1D24" font-size="11.5" font-weight="700" x="86" y="78">100% overwrite</text>
+<circle cx="267.5" cy="125.2" fill="#B4372F" r="4.5" stroke="#fff" stroke-width="1.5"></circle>
+<text fill="#B4372F" font-size="10.5" font-weight="800" text-anchor="middle" x="267.5" y="147.2">Index +10% → +1%</text>
+<circle cx="86.2" cy="197.2" fill="#B4372F" r="4.5" stroke="#fff" stroke-width="1.5"></circle>
+<text fill="#B4372F" font-size="10.5" font-weight="800" text-anchor="start" x="96.2" y="201.2">Index −15% → −14%</text>
+</svg>
+<figcaption>Illustrative expiration payoff using one-month options on the same underlying asset with the strike set at the current index level (<span class="term">at the money<span class="tip">An option whose strike is equal to the current underlying price. Abbreviated ATM.</span></span>). The premium is 1% with a full overwrite and 0.5% with a half overwrite, measured against the whole portfolio. Dividends, fees and taxes are excluded.</figcaption>
+</figure>
+<p class="p">Covered call ETFs sell new options as their contracts expire. Their returns are therefore path-dependent: even if the index starts and ends at the same level, the outcome can differ. Assume a full overwrite of one-month ATM calls each month, with a premium equal to 1% of the ETF's starting value for that month, paid out in cash.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Up month</span><span class="rv">Gains above the strike are surrendered through option settlement</span></div>
+<div class="rw"><span class="rk">Down month</span><span class="rv">The ETF falls with the index; the premium is paid out in cash</span></div>
+<div class="rw"><span class="rk">0% → 0%</span><span class="rv">ETF 100 + cash distributions 2 = +2%</span></div>
+<div class="rw hot"><span class="rk">+10% → −9.09%</span><span class="rv">Index back to 100, but ETF 90.9 + cash distributions 2 = −7.1%</span></div>
+</div>
+<figure class="essay">
+<svg aria-label="Bar chart of hypothetical 12-month returns. Full overwrite with monthly ATM calls, 1.5% monthly premium, cash distributions not reinvested; dividends and costs excluded. Flat (0% each month): index ETF 0.0%, covered call ETF +18.0% (cash +18.0%, remaining value 0.0%). Steady rise (+3% each month): index +42.6%, covered call +18.0% (cash +18.0%, remaining value 0.0%). Choppy (alternating +4% and −4%): index −1.0%, covered call −5.4% (cash +16.3%, remaining value −21.7%). Steady fall (−3% each month): index −30.6%, covered call −15.3% (cash +15.3%, remaining value −30.6%)." role="img" viewbox="0 0 360 270">
+<text fill="#8A5A00" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0" x="14" y="16">AFTER 12 MONTHS · INCLUDING DISTRIBUTIONS</text>
+<rect fill="#C9CCD4" height="10" rx="2" width="12" x="14" y="26"></rect>
+<text fill="#1B1D24" font-size="11.5" font-weight="700" x="31" y="35">Index ETF</text>
+<rect fill="#F2B640" height="10" rx="2" width="12" x="96" y="26"></rect>
+<text fill="#1B1D24" font-size="11.5" font-weight="700" x="113" y="35">Covered call ETF</text>
+<path d="M12 146.6 H348" stroke="#1B1D24" stroke-width="1.3"></path>
+<rect fill="#C9CCD4" height="1.5" rx="2" width="23" x="29.0" y="146.6"></rect>
+<text fill="#5D616C" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="40.5" y="141.6">0.0%</text>
+<rect fill="#F2B640" height="34.7" rx="2" width="23" x="56.0" y="112.0"></rect>
+<text fill="#1B1D24" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="67.5" y="107.0">+18.0%</text>
+<text fill="#1B1D24" font-size="12" font-weight="800" text-anchor="middle" x="54.0" y="244">Flat</text>
+<text fill="#5D616C" font-size="10.5" font-weight="700" text-anchor="middle" x="54.0" y="259">0% each month</text>
+<rect fill="#C9CCD4" height="82.0" rx="2" width="23" x="113.0" y="64.6"></rect>
+<text fill="#5D616C" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="124.5" y="59.6">+42.6%</text>
+<rect fill="#F2B640" height="34.7" rx="2" width="23" x="140.0" y="112.0"></rect>
+<text fill="#1B1D24" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="151.5" y="107.0">+18.0%</text>
+<text fill="#1B1D24" font-size="11" font-weight="800" text-anchor="middle" x="138.0" y="244">Steady rise</text>
+<text fill="#5D616C" font-size="10.5" font-weight="700" text-anchor="middle" x="138.0" y="259">+3% each month</text>
+<rect fill="#C9CCD4" height="1.9" rx="2" width="23" x="197.0" y="146.6"></rect>
+<text fill="#5D616C" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="208.5" y="161.6">−1.0%</text>
+<rect fill="#F2B640" height="10.4" rx="2" width="23" x="224.0" y="146.6"></rect>
+<text fill="#1B1D24" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="235.5" y="170.0">−5.4%</text>
+<text fill="#1B1D24" font-size="12" font-weight="800" text-anchor="middle" x="222.0" y="244">Choppy</text>
+<text fill="#5D616C" font-size="10" font-weight="700" text-anchor="middle" x="222.0" y="259">+4% / −4%</text>
+<rect fill="#C9CCD4" height="58.9" rx="2" width="23" x="281.0" y="146.6"></rect>
+<text fill="#5D616C" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="292.5" y="218.5">−30.6%</text>
+<rect fill="#F2B640" height="29.5" rx="2" width="23" x="308.0" y="146.6"></rect>
+<text fill="#1B1D24" font-size="10" font-weight="800" letter-spacing="-.3" text-anchor="middle" x="319.5" y="189.1">−15.3%</text>
+<text fill="#1B1D24" font-size="11" font-weight="800" text-anchor="middle" x="306.0" y="244">Steady fall</text>
+<text fill="#5D616C" font-size="10.5" font-weight="700" text-anchor="middle" x="306.0" y="259">−3% each month</text>
+</svg>
+<figcaption>A hypothetical 12-month example. Each month the fund sells ATM calls on 100% of its portfolio and receives a premium of 1.5% of its value at the start of the month. Distributions are not reinvested; dividends and costs are excluded. In the choppy market, the covered call ETF distributes 16.3% of the initial investment, but its remaining value falls 21.7%.</figcaption>
+</figure>
+<p class="p">Under these assumptions:</p>
+<ul class="mdl">
+<li><span class="k">Flat or steadily falling markets</span> — The covered call ETF outperforms the index ETF</li>
+<li><span class="k">Steadily rising or choppy markets</span> — The covered call ETF underperforms</li>
+<li><span class="k">Distributions</span> — Paid every month in all four scenarios</li>
+</ul>
+<p class="note">The results change if gains are smaller than the premium or the swings are less pronounced. For funds that roll options weekly or daily, month-end index levels alone cannot explain performance. Actual option premiums tend to increase with implied volatility, the market's expectation of future price swings, all else equal.</p>
+<h3 class="hd qh"><i>Q</i>Do some funds sell calls on only part of their portfolio?</h3>
+<p class="qa"><b>A</b>Yes. They may overwrite only part of the portfolio or use strikes above the current underlying price. They can capture more of a rising market, but typically collect less premium to cushion losses in a falling market, all else equal.</p>
+<p class="p">Three features distinguish these funds:</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Overwrite ratio</span><span class="rv">The notional value of calls sold relative to assets held: full, partial, or adjusted to meet a target</span></div>
+<div class="rw"><span class="rk">Strike price</span><span class="rv">At the money (ATM), or above the current underlying price,<span class="term"> out of the money<span class="tip">For a call option, a strike above the current underlying price. Abbreviated OTM.</span></span> (OTM). OTM calls generally earn a lower premium but allow the ETF to retain gains up to the strike on the overwritten portion.</span></div>
+<div class="rw"><span class="rk">Expiration</span><span class="rv">Daily, weekly or monthly. Shorter expirations mean more frequent option rolls. For more on expiration, see<a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_21_Expiration_Day_EN"> Part 21: Expiration Day: Why Stocks Swing at the Close</a>.</span></div>
+</div>
+<p class="p">Here is how KODEX 200 Target Weekly Covered Call is structured:</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Holdings</span><span class="rv">KOSPI 200 stocks</span></div>
+<div class="rw"><span class="rk">Calls sold</span><span class="rv">Weekly KOSPI 200 call options</span></div>
+<div class="rw"><span class="rk">Premium target</span><span class="rv">15% a year. The overwrite ratio is adjusted to pursue the target (a target covered call strategy)</span></div>
+<div class="rw"><span class="rk">Distribution target</span><span class="rv">Option premiums plus the KOSPI 200 dividend yield. The manager's illustrative annual figure is 17%, assuming 2% in dividends</span></div>
+<div class="rw"><span class="rk">Expenses</span><span class="rv">Annual fund fees: 0.39%; total expense ratio (TER): 0.4228%</span></div>
+<div class="rw"><span class="rk">Risk rating</span><span class="rv">Grade 1 (very high risk) on Korea's fund risk scale</span></div>
+</div>
+<p class="note">A target is not a guaranteed return, and distributions may be reduced or omitted. All else equal, the strategy sells fewer calls when they are expensive and more when they are cheap.</p>
+<p class="p">Both KODEX 200 Target Weekly Covered Call and RISE 200 Weekly Covered Call sell weekly KOSPI 200 calls, but they track different benchmark indices.</p>
+<ul class="mdl">
+<li><span class="k">RISE</span> — KOSPI 200 Weekly Covered Call ATM Index, which sells ATM calls each week</li>
+<li><span class="k">KODEX</span> — A target index that adjusts the overwrite ratio to pursue an annual premium target of 15%</li>
+</ul>
+<p class="note">In a June report, Hana Securities attributed the two funds' differing returns to differences in their construction.</p>
+<h3 class="hd qh"><i>Q</i>What if the stocks and the calls have different underlying exposures?</h3>
+<p class="qa"><b>A</b>Losses can come from both sides. If the stocks held fall while the index underlying the sold calls rises, the fund can lose on both its equity holdings and its option settlement.</p>
+<div class="pop" id="quiz3">
+<div class="poph"><b>QUIZ 3</b><span class="vb">Try the math</span></div>
+<div class="popb">
+<p class="popq">A fund holds 100 worth of high-dividend stocks and sells 100 in notional value of ATM KOSPI 200 calls, receiving a premium of 1. By expiration, the stocks fall 5% and the KOSPI 200 rises 10%. Excluding dividends and costs, what is the fund's gain or loss?</p>
+<div class="opts">
+<button class="opt" data-ok="0" type="button">① −4: stocks −5 plus premium +1</button>
+<button class="opt" data-ok="0" type="button">② +6: the index rose 10%</button>
+<button class="opt" data-ok="1" type="button">③ −14</button>
+</div>
+<div class="popans" hidden="">
+<span class="verdict" tabindex="-1">Answer: ③</span>
+<ul class="mdl sm">
+<li>Stocks −5, premium +1, option settlement −10 (the KOSPI 200 ends 10 above the strike). Net −14.</li>
+<li>With a 30% overwrite (premium 0.3): −5 + 0.3 − 3 = −7.7</li>
+<li>With KOSPI 200 holdings instead of high-dividend stocks and a full overwrite: +10 − 10 + 1 = +1</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="p">The three high-dividend covered call ETFs in the table below hold high-dividend stocks but sell KOSPI 200 calls. The holdings and the option underlying are not identical, creating exposure mismatch (basis risk).</p>
+<div aria-label="Table of one-year total returns for high-dividend and dividend covered call ETFs through Sept. 9, 2026" class="ctabw" role="region" tabindex="0">
+<table class="ctab yr">
+<thead><tr><th scope="col">Fund · holdings and option strategy</th><th scope="col">1-year return</th></tr></thead>
+<tbody>
+<tr><th scope="row">PLUS High Dividend<small>High-dividend stocks · no options</small></th><td><b>+34.58%</b></td></tr>
+<tr class="hot"><th scope="row">PLUS High Dividend<wbr/> Weekly<wbr/> Covered Call<small>High-dividend stocks · KOSPI 200 calls</small></th><td><b>−25.89%</b></td></tr>
+<tr><th scope="row">RISE 200 High Dividend<wbr/> Covered Call ATM<small>High-dividend KOSPI 200 stocks · KOSPI 200 calls</small></th><td><b>−13.15%</b></td></tr>
+<tr><th scope="row">PLUS High Dividend<wbr/> Weekly Fixed<wbr/> Covered Call<small>High-dividend stocks · fixed 30% KOSPI 200 overwrite</small></th><td><b>+3.66%</b></td></tr>
+<tr><th scope="row">TIGER Dividend<wbr/> Covered Call Active<small>Dividend stocks · overwrite ratio and strike adjusted to market conditions</small></th><td><b>+128.96%</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">One-year total returns through Sept. 9, 2026, assuming reinvested distributions (Koscom ETF CHECK, as reported by Money Today). Holdings, strategies and costs differ, so options alone cannot explain the results.</p>
+<p class="p">The FSS also flagged this risk: volatility may increase when the stocks held and the underlying index of the calls differ. It advised investors to read the investment strategy section of the prospectus and check whether the exposures match.</p>
+<!-- Section -->
+<div class="ch" data-n="04" id="p4">
+<div class="chtop"><span class="chn">04</span><span class="chk">PRACTICE &amp; REVIEW</span></div>
+<h2 class="cht">What happens to ₩10 million<br/>after one month?</h2>
+</div>
+<p class="p lead">To compare with an index ETF, add cash distributions to the remaining value of the covered call ETF. The exercise below assumes all option premiums are distributed.</p>
+<div class="rows sm">
+<div class="rw"><span class="rk">Distribution</span><span class="rv">₩10 million × overwrite ratio × premium rate</span></div>
+<div class="rw"><span class="rk">ETF value</span><span class="rv">With ATM calls, a rising market adds gains only on the portion not overwritten; in a falling market, the remaining ETF value falls with the index</span></div>
+<div class="rw hot"><span class="rk">Comparison</span><span class="rv">(ETF value + distributions) minus index ETF value. The covered call strategy comes out ahead when the premium exceeds the gains surrendered.</span></div>
+</div>
+<div class="sim" id="csim">
+<div class="simhd"><b>₩10 million · 30 one-month scenarios</b><span>PRACTICE</span></div>
+<p class="simp">Assume you invest ₩10 million each in an index ETF and a covered call ETF for one month. The latter sells one-month ATM calls once and distributes all the premium it receives.</p>
+<p class="ddlb">One-month index return</p>
+<div aria-label="One-month index return" class="seg s5" role="group">
+<button aria-pressed="false" class="chip sv" data-k="r" data-v="m15" type="button">−15%</button>
+<button aria-pressed="false" class="chip sv" data-k="r" data-v="m5" type="button">−5%</button>
+<button aria-pressed="false" class="chip sv" data-k="r" data-v="z" type="button">0%</button>
+<button aria-pressed="true" class="chip sv on" data-k="r" data-v="p5" type="button">+5%</button>
+<button aria-pressed="false" class="chip sv" data-k="r" data-v="p15" type="button">+15%</button>
+</div>
+<p class="ddlb">Call overwrite ratio (% of portfolio notional)</p>
+<div aria-label="Call overwrite ratio" class="seg s3" role="group">
+<button aria-pressed="true" class="chip sv on" data-k="f" data-v="a" type="button">100%<small>Full</small></button>
+<button aria-pressed="false" class="chip sv" data-k="f" data-v="b" type="button">50%<small>Half</small></button>
+<button aria-pressed="false" class="chip sv" data-k="f" data-v="c" type="button">30%<small>Partial</small></button>
+</div>
+<p class="ddlb">Premium (one-month ATM call)</p>
+<div aria-label="One-month ATM call premium" class="seg s2" role="group">
+<button aria-pressed="true" class="chip sv on" data-k="p" data-v="one" type="button">1%<small>Assumed</small></button>
+<button aria-pressed="false" class="chip sv" data-k="p" data-v="two" type="button">2%<small>Assumed</small></button>
+</div>
+<div class="cmp" id="cmp">
+<div class="cb top" id="cb-idx"><span class="bar" style="width:91.3%"></span><p class="cn"><b>Index ETF<small>Higher value</small></b><em>₩10,500,000</em></p><p class="cx">₩10,000,000 × (1 + 5%) · Return +5.0%</p></div>
+<div class="cb" id="cb-cc"><span class="bar" style="width:87.8%"></span><p class="cn"><b>Covered call ETF<small>Higher value</small></b><em>₩10,100,000</em></p><p class="cx">ETF ₩10,000,000 + distributions ₩100,000 · Return +1.0%</p></div>
+</div>
+<div class="sstat no" id="sstat">
+<div><span>Cash distributions</span><b id="s-dist">₩100,000</b><em id="s-distx">₩10,000,000 × 100% × 1%</em></div>
+<div><span>Remaining ETF value</span><b id="s-etf">₩10,000,000</b><em id="s-etfx">Captures 0% of the 5% index rise (0 percentage points)</em></div>
+<div class="hot"><span>Difference vs. index ETF</span><b id="s-diff">−₩400,000</b><em id="s-diffx">Upside surrendered exceeds premium received</em></div>
+</div>
+<p aria-live="polite" class="simmsg" id="cmsg">With the index up 5%, the index ETF is worth ₩10,500,000. The covered call ETF gives up all of the rise through option settlement because the overwrite ratio is 100%. With the ₩100,000 premium, the combined value is ₩10,100,000 (+1.0%), or ₩400,000 less than the index ETF.</p>
+<p class="simfoot">Both funds are assumed to track the same underlying index. The assumed premiums of 1% and 2% are measured against the notional value of the calls sold. Dividends, fees and taxes are excluded. Actual products may roll options daily or weekly and vary the overwrite ratio.</p>
+</div>
+<h3 class="hd">How to work out the distribution dates in Korea</h3>
+<div class="how">
+<div class="hw"><b>Find the record date</b><p>Check the fund's terms. Mid-month distributions often use the 15th as the record date; month-end distributions often use the last business day. If the date is a holiday or weekend, it is generally moved to the preceding business day (Nov. 13 in this case).</p></div>
+<div class="hw"><b>Find the last day to buy and the ex-date</b><p>Korean ETF trades settle on T+2, so buy no later than two business days before the record date. The ex-distribution date is the business day before the record date. You need not hold the ETF until payment day.</p></div>
+<div class="hw"><b>Check the taxable distribution in the notice</b><p>The manager's notice may show both the distribution per share and its taxable portion. Months with large dividend inflows are more likely to have larger taxable distributions.</p></div>
+</div>
+<h3 class="hd" id="chk">Four checks when evaluating a monthly-paying ETF</h3>
+<div class="chk4">
+<div class="ck"><p class="ct"><i>01</i>Sources of cash</p><div class="cd">Find out what finances distributions.<ul class="cl"><li>The relative contributions of dividends and interest, option transactions and trading gains</li><li>The taxable portion in the manager's notice</li></ul></div></div>
+<div class="ck"><p class="ct"><i>02</i>Option strategy</p><div class="cd">Check how many calls are sold and on what terms.<ul class="cl"><li>Overwrite ratio and strike (ATM or OTM)</li><li>Expiration frequency (daily, weekly or monthly)</li></ul></div></div>
+<div class="ck"><p class="ct"><i>03</i>Matching exposures</p><div class="cd">Check whether the fund holdings and the option underlying match.<ul class="cl"><li>If they diverge, losses on both positions can compound</li><li>See the investment strategy section of the prospectus</li></ul></div></div>
+<div class="ck"><p class="ct"><i>04</i>Total return &amp; costs</p><div class="cd">Look beyond distribution yield to total return and costs.<ul class="cl"><li>Compare total returns over the same period with a conventional ETF investing in the same stocks (e.g., a KOSPI 200 ETF for a KOSPI 200 covered call fund)</li><li>Fund fees, other expenses, and the market price's premium or discount to NAV</li></ul></div></div>
+</div>
+<div class="trapwrap">
+<div class="traphd"><b>COMMON MISCONCEPTIONS</b><i>Five to avoid</i></div>
+<div class="trap">
+<div class="ti">
+<div class="tk">MYTH 01</div>
+<div class="tx"><span>“A higher distribution yield means a higher return.”</span></div>
+<div class="to">Suppose you bought at the price used to calculate the announced yield. If the ETF falls 3% that month, a 2% cash distribution still leaves a loss of about 1%. Distribution yield does not include price changes.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 02</div>
+<div class="tx"><span>“Buy right before the ex-date and you earn the distribution.”</span></div>
+<div class="to">NAV falls by the amount of the distribution on the ex-date, all else equal. If some of the payout is taxable, the net cash received is less than the gross amount deducted from NAV.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 03</div>
+<div class="tx"><span>“Monthly distributions protect your principal.”</span></div>
+<div class="to">Distributions exceeding accumulated earnings reduce the fund's principal. In the simplified same-underlying covered call example, the remaining ETF value falls with the index in a down month; only after adding the distribution is the loss reduced by the premium received.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 04</div>
+<div class="tx"><span>“Covered calls barely lose money in a falling market.”</span></div>
+<div class="to">Even with a full overwrite of one-month ATM calls, a 10% drop in the same underlying asset and a 1% premium leave a 9% loss after adding the distribution.</div>
+</div>
+<div class="ti">
+<div class="tk">MYTH 05</div>
+<div class="tx"><span>“All funds selling KOSPI 200 covered calls perform the same.”</span></div>
+<div class="to">Returns depend on the overwrite ratio, strike, expiration and expenses. The two PLUS high-dividend covered call ETFs in the table differed by 29.55 percentage points over one year.</div>
+</div>
+</div>
+</div>
+<div class="final">
+<div class="fk">THE TAKEAWAY · PART 33</div>
+<p class="f1">Distributions and distribution yields alone do not tell you how an investment performed.<b> Add the cash received to the change in the remaining ETF's value</b> to work out your gain or loss.</p>
+<p class="f2">For a covered call ETF, examine the option premiums and settlement gains or losses, the overwrite ratio, strikes and expirations, and the underlying assets together.</p>
+</div>
+<div class="foldwrap">
+<details class="fold">
+<summary>More on Korea's tax and market rules</summary>
+<div class="fb">
+<ul class="pts sm">
+<li><b>Gains and losses excluded from taxable income</b> — Trading and valuation gains or losses on qualifying Korean-listed stocks and domestic exchange-traded equity derivatives, as specified by Korean law. Dividends and interest are taxable.</li>
+<li><b>Tax on sale</b> — For funds subject to holding-period taxation, the 15.4% levy applies to the lesser of the trading gain and the increase in the tax base price (if positive). Confirm the actual withholding amount with your broker.</li>
+<li><b>Korean-listed ETFs with foreign assets</b> — Distributions and trading gains are generally taxable. Adjustments for foreign taxes paid and other factors mean actual tax can vary by fund and account.</li>
+<li><b>Comprehensive taxation of financial income</b> — In Korea, when annual interest and dividend income exceeds ₩20 million, it is generally assessed together with other income. Retirement accounts and individual savings accounts (ISAs) follow different rules.</li>
+<li><b>Receiving cash twice a month</b> — Fund managers advertise the combination of mid-month products with a record date on the 15th and month-end products to receive two distributions a month. Only the timing changes; NAV is still reduced by the amount of each distribution.</li>
+<li><b>The 2024 consumer alert</b> — The FSS also issued a covered call ETF consumer alert in July 2024. Net assets had grown from ₩774.8 billion at end-2023 to ₩3.7471 trillion at end-June 2024, about 4.8 times in six months. The regulator urged caution about ETF recommendations on social media, including YouTube.</li>
+<li><b>Reinvesting distributions</b> — Buying more shares with each distribution does not guarantee your account return will match a published total return. Taxes, execution prices, timing and fees can differ. Suppose a share starts at ₩100 and remains worth ₩100 after each of two monthly ₩10 distributions. Holding the cash gives you ₩120 (+20%). Immediate reinvestment in fractional shares gives 1.21 shares × ₩100 = ₩121 (+21%). Taxes and costs are excluded.</li>
+</ul>
+</div>
+</details>
+<details class="fold">
+<summary>Quick glossary</summary>
+<div class="fb">
+<dl class="gloss">
+<dt>ETF</dt><dd>An exchange-traded fund that can be bought and sold like a stock.</dd>
+<dt>Net asset value (NAV)</dt><dd>Total net assets (assets minus liabilities) divided by units outstanding. NAV per share differs from the market price, the exchange reference price and the Korean tax base price.</dd>
+<dt>Distribution</dt><dd>Cash paid out to investors from an ETF's assets.</dd>
+<dt>Special dividend</dt><dd>An additional corporate dividend paid separately from regular dividends.</dd>
+<dt>Ex-distribution / ex-date</dt><dd>Trading without entitlement to the upcoming distribution, and the first day of such trading. Under Korea's T+2 schedule for ETFs, the ex-date is the business day before the record date. NAV is reduced by the scheduled payout, and the exchange reference price is adjusted for it, with applicable tick rounding.</dd>
+<dt>Record date</dt><dd>The date used to determine the investors entitled to a distribution.</dd>
+<dt>Distribution yield</dt><dd>Distribution divided by the price on a specified date. Conventions can vary by fund manager.</dd>
+<dt>Total return</dt><dd>Compounded investment return assuming distributions are reinvested, as used in the performance figures here.</dd>
+<dt>Covered call</dt><dd>A strategy that holds stocks and sells calls. Some products sold as covered call funds use options on an index different from their holdings.</dd>
+<dt>Call option</dt><dd>The right to buy at a specified price at the time allowed by the contract. KOSPI 200 calls are cash-settled at expiration for the amount by which the index exceeds the strike, if any.</dd>
+<dt>Strike price</dt><dd>The specified price at which an option can be exercised.</dd>
+<dt>Option premium</dt><dd>The price of an option, received by its seller.</dd>
+<dt>At the money / out of the money</dt><dd>An ATM option has a strike equal to the current underlying price; an OTM call has a strike above it.</dd>
+<dt>Daily / weekly / monthly</dt><dd>The frequency at which option contracts expire.</dd>
+<dt>Target covered call</dt><dd>A strategy that adjusts the overwrite ratio to pursue a target premium level.</dd>
+<dt>Overwrite ratio</dt><dd>Notional value of calls sold as a proportion of the assets held.</dd>
+<dt>Distribution in excess of earnings</dt><dd>A payout above accumulated earnings that draws down fund principal. This describes the economic effect, not a determination of tax classification.</dd>
+<dt>Taxable distribution / tax base price</dt><dd>The taxable portion of a payout and the separate per-unit value reflecting taxable gains and losses for Korean tax calculations.</dd>
+<dt>Fund principal (subscribed capital)</dt><dd>The amount of fund principal on record, excluding valuation gains and losses, unlike net assets.</dd>
+<dt>Korean terms in notices</dt><dd>분배금 (distribution) · 분배락일 (ex-distribution date) · 지급기준일 (record date) · 분배율 (distribution yield) · 총수익률 (total return) · 과표기준가 (tax base price) · 커버드콜 (covered call) · 콜옵션 (call option) · 행사가격 (strike price) · 프리미엄 (premium)</dd>
+</dl>
+</div>
+</details>
+<details class="fold">
+<summary>Notes on the numbers</summary>
+<div class="fb">
+<p><b>Scope</b> — Covered call and monthly-paying ETFs listed in South Korea. The tax discussion assumes Korean-resident individuals with regular taxable accounts. Different rules apply to retirement accounts, ISAs, corporations and nonresidents.</p>
+<p><b>Information cutoff</b> — Fund manager announcements and media reports available through Dec. 15, 2026.</p>
+<p><b>₩312 and 2.06%; ₩266 and 1.75%</b> — From Samsung Asset Management's Dec. 11 and Nov. 11 notices, using the Dec. 10 and Nov. 10 closes, respectively. Some news reports quoted 1.70% for November; this article uses the manager's figure of 1.75%. The December yield of 2.06% uses the close on the day before the announcement, not every investor's purchase price. The taxable amount of December's distribution had not been confirmed for this article, so no tax amount was calculated.</p>
+<p><b>The ₩14,000 example</b> — For simplicity, the pre-distribution close and NAV are assumed to be identical. In reality they usually differ slightly, and the ex-date market price will depend on underlying asset and option values and trading flows.</p>
+<p><b>Date of the FSS advisory</b> — The advisory is dated Dec. 2; news coverage began Dec. 1. The ₩25.9 trillion fund principal figure is as of end-October.</p>
+<p><b>One-year return table</b> — Total returns assuming reinvested distributions through Sept. 9, reported by Money Today using Koscom's ETF CHECK. Rankings may change with the period selected.</p>
+<p><b>Four market scenarios and the two-month example</b> — Hypothetical calculations with a fixed monthly premium rate, a 100% call overwrite and no reinvestment of distributions. The choppy market alternates +4% and −4% over 12 months. These are not empirical returns. A decline in ETF value alone is not proof of distributions in excess of earnings.</p>
+<p><b>30 scenarios</b> — A simplified exercise using a single one-month ATM call-writing cycle. Monetary figures are rounded to the nearest ₩10,000 (the original Korean display unit).</p>
+</div>
+</details>
+<details class="fold">
+<summary>Sources and data notes</summary>
+<div class="fb">
+<p class="note">Most linked sources are in Korean; source titles and descriptions are translated for English readers.</p><ol class="src">
+<li><b>KODEX 200 Target Weekly Covered Call (498400): December mid-month distribution ₩312 per share; 2.06% distribution yield (Dec. 10 close); annual TER 0.4228%; risk grade 1.</b> · <a href="https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333" rel="noopener" target="_blank">Samsung Asset Management, Kodex ETF mid-month distribution notice for December 2026, Dec. 11</a></li>
+<li><b>December distribution ₩312 (2.06%); November ₩266 (1.70% in the article; 1.75% in the manager's notice). Includes the remaining half of Samsung Electronics' special dividend and the SK hynix special dividend. Annual call premium target of 15%. Net assets ₩5.2542tn (largest Korea-listed covered call ETF), YTD retail net buying ₩3.3412tn. Ex-date Dec. 14, record date Dec. 15, payment Dec. 17, last buy Dec. 11. Article describes the option premium portion of domestic covered call ETF distributions as tax-exempt.</b> · <a href="https://www.thevaluenews.co.kr/news/204316" rel="noopener" target="_blank">The Value News, Dec. 11, 2026</a></li>
+<li><b>KODEX 200 Target Weekly Covered Call: November mid-month distribution ₩266 per share, 1.75% yield (Nov. 10 close).</b> · <a href="https://www.samsungfund.com/etf/lounge/notice-view.do?no=80913" rel="noopener" target="_blank">Samsung Asset Management, Kodex ETF mid-month distribution notice for November 2026, Nov. 11</a></li>
+<li><b>Dec. 11: KOSPI closes at 5,064.32, down 286.77 points (5.36%); intraday sell-side sidecar (temporary suspension of program sell orders).</b> · <a href="https://biz.sbs.co.kr/amp/article/20000352291" rel="noopener" target="_blank">SBS Biz 2026.12.11</a></li>
+<li><b>Samsung Electronics special dividend distributed half in November and half in December; November record date Nov. 13 (Nov. 15 was Sunday); November payout ₩266. Dividend income contributes to the taxable distribution and a larger ex-distribution adjustment.</b> · <a href="https://core.asiae.co.kr/article/2026111109460676253" rel="noopener" target="_blank">Asia Business Daily, Nov. 11, 2026</a> · <a href="https://www.smarttoday.co.kr/ko-kr/articles/113627" rel="noopener" target="_blank">Smart Today, Nov. 11, 2026</a></li>
+<li><b>Ex-distribution date: NAV is adjusted down by the scheduled cash distribution before the morning market opens; ex-date is one business day before the record date; buy by the announcement date (the day before the ex-date) for this schedule.</b> · <a href="https://www.samsungfund.com/etf/lounge/notice-view.do?no=64114" rel="noopener" target="_blank">Samsung Asset Management, Kodex ETF mid-month distribution notice for December 2024</a></li>
+<li><b>FSS covered call ETF investor advisory (dated Dec. 2, 2026; reported Dec. 1): regular distributions do not guarantee stable returns; asymmetric payoffs may cause underperformance of the underlying; caution over excessive distribution yields; differing equity holdings and option underlyings may increase volatility; check prospectus investment strategies; strengthened oversight of fund registration statements and advertising. Fund principal: ₩6.5tn at end-2024 → ₩14tn at end-2025 → ₩25.9tn at end-Oct. 2026. Reported example: with a 100% overwrite, a 10% rise produces a 1% return and a 15% decline produces a 14% loss. Target distribution yield is not a guaranteed return; shortfalls may come from principal; a distribution received after buying cum-distribution may effectively be the investor's own principal; yield measured against NAV differs from return on the investor's purchase price.</b> · <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290498" rel="noopener" target="_blank">FSS material hosted by the KDI Economic Information and Education Center</a> · <a href="https://news.bizwatch.co.kr/article/market/2026/12/01/0011" rel="noopener" target="_blank">Bizwatch, Dec. 1, 2026</a> · <a href="https://news.mtn.co.kr/article/2026120116275971555" rel="noopener" target="_blank">Money Today Broadcasting, Dec. 1, 2026</a></li>
+<li><b>FSS covered call ETF consumer alert (July 28, 2024): net assets ₩774.8bn at end-2023 → ₩3.7471tn at end-June 2024 (about 4.8×). An ETF targeting an annual 12% distribution on a ₩10,000 investment may distribute only ₩919 over one year despite meeting the target rate if NAV keeps falling. “Premium” in a fund name refers to option premiums, not a superior product.</b> · <a href="https://www.segye.com/newsView/20240728509563" rel="noopener" target="_blank">Segye Ilbo, July 28, 2024</a> · <a href="https://core.asiae.co.kr/article/2024072811543232115" rel="noopener" target="_blank">Asia Business Daily, July 28, 2024</a> · <a href="https://samsungfire.com/download/consumer/ca_d71.pdf" rel="noopener" target="_blank">FSS consumer alert (copy hosted by Samsung Fire &amp; Marine Insurance)</a></li>
+<li><b>ETF distribution sources: stock dividends, bond interest, option premiums, REIT distributions and other sources. Distributions release earnings held inside the ETF; the fund value is reduced by the payout (ex-distribution adjustment).</b> · <a href="https://kbam.co.kr/insights/guide/etf-distribution-explained-beginner-guide" rel="noopener" target="_blank">KB Asset Management, “Why Does an ETF's Price Fall When It Pays a Distribution?”, July 2026</a> · <a href="https://riseetf.co.kr/guid/investor" rel="noopener" target="_blank">RISE ETF investor guide (cash management income and securities lending fees)</a></li>
+<li><b>Example of a fund manager's notice showing the taxable distribution per unit.</b> · <a href="https://www.riseetf.co.kr/cust/notice/149" rel="noopener" target="_blank">RISE ETF, December month-end distribution notice, Dec. 22, 2025</a></li>
+<li><b>KODEX 200 Target Weekly Covered Call (498400) tax treatment: dividend income is taxable; option premium gains may qualify for exemption as gains from domestic exchange-traded derivatives under Article 26-2(4) of Korea's Enforcement Decree of the Income Tax Act. Taxable dividends are distributed first, so the taxable share can range from 0% to 100% by month. Holding-period taxation: on distributions, 15.4% of the lesser of the distribution and the increase in the tax base price; on sales, 15.4% of the lesser of the trading gain and the increase in the tax base price (positive amounts). Illustrative 17% annual distribution assumes about 15% option premium plus 2% dividends.</b> · <a href="https://www.samsungfund.com/etf/lounge/notice-view.do?no=66733" rel="noopener" target="_blank">Samsung Asset Management, tax guidance on domestic equity covered call ETF distributions, Apr. 22, 2025</a></li>
+<li><b>Covered call ETFs with foreign underlying assets and foreign option premium income: taxable distributions in ordinary Korean accounts subject to 15.4% dividend income tax (as described in the article); comprehensive taxation if annual financial income exceeds ₩20m.</b> · <a href="https://economist.co.kr/article/view/ecn202609290049" rel="noopener" target="_blank">The Economist Korea, Sept. 29, 2026</a></li>
+<li><b>Managers calculate distribution yields differently (simple annualization of one month, trailing 12 months, or current month only). Examples: TIGER Dividend Covered Call Active, current month 1.93%; RISE 200 Weekly Covered Call, trailing one-year 18.10%. Korea Investment Management renamed ACE US 500 15% Premium Distribution (Synthetic) to ACE US 500 Daily Target Covered Call (Synthetic) in 2024. Covered call ETF net assets ₩23.7276tn as of May 8, 2026.</b> · <a href="https://www.sedaily.com/article/20042708" rel="noopener" target="_blank">Seoul Economic Daily, May 11, 2026</a></li>
+<li><b>KODEX 200 Target Weekly Covered Call structure: KOSPI 200 holdings plus short weekly KOSPI 200 calls; adjusts the overwrite ratio weekly to pursue 15% annual premium, plus approximately 2% dividends for an illustrative annual distribution of 17% (about 1.42% monthly).</b> · <a href="https://biz.newdaily.co.kr/site/data/html/2025/02/24/2025022400333.amp.html" rel="noopener" target="_blank">New Daily, Feb. 24, 2025</a> · <a href="https://www.heraldk.com/article/2025111916284344258" rel="noopener" target="_blank">Herald Economy, Nov. 19, 2025</a></li>
+<li><b>Differences in the returns of KODEX 200 Target Weekly Covered Call and RISE 200 Weekly Covered Call reflect differences in index participation and distributions, among other features (the report describes both as tracking the same KOSPI 200 index).</b> · <a href="https://stock.pstatic.net/stock-research/invest/17/20260617_invest_125190000.pdf" rel="noopener" target="_blank">Hana Securities ETF report, June 16, 2026</a></li>
+<li><b>One-year total returns through Sept. 9, 2026 (reinvested distributions; Koscom ETF CHECK): PLUS High Dividend +34.58%, PLUS High Dividend Weekly Covered Call −25.89% (gap 60.47 percentage points), RISE 200 High Dividend Covered Call ATM −13.15%, PLUS High Dividend Weekly Fixed Covered Call +3.66%, TIGER Dividend Covered Call Active +128.96%. With no options on the high-dividend index, these high-dividend covered call strategies use KOSPI 200 calls; divergent exposures can lead to losses on both sides.</b> · <a href="https://www.mt.co.kr/stock/2026/09/10/2026090920050794077" rel="noopener" target="_blank">Money Today, Sept. 10, 2026</a></li>
+<li><b>RISE 200 High Dividend Covered Call ATM: buys stocks in the KOSPI 200 High Dividend Index and sells ATM KOSPI 200 calls.</b> · <a href="https://www.riseetf.co.kr/prod/finderDetail/4478" rel="noopener" target="_blank">RISE ETF product page (290080)</a> · <a href="https://www.fnnews.com/news/202607101013200926" rel="noopener" target="_blank">Financial News, July 10, 2026</a></li>
+<li><b>PLUS High Dividend Weekly Fixed Covered Call (0018C0): tracks the KOSPI High Dividend Weekly Fixed Covered Call Index; buys the high-dividend stock basket and sells KOSPI 200 calls at a fixed 30% overwrite ratio.</b> · <a href="https://www.plusetf.co.kr/product/detail?n=006382" rel="noopener" target="_blank">Hanwha Asset Management, PLUS ETF product page</a></li>
+<li><b>RISE 200 Weekly Covered Call (475720): tracks the KOSPI 200 Weekly Covered Call ATM Index, holding a KOSPI 200 portfolio and selling weekly ATM calls.</b> · <a href="https://www.riseetf.co.kr/prod/finderDetail/44G3" rel="noopener" target="_blank">RISE ETF product page (475720)</a></li>
+<li><b>Reference price for cash distributions by ETFs and ETNs: closing price two trading days before the record date less the distribution per share or unit (scheduled amount if not yet final). If the result does not match a permitted tick, round up to the next valid price.</b> · <a href="https://govbrief.kr/scan/KRX000111/30/" rel="noopener" target="_blank">KRX KOSPI Market Business Regulation Enforcement Rules, Article 30(1), item 5, and Article 30(3) (reposted version effective Sept. 14, 2026)</a></li>
+<li>The worked example of ₩14,000 (assumed identical pre-distribution close and NAV), ₩13,688 and ₩13,690; quiz 3 outcomes of −14 and −7.7; two-month outcomes (+2%, −7.1%); 12-month outcomes in four market scenarios; and the ₩10 million interactive example with 30 one-month scenarios are calculations based on the stated rules and assumptions.</li>
+</ol>
+</div>
+</details>
+</div>
+</main>
+<p class="disc">This article is educational material explaining financial and investing terms. It does not recommend buying or selling any ETF. Investment decisions and their consequences remain the reader's responsibility. Check the fund manager's notices and prospectus for distributions, schedules and tax treatment.</p>
+<p class="foot">Market Basics · 33</p>
+</div>
+<script>
+
+(function(){
+  if(window.__mwWords33) return; window.__mwWords33 = true;
+
+  /* UI logic */
+  var pg=document.getElementById('pg');
+  function updateProg(){
+    if(!pg) return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var y=window.scrollY||window.pageYOffset||0;
+    pg.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProg,{passive:true});
+  window.addEventListener('resize',updateProg);
+  updateProg();
+
+  /* UI logic */
+  var openedAt=0;
+  function resetTip(el){ var tp=el.querySelector('.tip'); if(tp){ tp.classList.remove('below'); tp.removeAttribute('style'); } }
+  function clampTip(t){
+    var tip=t.querySelector('.tip'); if(!tip) return;
+    var vw=window.innerWidth, pad=12;
+    var w=Math.min(248, vw-2*pad);
+    tip.style.position='fixed'; tip.style.bottom='auto'; tip.style.transform='none';
+    tip.style.width=w+'px'; tip.style.left='0px'; tip.style.top='0px';
+    var tr=t.getBoundingClientRect();
+    var th=tip.getBoundingClientRect().height;
+    var left=tr.left+tr.width/2-w/2;
+    if(left<pad) left=pad;
+    if(left+w>vw-pad) left=vw-pad-w;
+    var top=tr.top-th-9, below=false;
+    if(top<pad+50){ top=tr.bottom+9; below=true; }
+    var vh=window.innerHeight;
+    if(top+th>vh-pad){ top=vh-pad-th; }
+    if(top<pad){ top=pad; }
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(top)+'px';
+    var tb=tip.getBoundingClientRect();
+    var dx=tb.left-left, dy=tb.top-top;
+    if(dx||dy){ tip.style.left=Math.round(left-dx)+'px'; tip.style.top=Math.round(top-dy)+'px'; }
+    tip.classList.toggle('below', below);
+    var ax=tr.left+tr.width/2-left;
+    ax=Math.max(12, Math.min(w-12, ax));
+    tip.style.setProperty('--ax', Math.round(ax)+'px');
+  }
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function closeTerms(except){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++){ if(open[i]!==except){ open[i].classList.remove('open'); open[i].setAttribute('aria-expanded','false'); resetTip(open[i]); } }
+  }
+  var tipN=0;
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function(t){
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+    var tp=t.querySelector('.tip'); if(tp){ tp.id='tip'+(++tipN); tp.setAttribute('role','tooltip'); t.setAttribute('aria-describedby',tp.id); }
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } if(e.key==='Escape'){ closeTerms(null); } });
+    t.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var willOpen=canHover?true:!t.classList.contains('open');
+      closeTerms(t);
+      t.classList.toggle('open', willOpen);
+      t.setAttribute('aria-expanded', willOpen?'true':'false');
+      if(willOpen){ openedAt=Date.now(); clampTip(t); }
+    });
+    t.setAttribute('aria-expanded','false');
+    if(canHover){
+      t.addEventListener('mouseenter', function(){ closeTerms(t); t.classList.add('open'); t.setAttribute('aria-expanded','true'); openedAt=Date.now(); clampTip(t); });
+      t.addEventListener('mouseleave', function(){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); });
+    }
+    t.addEventListener('focusout', function(){ if(t.classList.contains('open')){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); } });
+  });
+  document.addEventListener('click', function(){ closeTerms(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeTerms(null); });
+  window.addEventListener('scroll', function(){ if(Date.now()-openedAt>700) closeTerms(null); }, {passive:true});
+  window.addEventListener('resize', function(){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++) clampTip(open[i]);
+  });
+
+  /* UI logic */
+  Array.prototype.forEach.call(document.querySelectorAll('.pop'), function(card){
+    var opts=card.querySelectorAll('.opt'), ans=card.querySelector('.popans');
+    var done=false;
+    Array.prototype.forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if(done) return; done=true;
+        Array.prototype.forEach.call(opts, function(o){
+          o.setAttribute('aria-disabled','true');
+          if(o.getAttribute('data-ok')==='1') o.classList.add('ok');
+          else if(o===b) o.classList.add('no');
+        });
+        b.setAttribute('aria-pressed','true');
+        if(ans){
+          ans.hidden=false;
+          var v=ans.querySelector('.verdict');
+          if(v){ v.textContent=(b.getAttribute('data-ok')==='1'?'Correct · ':'Not quite · ')+v.textContent; try{ v.focus({preventScroll:true}); }catch(e){ v.focus(); } }
+        }
+      });
+    });
+  });
+
+
+  /* UI logic */
+  var CS={r:'p5', f:'a', p:'one'};
+  var RET={m15:-0.15, m5:-0.05, z:0, p5:0.05, p15:0.15}, FR={a:1, b:0.5, c:0.3}, PR={one:0.01, two:0.02};
+  var FACE=10000000, FULL=11500000;
+  function grp(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function man(n){ var m=Math.round(n/10000)*10000; return (m<0?'−':'')+'₩'+grp(Math.abs(m)); }
+  function sman(n){ var m=Math.round(n/10000)*10000; return (m>0?'+':(m<0?'−':''))+'₩'+grp(Math.abs(m)); }
+  function pc(x){ var v=Math.round(x*1000)/10; return (v<0?'−':(v>0?'+':''))+String(Math.abs(v))+'%'; }
+  function pp(x){ return String(Math.round(x*1000)/10)+'%'; }
+  function setCb(id, total, text, top){
+    var el=document.getElementById(id); if(!el) return;
+    el.classList.toggle('top', top);
+    var bar=el.querySelector('.bar'); if(bar) bar.style.width=Math.min(100, Math.round(total/FULL*1000)/10)+'%';
+    var em=el.querySelector('em'); if(em) em.textContent=man(total);
+    var cx=el.querySelector('.cx'); if(cx) cx.textContent=text;
+  }
+  function setTxt(id, t){ var el=document.getElementById(id); if(el) el.textContent=t; }
+  function crender(){
+    Array.prototype.forEach.call(document.querySelectorAll('#csim .chip.sv'),function(b){
+      var on=(CS[b.getAttribute('data-k')]===b.getAttribute('data-v')); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var r=RET[CS.r], f=FR[CS.f], p=PR[CS.p];
+    var dist=Math.round(FACE*f*p);
+    var keep=(r>0)?(1-f)*r:r;
+    var etf=Math.round(FACE*(1+keep));
+    var cc=etf+dist, idx=Math.round(FACE*(1+r)), diff=cc-idx;
+    var ri=(idx-FACE)/FACE, rc=(cc-FACE)/FACE;
+    function rp(x){ var v=Math.round(x*1000)/10; return (v<0?'−':(v>0?'+':''))+Math.abs(v).toFixed(1)+'%'; }
+    setCb('cb-idx', idx, '₩10,000,000 × (1 '+(r<0?'− ':'+ ')+pp(Math.abs(r))+') · Return '+rp(ri), idx>cc);
+    setCb('cb-cc', cc, 'ETF '+man(etf)+' + distributions '+man(dist)+' · Return '+rp(rc), cc>idx);
+    setTxt('s-dist', man(dist));
+    setTxt('s-distx', '₩10,000,000 × '+pp(f)+' × '+pp(p));
+    setTxt('s-etf', man(etf));
+    var ex;
+    if(r>0) ex='ETF gains '+pp(keep)+' on a '+pp(r)+' index rise';
+    else if(r<0) ex='ETF falls '+pp(-r)+' with the index';
+    else ex='Index unchanged';
+    setTxt('s-etfx', ex);
+    setTxt('s-diff', diff===0 ? '₩0' : sman(diff));
+    setTxt('s-diffx', diff<0 ? 'Upside surrendered exceeds premium' : (diff>0 ? (r>0 ? 'Premium exceeds upside surrendered' : 'Ahead by the premium received') : 'Premium equals upside surrendered'));
+    var st=document.getElementById('sstat'); if(st) st.classList.toggle('no', diff<0);
+    var msg, fs=pp(f), tail;
+    tail = diff<0 ? ' That is '+man(-diff)+' less than the index ETF.' : (diff>0 ? ' That is '+man(diff)+' more than the index ETF.' : ' The two ETFs finish equal.');
+    if(r>0){
+      msg='With the index up '+pp(r)+', the index ETF is worth '+man(idx)+'. The covered call ETF surrenders '+fs+' of the gain through option settlement. Including the '+man(dist)+' premium paid out as cash, its combined value is '+man(cc)+' ('+rp(rc)+').'+tail;
+      if(f<1) msg+=' The remaining '+pp(1-f)+' of the portfolio retains the index gain.';
+    }else if(r===0){
+      msg='With the index flat, the index ETF remains worth '+man(idx)+'. The covered call ETF receives '+man(dist)+' in premiums, bringing combined value to '+man(cc)+' ('+rp(rc)+'). After distributing the premium, the remaining ETF value is '+man(etf)+'.';
+    }else{
+      msg='With the index down '+pp(-r)+', the index ETF is worth '+man(idx)+'. The covered call ETF also falls with its holdings: its remaining value drops by '+man(FACE-etf)+' to '+man(etf)+'. Including distributions of '+man(dist)+', combined value is '+man(cc)+'. The overall loss is '+man(FACE-cc)+' ('+rp(rc)+'), or '+man(diff)+' less than the index ETF loses.';
+    }
+    setTxt('cmsg', msg);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#csim .chip.sv'),function(b){
+    b.addEventListener('click',function(){ CS[b.getAttribute('data-k')]=b.getAttribute('data-v'); crender(); });
+  });
+  crender();
+})();
+</script>
+</body>
+</html>

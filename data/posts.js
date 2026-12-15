@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-16-basics-13mka2v",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-16",
+    "reportDate": "2026-12-16",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-15T13:07:41.432Z",
+    "legacyImport": false,
+    "title": "Monthly-paying ETFs: Where does the cash come from?",
+    "seoTitle": "Covered Call ETFs in Korea: Distributions, Ex-Distribution Dates and Yields",
+    "subtitle": "",
+    "description": "A guide to Korean covered call ETFs: what funds monthly distributions, how the ex-distribution reference price is set, why distribution yield differs from return, and how option strategies shape gains and losses.",
+    "summary": "KODEX 200 Target Weekly Covered Call announced a ₩312 December payout (2.06% of the Dec. 10 close). NAV falls by the payout on the ex-date, all else equal. Distributions can draw on dividends, option premiums, trading gains or principal. Covered calls surrender upside for a limited downside cushion. This guide explains Korean ETF settlement, ex-date reference prices and taxation, total return, exposure mismatch and a 30-scenario calculator.",
+    "tags": [
+      "etf",
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/en/Snowshagal_Market_Basics_33_Covered_Call_ETF_EN.html",
+    "translationGroup": "2026-12-16-weekly-50v12i",
+    "coverImage": "covers/2026-12-16-basics-13mka2v.webp",
+    "shareCardImage": "covers/share/2026-12-16-basics-13mka2v.jpg",
+    "coverThumbnail": "covers/2026-12-16-basics-13mka2v-450.webp"
+  },
+  {
     "id": "2026-12-16-weekly-50v12i",
     "type": "basics",
     "typeLabel": "시장 입문",
