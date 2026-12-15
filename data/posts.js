@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-15-daily-13c09p3",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-15",
+    "reportDate": "2026-12-15",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-15T09:00:18.236Z",
+    "legacyImport": false,
+    "title": "AI 투자 우려에 코스피 2.36% 하락, 외국인 2조8천억 순매도",
+    "subtitle": "",
+    "description": "오라클 실적 뒤 AI 투자 현금 부담 우려와 추가 금리 인상 경계에 은행주 급락 · 12월 15일 코스피 5,010.04(-2.36%) · 외국인 2조8,029억 순매도(잠정) · 하락 이유와 다음 거래일 확인할 것",
+    "summary": "14일(현지) 미국 정규장에서 필라델피아 반도체지수가 3.07% 내린 데 이어 장 마감 뒤 오라클이 예상을 웃돈 매출과 함께 설비투자 308억달러·잉여현금흐름 244억달러 적자를 내놓으며 AI 투자 부담 우려가 이어짐 · 무살렘 세인트루이스 연은 총재의 추가 금리 인상 필요 발언과 국고채 2·10년물 역전 속에 4대 금융지주가 6~7%대 급락 · 코스피는 10시 10분대 12거래일 만에 5,000선을 내준 뒤 13시 30분대 4,899.99까지 밀렸다가 110포인트를 되찾아 5,010.04(-2.36%) 마감 · 정규장 잠정치로 외국인 2조8,029억 순매도(8거래일째, 이번 연속 매도 중 최대), 개인 1조6,905억·기타법인 등 8,109억·기관 3,015억 순매수, 프로그램 비차익 2조4,867억 순매도 · 다음 거래일은 외국인 순매도 1조원 미만, SK하이닉스 주가와 자사주 취득 결과, 15일 종가 위 마감을 확인",
+    "takeaway": "AI 투자 부담과 추가 금리 인상 경계 속 외국인이 8거래일 중 가장 많이 판 장",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "ai"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-15_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-15-daily-13c09p3.webp",
+    "shareCardImage": "covers/share/2026-12-15-daily-13c09p3.jpg",
+    "coverThumbnail": "covers/2026-12-15-daily-13c09p3-450.webp"
+  },
+  {
     "id": "2026-12-15-note-12eigaz",
     "type": "note",
     "typeLabel": "Investment Insights",
