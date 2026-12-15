@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-16-note-j01ind",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-16",
+    "reportDate": "2026-12-16",
+    "registeredDate": "2026-12-15",
+    "registeredAt": "2026-12-15T14:23:48.752Z",
+    "legacyImport": false,
+    "title": "Cheaper oil, but Korea's core inflation is seen at 2.4% in late 2027. BOK forecasts 2.2% in 2028.",
+    "seoTitle": "Cheaper Oil, but Korea's Core Inflation Is Seen at 2.4% in Late 2027",
+    "subtitle": "",
+    "description": "If petroleum product prices stay at November levels, their contribution to South Korea's CPI inflation bottoms out in April–June 2027. Price increases for daily necessities are still expected to be unusually frequent in 2027. The Bank of Korea projects core inflation of 2.4% in H2 2027 and 2.2% in 2028.",
+    "summary": "Korea cut refinery wholesale price caps by KRW 60/L on Dec. 12. If petroleum prices stay at Nov. levels, their CPI contribution falls from +0.44 pp to a Q2 2027 average of −0.28 pp (our calculation). BOK microdata show price increases at 9.1% frequency in Jan.–Oct. 2026 vs. 6.6% historically. Household goods see above-normal frequency through Q2 2027, processed foods all year. The BOK sees core inflation at 2.4% in H2 2027 and 2.2% in 2028 as cost pass-through and demand pressures persist.",
+    "tags": [
+      "korea",
+      "price",
+      "oil"
+    ],
+    "readingMinutes": 28,
+    "href": "reports/en/20261216_Investment_Insight_Oil_Down_Korea_Core_Inflation_EN.html",
+    "translationGroup": "2026-12-16-note-13otvo5",
+    "coverImage": "covers/2026-12-16-note-j01ind.webp",
+    "shareCardImage": "covers/share/2026-12-16-note-j01ind.jpg",
+    "coverThumbnail": "covers/2026-12-16-note-j01ind-450.webp"
+  },
+  {
     "id": "2026-12-16-note-13otvo5",
     "type": "note",
     "typeLabel": "투자 인사이트",
