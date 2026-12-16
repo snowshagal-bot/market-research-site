@@ -59,13 +59,16 @@ function existingDetails(body) {
 /**
  * What to do with the alert issue after one run.
  * issue: the open alert issue ({ number, body }) or null.
- * result: what scripts/sync-disclosures.mjs wrote (ok, targetDate, beginDate, endDate, report).
+ * result: what scripts/sync-disclosures.mjs wrote (ok, targetDate, beginDate, endDate, failedDates?, report).
  * Returns { action: 'none' | 'create' | 'update' | 'close' | 'comment', body?, comment? }.
  */
 export function planAlert({ issue = null, result, runUrl }) {
   if (!result?.ok) {
     const known = issue ? (pendingDates(issue.body) || []) : [];
-    const target = ISO_DATE.test(String(result?.targetDate || '')) ? [result.targetDate] : [];
+    // The days that actually failed when the run says so (one request per day),
+    // otherwise the run's target date.
+    const failedDates = Array.isArray(result?.failedDates) ? result.failedDates.filter(day => ISO_DATE.test(String(day))) : [];
+    const target = failedDates.length ? failedDates : ISO_DATE.test(String(result?.targetDate || '')) ? [result.targetDate] : [];
     const pending = [...new Set([...known, ...target])].sort();
     const body = `${header(pending)}\n\n${details(result, runUrl)}`;
     if (!issue) return { action: 'create', body };
