@@ -1,4 +1,5 @@
 import { currentKstYearMonth, loadCalendarMonth } from '../_calendar-data.js';
+import { EDGE_TTL, edgeCachedGet } from '../_edge-cache.js';
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -12,7 +13,7 @@ function json(data, status = 200, headers = {}) {
   });
 }
 
-export async function onRequestGet({ request, env, now = new Date() }) {
+async function readFresh({ request, env, now = new Date() }) {
   const url = new URL(request.url);
   const current = currentKstYearMonth(now);
 
@@ -29,3 +30,7 @@ export async function onRequestGet({ request, env, now = new Date() }) {
 
   return json(await loadCalendarMonth(env, { year: queryYear, month: queryMonth, now }));
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('calendar', readFresh, { ttl: EDGE_TTL.page });

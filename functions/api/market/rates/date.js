@@ -6,6 +6,7 @@ import {
   domesticRatesErrorResponse,
   requireDomesticRatesDb
 } from './_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../../_edge-cache.js';
 
 // A day's yields never change after KOFIA's afternoon publication (a rare
 // correction excepted), but `latest` moves once a day: keep both short.
@@ -16,7 +17,7 @@ const CACHE_CONTROL = 'public, max-age=60, s-maxage=300';
  * day's KOFIA yields as published, or the newest stored day. 404 when the date
  * has no row; 503 until the migration is applied.
  */
-export async function onRequestGet({ request, env }) {
+async function readFresh({ request, env }) {
   const date = new URL(request.url).searchParams.get('date') || '';
   if (date !== 'latest' && !isValidMarketDate(date)) {
     return json({ error: 'INVALID_DATE', message: 'date는 YYYY-MM-DD 또는 latest여야 합니다.' }, 400);
@@ -33,3 +34,7 @@ export async function onRequestGet({ request, env }) {
     return domesticRatesErrorResponse(error);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-rates', readFresh, { ttl: EDGE_TTL.api });

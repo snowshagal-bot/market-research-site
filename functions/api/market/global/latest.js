@@ -9,6 +9,7 @@ import {
   orderRows,
   requireGlobalLatestDb
 } from './_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../../_edge-cache.js';
 
 // Short enough to follow a 30-minute collector; the ETag answers revalidations.
 const CACHE_CONTROL = 'public, max-age=30, s-maxage=60';
@@ -23,7 +24,7 @@ const CACHE_CONTROL = 'public, max-age=30, s-maxage=60';
  * x-global-latest-served-at is when this body was read, so a page can judge
  * freshness against the server's clock when its own runs behind.
  */
-export async function onRequestGet({ request, env, now = new Date() }) {
+async function readFresh({ request, env, now = new Date() }) {
   try {
     const db = await requireGlobalLatestDb(env);
     const result = await db.prepare(`SELECT code, as_of, retrieved_at, payload_json, published_at FROM ${GLOBAL_LATEST_TABLE}`).all();
@@ -39,3 +40,7 @@ export async function onRequestGet({ request, env, now = new Date() }) {
     return globalErrorResponse(error);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-global', readFresh, { ttl: EDGE_TTL.api });

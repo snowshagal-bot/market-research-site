@@ -244,6 +244,8 @@ The shared middleware injects `/assets/engagement.js` only into successful publi
 
 Each row represents one temporary page-load UUID and contains only path, connection-location country code, page language, server timestamps, foreground active milliseconds, and maximum scroll percentage. Country comes only from `request.cf.country` (fallback `XX`). The system does not store IP addresses, cookies, names, emails, login data, fingerprints, advertising IDs, persistent visitor IDs, or cross-site identifiers. Country is network location, not nationality.
 
+The tracker sends a heartbeat every 5 minutes while the page is visible (`HEARTBEAT_MS`; it was 30 seconds before 2026-12) and always sends on `visibilitychange`, `blur` and `pagehide`. Ordinary leaves and tab switches therefore keep full reading time; only a tab that crashes or is killed can lose up to 5 minutes. This keeps the tracker well inside the free plan's 100,000 requests and 100,000 D1 row writes per day.
+
 `GET /api/engagement-stats?days=1|7|28` requires an authenticated administrator session (`requireAdmin`), reads the same D1 binding, and returns `private, no-store` aggregates to `/admin/analytics/`.
 
 ### Admin announcements on the existing D1 binding
@@ -437,6 +439,23 @@ Reports carry most pictures as inline base64. The middleware moves every image o
 **After publishing or replacing a report with large inline images**, run the script, check `node scripts/extract-report-images.mjs --check`, and commit `report-images/` with `data/report-images.json`. The admin publisher does not run it: a Worker cannot hash a multi-megabyte report within the free CPU limit, and a separate bot commit would race the publisher's `force: false` ref update. Recent Daily reports have no images above the threshold.
 
 `_routes.json` excludes only image folders (`/covers/*`, `/report-images/*`, `/assets/brand/*`, `/assets/social/*`). Scripts, styles and `/data/*` stay on Functions so the admin-host allow-list in the middleware still applies to them. Excluded paths no longer receive the middleware's Preview `X-Robots-Tag` header.
+
+### Market data edge cache and D1 reads
+
+A Pages Function response is never cached at the edge by itself; its `s-maxage` does nothing. Before 2026-12, every market page view and every market API call re-ran its D1 queries, including scans of all of `market_close_snapshots` (the archive, indicator, date and `/market/` pages, `/api/market/dates`) and a `sqlite_master` probe per optional table. With hundreds of sessions that put D1 at 75% of the free plan's 5 million rows read per day.
+
+`functions/_edge-cache.js` keeps those answers in the existing Cloudflare Cache API (named cache `snowshagal-edge-v1`), per hostname and per data center. No binding, table or migration is required.
+
+- Cached: `/market/` date, archive, indicator, sector and flow pages (`edgeCachedResponse`), the `/api/market/*` read APIs, `/api/calendar`, `/api/announcements` and `/api/disclosures/feed` (`edgeCachedGet`), the middleware's initial data for `/market/` and `/` (`edgeCachedValue`), the final-session index shared by the indicator loaders, and the admin disclosure totals.
+- Lifetimes (`EDGE_TTL`): APIs and initial data 5 minutes, pages 10 minutes, session pages older than 7 days 6 hours, calendar 10 minutes, admin disclosure totals 1 hour.
+- Only `200` GET responses without `Set-Cookie` are stored. Responses carry `X-Edge-Cache: HIT|MISS`; the original `Cache-Control` and `ETag` are kept, so browsers behave as before.
+- Every cache key includes a data version kept in the same cache. A successful `POST`/`PUT`/`PATCH`/`DELETE` under `/api/market/`, `/api/admin/`, `/api/disclosures/` or `/api/calendar/` bumps it (`changesCachedData` in the middleware), so the data center that took the write serves fresh data at once. Other data centers show it within the lifetime above (at most 10 minutes for a new session page).
+- `functions/_table-check.js` remembers that an optional table exists for the life of the isolate, so the `sqlite_master` probe runs once instead of on every request.
+- Without `caches` (unit tests, local tools) every helper calls the handler directly.
+
+Measured locally with 240 sessions (`wrangler pages dev`, rows read per request; after = first miss / later hits within the lifetime): archive 377 → 377 / 0, KOSPI page 329 → 283 / 0, session page 245 → 63 / 0, `/market/` 726 → 544 / 0, home 117 → 69 / 0, `/api/market/dates` 240 → 0, `/api/market/latest` 49 → 0, `/api/announcements` 29 → 0.
+
+To check a page in Production: `curl -sI https://snowshagal.com/market/archive/ | grep -i x-edge-cache` twice; the second answer should be `HIT`.
 
 ### Verification after an approved HTML correction
 

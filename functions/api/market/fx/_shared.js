@@ -13,6 +13,7 @@
  */
 import { json } from '../_shared.js';
 import { isMarketYearSupported, isTradingDate, kstParts, parseDate } from '../../../_trading-calendar.js';
+import { tableExists as hasTable } from '../../../_table-check.js';
 
 export const FX_CLOSE_TABLE = 'market_fx_close';
 export const FX_CLOSE_SCHEMA_VERSION = '1.0.0';
@@ -199,8 +200,8 @@ export function validateFxCloseDocument(document, now = Date.now()) {
 
 /* ------------------------------------------------------------ storage */
 
-async function tableExists(db) {
-  return Boolean(await db.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1`).bind(FX_CLOSE_TABLE).first());
+function tableExists(db) {
+  return hasTable(db, FX_CLOSE_TABLE);
 }
 
 /**
