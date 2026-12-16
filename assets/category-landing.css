@@ -121,6 +121,13 @@
   line-height: 1.55;
 }
 
+/* Korean titles and blurbs break between words, not inside them. */
+.category-page .report-title,
+.category-page .report-subtitle {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .category-page .report-tags {
   margin-top: 8px;
   font-size: 12px;
@@ -360,8 +367,32 @@
     -webkit-line-clamp: 2;
   }
 
+  /* On a phone the category and date sit on one line above the title, so the
+     title gets the full width and the date no longer wraps in a narrow column. */
   .category-page .report-item {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    row-gap: 6px;
     padding: 18px 0;
+  }
+
+  .category-page .report-item > :first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  .category-page .report-item > :first-child .report-date {
+    margin-top: 0;
+  }
+
+  .category-page .report-subtitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
   .category-page .report-item[data-latest="true"] {

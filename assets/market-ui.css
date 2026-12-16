@@ -57,6 +57,10 @@ html[data-theme="dark"] .market-close-page {
   column-gap: 18px;
 }
 .market-date-page [id^="market-section-"], .market-archive-page [id^="archive-"], .market-archive-page #indicators { scroll-margin-block-start: 16px; }
+/* The phone header stays pinned at 72px, so a jump lands below it. */
+@media (max-width: 760px) {
+  .market-date-page [id^="market-section-"], .market-archive-page [id^="archive-"], .market-archive-page #indicators { scroll-margin-block-start: calc(88px + env(safe-area-inset-top, 0px)); }
+}
 
 .market-close-page .mk-head { padding-top: clamp(14px, 2.2vw, 30px); }
 .market-close-page .mk-head h1 {

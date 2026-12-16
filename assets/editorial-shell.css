@@ -316,6 +316,10 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
     gap: 0;
     overflow: visible;
     z-index: 2;
+    /* site.css fades the right edge of the old scrolling quick nav; this bar
+       holds five fixed items and the last one should not be dimmed. */
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .editorial-header .mobile-quick-nav a {
     display: flex;
@@ -390,9 +394,9 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-home-page .today-strip .today-item:nth-child(n+3) { border-top: 1px solid var(--ed-rule); }
   .editorial-home-page .today-strip .today-item:nth-child(3) { padding-left: 0; }
   .editorial-home-page .today-strip .today-item:first-child { padding-left: 0; }
-  .editorial-home-page .today-strip :is(.today-label, .today-change) { font-size: 10px; }
+  .editorial-home-page .today-strip :is(.today-label, .today-change) { font-size: 11px; }
   .editorial-home-page .today-strip .today-value { font-size: clamp(14px, 4.1vw, 18px); }
-  .editorial-home-page .today-strip .today-basis { font-size: 9px; }
+  .editorial-home-page .today-strip .today-basis { font-size: 10px; }
   .editorial-home-page .today-strip .today-item-link { min-height: 44px; }
   .editorial-home-page .today-takeaway-row { flex-direction: row; align-items: baseline; gap: 5px 8px; }
   .editorial-home-page .today-takeaway-label { flex-shrink: 0; }

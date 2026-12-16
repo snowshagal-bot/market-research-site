@@ -400,6 +400,17 @@ html[data-theme="dark"] .site-footer-brand-owl {
     width: 100%;
   }
 
+  /* Each footer link is its own 40px row so a thumb does not hit the next one. */
+  .site-footer-nav {
+    gap: 0;
+  }
+
+  .site-footer-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
   .footer-nav-col {
     align-items: flex-start;
     gap: 8px;
