@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-17-note-g1juu6",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-17",
+    "reportDate": "2026-12-17",
+    "registeredDate": "2026-12-17",
+    "registeredAt": "2026-12-16T20:40:25.464Z",
+    "legacyImport": false,
+    "title": "USD/KRW fell despite three months of foreign selling. In December, it rose 30 won in five sessions.",
+    "seoTitle": "USD/KRW Rises 30 Won in Five Sessions Amid Foreign Selling",
+    "subtitle": "",
+    "description": "USD/KRW rose 29.8 won on Dec. 10–16 amid dollar strength, faster foreign selling, slower exporter dollar sales and EWY's payout. We compare 16 past windows.",
+    "summary": "Dec. 10–16: USD/KRW rose 1,320.0→1,349.8 (+2.3% vs. DXY +1.1%) as DXY hit a 21-month high after a Fed hike, foreign KOSPI net selling hit ₩7.86tn (1.7× Sept.–Nov. daily avg.), exporter dollar sales reportedly slowed and EWY's $2.33bn payout loomed. In Sept.–Nov., ₩54tn in net selling coincided with a 43.1-won decline; 16 similar five-session windows split 9 up/7 down. The BOK cited growth and exporter dollar sales since Nov. Gains retraced 38%/90%; November saw net foreign buying.",
+    "tags": [
+      "korea",
+      "foreign-investors",
+      "flows",
+      "fx"
+    ],
+    "readingMinutes": 22,
+    "href": "reports/en/20261217_Investment_Insight_Foreign_Selling_Won_EN.html",
+    "translationGroup": "2026-12-17-note-121m0yk",
+    "coverImage": "covers/2026-12-17-note-g1juu6.webp",
+    "shareCardImage": "covers/share/2026-12-17-note-g1juu6.jpg",
+    "coverThumbnail": "covers/2026-12-17-note-g1juu6-450.webp"
+  },
+  {
     "id": "2026-12-17-note-121m0yk",
     "type": "note",
     "typeLabel": "투자 인사이트",
