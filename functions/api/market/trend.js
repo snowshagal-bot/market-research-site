@@ -1,6 +1,7 @@
 import { TABLE_NAME, MarketDbError, ensureMarketTable, fingerprint, isValidMarketDate, json } from './_shared.js';
 import { DOMESTIC_RATES_TABLE, DOMESTIC_RATE_CODES, domesticRatesDayDto } from './rates/_shared.js';
 import { loadFxCloseValues } from './fx/_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../_edge-cache.js';
 
 /**
  * GET /api/market/trend[?end=YYYY-MM-DD]: the small trend lines on /market/.
@@ -71,7 +72,7 @@ export async function loadTrend(db, end = null) {
   return { sessions: TREND_SESSIONS, end_date: dates[dates.length - 1] || null, dates, series };
 }
 
-export async function onRequestGet({ request, env }) {
+async function readFresh({ request, env }) {
   const url = new URL(request.url);
   const end = url.searchParams.get('end');
   if (end !== null && !isValidMarketDate(end)) {
@@ -92,3 +93,7 @@ export async function onRequestGet({ request, env }) {
     return json({ error: 'READ_FAILED', message: 'Market Close 추이를 불러오지 못했습니다.' }, 500);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-trend', readFresh, { ttl: EDGE_TTL.api });

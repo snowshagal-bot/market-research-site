@@ -32,6 +32,7 @@ import '../assets/market-company-data.js';
 import { TABLE_NAME, ensureMarketTable, normalizeKrwPairs } from './api/market/_shared.js';
 import { applyFxClose } from './api/market/_fx-merge.js';
 import { temporaryDataPage } from './_temporary-page.js';
+import { EDGE_TTL, EDGE_TTL_HEADER, edgeCachedResponse, edgeCachedValue } from './_edge-cache.js';
 import { loadFxCloseDay, loadFxCloseDays } from './api/market/fx/_shared.js';
 import { aggregateKrxGroups } from './api/market/_aggregate.js';
 import { loadTrend } from './api/market/trend.js';
@@ -1316,7 +1317,20 @@ export async function onMarketPageRequest(context, { loadPostsFn, budgetMs = MAR
   const route = parseMarketPagePath(url.pathname);
   if (!route) return context.next();
   if (!route.canonical) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+  // Same path, same page for every reader: keep the finished HTML at the edge
+  // (_edge-cache.js) so a crawler's or reader's repeat costs no D1 reads.
+  return edgeCachedResponse(context, 'market-page', () => renderMarketRoute(context, route, url, { loadPostsFn, budgetMs, trendBudgetMs }), { ttl: EDGE_TTL.page });
+}
 
+/** A session settles once it is a week old: its page can stay cached longer. */
+export function marketPageTtl(date, now = new Date()) {
+  if (!ISO_DATE.test(String(date || ''))) return EDGE_TTL.page;
+  const ageMs = now.getTime() - Date.parse(`${date}T00:00:00+09:00`);
+  return ageMs > 7 * 24 * 60 * 60 * 1000 ? EDGE_TTL.settled : EDGE_TTL.page;
+}
+
+async function renderMarketRoute(context, route, url, { loadPostsFn, budgetMs, trendBudgetMs }) {
+  const { request, env } = context;
   try {
     if (route.indicator?.funds) {
       // A guided fund page names related reads (no latest-session block: KOFIA publishes a day later).
@@ -1403,7 +1417,7 @@ export async function onMarketPageRequest(context, { loadPostsFn, budgetMs = MAR
       marketFunds,
       trend,
       card: cardMeta
-    }));
+    }), 200, { [EDGE_TTL_HEADER]: String(data.next ? marketPageTtl(route.date) : EDGE_TTL.page) });
   } catch (error) {
     console.error('market date page unavailable', error);
     return temporaryDataPage('market', route.lang);
@@ -2734,11 +2748,24 @@ export async function loadDomesticRateIndicator(env, { budgetMs = MARKET_DATE_TI
     const db = await ensureMarketTable(env, { readOnly: true });
     const [days, result] = await Promise.all([
       loadDomesticRatesDays(env),
-      db.prepare(`SELECT market_date, ${OPTIONAL_INDICATOR_CLOSES_SQL} AS optional_closes FROM ${TABLE_NAME} WHERE status = 'final' ORDER BY market_date DESC`).all()
+      loadFinalSessionIndex(db)
     ]);
-    const rows = (result?.results || []).filter(row => ISO_DATE.test(String(row?.market_date || '')));
+    const rows = result.filter(row => ISO_DATE.test(String(row?.market_date || '')));
     return { days, rows };
   })(), budgetMs);
+}
+
+/**
+ * Every final session's date and optional closes, newest first: what the
+ * domestic rate and market fund pages need for their session links and the
+ * related-indicator list. The same for all of those pages, so one read of the
+ * whole Market Close table serves them all for a few minutes (_edge-cache.js).
+ */
+async function loadFinalSessionIndex(db) {
+  return edgeCachedValue('final-session-index', EDGE_TTL.page, async () => {
+    const result = await db.prepare(`SELECT market_date, ${OPTIONAL_INDICATOR_CLOSES_SQL} AS optional_closes FROM ${TABLE_NAME} WHERE status = 'final' ORDER BY market_date DESC`).all();
+    return Array.isArray(result?.results) ? result.results : [];
+  }, { keep: rows => Array.isArray(rows) && rows.length > 0 });
 }
 
 /** A final record's own one-line takeaway ({ ko, en }), or null. */
@@ -2760,9 +2787,9 @@ export async function loadMarketFundIndicator(env, { budgetMs = MARKET_DATE_TIME
     const db = await ensureMarketTable(env, { readOnly: true });
     const [days, result] = await Promise.all([
       loadMarketFundsDays(env),
-      db.prepare(`SELECT market_date, ${OPTIONAL_INDICATOR_CLOSES_SQL} AS optional_closes FROM ${TABLE_NAME} WHERE status = 'final' ORDER BY market_date DESC`).all()
+      loadFinalSessionIndex(db)
     ]);
-    const rows = (result?.results || []).filter(row => ISO_DATE.test(String(row?.market_date || '')));
+    const rows = result.filter(row => ISO_DATE.test(String(row?.market_date || '')));
     return { days, rows };
   })(), budgetMs);
 }

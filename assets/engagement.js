@@ -1,7 +1,13 @@
 (() => {
   const HOST = 'snowshagal.com';
   const ENDPOINT = '/api/engagement';
-  const HEARTBEAT_MS = 30000;
+  // Reading time is sent when the page goes to the background, loses focus or
+  // closes (visibilitychange, blur, pagehide), which covers nearly every visit.
+  // The timer is only a safety net for a long read that ends without any of
+  // those (a crashed tab): every 5 minutes, not every 30 seconds. Each send is
+  // a Worker request and a D1 write, and both have a daily cap on the free
+  // plan; at 30 seconds a 10-minute read cost 20 of each, now 2 or 3.
+  const HEARTBEAT_MS = 5 * 60 * 1000;
   const SCROLL_INPUT_WINDOW_MS = 1500;
   const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ']);
 

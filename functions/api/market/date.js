@@ -1,7 +1,8 @@
 import { TABLE_NAME, MarketDbError, ensureMarketTable, formatMarketResponse, isValidMarketDate, json } from './_shared.js';
 import { loadFxCloseDay } from './fx/_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../_edge-cache.js';
 
-export async function onRequestGet({ request, env }) {
+async function readFresh({ request, env }) {
   try {
     const url = new URL(request.url);
     const date = url.searchParams.get('date');
@@ -22,3 +23,7 @@ export async function onRequestGet({ request, env }) {
     return json({ error: 'READ_FAILED', message: 'Market Close 데이터를 불러오지 못했습니다.' }, 500);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-date', readFresh, { ttl: EDGE_TTL.api });

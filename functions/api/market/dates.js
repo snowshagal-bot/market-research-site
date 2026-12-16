@@ -1,6 +1,7 @@
 import { TABLE_NAME, MarketDbError, ensureMarketTable, fingerprint, json } from './_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../_edge-cache.js';
 
-export async function onRequestGet({ request, env }) {
+async function readFresh({ request, env }) {
   try {
     const db = await ensureMarketTable(env, { readOnly: true });
     const result = await db.prepare(`SELECT market_date FROM ${TABLE_NAME} ORDER BY market_date DESC`).all();
@@ -31,3 +32,7 @@ export async function onRequestGet({ request, env }) {
     return json({ error: 'READ_FAILED', message: 'Market Close 날짜 목록을 불러오지 못했습니다.' }, 500);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-dates', readFresh, { ttl: EDGE_TTL.api });

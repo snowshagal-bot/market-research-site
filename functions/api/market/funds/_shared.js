@@ -15,6 +15,7 @@
  */
 import { json } from '../_shared.js';
 import { isMarketYearSupported, isTradingDate, kstParts, parseDate } from '../../../_trading-calendar.js';
+import { tableExists as hasTable } from '../../../_table-check.js';
 
 export const MARKET_FUNDS_TABLE = 'market_funds';
 export const MARKET_FUNDS_SCHEMA_VERSION = '1.0.0';
@@ -241,8 +242,8 @@ export function validateMarketFundsDocument(document, now = Date.now()) {
 
 /* ------------------------------------------------------------ storage */
 
-async function tableExists(db) {
-  return Boolean(await db.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1`).bind(MARKET_FUNDS_TABLE).first());
+function tableExists(db) {
+  return hasTable(db, MARKET_FUNDS_TABLE);
 }
 
 /**

@@ -10,6 +10,7 @@
  */
 import { fingerprint, json } from '../_shared.js';
 import { isTradingDate } from '../../../_trading-calendar.js';
+import { tableExists as hasTable } from '../../../_table-check.js';
 
 export const GLOBAL_LATEST_TABLE = 'market_global_latest';
 export const GLOBAL_LATEST_SCHEMA_VERSION = '1.0.0';
@@ -218,7 +219,7 @@ export async function requireGlobalLatestDb(env) {
   }
   let table;
   try {
-    table = await db.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1`).bind(GLOBAL_LATEST_TABLE).first();
+    table = await hasTable(db, GLOBAL_LATEST_TABLE);
   } catch (_) {
     throw new GlobalLatestError('GLOBAL_LATEST_SCHEMA_NOT_READY', 'Global Latest 스키마를 확인할 수 없습니다.', 503);
   }

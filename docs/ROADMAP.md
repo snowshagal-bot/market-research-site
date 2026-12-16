@@ -434,6 +434,7 @@ Refine `/admin/` and `/admin/manage/` only when recurring operational pain point
 
 - **Comment Moderation & Spam Protection**: Monitor guest comments; add lightweight moderation or rate-limit tightening only if real spam or abusive content appears.
 - **D1 Database Maintenance**: Periodic review of comment and engagement storage metrics.
+- **Market summary table (optional)**: If D1 reads approach the free limit again even with the edge cache, precompute the per-session index and indicator series into a small summary table written at publish time, so a cache miss reads a constant number of rows. This needs a new D1 table and the owner's approval.
 
 ## Later, When Traffic Justifies It
 

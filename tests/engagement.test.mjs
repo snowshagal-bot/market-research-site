@@ -227,3 +227,35 @@ test('stats API authenticates, handles empty and populated D1, and leaves commen
   const unauthorized = await getStats({ request: new Request('https://admin.snowshagal.com/api/engagement-stats?days=7'), env: { ...authEnv, COMMENTS_DB: new MockDb() } });
   assert.equal(unauthorized.status, 401);
 });
+
+test('reading time goes out when the page is left; the timer is a 5-minute safety net, not a 30-second heartbeat', async () => {
+  const source = await readFile(new URL('../assets/engagement.js', import.meta.url), 'utf8');
+  const docListeners = new Map();
+  const winListeners = new Map();
+  const intervals = [];
+  const sent = [];
+  let clock = 0;
+  const doc = {
+    hidden: false, body: { scrollHeight: 1000, offsetHeight: 1000, scrollTop: 0 },
+    documentElement: { scrollHeight: 1000, offsetHeight: 1000, clientHeight: 400, scrollTop: 0 },
+    hasFocus: () => true,
+    addEventListener: (name, handler) => docListeners.set(name, handler)
+  };
+  const win = {
+    location: { hostname: 'snowshagal.com', pathname: '/reports/sample' }, document: doc, innerHeight: 400, scrollY: 0,
+    crypto: { randomUUID: () => UUID }, performance: { now: () => clock },
+    fetch: (url, init) => { sent.push(JSON.parse(init.body)); return Promise.resolve(new Response()); },
+    addEventListener: (name, handler) => winListeners.set(name, handler),
+    setInterval: (fn, ms) => { intervals.push(ms); return 1; }, clearInterval() {}
+  };
+  win.window = win;
+  vm.runInNewContext(source, { window: win, document: doc, console, Date, Math, JSON, Promise });
+  assert.deepEqual(intervals, [5 * 60 * 1000]);
+  clock = 10 * 60 * 1000;
+  doc.hidden = true;
+  docListeners.get('visibilitychange')();
+  assert.equal(sent.length, 1, 'leaving the tab sends the reading time once');
+  assert.equal(sent[0].active_ms, 10 * 60 * 1000);
+  winListeners.get('pagehide')();
+  assert.equal(sent.length, 1, 'nothing changed since, so closing sends nothing more');
+});
