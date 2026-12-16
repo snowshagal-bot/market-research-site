@@ -443,9 +443,9 @@ html[data-theme="dark"] {
      and above the 56px bottom bar it would leave little room for the month, so
      it scrolls with the page. */
   .calendar-toolbar-section { position: static; }
+  /* market-ui.css already makes these 44px tall; widen the arrows to match. */
   .calendar-nav-btn { width: 44px; height: 44px; }
-  .calendar-today-btn { min-height: 40px; padding: 0 14px; font-size: 12px; }
-  .calendar-filter-btn { min-height: 40px; font-size: 12px; }
+  .calendar-today-btn, .calendar-filter-btn { font-size: 12px; }
   .day-today-tag { font-size: 9px; }
   .calendar-toolbar {
     flex-direction: column;
