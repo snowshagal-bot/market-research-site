@@ -1446,6 +1446,7 @@ const SECTORS_COPY = {
     basis: 'KRX 업종·테마 지수 종가 기준 · 매 거래일 마감 후 갱신',
     note: '지수 가격의 등락률이며, 투자자별 매매동향(수급)이 아닙니다.',
     sections: ['업종지수 등락률', '테마지수 등락률', '최근 5거래일 누적', '최근 20거래일 누적'],
+    stale: (date, newest, n) => `KRX 업종·테마 지수가 ${date} 이후 ${n}거래일째 들어오지 않아, 마지막으로 받은 ${date} 마감 기준으로 보여드립니다. 가장 최근 마감 기록은 ${newest}입니다.`,
     window: (start, end, n) => `${start} – ${end} · 게시된 ${n}거래일 기준`,
     session: '이날 전체 마감 기록', archive: '전체 마감 기록',
     title: date => `오늘 업종별 등락률·KRX 테마지수 순위 (${dateParts(date).m}월 ${dateParts(date).d}일) | Snowshagal`,
@@ -1466,6 +1467,7 @@ const SECTORS_COPY = {
     basis: 'KRX sector and theme index closes · Updated after every session',
     note: 'Index price moves, not investor flows.',
     sections: ['Sector Indices', 'Theme Indices', 'Last 5 Sessions, Cumulative', 'Last 20 Sessions, Cumulative'],
+    stale: (date, newest, n) => `KRX sector and theme indices have not come in for the ${n} session${n === 1 ? '' : 's'} since ${date}, so these figures are from the ${date} close, the last we received. The newest session on record is ${newest}.`,
     window: (start, end, n) => `${start} – ${end} · ${n} published sessions`,
     session: 'Full record for this session', archive: 'All sessions',
     title: date => `Korea Sector & Theme Index Rankings, ${longDate(date, 'en')} | Snowshagal`,
@@ -1484,15 +1486,20 @@ function rankedBy(items, field) {
 
 /**
  * The figures the page shows, from the newest final rows (newest first, each
- * { market_date, published_at, krx_groups }), or null when the newest
- * session carries no sectors.
+ * { market_date, published_at, krx_groups }), or null when none of them
+ * carries sectors. When the newest sessions came without KRX groups (the
+ * collector could not reach KRX), the page shows the newest session that has
+ * them, with stale set and newestDate naming the newest published session,
+ * so the reader sees how old the figures are instead of a 404.
  */
 export function marketSectorsView(rows) {
-  const latest = rows[0];
-  if (!latest || !rankedBy(latest.krx_groups?.sectors, 'change_pct').length) return null;
+  const at = rows.findIndex(row => rankedBy(row?.krx_groups?.sectors, 'change_pct').length);
+  if (at < 0) return null;
+  const latest = rows[at];
+  const held = rows.slice(at);
   const period = (sessions) => {
-    if (rows.length < sessions) return null;
-    const window = rows.slice(0, sessions).reverse();
+    if (held.length < sessions) return null;
+    const window = held.slice(0, sessions).reverse();
     const groups = aggregateKrxGroups(window.map(row => ({ krx_groups: row.krx_groups })), window.length, sessions);
     const complete = (items) => (items || []).filter(item => item.complete);
     return { start: window[0].market_date, end: window.at(-1).market_date, sessions, sectors: complete(groups.sectors), themes: complete(groups.themes) };
@@ -1500,6 +1507,9 @@ export function marketSectorsView(rows) {
   return {
     date: latest.market_date,
     publishedAt: latest.published_at || '',
+    stale: at > 0,
+    newestDate: rows[0].market_date,
+    missingSessions: at,
     sectors: rankedBy(latest.krx_groups.sectors, 'change_pct'),
     themes: rankedBy(latest.krx_groups.themes, 'change_pct'),
     week: period(5),
@@ -1563,6 +1573,7 @@ export function renderMarketSectorsMain(view, lang) {
     meta: [`${dotDate(view.date, lang)} · ${sc.basis}`, sc.note.replace(/^\*\s*/, '')]
   })}
   <div class="market-wrap market-dashboard">
+    ${view.stale ? `<p class="market-fallback-notice market-sectors-stale" role="status">${html(sc.stale(dotDate(view.date, lang), dotDate(view.newestDate, lang), view.missingSessions))}</p>` : ''}
     <p class="market-sectors-lead">${html(sc.lead(view.date))}</p>
     ${periodLinks(sectorLabels, lang)}
     <div class="market-pair market-pair-tables">${sectorsPart}${themesPart}</div>
@@ -1601,12 +1612,18 @@ export function marketSectorsPageHtml(shell, view, lang) {
   });
 }
 
-/** The newest 20 final sessions' KRX groups, newest first. */
+// Enough final sessions for the 20-session window to survive a few weeks of
+// sessions published without KRX groups (the page then shows the newest
+// session that has them). Read through the primary key, so a page view reads
+// about this many rows.
+const SECTORS_LOOKBACK_SESSIONS = 40;
+
+/** The newest final sessions' KRX groups, newest first. */
 export async function loadMarketSectors(env, { budgetMs = MARKET_DATE_TIME_BUDGET_MS } = {}) {
   return withinBudget((async () => {
     const db = await ensureMarketTable(env, { readOnly: true });
     const result = await db.prepare(`SELECT market_date, published_at, json_extract(payload_json, '$.krx_groups') AS krx_groups
-      FROM ${TABLE_NAME} WHERE status = 'final' ORDER BY market_date DESC LIMIT 20`).all();
+      FROM ${TABLE_NAME} WHERE status = 'final' ORDER BY market_date DESC LIMIT ${SECTORS_LOOKBACK_SESSIONS}`).all();
     return (result?.results || [])
       .filter(row => ISO_DATE.test(String(row?.market_date || '')))
       .map(row => {

@@ -299,7 +299,7 @@ function marketDb(rows, { hang = false, schemaFails = false, trendHangs = false,
           }
           if (/'\$\.krx_groups'/.test(sql)) {
             return {
-              results: rows.filter((item) => item.status === 'final').sort((a, b) => b.market_date.localeCompare(a.market_date)).slice(0, 20)
+              results: rows.filter((item) => item.status === 'final').sort((a, b) => b.market_date.localeCompare(a.market_date)).slice(0, Number(sql.match(/LIMIT (\d+)/)?.[1] ?? Infinity))
                 .map((item) => ({ market_date: item.market_date, published_at: item.published_at, krx_groups: JSON.stringify(JSON.parse(item.payload_json).krx_groups ?? null) }))
             };
           }
@@ -477,7 +477,34 @@ test('the sectors view ranks the latest session and the 5- and 20-session window
   const short = marketSectorsView(groupRows(3));
   assert.equal(short.week, null);
   assert.equal(short.month, null);
-  assert.equal(marketSectorsView([{ market_date: '2026-10-28', krx_groups: null }, ...groupRows(5)]), null);
+  assert.equal(view.stale, false);
+  assert.equal(view.newestDate, '2026-10-28');
+
+  // Sessions published without KRX groups: the page keeps the newest session
+  // that has them, its windows end there, and it says how old they are.
+  const gap = [{ market_date: '2026-10-30', krx_groups: null }, { market_date: '2026-10-29', krx_groups: { status: 'unavailable' } }, ...groupRows(20)];
+  const stale = marketSectorsView(gap);
+  assert.equal(stale.date, '2026-10-28');
+  assert.equal(stale.stale, true);
+  assert.equal(stale.newestDate, '2026-10-30');
+  assert.equal(stale.missingSessions, 2);
+  assert.equal(stale.sectors.length, 46);
+  assert.equal(stale.week.end, '2026-10-28');
+  assert.equal(stale.month.end, '2026-10-28');
+  assert.equal(stale.month.sessions, 20);
+  assert.equal(marketSectorsView([{ market_date: '2026-10-28', krx_groups: null }, { market_date: '2026-10-27', krx_groups: null }]), null);
+  assert.equal(marketSectorsView([]), null);
+});
+
+test('a sectors page on older figures says so, in both languages', () => {
+  const gap = [{ market_date: '2026-10-30', krx_groups: null }, { market_date: '2026-10-29', krx_groups: null }, ...groupRows(20)];
+  const ko = marketSectorsPageHtml(SHELLS.ko, marketSectorsView(gap), 'ko');
+  assert.match(ko, /class="market-fallback-notice market-sectors-stale" role="status">KRX 업종·테마 지수가 2026\.10\.28 이후 2거래일째 들어오지 않아, 마지막으로 받은 2026\.10\.28 마감 기준으로 보여드립니다\. 가장 최근 마감 기록은 2026\.10\.30입니다\.<\/p>/);
+  assert.match(ko, /\(10월 28일\) \| Snowshagal<\/title>/);
+  const en = marketSectorsPageHtml(SHELLS.en, marketSectorsView(gap), 'en');
+  assert.match(en, /have not come in for the 2 sessions since Oct 28, 2026, so these figures are from the Oct 28, 2026 close/);
+  assert.doesNotMatch(en.slice(en.indexOf('<main'), en.indexOf('</main>')), /[ㄱ-ㆎ가-힣]/);
+  assert.doesNotMatch(marketSectorsPageHtml(SHELLS.ko, marketSectorsView(groupRows(20)), 'ko'), /market-sectors-stale/);
 });
 
 test('the sectors page lists every index and the windows it has, with its own head', () => {
@@ -502,7 +529,7 @@ test('the sectors page lists every index and the windows it has, with its own he
   assert.equal([...short.matchAll(/<h2 id="market-section-/g)].length, 2);
 });
 
-test('the sectors route serves the page, and 404s when the newest session has no sectors', async () => {
+test('the sectors route serves the page, falls back to the last session with sectors, and 404s with none', async () => {
   const rows = groupRows(6).map((item) => row(item.market_date, {
     payload_json: JSON.stringify(payload({ meta: { ...FIXTURE.meta, market_date: item.market_date }, krx_groups: item.krx_groups }))
   }));
@@ -515,6 +542,13 @@ test('the sectors route serves the page, and 404s when the newest session has no
 
   const bare = [row('2026-10-29', { payload_json: JSON.stringify(payload({ meta: { ...FIXTURE.meta, market_date: '2026-10-29' }, krx_groups: undefined })) }), ...rows];
   ({ response } = await call('https://snowshagal.com/market/sectors/', marketDb(bare)));
+  assert.equal(response.status, 200);
+  const staleHtml = await response.text();
+  assert.match(staleHtml, /market-sectors-stale/);
+  assert.match(staleHtml, /가장 최근 마감 기록은 2026\.10\.29입니다/);
+
+  const none = [row('2026-10-29', { payload_json: JSON.stringify(payload({ meta: { ...FIXTURE.meta, market_date: '2026-10-29' }, krx_groups: undefined })) })];
+  ({ response } = await call('https://snowshagal.com/market/sectors/', marketDb(none)));
   assert.equal(response.status, 404);
 
   ({ response } = await call('https://snowshagal.com/market/sectors', marketDb(rows)));
