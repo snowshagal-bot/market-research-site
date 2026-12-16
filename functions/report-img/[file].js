@@ -1,4 +1,4 @@
-import { IMAGE_MIME, findReportImage } from '../_report-images.js';
+import { IMAGE_MIME, findReportImage, loadReportImageManifest, staticImageUrl } from '../_report-images.js';
 
 // /report-img/<hash>.<ext>?r=<report path>: one large image of an uploaded
 // report, which the middleware moved out of the page (functions/_report-images.js).
@@ -6,6 +6,11 @@ import { IMAGE_MIME, findReportImage } from '../_report-images.js';
 // - the image is the one whose base64 hashes to <hash>;
 // - a changed report gets new hashes, so an address never serves other bytes;
 // - the response is cached as immutable, in the browser and at the edge.
+// An image scripts/extract-report-images.mjs already wrote to /report-images/
+// is never looked up in its report: this address answers with a permanent
+// redirect to that static file, which keeps the same hash. Only images the
+// list does not hold (a report uploaded since the script last ran) are found
+// by reading the report, as before.
 const FILE = /^([0-9a-f]{16})\.(webp|jpg|png|gif)$/;
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 
@@ -26,7 +31,17 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const match = FILE.exec(String(params?.file || ''));
   const report = url.searchParams.get('r') || '';
-  if (!match || !isReportPath(report) || !env?.ASSETS?.fetch) return notFound();
+  if (!match || !env?.ASSETS?.fetch) return notFound();
+
+  const manifest = await loadReportImageManifest(request, env);
+  const listed = manifest?.byHash.get(match[1]);
+  if (listed && listed.ext === match[2]) {
+    return new Response(null, {
+      status: 301,
+      headers: { location: staticImageUrl(listed.hash, listed.ext), 'cache-control': IMMUTABLE }
+    });
+  }
+  if (!isReportPath(report)) return notFound();
 
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   if (cache) {

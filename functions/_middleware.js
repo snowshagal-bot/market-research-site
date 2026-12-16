@@ -39,7 +39,7 @@ import { buildHomeInitial } from './_home-initial.js';
 import { temporaryDataPage } from './_temporary-page.js';
 import { getSession, validateSafeNextUrl } from './_auth.js';
 import { ga4Tag, appendGa4ToHtml, applyGa4ToRewriter } from './_ga4.js';
-import { REPORT_IMAGE_STYLE, inlineImageHandler, rewriteInlineImages } from './_report-images.js';
+import { REPORT_IMAGE_STYLE, inlineImageHandler, loadReportImageManifest, rewriteInlineImages } from './_report-images.js';
 import { RENAMED_REPORTS } from './_report-link-targets.js';
 import { applyReportLinksToRewriter, rewriteReportLinks } from './_report-links.js';
 import { completeReportResponse } from './_complete-report.js';
@@ -587,6 +587,8 @@ export async function onRequest(context) {
   }
 
   async function rewriteReport() {
+    // Images already extracted to /report-images/ need no hashing (functions/_report-images.js).
+    const imageManifest = await loadReportImageManifest(context.request, context.env);
     if (typeof HTMLRewriter === 'undefined') {
       let body = await (await completeReportResponse(response)).text();
       const originalHead = body.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0];
@@ -623,7 +625,7 @@ export async function onRequest(context) {
       body = deferFontStylesheets(body);
       if (reportLinks) body = rewriteReportLinks(body, reportLinks.posts, reportLinks.post);
       // Large inline images become files (functions/_report-images.js).
-      body = await rewriteInlineImages(body, url.pathname);
+      body = await rewriteInlineImages(body, url.pathname, imageManifest);
       body = insertBeforeClosingTag(body, 'head', `${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`);
       body = insertAfterOpeningTag(body, 'body', REPORT_NAV_SPACER);
       body = insertBeforeClosingTag(body, 'body', `${readingNavigation}${footerMarkup}${shell}`);
@@ -677,7 +679,7 @@ export async function onRequest(context) {
       .on('link[rel="manifest"]', { element(element) { element.remove(); } })
       .on('link[rel~="stylesheet"][href^="https://fonts.googleapis.com/css"]', fontStylesheetHandler)
       // Large inline images become files (functions/_report-images.js).
-      .on('img', inlineImageHandler(url.pathname))
+      .on('img', inlineImageHandler(url.pathname, imageManifest))
       // Written at </head>, after the file's own metas above have been read.
       .on('head', {
         element(element) {

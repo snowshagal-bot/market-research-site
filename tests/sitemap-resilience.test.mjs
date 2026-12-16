@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { SqliteD1 } from './helpers/initial-html-fixtures.mjs';
-import { onRequestGet, SITEMAP_MARKET_BUDGET_MS } from '../functions/sitemap.xml.js';
+import { onRequestGet, SITEMAP_MARKET_BUDGET_MS, SITEMAP_REUSE_MS, reusableSnapshot } from '../functions/sitemap.xml.js';
 
 const SCHEMA = await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8');
 const MAIN = 'https://snowshagal.com';
@@ -89,6 +89,8 @@ test('successful queries with no stored sessions return a complete sitemap for t
 
 test('partial D1 failure serves byte-identical complete XML from the same host and recovers with fresh XML', async (t) => {
   const state = fixture(t);
+  const start = Date.parse('2026-11-26T09:00:00Z');
+  t.mock.timers.enable({ apis: ['Date'], now: start });
   state.session('2026-11-26', '2026-11-26T07:30:00Z');
   state.day('market_domestic_rates', '2026-11-26', '2026-11-26T08:00:00Z', [{ code: 'KTB3Y', value: 3 }]);
   state.day('market_funds', '2026-11-25', '2026-11-26T08:20:00Z', [{ code: 'FORCED_SALE', value: 8400 }]);
@@ -98,6 +100,8 @@ test('partial D1 failure serves byte-identical complete XML from the same host a
   assert.ok(entries(complete).has('/en/market/forced-selling/'));
   assert.ok(entries(complete).has('/market/ktb3y/'));
 
+  // Past the reuse window, so the next request rebuilds and meets the failures.
+  t.mock.timers.setTime(start + SITEMAP_REUSE_MS);
   state.failures.set('market_domestic_rates', async () => { throw new Error('rates D1 unavailable'); });
   state.failures.set('market_funds', async () => ({ success: false, results: [] }));
   const fallback = await state.request(MAIN, '?ignored=yes');
@@ -119,6 +123,7 @@ test('partial D1 failure serves byte-identical complete XML from the same host a
   assert.ok(!state.cache.has(`${PREVIEW}/sitemap.xml?__sitemap_last_good=1`));
 
   state.failures.clear();
+  t.mock.timers.setTime(start + 2 * SITEMAP_REUSE_MS);
   state.session('2026-11-27', '2026-11-27T07:30:00Z');
   state.setPosts([...pair, { ...pair[0], href: 'reports/new.html', translationGroup: '' }]);
   const recovery = await state.request();
@@ -136,6 +141,8 @@ test('a timed-out source returns 503 without a snapshot and logs the source and 
   t.mock.timers.enable({ apis: ['setTimeout'] });
   state.failures.set('market_close_snapshots', () => new Promise(() => {}));
   const pending = state.request();
+  // The cached sitemap is checked first; the D1 reads (and their budget timer) start after it.
+  await new Promise(resolve => setImmediate(resolve));
   t.mock.timers.tick(SITEMAP_MARKET_BUDGET_MS);
   const response = await pending;
   assert.equal(response.status, 503);
@@ -207,4 +214,41 @@ test('lastmod follows each material series change through US holiday, KOFIA lag,
   lastmod(missingStamp, 'vix', undefined);
   lastmod(missingStamp, 'usdkrw', '2026-11-27T08:32:00.000Z');
   lastmod(missingStamp, 'forced-selling', '2026-11-26T07:48:00.000Z');
+});
+
+test('a sitemap built within the reuse window is served from the cache without reading D1', async (t) => {
+  const state = fixture(t);
+  const start = Date.parse('2026-12-16T09:00:00Z');
+  t.mock.timers.enable({ apis: ['Date'], now: start });
+  state.session('2026-12-15', '2026-12-15T07:30:00Z');
+  const first = await state.request();
+  assert.equal(first.headers.get('x-sitemap-source'), 'fresh');
+  const xml = await first.text();
+
+  let queries = 0;
+  const prepare = state.db.prepare.bind(state.db);
+  state.db.prepare = (sql) => { queries += 1; return prepare(sql); };
+  state.session('2026-12-16', '2026-12-16T07:30:00Z');
+  t.mock.timers.setTime(start + SITEMAP_REUSE_MS - 1);
+  const reused = await state.request();
+  assert.equal(reused.status, 200);
+  assert.equal(reused.headers.get('x-sitemap-source'), 'cached');
+  assert.equal(reused.headers.get('cache-control'), 'public, max-age=300');
+  assert.equal(await reused.text(), xml);
+  assert.equal(queries, 0, 'a reused sitemap reads nothing from D1');
+
+  t.mock.timers.setTime(start + SITEMAP_REUSE_MS);
+  const rebuilt = await state.request();
+  assert.equal(rebuilt.headers.get('x-sitemap-source'), 'fresh');
+  assert.ok(entries(await rebuilt.text()).has('/market/2026-12-16/'), 'a new session appears once the window has passed');
+  assert.ok(queries > 0);
+});
+
+test('reusableSnapshot: only a snapshot read less than the window ago, never one from the future', () => {
+  const now = Date.parse('2026-12-16T09:00:00Z');
+  assert.equal(reusableSnapshot(undefined, now), false);
+  assert.equal(reusableSnapshot({ readAt: now }, now), true);
+  assert.equal(reusableSnapshot({ readAt: now - SITEMAP_REUSE_MS + 1 }, now), true);
+  assert.equal(reusableSnapshot({ readAt: now - SITEMAP_REUSE_MS }, now), false);
+  assert.equal(reusableSnapshot({ readAt: now + 1000 }, now), false);
 });

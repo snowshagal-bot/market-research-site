@@ -7,6 +7,10 @@ import { loadFxCloseDays } from './api/market/fx/_shared.js';
 
 export const SITEMAP_MARKET_BUDGET_MS = 2000;
 const CACHE_BUDGET_MS = 500;
+// A sitemap built less than this long ago is served as is: rebuilding reads
+// every market session from D1 and costs far more CPU than the free plan's
+// 10 ms per request. A newly published session appears within this window.
+export const SITEMAP_REUSE_MS = 60 * 60 * 1000;
 const SNAPSHOT_TTL = 7 * 24 * 60 * 60;
 const XML_TYPE = 'application/xml; charset=utf-8';
 
@@ -47,14 +51,19 @@ function cacheEntry(body, headers = {}) {
   return Response.json(body, { headers: { 'cache-control': `public, max-age=${SNAPSHOT_TTL}`, ...headers } });
 }
 
-function xmlResponse(xml, fresh) {
+function xmlResponse(xml, fresh, source = fresh ? 'fresh' : 'last-known-good') {
   return new Response(xml, {
     headers: {
       'content-type': XML_TYPE,
       'cache-control': fresh ? 'public, max-age=300' : 'no-store',
-      'x-sitemap-source': fresh ? 'fresh' : 'last-known-good'
+      'x-sitemap-source': source
     }
   });
+}
+
+/** Whether a stored sitemap is recent enough to serve without rebuilding. */
+export function reusableSnapshot(snapshot, now = Date.now()) {
+  return Boolean(snapshot) && now - snapshot.readAt >= 0 && now - snapshot.readAt < SITEMAP_REUSE_MS;
 }
 
 async function rememberSuccess(cache, key, recoveryKey, snapshot) {
@@ -88,9 +97,11 @@ export async function onRequestGet(context) {
   };
   const readAt = Date.now();
   // A named Cache API namespace keeps the internal JSON off the HTTP cache path.
-  const cachePromise = globalThis.caches
-    ? cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v1'))
-    : Promise.resolve(undefined);
+  const cache = globalThis.caches
+    ? await cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v1'))
+    : undefined;
+  const previous = await readSnapshot(cache, key);
+  if (reusableSnapshot(previous, readAt)) return xmlResponse(previous.xml, true, 'cached');
   const sources = {
     posts: loadPosts(request, env),
     sessions: loadSitemapMarketSessions(env),
@@ -99,9 +110,7 @@ export async function onRequestGet(context) {
     fx: loadFxCloseDays(env, { strict: true })
   };
   const names = Object.keys(sources);
-  const reads = Promise.allSettled(names.map(name => withinBudget(sources[name], SITEMAP_MARKET_BUDGET_MS)));
-  const cache = await cachePromise;
-  const [previous, results] = await Promise.all([readSnapshot(cache, key), reads]);
+  const results = await Promise.allSettled(names.map(name => withinBudget(sources[name], SITEMAP_MARKET_BUDGET_MS)));
   const data = {};
   const failures = {};
   results.forEach((result, index) => {

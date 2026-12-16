@@ -48,3 +48,7 @@
 
 /data/asian-currency-comparison/v/*
   Cache-Control: public, max-age=31536000, immutable
+
+/report-images/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
