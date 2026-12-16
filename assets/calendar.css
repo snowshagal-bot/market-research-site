@@ -447,8 +447,6 @@ html[data-theme="dark"] {
   .calendar-today-btn { min-height: 40px; padding: 0 14px; font-size: 12px; }
   .calendar-filter-btn { min-height: 40px; font-size: 12px; }
   .day-today-tag { font-size: 9px; }
-  /* 16px keeps iOS Safari from zooming the page when the select is focused. */
-  .calendar-kind-control select { font-size: 16px; }
   .calendar-toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -654,6 +652,10 @@ html[data-theme="dark"] {
 .calendar-agenda-item small { display:block; margin-top:4px; font-size:11px; font-weight:400; color:var(--muted); }
 .calendar-agenda-title { min-width:0; overflow-wrap:anywhere; font-size:13px; line-height:1.5; }
 .calendar-agenda-more summary { margin-top:12px; padding:10px 0; color:var(--text-2); font-size:12px; cursor:pointer; }
+/* 16px keeps iOS Safari from zooming the page when the select is focused. */
+@media (max-width:760px) {
+  .calendar-kind-control select { font-size:16px; }
+}
 @media (max-width:480px) {
   .calendar-kind-control { width:100%; justify-content:space-between; }
   .calendar-kind-control select { min-width:190px; }
