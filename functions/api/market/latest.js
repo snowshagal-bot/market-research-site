@@ -1,6 +1,7 @@
 import { EXPECTED_MARKET_DATE_HEADER, KRX_SESSION_HEADER, TABLE_NAME, MarketDbError, encodeKrxSessionHeader, ensureMarketTable, formatMarketResponse, json } from './_shared.js';
 import { expectedPublishedKrxTradingDate, krxSessionStatus } from '../../_trading-calendar.js';
 import { loadFxCloseDay } from './fx/_shared.js';
+import { EDGE_TTL, edgeCachedGet } from '../../_edge-cache.js';
 
 // The session that should be on the site by now, computed with the response so
 // a cached copy carries the expectation of the moment its body was read. The
@@ -20,7 +21,7 @@ function expectedDateHeaders(now) {
   return headers;
 }
 
-export async function onRequestGet({ request, env, now = new Date() }) {
+async function readFresh({ request, env, now = new Date() }) {
   try {
     const db = await ensureMarketTable(env, { readOnly: true });
     const row = await db.prepare(`SELECT market_date, generated_at, published_at, payload_json, takeaway_ko, takeaway_en FROM ${TABLE_NAME} ORDER BY market_date DESC LIMIT 1`).first();
@@ -34,3 +35,7 @@ export async function onRequestGet({ request, env, now = new Date() }) {
     return json({ error: 'READ_FAILED', message: 'Market Close 데이터를 불러오지 못했습니다.' }, 500);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-latest', readFresh, { ttl: EDGE_TTL.api });

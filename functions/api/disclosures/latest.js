@@ -11,6 +11,7 @@ import {
   stateSnapshot,
   usageSnapshot
 } from './_shared.js';
+import { edgeCachedValue } from '../../_edge-cache.js';
 
 function clampLimit(value) {
   const parsed = Number(value);
@@ -54,14 +55,19 @@ export async function onRequestGet({ request, env }) {
     const [result, totals] = await Promise.all([
       db.prepare(`SELECT * FROM ${FILINGS_TABLE} ${where}
         ORDER BY rcept_dt DESC, rule_score DESC, rcept_no DESC LIMIT ?`).bind(...params).all(),
-      db.prepare(`SELECT COUNT(*) AS stored,
+      // Counting every stored filing reads the whole table (about 100k rows
+      // and growing by 1,000+ a trading day). The counts change only when a
+      // sync, analysis or publish runs: one started from this page moves the
+      // edge cache key, so the page shows fresh counts right after it; the
+      // scheduled sync shows within the hour.
+      edgeCachedValue('disclosure-stats', 60 * 60, () => db.prepare(`SELECT COUNT(*) AS stored,
         SUM(CASE WHEN publish_status IN ('auto', 'manual') THEN 1 ELSE 0 END) AS published,
         SUM(CASE WHEN is_watchlist = 1 THEN 1 ELSE 0 END) AS watchlist_filings,
         SUM(CASE WHEN ai_eligible = 1 THEN 1 ELSE 0 END) AS eligible,
         SUM(CASE WHEN ai_status = 'done' THEN 1 ELSE 0 END) AS analyzed,
         SUM(CASE WHEN ai_eligible = 1 AND ai_status IN ('available', 'pending') THEN 1 ELSE 0 END) AS available,
         SUM(CASE WHEN ai_status = 'error' THEN 1 ELSE 0 END) AS ai_errors
-        FROM ${FILINGS_TABLE}`).first()
+        FROM ${FILINGS_TABLE}`).first(), { host: url.host })
     ]);
 
     const config = disclosureConfig(env);

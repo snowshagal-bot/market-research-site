@@ -1,3 +1,5 @@
+import { tableExists } from './_table-check.js';
+
 export const ANNOUNCEMENTS_TABLE = 'admin_announcements';
 export const MAX_ANNOUNCEMENT_BODY_BYTES = 64 * 1024;
 export const MAX_TITLE_LENGTH = 200;
@@ -35,9 +37,7 @@ export async function requireAnnouncementsDb(env) {
     throw new AnnouncementError('DB_NOT_CONFIGURED', '공지 데이터베이스가 연결되지 않았습니다.', 503);
   }
   try {
-    const table = await db.prepare(
-      `SELECT name FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1`
-    ).bind(ANNOUNCEMENTS_TABLE).first();
+    const table = await tableExists(db, ANNOUNCEMENTS_TABLE);
     if (!table) {
       throw new AnnouncementError('ANNOUNCEMENT_SCHEMA_NOT_READY', '공지 데이터베이스 migration이 적용되지 않았습니다.', 503);
     }

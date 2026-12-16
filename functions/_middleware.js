@@ -34,7 +34,8 @@ import {
 } from './_host-policy.js';
 import { feedDiscoveryTag } from './_feed.js';
 import { loadReportFacts } from './_report-facts.js';
-import { applyInitialHtmlToRewriter, applyInitialHtmlToString, buildInitialHtml } from './_initial-html.js';
+import { applyInitialHtmlToRewriter, applyInitialHtmlToString, buildInitialHtml, initialHtmlPage } from './_initial-html.js';
+import { EDGE_TTL, bumpDataVersionLater, edgeCachedValue, normalizedSearch } from './_edge-cache.js';
 import { buildHomeInitial } from './_home-initial.js';
 import { temporaryDataPage } from './_temporary-page.js';
 import { getSession, validateSafeNextUrl } from './_auth.js';
@@ -298,6 +299,16 @@ export function renamedReportRedirect(request, url) {
   });
 }
 
+// Writes that change what the cached market pages, APIs and first HTML show.
+// Comments, engagement and sign-in do not, and must not empty the cache.
+const DATA_WRITE_PATH = /^\/api\/(?:market|admin|disclosures|calendar)\//;
+
+export function changesCachedData(request, url, response) {
+  return !['GET', 'HEAD', 'OPTIONS'].includes(request.method)
+    && DATA_WRITE_PATH.test(url.pathname)
+    && Boolean(response?.ok);
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const hostClass = classifyHost(url);
@@ -342,6 +353,9 @@ export async function onRequest(context) {
   }
 
   let response = await context.next();
+  // A publish or sync changed the data behind the cached pages and APIs:
+  // this data center reads D1 again from now on (_edge-cache.js).
+  if (changesCachedData(context.request, url, response)) bumpDataVersionLater(context);
 
   const legacyReportRedirect = legacyReportHtmlRedirect(context.request, url, response);
   if (legacyReportRedirect) return legacyReportRedirect;
@@ -380,7 +394,7 @@ export async function onRequest(context) {
   }
   const ga4 = ga4Tag(url);
   const engagement = isProduction && !/^\/(?:admin|api|cdn-cgi)(?:\/|$)/i.test(url.pathname)
-    ? '<script src="/assets/engagement.js?v=463f068b0c" defer></script>'
+    ? '<script src="/assets/engagement.js?v=718497ebd6" defer></script>'
     : '';
 
   if (!url.pathname.startsWith('/reports/')) {
@@ -402,7 +416,15 @@ export async function onRequest(context) {
 
     // Serve the core market figures or filings in the first response. The
     // calendar can still show its exchange schedule when its events are down.
-    const initial = await buildInitialHtml(url, context.env);
+    // The same first-HTML data for every reader of this path and query: kept at
+    // the edge for a few minutes (_edge-cache.js), never when it failed.
+    const initial = initialHtmlPage(url.pathname)
+      ? await edgeCachedValue(`initial${url.pathname}${normalizedSearch(url)}`, EDGE_TTL.api, () => buildInitialHtml(url, context.env), {
+        keep: value => Boolean(value) && !value.unavailable,
+        waitUntil: typeof context.waitUntil === 'function' ? context.waitUntil.bind(context) : undefined,
+        host: url.host
+      })
+      : null;
     if (initial?.unavailable) {
       const retry = temporaryDataPage(initial.unavailable.page, initial.unavailable.lang);
       if (!isProduction) retry.headers.set('x-robots-tag', 'noindex, nofollow');

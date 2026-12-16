@@ -2,10 +2,11 @@ import { TABLE_NAME, MarketDbError, ensureMarketTable, fingerprint, isValidMarke
 import { applyFxClose } from './_fx-merge.js';
 import { fxCloseDayOf, loadFxCloseDays } from './fx/_shared.js';
 import { SUPPORTED_PERIODS, computeMarketRange } from './_aggregate.js';
+import { EDGE_TTL, edgeCachedGet } from '../../_edge-cache.js';
 
 const CACHE_CONTROL = 'public, max-age=30, s-maxage=120, stale-while-revalidate=300';
 
-export async function onRequestGet({ request, env }) {
+async function readFresh({ request, env }) {
   try {
     const url = new URL(request.url);
     const period = url.searchParams.get('period');
@@ -89,3 +90,7 @@ export async function onRequestGet({ request, env }) {
     return json({ error: 'READ_FAILED', message: 'Market Close 집계 데이터를 불러오지 못했습니다.' }, 500);
   }
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('market-range', readFresh, { ttl: EDGE_TTL.api });

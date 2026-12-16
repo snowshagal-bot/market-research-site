@@ -5,8 +5,9 @@ import {
   announcementJson,
   requireAnnouncementsDb
 } from '../_announcements.js';
+import { EDGE_TTL, edgeCachedGet } from '../_edge-cache.js';
 
-export async function onRequestGet({ request, env, now = new Date() }) {
+async function readFresh({ request, env, now = new Date() }) {
   try {
     const db = await requireAnnouncementsDb(env);
     const url = new URL(request.url);
@@ -40,3 +41,7 @@ export async function onRequest(context) {
   }
   return onRequestGet(context);
 }
+
+// Kept at the edge for a few minutes (_edge-cache.js): the same answer for
+// every reader, so a repeat costs no D1 reads. Publishing moves the key.
+export const onRequestGet = edgeCachedGet('announcements', readFresh, { ttl: EDGE_TTL.api });
