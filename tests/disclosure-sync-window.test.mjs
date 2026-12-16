@@ -18,6 +18,7 @@ import {
   DisclosureSyncError,
   SCHEDULE_SLOT_UTC,
   catchUpDate,
+  dayWindows,
   pagesRead,
   resolveSyncWindow,
   runCli,
@@ -212,6 +213,12 @@ test('the app\'s own error keeps its message and adds only status, content-type 
   );
 });
 
+// One answer per requested day, echoing the day it was asked for.
+const perDay = (perDayBody = () => ({})) => async (_url, init) => {
+  const { beginDate, endDate } = JSON.parse(init.body);
+  return answer(okBody({ beginDate, endDate, ...perDayBody(beginDate) }))();
+};
+
 test('a passing run prints its date, range and pages and writes a passing result', async () => {
   const logs = [];
   const results = [];
@@ -219,14 +226,123 @@ test('a passing run prints its date, range and pages and writes a passing result
     args: [],
     env: { SYNC_EVENT: 'schedule', DISCLOSURE_SYNC_RESULT: '/tmp/result.json' },
     now: () => new Date('2026-10-05T13:41:42Z'),
-    syncImpl: options => syncDisclosures({ ...options, key: SYNC_KEY, fetchImpl: answer(okBody({ beginDate: '20261002', endDate: '20261005' })) }),
+    syncImpl: options => syncDisclosures({ ...options, key: SYNC_KEY, fetchImpl: perDay() }),
     log: line => logs.push(line),
     logError: line => logs.push(line),
     writeResult: async (_path, text) => results.push(JSON.parse(text))
   });
   assert.equal(code, 0);
-  assert.match(logs[0], /^PASS OpenDART daily sync: target=2026-10-05 \(scheduled\) range=2026-10-02\.\.2026-10-05 fetched=120 created=120 updated=0 pages=2 publishDate=n\/a /);
+  // 10-02 (Fri) .. 10-05 (Mon): four days, one request each, 120 filings and 2 pages a day.
+  assert.match(logs[0], /^PASS OpenDART daily sync: target=2026-10-05 \(scheduled\) range=2026-10-02\.\.2026-10-05 requests=4 fetched=480 created=480 updated=0 pages=8 publishDate=n\/a /);
   assert.deepEqual({ ok: results[0].ok, beginDate: results[0].beginDate, endDate: results[0].endDate }, { ok: true, beginDate: '2026-10-02', endDate: '2026-10-05' });
+});
+
+test('a window is read one day per request, each still marked as the scheduled run', async () => {
+  assert.deepEqual(
+    dayWindows({ mode: 'scheduled', targetDate: '2026-12-15', beginDate: '2026-12-14', endDate: '2026-12-15' }),
+    [
+      { mode: 'scheduled', targetDate: '2026-12-15', beginDate: '2026-12-14', endDate: '2026-12-14' },
+      { mode: 'scheduled', targetDate: '2026-12-15', beginDate: '2026-12-15', endDate: '2026-12-15' }
+    ]
+  );
+  const sent = [];
+  const code = await runCli({
+    args: [],
+    env: { SYNC_EVENT: 'schedule' },
+    now: () => new Date('2026-12-16T02:51:21Z'), // the late 12-15 slot run that stopped at 1,000 KOSDAQ filings
+    syncImpl: options => syncDisclosures({
+      ...options,
+      key: SYNC_KEY,
+      fetchImpl: async (url, init) => { sent.push(JSON.parse(init.body)); return perDay()(url, init); }
+    }),
+    log: () => {},
+    logError: () => {},
+    writeResult: async () => {}
+  });
+  assert.equal(code, 0);
+  assert.deepEqual(sent, [
+    { beginDate: '20261214', endDate: '20261214', scheduled: true },
+    { beginDate: '20261215', endDate: '20261215', scheduled: true }
+  ]);
+});
+
+test('a busy two-day window that one request would truncate passes one day at a time', async () => {
+  // 2026-12-14..15 on the server: K reported 1,383 filings, more than 10 pages of 100.
+  const { d1, db } = await freshDb();
+  const originalFetch = globalThis.fetch;
+  try {
+    const perDayK = { '20261214': 700, '20261215': 683 };
+    const source = opendart(url => {
+      const day = url.searchParams.get('bgn_de');
+      const end = url.searchParams.get('end_de');
+      const cls = url.searchParams.get('corp_cls');
+      const page = Number(url.searchParams.get('page_no'));
+      const days = Object.keys(perDayK).filter(d => d >= day && d <= end);
+      const rows = days.flatMap(d => Array.from({ length: cls === 'K' ? perDayK[d] : 330 }, (_, i) => filing(`${d}${cls === 'K' ? '8' : '0'}${String(i).padStart(5, '0')}`, d, { corp_cls: cls })));
+      return { list: rows.slice((page - 1) * 100, page * 100), totalPage: Math.max(1, Math.ceil(rows.length / 100)) };
+    });
+    globalThis.fetch = source.fetchImpl;
+    const viaServer = async (_url, init) => {
+      const { data, status } = await postSync(db, JSON.parse(init.body), new Date('2026-12-16T02:51:21Z'));
+      return answer(data, status)();
+    };
+
+    // The old way, one request for both days, stops at 1,000 KOSDAQ filings.
+    await assert.rejects(
+      syncDisclosures({ key: SYNC_KEY, window: { mode: 'scheduled', targetDate: '2026-12-15', beginDate: '2026-12-14', endDate: '2026-12-15' }, fetchImpl: viaServer }),
+      error => error.kind === 'truncated' && /K: 1000\/\d+ rows, 10\/14 pages/.test(error.message)
+    );
+
+    const logs = [];
+    const code = await runCli({
+      args: [],
+      env: { SYNC_EVENT: 'schedule' },
+      now: () => new Date('2026-12-16T02:51:21Z'),
+      syncImpl: options => syncDisclosures({ ...options, key: SYNC_KEY, fetchImpl: viaServer }),
+      log: line => logs.push(line),
+      logError: line => logs.push(line),
+      writeResult: async () => {}
+    });
+    assert.equal(code, 0, logs.join('\n'));
+    const stored = await db.prepare(`SELECT rcept_dt, corp_cls, COUNT(*) AS n FROM ${FILINGS_TABLE} WHERE rcept_dt IN ('20261214', '20261215') GROUP BY rcept_dt, corp_cls ORDER BY rcept_dt, corp_cls`).all();
+    assert.deepEqual(stored.results.map(row => `${row.rcept_dt} ${row.corp_cls} ${row.n}`), [
+      '20261214 K 700', '20261214 Y 330', '20261215 K 683', '20261215 Y 330'
+    ], 'every filing of both days is stored');
+  } finally {
+    globalThis.fetch = originalFetch;
+    d1.close();
+  }
+});
+
+test('a failed day does not stop the other days, and the alert records the day that failed', async () => {
+  const sent = [];
+  const results = [];
+  const code = await runCli({
+    args: [],
+    env: { SYNC_EVENT: 'schedule', DISCLOSURE_SYNC_RESULT: '/tmp/result.json' },
+    now: () => new Date('2026-12-16T02:51:21Z'),
+    syncImpl: options => syncDisclosures({
+      ...options,
+      key: SYNC_KEY,
+      fetchImpl: async (url, init) => {
+        const body = JSON.parse(init.body);
+        sent.push(body.beginDate);
+        if (body.beginDate === '20261214') return answer({ ok: false, error: 'OPENDART_TIMEOUT', message: 'OpenDART 응답이 지연되고 있습니다.' }, 504)();
+        return perDay()(url, init);
+      }
+    }),
+    log: () => {},
+    logError: () => {},
+    writeResult: async (_path, text) => results.push(JSON.parse(text))
+  });
+  assert.equal(code, 1);
+  assert.deepEqual(sent, ['20261214', '20261215'], 'the day after the failed one is still read');
+  const [result] = results;
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.failedDates, ['2026-12-14']);
+  assert.match(result.report, /1 day of 2026-12-14\.\.2026-12-15 failed \(2026-12-14: OpenDART sync API returned HTTP 504: OpenDART 응답이 지연되고 있습니다\.\); synced: 2026-12-15/);
+  const plan = planAlert({ issue: null, result, runUrl: RUN_URL });
+  assert.deepEqual(pendingDates(plan.body), ['2026-12-14'], 'the alert waits for the day that failed, not the target day that passed');
 });
 
 // --------------------------------------------------------------------------

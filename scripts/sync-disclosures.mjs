@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 
 import { previousTradingDate, shiftDate } from '../functions/_trading-calendar.js';
 import { DISCLOSURE_SCHEDULE_SLOT_UTC, scheduledSyncDate } from '../functions/api/disclosures/_shared.js';
+import { datesInRange } from './disclosure-sync-alert.mjs';
 import { describeErrorResponse, formatDiagnostics } from './sync-calendar.mjs';
 
 const DEFAULT_ORIGIN = 'https://snowshagal.com';
@@ -167,7 +168,7 @@ export async function syncDisclosures({
   if (source.truncated === true) {
     throw new DisclosureSyncError(
       'truncated',
-      `OpenDART returned more filings than one run reads for ${expand(source.beginDate)}..${expand(source.endDate)} (${describeClasses(source.classes)}); raise DISCLOSURE_DART_MAX_PAGES_PER_CLASS (at most 20) or sync the dates one by one`
+      `OpenDART returned more filings than one run reads for ${expand(source.beginDate)}..${expand(source.endDate)} (${describeClasses(source.classes)}); raise DISCLOSURE_DART_MAX_PAGES_PER_CLASS (at most 20)`
     );
   }
 
@@ -225,8 +226,68 @@ export function formatFailureReport({ window, error, now = new Date() }) {
 }
 
 /**
- * The command line: resolves the window, syncs, prints one line, and writes the
- * machine-readable result the alert step reads (`DISCLOSURE_SYNC_RESULT`).
+ * A window as the requests that read it: one calendar day each. OpenDART answers
+ * a range newest first and one request reads at most DISCLOSURE_DART_MAX_PAGES_PER_CLASS
+ * pages per class, so a two-day window in a busy week (2026-12-14..15: 1,383 KOSDAQ
+ * filings) went past the cap; one day at a time keeps each read inside it.
+ */
+export function dayWindows(window) {
+  const days = datesInRange(window.beginDate, window.endDate);
+  return (days.length ? days : [window.beginDate]).map(day => ({ ...window, beginDate: day, endDate: day }));
+}
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+
+/** Every day of the window, in order; a failed day does not stop the days after it. */
+async function syncWindowByDay({ window, cliOptions, syncImpl }) {
+  const passed = [];
+  const failed = [];
+  for (const day of dayWindows(window)) {
+    try {
+      passed.push({ date: day.beginDate, result: await syncImpl({ ...cliOptions, window: day }) });
+    } catch (error) {
+      failed.push({ date: day.beginDate, error });
+    }
+  }
+  if (failed.length === 1 && !passed.length) {
+    // A one-day window fails exactly as its one request did.
+    const [{ date, error }] = failed;
+    if (error && typeof error === 'object') error.failedDates = [date];
+    throw error;
+  }
+  if (failed.length) {
+    const first = failed[0].error;
+    const kinds = [...new Set(failed.map(item => (item.error instanceof DisclosureSyncError ? item.error.kind : 'unknown')))];
+    const detail = failed.map(item => `${item.date}: ${item.error instanceof Error ? item.error.message : String(item.error)}`).join(' | ');
+    const error = new DisclosureSyncError(
+      kinds.length === 1 ? kinds[0] : 'unknown',
+      `${plural(failed.length, 'day')} of ${window.beginDate}..${window.endDate} failed (${detail})${passed.length ? `; synced: ${passed.map(item => item.date).join(', ')}` : ''}`,
+      { httpStatus: first?.httpStatus ?? null, diagnostics: first?.diagnostics ?? null }
+    );
+    error.failedDates = failed.map(item => item.date);
+    throw error;
+  }
+  const results = passed.map(item => item.result);
+  const sum = key => results.reduce((total, result) => total + Number(result?.[key] || 0), 0);
+  const last = results[results.length - 1] || {};
+  return {
+    ok: true,
+    provider: last.provider || 'opendart',
+    fetched: sum('fetched'),
+    created: sum('created'),
+    updated: sum('updated'),
+    ai_completed: sum('ai_completed'),
+    pages: sum('pages'),
+    requests: results.length,
+    publishDate: last.publishDate || '',
+    syncedAt: last.syncedAt || ''
+  };
+}
+
+/**
+ * The command line: resolves the window, syncs it one day per request, prints one
+ * line, and writes the machine-readable result the alert step reads
+ * (`DISCLOSURE_SYNC_RESULT`).
  */
 export async function runCli({
   args = process.argv.slice(2),
@@ -244,8 +305,8 @@ export async function runCli({
   let outcome;
   try {
     window = resolveSyncWindow({ mode, date, now: now() });
-    const result = await syncImpl({ ...cliOptions, window });
-    log(`PASS OpenDART daily sync: target=${window.targetDate} (${window.mode}) range=${window.beginDate}..${window.endDate} fetched=${result.fetched} created=${result.created} updated=${result.updated} pages=${result.pages} publishDate=${result.publishDate || 'n/a'} ai.completed=${result.ai_completed} syncedAt=${result.syncedAt}`);
+    const result = await syncWindowByDay({ window, cliOptions, syncImpl });
+    log(`PASS OpenDART daily sync: target=${window.targetDate} (${window.mode}) range=${window.beginDate}..${window.endDate} requests=${result.requests} fetched=${result.fetched} created=${result.created} updated=${result.updated} pages=${result.pages} publishDate=${result.publishDate || 'n/a'} ai.completed=${result.ai_completed} syncedAt=${result.syncedAt}`);
     outcome = { ok: true, ...window, fetched: result.fetched, created: result.created, updated: result.updated, pages: result.pages, publishDate: result.publishDate, syncedAt: result.syncedAt };
   } catch (error) {
     const kind = error instanceof DisclosureSyncError ? error.kind : 'unknown';
@@ -253,7 +314,7 @@ export async function runCli({
     const report = formatFailureReport({ window, error, now: now() });
     const diagnostics = formatDiagnostics(error?.diagnostics || null);
     if (diagnostics.length) logError(diagnostics.join('\n'));
-    outcome = { ok: false, kind, message: error instanceof Error ? error.message : String(error), ...(window || {}), report };
+    outcome = { ok: false, kind, message: error instanceof Error ? error.message : String(error), ...(window || {}), ...(Array.isArray(error?.failedDates) ? { failedDates: error.failedDates } : {}), report };
   }
   if (env.DISCLOSURE_SYNC_RESULT) {
     try { await writeResult(env.DISCLOSURE_SYNC_RESULT, `${JSON.stringify(outcome, null, 2)}\n`); }
