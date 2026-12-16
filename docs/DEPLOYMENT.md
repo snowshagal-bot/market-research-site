@@ -423,6 +423,21 @@ After a successful update or delete, `/admin/manage/` polls the Production `/dat
 
 Cloudflare Preview validation must not perform real `/api/manage` mutations. The management client treats branch Preview, the former Pages Production hostname, localhost, IP hosts, and unknown hosts as read-only. The API additionally restricts human-admin mutations to the approved Production hosts and exact matching origins. Use local file previews and mocked API tests on Preview.
 
+### Large report images and Worker CPU
+
+Reports carry most pictures as inline base64. The middleware moves every image of `INLINE_IMAGE_MIN` (150,000) base64 characters or more out of the page (`functions/_report-images.js`). Hashing those images on every view, and reading a whole report again on every `/report-img/` cache miss, was the main source of the Workers free-plan CPU overruns (10 ms per request) in 2026-11 and 2026-12.
+
+`node scripts/extract-report-images.mjs` writes each such image once to `report-images/<hash>.<ext>` (the same 16-hex SHA-256 prefix the `/report-img/` address uses) and lists it in `data/report-images.json` with a fingerprint of its base64 and its intrinsic size. The report files under `reports/` are not changed.
+
+- A report view looks each large image up by that fingerprint and points it at `/report-images/<hash>.<ext>`: no hashing, no base64 decoding.
+- Pages serves `/report-images/*` as static files, outside Functions (`_routes.json`), with a one-year immutable `Cache-Control` (`_headers`).
+- An existing `/report-img/<hash>.<ext>?r=…` address of a listed image answers one `301` to that file without reading the report.
+- An image the list does not hold (a report uploaded or replaced since the script last ran) keeps the old hash path and still works, only slower. The test suite warns about such images but does not fail.
+
+**After publishing or replacing a report with large inline images**, run the script, check `node scripts/extract-report-images.mjs --check`, and commit `report-images/` with `data/report-images.json`. The admin publisher does not run it: a Worker cannot hash a multi-megabyte report within the free CPU limit, and a separate bot commit would race the publisher's `force: false` ref update. Recent Daily reports have no images above the threshold.
+
+`_routes.json` excludes only image folders (`/covers/*`, `/report-images/*`, `/assets/brand/*`, `/assets/social/*`). Scripts, styles and `/data/*` stay on Functions so the admin-host allow-list in the middleware still applies to them. Excluded paths no longer receive the middleware's Preview `X-Robots-Tag` header.
+
 ### Verification after an approved HTML correction
 
 Existing report source edits, deletions and moves fail the ordinary push, PR and local verification. An authorized HTML replacement through the existing admin screen updates one source and synchronizes posts and search in one Git commit. That Git commit does not carry durable evidence of the editor's authorization, so its initial push check may fail.
@@ -435,7 +450,7 @@ Search Console should use a Domain property for `snowshagal.com`, verified with 
 
 ### Sitemap recovery
 
-`/sitemap.xml` serves complete fresh XML with `X-Sitemap-Source: fresh` and a 300-second public lifetime. It retains the last complete XML and indicator history state for up to seven days in the existing Cloudflare Cache API, scoped to each hostname and Cloudflare data center. No binding or migration is required. When a source fails, the handler serves that complete snapshot with `X-Sitemap-Source: last-known-good` and `Cache-Control: no-store`, or returns `503`, `Retry-After: 60`, and `no-store` when no snapshot is available.
+`/sitemap.xml` serves complete fresh XML with `X-Sitemap-Source: fresh` and a 300-second public lifetime. A sitemap built within the last hour (`SITEMAP_REUSE_MS`) in the same data center is served again with `X-Sitemap-Source: cached`, without reading D1: a rebuild costs far more than the free plan's 10 ms of CPU. A newly published session therefore appears in the sitemap within about an hour. It retains the last complete XML and indicator history state for up to seven days in the existing Cloudflare Cache API, scoped to each hostname and Cloudflare data center. No binding or migration is required. When a source fails, the handler serves that complete snapshot with `X-Sitemap-Source: last-known-good` and `Cache-Control: no-store`, or returns `503`, `Retry-After: 60`, and `no-store` when no snapshot is available.
 
 After deploying to Preview, compare the URL and locale pairs against the branch's market and report data, check that a successful request warms the cache, and review `sitemap_generation_failed` and `sitemap_recovered` during a Preview-only outage test. The missing-URL count is unknown when the session read fails and no prior snapshot exists. An indicator publishes `lastmod` after a material series change can be tied to a stored publishing time. A cold or evicted cache can omit the field until the next attributable change.
 
