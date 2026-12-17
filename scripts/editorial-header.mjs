@@ -8,7 +8,7 @@ export const brandCopy = {
 };
 
 const order = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'market'];
-const mobileOrder = ['all', 'note', 'research', 'basics', 'market'];
+const mobileOrder = ['all', 'note', 'research', 'basics', 'daily', 'market'];
 const labels = {
   en: ['Home', 'Investment Insights', 'Research', 'Market Basics', 'Daily', 'Weekly', 'Market'],
   ko: ['홈', '투자 인사이트', '리서치', '시장 입문', '데일리', '위클리', '마켓']
@@ -19,6 +19,7 @@ const icons = {
   note:'<path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/>',
   research:'<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 11l2-2 2 1 2-3"/>',
   basics:'<path d="M12 20a9 9 0 0 0-9-3V5a9 9 0 0 1 9 3 9 9 0 0 1 9-3v12a9 9 0 0 0-9 3zm0 0V8"/>',
+  daily:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5m-5 3h3"/>',
   market:'<path d="M3 3v18h18M6 16l5-5 4 2 6-7m-5 0h5v5"/>'
 };
 const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';

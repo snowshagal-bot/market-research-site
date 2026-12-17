@@ -55,8 +55,8 @@ for (const lang of ['ko', 'en']) {
     // menu, the category page heading and the footer never disagree.
     assert.deepEqual(nav.map(item => item.label), nav.map(item => LOCALE.copy[lang].categories[item.type].label));
     const mobile = navCategories(html, 'mobile-quick-nav');
-    assert.deepEqual(mobile.map(item => item.type), ['note', 'research', 'basics']);
-    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics'] : ['인사이트','리서치','입문']);
+    assert.deepEqual(mobile.map(item => item.type), ['note', 'research', 'basics', 'daily']);
+    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics','Daily'] : ['인사이트','리서치','입문','데일리']);
   });
 }
 

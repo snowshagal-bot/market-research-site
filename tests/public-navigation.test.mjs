@@ -26,7 +26,7 @@ function assertDirectCategoryLinks(nav, links, lang = 'ko') {
   const prefix = isEn ? '/en' : '';
   assert.match(nav, new RegExp(`href="${prefix}\\/market\\/"`));
   for (const [type, href] of Object.entries(links)) {
-    if (nav.includes("mobile-quick-nav") && ["daily", "weekly"].includes(type)) continue;
+    if (nav.includes("mobile-quick-nav") && type === "weekly") continue;
     assert.match(nav, new RegExp(`data-nav-category="${type}"[^>]*href="${href.replaceAll('/', '\\/')}"`));
   }
   assert.doesNotMatch(nav, /\?category=/);

@@ -307,7 +307,7 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-header .main-nav { display: none; }
   .editorial-header .mobile-quick-nav {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     position: fixed;
     inset: auto 0 0;
     background: var(--ed-paper);
@@ -317,7 +317,7 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
     overflow: visible;
     z-index: 2;
     /* site.css fades the right edge of the old scrolling quick nav; this bar
-       holds five fixed items and the last one should not be dimmed. */
+       holds six fixed items and the last one should not be dimmed. */
     mask-image: none;
     -webkit-mask-image: none;
   }
@@ -334,6 +334,7 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
     letter-spacing: 0;
     color: var(--ed-muted);
     line-height: 1.2;
+    white-space: nowrap;
   }
   .editorial-header .mobile-quick-nav a.active { background: var(--ed-tint); }
   .editorial-header .mobile-quick-nav a::after { display: none; }
@@ -353,6 +354,9 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-home-page :is(#archive-heading, #data-guides), .editorial-category-page #data-guides { scroll-margin-top: 66px; }
 }
 @media (max-width: 360px) {
+  /* Six tabs share 320-360px; keep every label on one line. */
+  .editorial-header .mobile-quick-nav { padding-inline: 2px; }
+  .editorial-header .mobile-quick-nav a { font-size: 10px; }
   .edition-lead { padding: 13px; }
   .edition-lead h2 { font-size: 21px; }
 }
