@@ -665,6 +665,28 @@ That makes the combined index roughly 4.3MB (135 reports), so it is published in
 
 `scripts/build-search-index.mjs`, `functions/api/publish.js` and `functions/api/manage.js`
 all emit that set through the shared serializer, so the three writers cannot drift apart.
+
+**Chunked body index (2026-12-17).** The body file made the first typed query download
+~2.5MB. Cloudflare Pages now runs `node scripts/build-search-shards.mjs || true` as its build
+command, which writes `data/search-shards/` (not committed, `.gitignore`d) from
+`data/search-index.json` for each deployment (`scripts/search-shards.mjs`):
+
+- `manifest-<lang>.js` — report ids, glossary entries and publication dates, plus the
+  metadata revision (~33KB gzip). Requested by the first non-empty query.
+- `v/<lang>/<revision>/s/<bucket>.js` — 512 slices of the term index. Each holds every
+  suffix of every lowercased whitespace token whose first two characters hash to that
+  bucket, with the reports that contain it, and a per-character table for one-character
+  words. A query word needs one slice (median ~6KB gzip); "the body contains w" is exactly
+  "a stored suffix starts with w", so results are the same as `body.includes(word)`.
+- `v/<lang>/<revision>/b/<doc>.js` — one report body, requested only to show a body-only
+  match's snippet: the first eight at once, eight more as the list is scrolled to its end.
+  Until it lands the result shows its summary.
+
+The slices are immutable (long cache, revision in the path) and skip Pages Functions
+(`_routes.json`), so a search adds no Function invocation, D1 read or Worker CPU. A
+manifest that is missing or names another revision than the metadata makes the dialog use
+the body file above, which the publisher still writes. The build script never fails the
+build. `tests/search-shards.test.mjs` holds both paths to identical results.
 Scoring weights title over tags over summary over body. If the index cannot be fetched the
 dialog falls back to the post data already on the page.
 

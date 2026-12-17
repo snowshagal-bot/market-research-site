@@ -45,7 +45,7 @@ Apex `snowshagal.com/admin/*` redirects to `admin.snowshagal.com/admin/*`, and h
 Browser origin isolation is enforced by the shared hostname policy and exact Origin checks.
 All human administration requires server sessions on `admin.snowshagal.com`.
 
-A previous working setup used a no-op build command (`exit 0`) for the static repository. If build settings are changed later, confirm the deployed root still serves `index.html`, `assets/`, `data/`, `reports/`, and Pages Functions correctly.
+Build command (since 2026-12-17): `node scripts/build-search-shards.mjs || true`, output directory the repository root. It only adds the chunked search index under `data/search-shards/` (docs/PROJECT_STATE.md, Search) and exits 0 even when it cannot build it; the site then searches with the committed body files. Setting it back to `exit 0` is safe. Before that the project used a no-op build command (`exit 0`) for the static repository. If build settings are changed later, confirm the deployed root still serves `index.html`, `assets/`, `data/`, `reports/`, and Pages Functions correctly.
 
 ## Cloudflare Secrets
 

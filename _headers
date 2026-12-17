@@ -28,6 +28,12 @@
 /data/search-index-body-en.js
   Cache-Control: no-cache, must-revalidate
 
+/data/search-shards/manifest-*
+  Cache-Control: no-cache, must-revalidate
+
+/data/search-shards/v/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /data/search-index.json
   Cache-Control: no-cache, no-store, must-revalidate
 

@@ -158,10 +158,10 @@ test('search loads metadata on open and report bodies only for a typed query', a
   // bodies, and their arrival re-runs whatever is in the box at that moment.
   // Behaviour is covered end to end by tests/search-index-lazy-body.test.mjs.
   assert.match(site, /loadSearchMeta\(\(\) => \{[\s\S]*?runSearch\(globalSearchInput\?\.value \|\| ''\);/);
-  assert.match(site, /function ensureSearchBodies\(queryStr\)\{\s*if \(!String\(queryStr \|\| ''\)\.trim\(\)\) return;/);
+  assert.match(site, /function ensureSearchBodies\(queryStr\)\{\s*const query = String\(queryStr \|\| ''\)\.trim\(\)\.toLowerCase\(\);\s*if \(!query\) return;/);
   assert.match(site, /loadSearchBodies\(\(\) => \{\s*if \(!searchDialogIsOpen\(\)\) return;\s*performSearch\(globalSearchInput\?\.value \|\| ''\);/);
   // Scoring reads the body through the shard, never from the metadata entry.
-  assert.match(site, /const body = searchBodyText\(item\)\.toLowerCase\(\);/);
+  assert.match(site, /const body = shardMode \? '' : searchBodyText\(item\)\.toLowerCase\(\);/);
   assert.doesNotMatch(site, /item\.bodyText/);
   assert.doesNotMatch(site, /window\.SEARCH_INDEX\b(?!_)/);
 });

@@ -173,6 +173,9 @@ test('_routes.json keeps static images off Functions and everything else on', ()
   for (const rule of ['/covers/*', '/report-images/*']) assert.ok(routes.exclude.includes(rule), rule);
   for (const rule of routes.exclude) {
     const dir = rule.replace(/^\/|\/\*$/g, '');
+    // Built by Cloudflare Pages at deploy time (scripts/build-search-shards.mjs),
+    // never committed; tests/search-shards.test.mjs covers it.
+    if (dir === 'data/search-shards') continue;
     assert.match(rule, /^\/[a-z-]+(?:\/[a-z-]+)?\/\*$/, rule);
     // Nothing under an excluded folder may need a Function, a script or the admin host policy.
     assert.ok(!existsSync(new URL(`functions/${dir}`, ROOT)), `functions/${dir} would be skipped`);
