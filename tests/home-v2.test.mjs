@@ -58,7 +58,7 @@ test('official Snowshagal owl branding replaces decorative sparkles without chan
 test('desktop and mobile navigation match the approved labels across public hubs', async () => {
   for (const en of [false, true]) {
     const desktop = en ? ['Home','Investment Insights','Research','Market Basics','Daily','Weekly','Market'] : ['홈','투자 인사이트','리서치','시장 입문','데일리','위클리','마켓'];
-    const mobile = en ? ['Home','Insights','Research','Basics','Market'] : ['홈','인사이트','리서치','입문','마켓'];
+    const mobile = en ? ['Home','Insights','Research','Basics','Daily','Market'] : ['홈','인사이트','리서치','입문','데일리','마켓'];
     for (const file of ['index.html', 'market/index.html', 'about/index.html', 'research/index.html']) {
       const source = await read((en ? 'en/' : '')+file);
       for (const [selector, expected] of [['main-nav', desktop], ['mobile-quick-nav', mobile]]) {
@@ -168,6 +168,14 @@ test('the mobile bar leaves safe space and does not compete with dialogs', async
   assert.match(css, /\.editorial-header \.mobile-quick-nav\s*\{[^}]*position:\s*fixed/);
   assert.match(css, /body:has\(dialog\[open\]\) \.editorial-header \.mobile-quick-nav\s*\{ display: none/);
   assert.match(css, /\.editorial-header \.mobile-quick-nav a\s*\{[^}]*min-height:\s*55px/);
+  // Six tabs (Home, Insights, Research, Basics, Daily, Market) share the bar;
+  // at 360px and below the labels shrink so each stays on one line.
+  assert.match(css, /\.editorial-header \.mobile-quick-nav\s*\{[^}]*grid-template-columns:\s*repeat\(6,/);
+  assert.match(css, /\.editorial-header \.mobile-quick-nav a\s*\{[^}]*white-space:\s*nowrap/);
+  assert.match(css, /@media \(max-width: 360px\)\s*\{[^@]*\.editorial-header \.mobile-quick-nav a \{ font-size: 10px; \}/);
+  const notFound = await read('404.html');
+  const bar = /<nav class="mobile-quick-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(notFound)[1];
+  assert.deepEqual([...bar.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/', '/notes/', '/research/', '/basics/', '/daily/', '/market/']);
 });
 
 test('homepage presents TODAY market summary strip ahead of the editorial edition', async () => {
