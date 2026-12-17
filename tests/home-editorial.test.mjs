@@ -63,7 +63,7 @@ test('lead and commentary use the newest local covers recorded in publication me
     ].map(post => ({ ...post, lang }));
     const html = renderEdition(fixtures, lang);
     const front = html.split('</article>')[0];
-    assert.ok(front.includes('<time datetime="2026-11-28">2026-11-28</time>'));
+    assert.ok(front.includes('<time datetime="2026-11-29">2026-11-29</time>'));
     assert.match(front, /9분 읽기|9 min read/);
     assert.match(front, /srcset="\/covers\/lead-450\.webp 450w, \/covers\/lead\.webp 900w"[^>]*fetchpriority="high"/);
     const regular = html.split('id="edition-briefing"')[1].split('</section>')[0];

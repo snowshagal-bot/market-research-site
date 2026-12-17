@@ -167,6 +167,10 @@
       menu.open = false;
       menu.querySelector('summary')?.focus();
     });
+    // A tap anywhere outside the menu closes it (the menu lives in a shadow root).
+    document.addEventListener('click', event => {
+      if (menu?.open && !event.composedPath().includes(menu)) menu.open = false;
+    });
 
     const languageLink = root.getElementById('report-language-switch');
     languageLink?.addEventListener('click', () => {
