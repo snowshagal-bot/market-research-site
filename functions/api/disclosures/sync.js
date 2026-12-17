@@ -3,6 +3,8 @@ import {
   DisclosureError,
   FILINGS_TABLE,
   authorizeSync,
+  cronSyncDate,
+  isDisclosureCronRequest,
   claimFilingForAnalysis,
   compactDate,
   disclosureConfig,
@@ -106,7 +108,8 @@ async function analyzeQueue(db, env, config, now) {
 }
 
 export async function onRequestPost({ request, env, now = new Date() }) {
-  const authSource = await authorizeSync(request, env);
+  const cronRequest = await isDisclosureCronRequest(request, env);
+  const authSource = cronRequest ? 'disclosure-cron' : await authorizeSync(request, env);
   if (!authSource) return json({ ok: false, error: 'UNAUTHORIZED', message: '공시 동기화 인증에 실패했습니다.' }, 401);
 
   let input = {};
@@ -118,6 +121,13 @@ export async function onRequestPost({ request, env, now = new Date() }) {
   }
 
   // Server clock is strictly enforced. Client-supplied input.now in request body is intentionally ignored.
+  // The cron Worker names a day (`target` or `catchup`), never a date: the server
+  // derives it from its own clock, so the date logic lives in one place.
+  if (cronRequest) {
+    const day = cronSyncDate(input.cronDay, now);
+    if (!day) return json({ ok: false, error: 'INVALID_CRON_DAY', message: 'cronDay must be target or catchup.' }, 400);
+    input = { beginDate: compactDate(day), endDate: compactDate(day), scheduled: true };
+  }
   const config = disclosureConfig(env);
   try {
     const db = await ensureDisclosureSchema(env);
@@ -133,7 +143,7 @@ export async function onRequestPost({ request, env, now = new Date() }) {
     // Date Guard: the machine's scheduled run publishes its own schedule slot date
     // even when GitHub starts it after midnight KST. The server derives that date
     // from its own clock; any other caller or flag keeps KST today.
-    const scheduledRun = authSource === 'disclosure-sync-key' && input.scheduled === true;
+    const scheduledRun = (authSource === 'disclosure-sync-key' || authSource === 'disclosure-cron') && input.scheduled === true;
     const publishDate = compactDate(scheduledRun ? scheduledSyncDate(now) : kstDate(now));
     const created = await upsertFilingsBatch(db, source.filings, { watchlistCodes, now, publishDate });
     const ai = await analyzeQueue(db, env, config, now);

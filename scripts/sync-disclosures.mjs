@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { writeFile } from 'node:fs/promises';
 
-import { previousTradingDate, shiftDate } from '../functions/_trading-calendar.js';
-import { DISCLOSURE_SCHEDULE_SLOT_UTC, scheduledSyncDate } from '../functions/api/disclosures/_shared.js';
+import { DISCLOSURE_SCHEDULE_SLOT_UTC, catchUpSyncDate, scheduledSyncDate } from '../functions/api/disclosures/_shared.js';
 import { datesInRange } from './disclosure-sync-alert.mjs';
 import { describeErrorResponse, formatDiagnostics } from './sync-calendar.mjs';
 
@@ -28,7 +27,6 @@ const isIsoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const compact = date => date.replace(/-/g, '');
 const expand = value => (/^\d{8}$/.test(String(value || '')) ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}` : String(value || ''));
-const isWeekend = date => [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
 
 export function kstDateString(now = new Date()) {
   return new Date(now.getTime() + KST_OFFSET_MS).toISOString().slice(0, 10);
@@ -45,13 +43,7 @@ export function scheduledTargetDate(now = new Date()) {
  * cover yet falls back to the previous weekday instead of failing the sync.
  */
 export function catchUpDate(target) {
-  try {
-    return previousTradingDate(target, 'KRX');
-  } catch (_) {
-    let candidate = shiftDate(target, -1);
-    while (isWeekend(candidate)) candidate = shiftDate(candidate, -1);
-    return candidate;
-  }
+  return catchUpSyncDate(target);
 }
 
 /**

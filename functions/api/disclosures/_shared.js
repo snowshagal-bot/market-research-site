@@ -1,5 +1,6 @@
 import { isHumanAdminHost, validateHumanAdminMutation } from '../../_host-policy.js';
 import { requireAdmin, requireAdminMutation } from '../../_auth.js';
+import { previousTradingDate, shiftDate } from '../../_trading-calendar.js';
 
 export const FILINGS_TABLE = 'disclosure_filings';
 export const WATCHLIST_TABLE = 'disclosure_watchlist';
@@ -81,6 +82,28 @@ export function constantTimeEqual(left, right) {
 export async function authorizeAdmin(request, env) {
   const sessionAuth = await requireAdmin(request, env);
   return Boolean(sessionAuth.ok);
+}
+
+// The Cloudflare Worker in workers/disclosure-cron holds DISCLOSURE_CRON_KEY as
+// its only secret. The site keeps just the key's SHA-256, so the Pages project
+// needs no new secret; the key is 32 random bytes, so its hash gives nothing away.
+export const DISCLOSURE_CRON_KEY_SHA256 = '__CRON_KEY_SHA256__';
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * True when the request carries the disclosure cron Worker's key. A plain
+ * DISCLOSURE_CRON_KEY_SHA256 variable can replace the built-in hash (tests,
+ * Preview, or a rotated key before the code catches up).
+ */
+export async function isDisclosureCronRequest(request, env) {
+  const keySha256 = String(env?.DISCLOSURE_CRON_KEY_SHA256 || DISCLOSURE_CRON_KEY_SHA256).toLowerCase();
+  const supplied = request.headers.get('x-disclosure-sync-key') || '';
+  if (!supplied || !/^[0-9a-f]{64}$/.test(keySha256)) return false;
+  return constantTimeEqual(await sha256Hex(supplied), keySha256);
 }
 
 export async function authorizeSync(request, env) {
@@ -712,6 +735,32 @@ export function scheduledSyncDate(now = new Date()) {
   if (slot > now) slot.setUTCDate(slot.getUTCDate() - 1);
   while ([0, 6].includes(slot.getUTCDay())) slot.setUTCDate(slot.getUTCDate() - 1);
   return kstDate(slot);
+}
+
+/**
+ * The previous KRX trading day, which every scheduled run reads again so that one
+ * failed or skipped day comes back with the next run. A year the KRX calendar does
+ * not cover yet falls back to the previous weekday instead of failing the sync.
+ */
+export function catchUpSyncDate(target) {
+  try {
+    return previousTradingDate(target, 'KRX');
+  } catch (_) {
+    let candidate = shiftDate(target, -1);
+    while ([0, 6].includes(new Date(`${candidate}T00:00:00Z`).getUTCDay())) candidate = shiftDate(candidate, -1);
+    return candidate;
+  }
+}
+
+/**
+ * The one day a cron Worker request syncs: `target` is the latest schedule slot's
+ * KST date and `catchup` the trading day before it, both from the server's clock.
+ */
+export function cronSyncDate(cronDay, now = new Date()) {
+  const target = scheduledSyncDate(now);
+  if (cronDay === 'target') return target;
+  if (cronDay === 'catchup') return catchUpSyncDate(target);
+  return '';
 }
 
 /**
