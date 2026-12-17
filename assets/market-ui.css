@@ -321,3 +321,14 @@ html[data-theme="dark"] .market-close-page {
   .market-close-page .market-data-note { flex-wrap: wrap; gap: 4px; padding-inline: 0; }
   .disclosures-page .disclosure-card-main { padding-inline: 10px; }
 }
+
+/* Phones: fit the archive and indicator tables to the screen instead of
+   scrolling them sideways. The close and its % stack in one cell, and the
+   indicator table drops the point change (the % change stays). */
+@media (max-width: 440px) {
+  .market-close-page :is(.market-archive-table, .market-indicator-table) :is(th, td) { padding-inline: 3px; font-size: .74rem; }
+  .market-close-page .market-archive-table:not(.compact) { min-width: 0; }
+  .market-close-page .market-archive-table td > span { display: block; }
+  .market-close-page .market-indicator-table.with-range { min-width: 0; }
+  .market-close-page .market-indicator-table.with-range :is(th, td):nth-child(3) { display: none; }
+}

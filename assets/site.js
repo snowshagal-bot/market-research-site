@@ -1738,6 +1738,23 @@
 
   }
 
+  // The header "더보기" menu is a <details>: close it on a tap outside it or on
+  // Escape, so it doesn't stay open over the page on phones.
+  function initMoreMenu(){
+    const menus = () => document.querySelectorAll('details.editorial-more[open]');
+    document.addEventListener('click', event => {
+      menus().forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      menus().forEach(menu => {
+        menu.open = false;
+        if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+      });
+    });
+  }
+
+  initMoreMenu();
   populateFilterOptions();
   initHomeNotice();
   renderTodayMarket();

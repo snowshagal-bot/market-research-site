@@ -348,7 +348,7 @@ test('the lead uses the newest published eligible report in its own locale', asy
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   for (const lang of ['ko', 'en']) {
     const path = lang === 'en' ? 'reports/en/' : 'reports/';
-    const post = researchPost(lang, { id:'lead', title:'Lead <A>', href:path+'lead.html', type:'note', registeredAt:'2026-09-21T09:00:00.000Z' });
+    const post = researchPost(lang, { id:'lead', title:'Lead <A>', href:path+'lead.html', type:'note', reportDate:'2026-09-21', date:'2026-09-21', registeredAt:'2026-09-21T09:00:00.000Z' });
     const posts = [post, researchPost(lang), researchPost(lang === 'en' ? 'ko' : 'en', { title:'OTHER', registeredAt:'2026-09-23T00:00:00.000Z' })];
     const { rendered } = await assertParity({ lang, db, now:NORMAL_NOW, posts });
     const edition = rendered['home-edition'].html;

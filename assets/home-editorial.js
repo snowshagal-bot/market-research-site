@@ -38,7 +38,8 @@
   }
 
   function metadata(post, lang, text, withType) {
-    const date = String(post.registeredDate || publication(post)).slice(0, 10);
+    // Show the edition date the report page and the archive show, not the upload day.
+    const date = String(post.reportDate || post.date || post.registeredDate || publication(post)).slice(0, 10);
     const time = /^\d{4}-\d{2}-\d{2}$/.test(date) ? '<time datetime="'+date+'">'+date+'</time>' : '';
     const reading = typeof post.readingMinutes === 'number' && post.readingMinutes > 0
       ? '<span>'+post.readingMinutes+(lang === 'en' ? ' min read' : '분 읽기')+'</span>' : '';
