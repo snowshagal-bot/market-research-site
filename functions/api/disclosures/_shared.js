@@ -6,6 +6,7 @@ export const FILINGS_TABLE = 'disclosure_filings';
 export const WATCHLIST_TABLE = 'disclosure_watchlist';
 export const USAGE_TABLE = 'disclosure_usage_daily';
 export const STATE_TABLE = 'disclosure_state';
+export const COMPANY_NAMES_TABLE = 'disclosure_company_names';
 
 export const DEFAULT_DART_DAILY_BUDGET = 1000;
 export const DEFAULT_LLM_DAILY_BUDGET = 12;
@@ -267,6 +268,15 @@ async function runSchemaMigration(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS ${STATE_TABLE} (
       state_key TEXT PRIMARY KEY,
       state_value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`),
+    // Same definition as migrations/comments/0008_disclosure_company_names.sql,
+    // which Production gets before the feed reads the table.
+    db.prepare(`CREATE TABLE IF NOT EXISTS ${COMPANY_NAMES_TABLE} (
+      corp_code TEXT PRIMARY KEY,
+      stock_code TEXT NOT NULL DEFAULT '',
+      corp_name_en TEXT NOT NULL DEFAULT '',
+      checked_date TEXT NOT NULL DEFAULT '',
       updated_at TEXT NOT NULL
     )`)
   ]);

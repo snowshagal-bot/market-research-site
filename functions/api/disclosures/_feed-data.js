@@ -1,4 +1,5 @@
 import {
+  COMPANY_NAMES_TABLE,
   FILINGS_TABLE,
   DisclosureError,
   compactDate,
@@ -46,11 +47,16 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
     ), totals AS MATERIALIZED (
       SELECT count(*) AS total FROM ${FILINGS_TABLE} WHERE ${published}
         AND rcept_dt = (SELECT receipt_date FROM target)
-    ), selected AS (
-      SELECT rcept_no, rcept_dt, corp_name, stock_code, corp_cls, report_nm,
+    ), shown AS (
+      SELECT rcept_no, rcept_dt, corp_code, corp_name, stock_code, corp_cls, report_nm,
         source_url, rule_priority, rule_score, ai_status, ai_json
       FROM ${FILINGS_TABLE} WHERE ${published} AND rcept_dt = (SELECT receipt_date FROM target)
       ORDER BY rule_score DESC, rcept_no DESC LIMIT ?3
+    ), selected AS (
+      -- One primary-key lookup per shown row; names are stored by the daily
+      -- company-name sync, never fetched here.
+      SELECT shown.*, names.corp_name_en
+      FROM shown LEFT JOIN ${COMPANY_NAMES_TABLE} names ON names.corp_code = shown.corp_code
     )
     SELECT target.receipt_date, totals.total, selected.*
     FROM target CROSS JOIN totals LEFT JOIN selected ON true
@@ -66,9 +72,10 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
     ? `${targetReceiptDate.slice(0, 4)}-${targetReceiptDate.slice(4, 6)}-${targetReceiptDate.slice(6, 8)}`
     : targetReceiptDate;
 
-  // English titles come from a fixed table (_title-en.js): string work only,
-  // no extra query. DISCLOSURE_TITLE_EN=off leaves both fields out, so the
-  // feed is exactly what it was before them.
+  // English titles come from a fixed table (_title-en.js): string work only.
+  // English company names are DART's registered names, stored by the daily
+  // company-name sync (null where DART has none). DISCLOSURE_TITLE_EN=off
+  // leaves all three fields out, so the feed is exactly what it was before them.
   const englishTitles = String(env?.DISCLOSURE_TITLE_EN || '').trim().toLowerCase() !== 'off';
 
   const items = rows.results.filter(row => row.rcept_no != null).map(row => {
@@ -82,6 +89,7 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
       priority: row.rule_priority || 'low',
       fact: {
         corpName: row.corp_name,
+        ...(englishTitles ? { corpNameEn: String(row.corp_name_en || '').trim() || null } : {}),
         stockCode: row.stock_code,
         corpCls: row.corp_cls,
         reportName: row.report_nm,

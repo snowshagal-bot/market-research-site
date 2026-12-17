@@ -116,7 +116,10 @@ test('the name-only pass fills official names without fetching any schedules or 
   });
   assert.equal(outcome.ok, true);
   assert.equal(runOf(outcome.results, 'opendart-company-names').updated, 8);
-  assert.equal(outcome.results.length, 1);
+  // The disclosure feed's names share this invocation; this fixture has no
+  // published filings, so it asks for nothing.
+  assert.equal(runOf(outcome.results, 'opendart-disclosure-company-names').attempted, 0);
+  assert.equal(outcome.results.length, 2);
   assert.equal((await getEventsForMonth(db, 2026, 9)).length, 0);
   db.close();
 });

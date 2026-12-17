@@ -123,9 +123,8 @@ test('company-name-only requests keep the production/auth guards and reject unkn
     const response = await post(db, { scope: 'company-names' });
     assert.equal(response.status, 200);
     const body = await response.json();
-    assert.equal(body.results.length, 1);
-    assert.equal(body.results[0].sourceName, 'opendart-company-names');
-    assert.equal(body.results[0].status, 'pending', 'a test without an OpenDART key fetches nothing');
+    assert.deepEqual(body.results.map(r => r.sourceName), ['opendart-company-names', 'opendart-disclosure-company-names']);
+    assert.ok(body.results.every(r => r.status === 'pending'), 'a test without an OpenDART key fetches nothing');
   } finally { db.close(); }
 });
 

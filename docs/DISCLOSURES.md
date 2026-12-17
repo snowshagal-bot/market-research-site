@@ -110,9 +110,11 @@ If `DISCLOSURE_LLM_PROVIDER` is omitted but `GEMINI_API_KEY` exists, Gemini is s
 
 The public feed adds `fact.reportNameEn` (and `fact.correctionTypeEn`) from a fixed table of DART form names, prefixes such as `[기재정정]` and qualifiers such as `(자회사의 주요경영사항)` in `functions/api/disclosures/_title-en.js`. There is no model call and no extra D1 read. A name with any part outside the table gets `null`, and the page then shows the Korean title alone. The KO page shows the English title under the Korean one; the EN page shows English first with the Korean under it. Add new form names to the table as they appear.
 
+Company names follow the same pages: the feed adds `fact.corpNameEn`, DART's registered English name (`corp_name_eng` from OpenDART `company.json`), stored once per `corp_code` in `disclosure_company_names` (migration `0008`). The feed reads it with one primary-key join and never calls OpenDART. `syncDisclosureCompanyNames()` in `_company-names.js` fills it in the calendar's company-name invocation (`/api/calendar/sync?scope=company-names`, 16:40 KST on weekdays, or a manual run of *Market Calendar Daily Sync* with scope `company-names`): at most 20 companies a run, from the shared `source:opendart` budget. A company DART has no English name for is stored empty and asked again at most once per Seoul day; the pages then show its Korean name. A stored name is never replaced; to correct one, update the row. The EN page shows the English company name, with the Korean name and title on the line below; the KO page adds the English name before the English title.
+
 Optional switch:
 
-- `DISCLOSURE_TITLE_EN=off` hides the English titles without a code change (the feed's edge cache keeps the old answer for a few minutes).
+- `DISCLOSURE_TITLE_EN=off` hides the English titles and company names without a code change (the feed's edge cache keeps the old answer for a few minutes).
 
 ## Replacing the LLM provider
 
