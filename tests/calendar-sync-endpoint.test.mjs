@@ -345,9 +345,11 @@ test('the workflow runs daily, after the disclosure sync, and alerts once', asyn
   assert.doesNotMatch(workflow, /The per-source lines in the run log say which source stopped answering/);
 });
 
-test('the disclosure sync workflow keeps its schedule, script and alert issue', async () => {
+test('the disclosure sync workflow keeps its manual run, script and alert issue', async () => {
   const workflow = await readFile(new URL('../.github/workflows/disclosure-daily-sync.yml', import.meta.url), 'utf8');
-  assert.match(workflow, /cron: "5 7 \* \* 1-5"/);
+  // The daily slot runs on the Cloudflare Worker in workers/disclosure-cron.
+  assert.doesNotMatch(workflow, /cron:/);
+  assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /node scripts\/sync-disclosures\.mjs/);
   // The alert title now lives in the module the workflow imports (#157).
   assert.match(workflow, /scripts\/disclosure-sync-alert\.mjs/);

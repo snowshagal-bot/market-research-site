@@ -1,10 +1,9 @@
 name: OpenDART Daily Sync
 
+# The daily 16:05 KST run moved to the Cloudflare Worker in
+# workers/disclosure-cron (Dec 2026): GitHub started this schedule 2-17 hours
+# late. This workflow stays for manual runs and backfills of a missed day.
 on:
-  schedule:
-    # 16:05 KST on weekdays (07:05 UTC). GitHub often starts it hours late; the
-    # script still syncs this slot's date (scripts/sync-disclosures.mjs).
-    - cron: "5 7 * * 1-5"
   workflow_dispatch:
     inputs:
       date:

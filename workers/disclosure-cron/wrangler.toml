@@ -1,0 +1,12 @@
+# Deployed as the Worker "snowshagal-disclosure-cron" (see docs/DEPLOYMENT.md).
+# Its one secret, DISCLOSURE_CRON_KEY, lives only in Cloudflare; the Pages
+# function checks it against DISCLOSURE_CRON_KEY_SHA256 in
+# functions/api/disclosures/_shared.js.
+name = "snowshagal-disclosure-cron"
+main = "index.mjs"
+compatibility_date = "2026-08-09"
+workers_dev = false
+
+[triggers]
+# 16:05 KST on weekdays, the slot functions/api/disclosures/_shared.js names.
+crons = ["5 7 * * 1-5"]

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
@@ -81,9 +82,12 @@ test('a scheduled run keeps its slot date however late GitHub starts it', () => 
   assert.equal(SCHEDULE_SLOT_UTC.cron, '5 7 * * 1-5');
 });
 
-test('the workflow cron is the slot the script assumes', async () => {
+test('the daily slot runs on the Cloudflare Worker, and the workflow is manual only', async () => {
   const workflow = await readFile(new URL('../.github/workflows/disclosure-daily-sync.yml', import.meta.url), 'utf8');
-  assert.match(workflow, new RegExp(`cron: "${SCHEDULE_SLOT_UTC.cron.replace(/\*/g, '\\*')}"`));
+  assert.doesNotMatch(workflow, /^\s*schedule:/m, 'GitHub no longer runs the daily slot, so it cannot run twice');
+  assert.match(workflow, /^\s*workflow_dispatch:/m);
+  const worker = await readFile(new URL('../workers/disclosure-cron/wrangler.toml', import.meta.url), 'utf8');
+  assert.match(worker, new RegExp(`crons = \\["${SCHEDULE_SLOT_UTC.cron.replace(/\*/g, '\\*')}"\\]`));
 });
 
 // --------------------------------------------------------------------------
@@ -586,4 +590,38 @@ test('the workflow passes the date through the environment and reuses the same a
   assert.match(workflow, /DISCLOSURE_SYNC_RESULT: \$\{\{ runner\.temp \}\}\/disclosure-sync-result\.json/);
   assert.match(workflow, /scripts\/disclosure-sync-alert\.mjs/);
   assert.match(workflow, /Fail the workflow after alerting/);
+});
+
+// --------------------------------------------------------------------------
+// The Cloudflare cron Worker: it sends only which day, the server picks the date
+// --------------------------------------------------------------------------
+
+test('a cron request syncs the day the server resolves, as a scheduled run', async () => {
+  const cronKey = 'a'.repeat(64);
+  const cronEnv = { DISCLOSURE_CRON_KEY_SHA256: createHash('sha256').update(cronKey).digest('hex') };
+  const cronHeaders = key => ({ 'x-disclosure-sync-key': key });
+  const onTime = new Date('2026-12-17T07:05:02Z'); // Thursday 16:05 KST
+  const originalFetch = globalThis.fetch;
+  const { d1, db } = await freshDb();
+  try {
+    const api = opendart(() => ({ list: [] }));
+    globalThis.fetch = api.fetchImpl;
+    // A date in the body is ignored: only cronDay counts.
+    const target = await postSync(db, { cronDay: 'target', beginDate: '20260101', endDate: '20260101' }, onTime, cronEnv, cronHeaders(cronKey));
+    assert.equal(target.status, 200);
+    assert.equal(target.data.source.beginDate, '20261217');
+    assert.equal(target.data.source.endDate, '20261217');
+    assert.equal(target.data.source.publishDate, '20261217');
+    const catchup = await postSync(db, { cronDay: 'catchup' }, onTime, cronEnv, cronHeaders(cronKey));
+    assert.equal(catchup.data.source.beginDate, '20261216');
+    assert.ok(api.calls.length && api.calls.every(url => url.searchParams.get('bgn_de') === url.searchParams.get('end_de') && url.searchParams.get('bgn_de') >= '20261216'), 'OpenDART is read for the resolved days only');
+    const auth = await db.prepare(`SELECT state_value FROM disclosure_state WHERE state_key = 'last_sync_auth'`).first();
+    assert.equal(auth?.state_value, 'disclosure-cron');
+    assert.equal((await postSync(db, { cronDay: 'yesterday' }, onTime, cronEnv, cronHeaders(cronKey))).status, 400);
+    assert.equal((await postSync(db, { cronDay: 'target' }, onTime, cronEnv, cronHeaders('c'.repeat(64)))).status, 401);
+    assert.equal((await postSync(db, { cronDay: 'target' }, onTime, {}, cronHeaders(cronKey))).status, 401, 'no hash configured, no cron access');
+  } finally {
+    globalThis.fetch = originalFetch;
+    d1.close();
+  }
 });

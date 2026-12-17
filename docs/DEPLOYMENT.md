@@ -392,10 +392,13 @@ Public `GET /api/announcements` returns only `publish_state = published`, `audie
 
 ### Automated OpenDART Daily Sync (`DISCLOSURE_SYNC_KEY`)
 
-- **Workflow**: `.github/workflows/disclosure-daily-sync.yml`
-- **Schedule**: Weekdays at 16:05 KST (`5 7 * * 1-5` UTC)
-- **Engine**: `scripts/sync-disclosures.mjs`
-- **Secret**: `DISCLOSURE_SYNC_KEY` (must be identically configured in GitHub Actions Repository Secrets and Cloudflare Pages Production secrets)
+- **Daily run (since 2026-12-17)**: Cloudflare Worker `snowshagal-disclosure-cron` (`workers/disclosure-cron/`), Cron Trigger weekdays at 16:05 KST (`5 7 * * 1-5` UTC). GitHub started the old schedule 2–17 hours late; a Cron Trigger fires on time. The Worker sends `{ cronDay: 'catchup' }` and then `{ cronDay: 'target' }`; the server resolves both dates from its own clock (`cronSyncDate`), so the Worker holds no date logic. Its runs and failures show under the Worker's **Cron events** in the Cloudflare dashboard, not in the GitHub alert issue; a failed day is read again as the next run's catch-up day.
+  - Worker bindings: secret `DISCLOSURE_CRON_KEY` (random, generated at deploy, never stored elsewhere) and plain `PUBLIC_ORIGIN=https://snowshagal.com`. `workers.dev` is off; the Worker has no fetch handler.
+  - Pages checks the key against its SHA-256 in `DISCLOSURE_CRON_KEY_SHA256` (`functions/api/disclosures/_shared.js`), so Pages needs no new secret. A Pages variable of the same name overrides it. To rotate: upload the Worker with a new key and change the hash in the same release.
+  - The Worker file has no imports and is uploaded as is (API `PUT /accounts/{id}/workers/scripts/snowshagal-disclosure-cron`, then `PUT …/schedules`).
+- **Workflow (manual only)**: `.github/workflows/disclosure-daily-sync.yml` keeps **Run workflow** for backfills; its schedule was removed so the slot never runs twice.
+- **Engine**: `scripts/sync-disclosures.mjs` (manual runs)
+- **Secret (manual runs)**: `DISCLOSURE_SYNC_KEY` (must be identically configured in GitHub Actions Repository Secrets and Cloudflare Pages Production secrets)
 - **Authentication**: `POST https://snowshagal.com/api/disclosures/sync` with header `x-disclosure-sync-key: <key>`
 - **Logical date**: GitHub starts the scheduled run up to eight hours late (observed 21:00–00:09 KST). The script still syncs the date of its 16:05 KST slot, never the date it happens to start on. It sends the window explicitly, so `DISCLOSURE_LOOKBACK_DAYS` no longer affects scheduled runs.
 - **Catch-up**: each scheduled or undated run reads the previous KRX trading day through its own date (for example Monday 10-05, a KRX holiday, reads 10-02..10-05). One failed or skipped day therefore comes back with the next passing run. If a year is not in the KRX calendar yet, the previous weekday is used instead. The script sends one sync request per day of that window, so a busy week cannot push the window past the page cap (OpenDART lists newest first, so the oldest filings were the ones cut). A failed day does not stop the other days; the alert issue lists the days that failed.
