@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-17-daily-9je06v",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-17",
+    "reportDate": "2026-12-17",
+    "registeredDate": "2026-12-17",
+    "registeredAt": "2026-12-17T10:08:26.804Z",
+    "legacyImport": false,
+    "title": "KOSPI rises 2.26% on U.S. chip rally Institutions buy a net KRW 837.5bn as other corporate buying fades",
+    "subtitle": "",
+    "description": "The KOSPI closed at 5,153.66 (+2.26%) on Dec. 17 after the U.S. semiconductor index surged 5.99%. Institutions bought a net KRW 837.5bn; foreigners sold KRW 482.7bn for a 10th straight session (preliminary). What drove the rally and what to watch next.",
+    "summary": "SOX +5.99% on $8.5bn Apple-Micron deal and U.S.-China chip cooperation hopes. KOSPI opened at its high (+3.03%), closed +2.26% at 5,153.66. SK hynix and Samsung drove ~70% of gains (est.); 63.4% of stocks rose. Insurers led (+7.07%) on reserve relief hopes. Net flows (prelim., KRW bn): institutions +837.5, foreign -482.7 (10th day), retail -376.3, other corporate & related +21.5 with no SK hynix buyback orders. After Micron, watch SK hynix close > KRW 1,224,000, foreign buying, KOSPI > 5,153.66.",
+    "takeaway": "The U.S. chip rally was reflected in the opening jump. As net buying by other corporate and related investors fell sharply, institutional net buying increased and foreign net selling eased.",
+    "tags": [
+      "kosdaq",
+      "flows",
+      "kospi",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-17_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-17-daily-1g20pnx",
+    "coverImage": "covers/2026-12-17-daily-9je06v.webp",
+    "shareCardImage": "covers/share/2026-12-17-daily-9je06v.jpg",
+    "coverThumbnail": "covers/2026-12-17-daily-9je06v-450.webp"
+  },
+  {
     "id": "2026-12-17-daily-1g20pnx",
     "type": "daily",
     "typeLabel": "주식 리포트",
