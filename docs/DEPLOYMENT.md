@@ -678,3 +678,12 @@ public site does not currently expose an independent commit/version marker, so t
 cannot prove the served HTML SHA by reading the site itself. If Cloudflare skips the build
 and therefore creates no check-run, the workflow fails rather than inspecting the previous
 Production and reporting PASS. Automatic rollback is deliberately out of scope.
+
+Disclosure company names (`disclosure_company_names`, see `docs/DISCLOSURES.md`) need the checked-in idempotent migration before the code that reads them ships, because the public feed does not create tables:
+
+```bash
+npx wrangler d1 execute market-research-comments-preview --remote --file=migrations/comments/0008_disclosure_company_names.sql
+npx wrangler d1 execute market-research-comments --remote --file=migrations/comments/0008_disclosure_company_names.sql
+```
+
+Status (2026-12-17): migration `0008` is applied to Preview and Production.

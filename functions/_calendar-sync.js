@@ -31,7 +31,7 @@ import {
 } from './_calendar-sources.js';
 import { CalendarEventError, cancelMissingEvents, recordSourceRun, upsertEvent } from './_calendar-events.js';
 import { syncCorporateEvents } from './api/disclosures/_calendar-corporate.js';
-import { syncCompanyNames } from './api/disclosures/_company-names.js';
+import { syncCompanyNames, syncDisclosureCompanyNames } from './api/disclosures/_company-names.js';
 
 /** How far ahead the calendar keeps events. Two years covers every source. */
 export const SYNC_YEARS_AHEAD = 1;
@@ -355,6 +355,7 @@ export async function runCalendarSync(db, { env = {}, fetchImpl = fetch, now = n
   // exhausting the request budget for company-name backfills (and vice versa).
   if (scope === 'company-names') {
     await step('opendart-company-names', () => syncCompanyNames(db, { env, fetchImpl, now }));
+    await step('opendart-disclosure-company-names', () => syncDisclosureCompanyNames(db, { env, fetchImpl, now }));
     const failures = failuresOf(results);
     return { ok: failures.length === 0, years: [], results, failed: failures.map(f => f.source), failures };
   }

@@ -247,7 +247,13 @@
     // KO page: Korean title, English under it. EN page: the other way round.
     const reportNameEn = escapeHtml(fact.reportNameEn || '');
     const titleMain = (!ko && reportNameEn) ? reportNameEn : reportName;
-    const titleAlt = reportNameEn ? (ko ? reportNameEn : reportName) : '';
+    // Company: DART's registered English name on the EN page; the Korean name
+    // stays where DART has none. The other language goes on the line below.
+    const corpNameEn = escapeHtml(fact.corpNameEn || '');
+    const corpShown = (!ko && corpNameEn) ? corpNameEn : corpName;
+    const titleAlt = ko
+      ? (reportNameEn ? [corpNameEn, reportNameEn].filter(Boolean).join(' · ') : '')
+      : [corpNameEn ? corpName : '', reportNameEn ? reportName : ''].filter(Boolean).join(' · ');
       const sourceUrl = escapeHtml(fact.sourceUrl || '');
       const formattedTime = escapeHtml(fact.formattedDate || fact.receiptDate || '');
       const priorityClass = escapeHtml(item.priority || 'low');
@@ -258,7 +264,7 @@
           <div class="disclosure-card-main">
             <div class="disclosure-card-top">
               <div class="disclosure-corp-group">
-                <strong class="disclosure-corp-name">${corpName}</strong>
+                <strong class="disclosure-corp-name">${corpShown}</strong>
                 ${stockCode ? `<span class="disclosure-stock-code">${stockCode}</span>` : ''}
                 ${isCorrection ? `<span class="disclosure-correction-tag">${correctionType}</span>` : ''}
                 <span class="disclosure-priority-tag tag-${priorityClass}">${priorityUpper}</span>
@@ -284,7 +290,7 @@
                 <h4 class="fact-box-title">${copy.factHeading}</h4>
                 <p class="fact-official-title">${reportName}</p>
                 <div class="fact-meta-row">
-                  <span>${corpName}${stockCode ? ` (${stockCode})` : ''}</span>
+                  <span>${corpShown}${stockCode ? ` (${stockCode})` : ''}</span>
                   <span>${formattedTime}</span>
                 </div>
               </div>
