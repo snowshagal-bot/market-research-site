@@ -50,7 +50,7 @@ export const flush = async () => {
  * @param {string} [options.siteSource] site.js source (defaults to the working tree)
  * @param {object} options.files map of src path -> script content served for it
  */
-export async function bootSearch({ lang, siteSource, files, preloadPosts = true }) {
+export async function bootSearch({ lang, siteSource, files, preloadPosts = true, windowProps = {} }) {
   const [localeScript, site, postsJson, tagsJson] = await Promise.all([
     read('assets/locale.js'),
     siteSource ? Promise.resolve(siteSource) : read('assets/site.js'),
@@ -68,7 +68,16 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true 
   const requests = [];
   const pending = [];
   const head = element('head');
-  head.appendChild = (script) => { requests.push(script.src); pending.push(script); };
+  // A chunked-index file the test does not serve answers 404 at once, as a
+  // deployment without the index would; the dialog then uses the body files.
+  head.appendChild = (script) => {
+    requests.push(script.src);
+    if (script.src.startsWith('/data/search-shards/') && !Object.hasOwn(files, script.src)) {
+      queueMicrotask(() => script.onerror?.(new Error('404')));
+      return;
+    }
+    pending.push(script);
+  };
 
   const document = {
     documentElement: Object.assign(element('html'), { lang, dataset: { siteLang: lang } }),
@@ -84,7 +93,8 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true 
   const window = {
     ...(preloadPosts ? { RESEARCH_POSTS: JSON.parse(postsJson) } : {}),
     TAG_REGISTRY: JSON.parse(tagsJson),
-    addEventListener() {}
+    addEventListener() {},
+    ...windowProps
   };
   const context = vm.createContext({
     window,

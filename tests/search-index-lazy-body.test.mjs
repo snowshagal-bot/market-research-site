@@ -259,7 +259,8 @@ test('market search finds all four public data series in both languages without 
       const origin = 'https://snowshagal.com' + (lang === 'en' ? '/en' : '');
       assert.ok(search.resultIds().includes(origin + '/market/' + paths[index] + '/'), query);
     }
-    assert.deepEqual(search.requests, [metaSrc(lang), bodySrc(lang)]);
+    // Without a chunked index on this deployment: one manifest probe, then the body file.
+    assert.deepEqual(search.requests, [metaSrc(lang), `/data/search-shards/manifest-${lang}.js`, bodySrc(lang)]);
   }
 });
 

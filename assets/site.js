@@ -418,9 +418,18 @@
     filterButtons = Array.from(searchDialog.querySelectorAll('[data-search-type]'));
     filterButtons.forEach(button => button.addEventListener('click', () => setSearchType(button.dataset.searchType)));
     filterSelect.addEventListener('change', () => setSearchType(filterSelect.value));
+    const resultsScroller = searchResultsList?.closest?.('.search-dialog-body');
+    resultsScroller?.addEventListener('scroll', () => {
+      if (!snippetMoreAvailable) return;
+      if (resultsScroller.scrollTop + resultsScroller.clientHeight < resultsScroller.scrollHeight - 600) return;
+      snippetBudget += SEARCH_SNIPPET_BATCH;
+      snippetMoreAvailable = false;
+      performSearch(globalSearchInput?.value || '');
+    }, { passive: true });
     searchRetry.addEventListener('click', () => {
       if (searchMetaState === 'fallback') searchMetaState = '';
       if (searchBodyState === 'failed') searchBodyState = '';
+      for (const [bucket, slice] of shardSlices) if (slice === 'failed') shardSlices.delete(bucket);
       loadSearchMeta(() => {
         renderSearchTagCloud();
         runSearch(globalSearchInput?.value || '');
@@ -464,6 +473,21 @@
   -------------------------------------------------------------------------- */
   const searchMetaSrc = part => `/data/search-index-meta-v2-${locale}${part ? '-' + part : ''}.js`;
   const SEARCH_BODY_SRC = `/data/search-index-body-${locale}.js`;
+  // Chunked body index, built at deploy time by scripts/search-shards.mjs. A
+  // query downloads the manifest once, then one small slice per query word, and
+  // a report's body only to show its snippet. When the manifest is missing or
+  // belongs to another edition the dialog uses SEARCH_BODY_SRC as before.
+  const SEARCH_SHARD_MANIFEST_SRC = `/data/search-shards/manifest-${locale}.js`;
+  const SEARCH_SNIPPET_BATCH = Number(window.SEARCH_SNIPPET_BATCH) || 8;
+  let searchBodyMode = '';      // '' | 'probing' | 'shards' | 'legacy'
+  let shardManifest = null;
+  const shardIndexById = new Map();
+  const shardSlices = new Map(); // bucket -> slice | 'loading' | 'failed'
+  const shardBodyLoads = new Map(); // doc -> 'loading' | 'ready' | 'failed'
+  const shardWordDocs = new Map();
+  let snippetBudget = SEARCH_SNIPPET_BATCH;
+  let snippetQuery = '';
+  let snippetMoreAvailable = false;
   const searchFields = ['id', 'lang', 'category', 'title', 'subtitle', 'date', 'summary', 'tags', 'readingMinutes', 'url'];
   let searchMetaState = '';
   let searchBodyState = '';
@@ -522,6 +546,102 @@
       .then(onReady);
   }
 
+  // Same FNV-1a as scripts/search-shards.mjs searchShardBucket().
+  function searchShardBucket(word){
+    const key = word.length === 1 ? word : word.slice(0, 2);
+    let hash = 2166136261;
+    for (let i = 0; i < key.length; i++) hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
+    return (hash >>> 0) % shardManifest.buckets;
+  }
+
+  const shardKey = suffix => locale + ':' + shardManifest.revision + ':' + suffix;
+  const shardSrc = (kind, suffix) => `/data/search-shards/v/${locale}/${encodeURIComponent(shardManifest.revision)}/${kind}/${suffix}.js`;
+
+  function decodeShardDocs(text){
+    let previous = 0;
+    return String(text || '').split(',').filter(Boolean).map(gap => (previous += parseInt(gap, 36)));
+  }
+
+  // Ids of the reports whose lowercased body contains `word`, or null while
+  // its slice is not in. Same answer as body.toLowerCase().includes(word).
+  function shardDocsFor(word){
+    if (shardWordDocs.has(word)) return shardWordDocs.get(word);
+    const slice = shardSlices.get(searchShardBucket(word));
+    if (!slice || typeof slice !== 'object') return null;
+    const docs = new Set();
+    if (word.length === 1) {
+      if (Object.hasOwn(slice.c, word)) decodeShardDocs(slice.c[word]).forEach(doc => docs.add(doc));
+    } else {
+      let lo = 0;
+      let hi = slice.t.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (slice.t[mid] < word) lo = mid + 1; else hi = mid;
+      }
+      for (let i = lo; i < slice.t.length && slice.t[i].startsWith(word); i++) {
+        decodeShardDocs(slice.d[i]).forEach(doc => docs.add(doc));
+      }
+    }
+    const ids = new Set([...docs].map(doc => shardManifest.ids[doc]));
+    shardWordDocs.set(word, ids);
+    return ids;
+  }
+
+  function rerunOpenSearch(){
+    if (!searchDialogIsOpen()) return;
+    runSearch(globalSearchInput?.value || '');
+  }
+
+  function loadShardSlices(words){
+    for (const word of words) {
+      const bucket = searchShardBucket(word);
+      if (shardSlices.has(bucket)) continue;
+      shardSlices.set(bucket, 'loading');
+      loadScriptOnce(shardSrc('s', bucket))
+        .then(() => {
+          const slice = window.SEARCH_SHARD_DATA?.[shardKey(bucket)];
+          const valid = slice && Array.isArray(slice.t) && Array.isArray(slice.d)
+            && slice.t.length === slice.d.length && slice.c && typeof slice.c === 'object';
+          shardSlices.set(bucket, valid ? slice : 'failed');
+        })
+        .catch(() => { shardSlices.set(bucket, 'failed'); })
+        .then(rerunOpenSearch);
+    }
+  }
+
+  function loadShardBody(doc){
+    if (shardBodyLoads.has(doc)) return;
+    shardBodyLoads.set(doc, 'loading');
+    loadScriptOnce(shardSrc('b', doc))
+      .then(() => { shardBodyLoads.set(doc, typeof window.SEARCH_SHARD_BODY?.[shardKey(doc)] === 'string' ? 'ready' : 'failed'); })
+      .catch(() => { shardBodyLoads.set(doc, 'failed'); })
+      .then(() => {
+        if (!searchDialogIsOpen()) return;
+        performSearch(globalSearchInput?.value || '');
+      });
+  }
+
+  // The first query asks for the chunked index; without a usable one the
+  // legacy body file is used, exactly as before.
+  function probeSearchShards(){
+    searchBodyMode = 'probing';
+    Promise.all([loadScriptOnce(SEARCH_SHARD_MANIFEST_SRC), metadataPending])
+      .then(() => {
+        const manifest = window.SEARCH_SHARDS?.[locale];
+        if (!manifest || manifest.v !== 1 || manifest.lang !== locale || !metadataRevision
+          || manifest.revision !== metadataRevision || !Array.isArray(manifest.ids)
+          || !Number.isInteger(manifest.buckets) || manifest.buckets < 1 || manifest.buckets > 65536) throw new Error('Search shards unavailable');
+        shardManifest = manifest;
+        manifest.ids.forEach((id, doc) => shardIndexById.set(id, doc));
+        searchBodyMode = 'shards';
+      })
+      .catch(() => { searchBodyMode = 'legacy'; })
+      .then(() => {
+        searchBodyState = '';
+        rerunOpenSearch();
+      });
+  }
+
   // Fetched for its own sake, not awaited: results are already on screen.
   function loadSearchBodies(onReady){
     if (searchBodyState) return;
@@ -535,17 +655,26 @@
       .then(onReady);
   }
 
+  function searchDetails(){
+    if (searchBodyMode === 'shards') return shardManifest;
+    return searchBodyState === 'ready' ? window.SEARCH_DETAILS?.[locale] : null;
+  }
+
   function searchEntries(){
     const entries = metadataEntries || searchMetaFallback();
     return entries.filter(entry => (entry.lang === 'en' ? 'en' : 'ko') === locale).concat(marketEntries, glossaryHub,
-      (searchBodyState === 'ready' && window.SEARCH_DETAILS?.[locale]?.glossary) || []);
+      searchDetails()?.glossary || []);
   }
 
   function publicationDate(entry){
-    return (searchBodyState === 'ready' && window.SEARCH_DETAILS?.[locale]?.published?.[entry.id]) || entry.publicationDate;
+    return searchDetails()?.published?.[entry.id] || entry.publicationDate;
   }
 
   function searchBodyText(entry){
+    if (searchBodyMode === 'shards') {
+      const doc = shardIndexById.get(entry.id);
+      return (doc !== undefined && window.SEARCH_SHARD_BODY?.[shardKey(doc)]) || '';
+    }
     return (searchBodyState === 'ready' && window.SEARCH_INDEX_BODY?.[entry.id]) || '';
   }
 
@@ -558,7 +687,11 @@
   // moment — never the query that started the download — and only while the
   // dialog is still open.
   function ensureSearchBodies(queryStr){
-    if (!String(queryStr || '').trim()) return;
+    const query = String(queryStr || '').trim().toLowerCase();
+    if (!query) return;
+    if (!searchBodyMode) probeSearchShards();
+    if (searchBodyMode === 'shards') loadShardSlices(query.split(/\s+/).filter(Boolean));
+    if (searchBodyMode !== 'legacy') return;
     loadSearchBodies(() => {
       if (!searchDialogIsOpen()) return;
       performSearch(globalSearchInput?.value || '');
@@ -716,6 +849,17 @@
 
     const indexData = searchEntries().filter(item => typeFilter === 'all' || searchType(item) === typeFilter);
     const queryWords = query.split(/\s+/).filter(Boolean);
+    const shardMode = searchBodyMode === 'shards';
+    if (searchBodyMode === 'probing') searchBodyState = 'loading';
+    if (shardMode) {
+      const slices = queryWords.map(word => shardSlices.get(searchShardBucket(word)));
+      searchBodyState = slices.some(slice => slice === 'failed') ? 'failed'
+        : slices.some(slice => !slice || slice === 'loading') ? 'loading' : 'ready';
+    }
+    if (query !== snippetQuery) {
+      snippetQuery = query;
+      snippetBudget = SEARCH_SNIPPET_BATCH;
+    }
 
     const scored = [];
     indexData.forEach(item => {
@@ -728,7 +872,7 @@
       const title = (item.title || '').toLowerCase();
       const subtitle = (item.subtitle || '').toLowerCase();
       const summary = (item.summary || item.description || '').toLowerCase();
-      const body = searchBodyText(item).toLowerCase();
+      const body = shardMode ? '' : searchBodyText(item).toLowerCase();
       const rawTags = Array.isArray(item.tags) ? item.tags : [];
       const localizedTagTerms = [];
       rawTags.forEach(t => {
@@ -742,7 +886,7 @@
         if (title.includes(word)) { score += 10; titleMatched = true; }
         if (localizedTagTerms.some(t => t.includes(word))) { score += 8; tagMatched = true; }
         if (subtitle.includes(word) || summary.includes(word)) { score += 5; summaryMatched = true; }
-        if (body.includes(word)) { score += 2; bodyMatched = true; }
+        if (shardMode ? shardDocsFor(word)?.has(item.id) : body.includes(word)) { score += 2; bodyMatched = true; }
       });
 
       if (/^\d{4}[-/.]\d{2}[-/.]\d{2}$/.test(query) && [item.date, publicationDate(item)].includes(query.replace(/[/.]/g,'-'))) score += 10;
@@ -771,10 +915,19 @@
     }
 
     if (searchEmptyState) searchEmptyState.hidden = true;
+    // With the chunked index a body-only match fetches its report's body for
+    // the snippet, the first SEARCH_SNIPPET_BATCH at once and more as the list
+    // is scrolled; until it lands the result shows its summary.
+    let bodyOnlyRank = 0;
+    snippetMoreAvailable = false;
     searchResultsList.innerHTML = scored.map(({ item, isBodyOnlyMatch }) => {
       const label = searchTypeLabel(searchType(item));
       const highlightedTitle = highlightMatches(item.title, queryWords);
       let summaryContent = '';
+      if (shardMode && searchBodyState === 'ready' && isBodyOnlyMatch && shardIndexById.has(item.id)) {
+        if (bodyOnlyRank++ < snippetBudget) loadShardBody(shardIndexById.get(item.id));
+        else snippetMoreAvailable = true;
+      }
       const itemBody = searchBodyText(item);
       if (isBodyOnlyMatch && itemBody) {
         const rawSnippet = extractBodySnippet(itemBody, queryWords, 150);

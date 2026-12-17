@@ -99,13 +99,32 @@ function glossarySearchEntries(entries, lang) {
   });
 }
 
-function bodyScript(bodies, entries, lang, revision) {
+/**
+ * What the dialog needs beside the bodies once a query is typed: the locale's
+ * glossary entries and each report's Korean publication date. The legacy body
+ * file and the chunked index manifest (scripts/search-shards.mjs) carry the
+ * same object.
+ */
+export function searchLocaleDetails(searchIndex, lang) {
+  const entries = Array.isArray(searchIndex) ? searchIndex : [];
   const local = entries.filter(entry => searchEntryLanguage(entry) === lang);
   const published = Object.fromEntries(local.flatMap(entry => {
     const stamp = Date.parse(entry.registeredAt);
     return Number.isFinite(stamp) ? [[entry.id, new Date(stamp + 9 * 3600000).toISOString().slice(0, 10)]] : [];
   }));
-  const details = { [lang]: { glossary: glossarySearchEntries(local, lang), published } };
+  return { glossary: glossarySearchEntries(local, lang), published };
+}
+
+/** The metadata revision of each locale, as the v2 metadata files carry it. */
+export function searchLocaleRevisions(searchIndex, posts = []) {
+  const entries = Array.isArray(searchIndex) ? searchIndex : [];
+  const publicationStamps = new Map(posts.map(post => [post.id, post.updatedAt]));
+  return Object.fromEntries(['ko', 'en'].map(lang =>
+    [lang, metadataParts(entries.filter(item => searchEntryLanguage(item) === lang), publicationStamps).revision]));
+}
+
+function bodyScript(bodies, entries, lang, revision) {
+  const details = { [lang]: searchLocaleDetails(entries, lang) };
   // Merge rather than assign: both locale shards may be present at once.
   return `window.SEARCH_INDEX_BODY = Object.assign(window.SEARCH_INDEX_BODY || {}, ${JSON.stringify(bodies)});\nwindow.SEARCH_DETAILS = Object.assign(window.SEARCH_DETAILS || {}, ${JSON.stringify(details)});\nwindow.SEARCH_BODY_REVISION = Object.assign(window.SEARCH_BODY_REVISION || {}, ${JSON.stringify({ [lang]: revision })});\n`;
 }

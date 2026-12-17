@@ -30,3 +30,6 @@ captures/
 # Operating-system metadata
 .DS_Store
 Thumbs.db
+
+# Chunked search index, built by Cloudflare Pages at deploy time
+data/search-shards/
