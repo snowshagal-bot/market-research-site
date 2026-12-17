@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-18-basics-1p8rqmi",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-18",
+    "reportDate": "2026-12-18",
+    "registeredDate": "2026-12-18",
+    "registeredAt": "2026-12-17T16:03:11.285Z",
+    "legacyImport": false,
+    "title": "Year-end dividends in Korea: Do yours qualify for separate taxation?",
+    "seoTitle": "Korea's Separate Dividend Tax: Eligibility, 14–30% Rates and Year-End Dividends",
+    "subtitle": "",
+    "description": "South Korea offers elective separate taxation at 14–30% on eligible high-dividend company dividends. Learn the ₩20 million threshold, tax brackets, eligibility rules and filing dates.",
+    "summary": "Korea taxes dividends from eligible high-dividend companies separately at 14–30% (local tax extra) by election. It matters for Korean tax residents with annual financial income above ₩20m; at or below, withholding is 15.4%. Firms must maintain dividends at least at FY2024 levels and meet payout tests (40%, or 25% plus 10% growth). FY2026 year-end dividends use FY2025 results: disclose after the 2027 AGM, elect in May 2028. ETF distributions are excluded; REIT treatment varies.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "allocation"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/en/Snowshagal_Market_Basics_34_Separate_Dividend_Tax_EN.html",
+    "translationGroup": "2026-12-18-basics-1e2mbr2",
+    "coverImage": "covers/2026-12-18-basics-1p8rqmi.webp",
+    "shareCardImage": "covers/share/2026-12-18-basics-1p8rqmi.jpg",
+    "coverThumbnail": "covers/2026-12-18-basics-1p8rqmi-450.webp"
+  },
+  {
     "id": "2026-12-18-basics-1e2mbr2",
     "type": "basics",
     "typeLabel": "시장 입문",
