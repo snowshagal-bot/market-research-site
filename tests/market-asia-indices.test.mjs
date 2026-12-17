@@ -15,7 +15,6 @@ import {
   marketIndicatorTitle,
   parseMarketPagePath
 } from '../functions/_market-date-page.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 // Asian indices (닛케이225, 상해종합, 대만 가권), added 2026-11-22. The collector
 // reads each one's local regular-session close from Yahoo and puts it in
@@ -203,15 +202,6 @@ test('the Nikkei history page: dated Japanese sessions, a holiday carry listed o
   const shanghai = marketIndicatorPageHtml(SHELLS.ko, BY_CODE.SHANGHAI, series, 'ko', availableIndicatorCodes(rows));
   assert.match(shanghai, /상하이 정규장 15:00 종가\(한국 시각 16:00\)/);
   assert.equal(marketIndicatorTitle(BY_CODE.TAIEX, series, 'en'), 'TAIEX Daily Close: 56,436.65 (−5.06%) on Nov 20, 2026 | Snowshagal');
-});
-
-test('the sitemap lists the Asian pages only once a record has them', () => {
-  const before = sitemapXml([], { marketSessions: [{ market_date: '2026-11-20', published_at: '2026-11-20T08:45:00Z', optional_closes: closesFor([]) }] });
-  assert.doesNotMatch(before, /\/market\/(nikkei225|shanghai|taiex)\//);
-  const after = sitemapXml([], { marketSessions: [{ market_date: '2026-11-24', published_at: '2026-11-24T08:45:00Z', optional_closes: closesFor(['NIKKEI225', 'TAIEX']) }] });
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/market\/nikkei225\/<\/loc>/);
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/en\/market\/taiex\/<\/loc>/);
-  assert.doesNotMatch(after, /\/market\/shanghai\//);
 });
 
 async function dashboard(lang) {

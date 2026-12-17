@@ -419,22 +419,21 @@ test('session, archive and history pages still answer when the schema init fails
 
 /* ---------------------------------------------------------------- sitemap */
 
-test('the sitemap lists the archive and every session in both languages, paired', () => {
-  const xml = sitemapXml([], { marketSessions: [{ market_date: '2026-10-28', published_at: '2026-10-28T07:10:35Z' }, { market_date: '2026-10-27', published_at: '' }] });
-  for (const loc of ['/market/archive/', '/en/market/archive/', '/market/2026-10-28/', '/en/market/2026-10-28/', '/market/2026-10-27/', '/en/market/2026-10-27/']) {
-    assert.match(xml, new RegExp(`<loc>https://snowshagal.com${loc}</loc>`), loc);
-  }
-  assert.match(xml, /<loc>https:\/\/snowshagal.com\/market\/2026-10-28\/<\/loc><lastmod>2026-10-28<\/lastmod><xhtml:link rel="alternate" hreflang="ko" href="https:\/\/snowshagal.com\/market\/2026-10-28\/"\/><xhtml:link rel="alternate" hreflang="en" href="https:\/\/snowshagal.com\/en\/market\/2026-10-28\/"\/>/);
-  assert.doesNotMatch(sitemapXml([]), /market\/archive/);
+test('the sitemap lists the market hub only: no session, archive, sector, flow or indicator page', () => {
+  const sessions = [{ market_date: '2026-10-28', published_at: '2026-10-28T07:10:35Z' }, { market_date: '2026-10-27', published_at: '' }];
+  // Extra arguments from the old signature are ignored.
+  const xml = sitemapXml([], { marketSessions: sessions, rateCodes: new Set(['KTB3Y']) });
+  assert.equal(xml, sitemapXml([]));
+  for (const loc of ['/market/', '/en/market/']) assert.match(xml, new RegExp(`<loc>https://snowshagal.com${loc}</loc>`), loc);
+  const marketLocs = [...xml.matchAll(/<loc>https:\/\/snowshagal\.com((?:\/en)?\/market\/[^<]*)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(marketLocs, ['/market/', '/en/market/']);
 });
 
-test('the sitemap returns a retryable error when the database and a complete cached sitemap are missing', async () => {
+test('the sitemap needs no database', async () => {
   const env = { ASSETS: { fetch: async () => new Response('[]', { status: 200 }) } };
   const response = await sitemapGet({ request: new Request('https://snowshagal.com/sitemap.xml'), env });
-  assert.equal(response.status, 503);
-  assert.equal(response.headers.get('retry-after'), '60');
-  assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.doesNotMatch(await response.text(), /<urlset/);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /<loc>https:\/\/snowshagal\.com\/market\/<\/loc>/);
 });
 
 /* ------------------------------------------------------- sectors & themes */
@@ -555,12 +554,9 @@ test('the sectors route serves the page, falls back to the last session with sec
   assert.equal(response.status, 301);
 });
 
-test('session pages and the archive link to the sectors page, and the sitemap lists it', () => {
+test('session pages and the archive link to the sectors page', () => {
   assert.match(page('ko'), /href="\/market\/sectors\/">업종·테마 5일·20일 순위 →<\/a>/);
   assert.match(marketArchivePageHtml(SHELLS.en, [], 'en'), /href="\/en\/market\/sectors\/"/);
-  const xml = sitemapXml([], { marketSessions: [{ market_date: '2026-10-28', published_at: '2026-10-28T07:10:35Z' }] });
-  assert.match(xml, /<loc>https:\/\/snowshagal.com\/market\/sectors\/<\/loc>/);
-  assert.match(xml, /<loc>https:\/\/snowshagal.com\/en\/market\/sectors\/<\/loc>/);
 });
 
 
@@ -703,14 +699,7 @@ test('the history route serves the page, redirects to the slash form, 404s witho
   assert.equal(response.status, 503);
 });
 
-test('the sitemap lists every history page in both languages; the archive and session cards link to them', () => {
-  const xml = sitemapXml([], { marketSessions: [{ market_date: '2026-10-28', published_at: '2026-10-28T07:10:35Z' }] });
-  // The optional indicators (2026-11) appear once a record has their value; this one has none.
-  for (const item of MARKET_INDICATORS.filter((entry) => entry.optional)) assert.doesNotMatch(xml, new RegExp(`/market/${item.slug}/`));
-  for (const item of MARKET_INDICATORS.filter((entry) => !entry.optional)) {
-    assert.match(xml, new RegExp(`<loc>https://snowshagal.com/market/${item.slug}/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://snowshagal.com/market/${item.slug}/"/><xhtml:link rel="alternate" hreflang="en" href="https://snowshagal.com/en/market/${item.slug}/"/>`));
-    assert.match(xml, new RegExp(`<loc>https://snowshagal.com/en/market/${item.slug}/</loc>`));
-  }
+test('the archive and session cards link to every history page', () => {
   const archive = marketArchivePageHtml(SHELLS.ko, [{ market_date: '2026-10-28', kospi_close: 1, kospi_pct: 0, kosdaq_close: 1, kosdaq_pct: 0, foreign_net: 0, usdkrw: 1 }], 'ko');
   const nav = archive.slice(archive.indexOf('id="indicators"'), archive.indexOf('</nav>', archive.indexOf('id="indicators"')));
   assert.equal((nav.match(/<a href="\/market\/[a-z0-9]+\/">/g) || []).length, 14);

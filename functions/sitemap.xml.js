@@ -1,15 +1,12 @@
 import { loadPosts, sitemapXml } from './_seo.js';
-import { MARKET_INDICATORS } from './_market-indicators.js';
-import { loadSitemapMarketSessions, sitemapMarketMetadata } from './_market-sitemap.js';
-import { loadDomesticRatesDays } from './api/market/rates/_shared.js';
-import { loadMarketFundsDays } from './api/market/funds/_shared.js';
-import { loadFxCloseDays } from './api/market/fx/_shared.js';
 
-export const SITEMAP_MARKET_BUDGET_MS = 2000;
+// The sitemap lists the site's pages and reports only (sitemapXml); it reads
+// the published post list and no D1 table.
+export const SITEMAP_SOURCE_BUDGET_MS = 2000;
 const CACHE_BUDGET_MS = 500;
-// A sitemap built less than this long ago is served as is: rebuilding reads
-// every market session from D1 and costs far more CPU than the free plan's
-// 10 ms per request. A newly published session appears within this window.
+// A sitemap built less than this long ago is served as is, which keeps the
+// CPU of rebuilding it off most requests. A newly published report appears
+// within this window.
 export const SITEMAP_REUSE_MS = 60 * 60 * 1000;
 const SNAPSHOT_TTL = 7 * 24 * 60 * 60;
 const XML_TYPE = 'application/xml; charset=utf-8';
@@ -40,7 +37,7 @@ async function readSnapshot(cache, key) {
     const stored = await cache.match(key);
     if (!stored) return undefined;
     const snapshot = await stored.json();
-    if (!snapshot?.xml?.endsWith('</urlset>\n') || !snapshot.indicatorState || !snapshot.counts || !Number.isFinite(snapshot.readAt)) {
+    if (!snapshot?.xml?.endsWith('</urlset>\n') || !snapshot.counts || !Number.isFinite(snapshot.readAt)) {
       throw new Error('Invalid last-known-good snapshot');
     }
     return snapshot;
@@ -78,15 +75,6 @@ async function rememberSuccess(cache, key, recoveryKey, snapshot) {
   }
 }
 
-function missingMarketUrls(failedSources, counts, sessions) {
-  if (failedSources.includes('sessions') || failedSources.includes('generation')) {
-    if (counts) return counts.market;
-    return sessions ? 2 * (sessions.length + MARKET_INDICATORS.length + 3) : null;
-  }
-  return (failedSources.includes('rates') ? (counts?.rates ?? 2 * MARKET_INDICATORS.filter(item => item.domestic).length) : 0)
-    + (failedSources.includes('funds') ? (counts?.funds ?? 2 * MARKET_INDICATORS.filter(item => item.funds).length) : 0);
-}
-
 export async function onRequestGet(context) {
   const { request, env } = context;
   const key = cacheKey(request, 'last_good');
@@ -97,20 +85,15 @@ export async function onRequestGet(context) {
   };
   const readAt = Date.now();
   // A named Cache API namespace keeps the internal JSON off the HTTP cache path.
+  // v2: v1 snapshots still list the market sub-pages.
   const cache = globalThis.caches
-    ? await cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v1'))
+    ? await cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v2'))
     : undefined;
   const previous = await readSnapshot(cache, key);
   if (reusableSnapshot(previous, readAt)) return xmlResponse(previous.xml, true, 'cached');
-  const sources = {
-    posts: loadPosts(request, env),
-    sessions: loadSitemapMarketSessions(env),
-    rates: loadDomesticRatesDays(env, { strict: true }),
-    funds: loadMarketFundsDays(env, { strict: true }),
-    fx: loadFxCloseDays(env, { strict: true })
-  };
+  const sources = { posts: loadPosts(request, env) };
   const names = Object.keys(sources);
-  const results = await Promise.allSettled(names.map(name => withinBudget(sources[name], SITEMAP_MARKET_BUDGET_MS)));
+  const results = await Promise.allSettled(names.map(name => withinBudget(sources[name], SITEMAP_SOURCE_BUDGET_MS)));
   const data = {};
   const failures = {};
   results.forEach((result, index) => {
@@ -120,13 +103,10 @@ export async function onRequestGet(context) {
 
   if (!Object.keys(failures).length) {
     try {
-      const { rateCodes, indicatorState, indicatorLastmods, counts } = sitemapMarketMetadata({
-        sessions: data.sessions, rateDays: data.rates, fundDays: data.funds, fxDays: data.fx
-      }, previous, Date.now());
-      const xml = sitemapXml(data.posts, { marketSessions: data.sessions, rateCodes, indicatorLastmods });
+      const xml = sitemapXml(data.posts);
       const snapshot = {
-        xml, readAt, indicatorState,
-        counts: { ...counts, total: xml.split('<url>').length - 1, reports: data.posts.length }
+        xml, readAt,
+        counts: { total: xml.split('<url>').length - 1, reports: data.posts.length }
       };
       await handle(rememberSuccess(cache, key, recoveryKey, snapshot));
       return xmlResponse(xml, true);
@@ -138,7 +118,6 @@ export async function onRequestGet(context) {
   const failedSources = Object.keys(failures);
   console.error('sitemap_generation_failed', {
     failures,
-    potentialMissingMarketUrls: missingMarketUrls(failedSources, previous?.counts, data.sessions),
     potentialMissingReportUrls: failures.posts ? (previous?.counts.reports ?? null) : 0,
     recovery: previous ? 'serving-last-known-good' : 'pending'
   });

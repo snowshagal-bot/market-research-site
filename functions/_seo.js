@@ -1,7 +1,6 @@
 // The site's shared labels and the editorial blurb rule, the same file the
 // pages load (MARKET_LOCALE), so a card reads the same before and after the
 // browser re-renders it.
-import { availableIndicatorCodes, listedIndicators } from './_market-indicators.js';
 import { SOCIAL_PROFILES as FOOTER_SOCIAL_PROFILES } from './_footer.js';
 import '../assets/locale.js';
 // The search-title rule the admin publisher applies before it stores one.
@@ -1116,10 +1115,12 @@ export function reportSeoTags(posts, post, options = {}) {
     + jsonLd;
 }
 
-// `marketSessions`: [{ market_date, published_at }] for every final Market
-// Close, newest first. Each becomes a KO and an EN session page
-// (/market/YYYY-MM-DD/), and the archive is listed once there is one.
-export function sitemapXml(posts, { marketSessions = [], rateCodes = [], indicatorLastmods = {} } = {}) {
+// Reports are what the site wants found in search. The market section is
+// listed by its hub (/market/, /en/market/) only: dated sessions, the archive,
+// sectors, investor flows and indicator histories stay reachable by links
+// from reports and the hub, but are left out here so crawlers spend their
+// visits on reports, and building the sitemap reads no D1.
+export function sitemapXml(posts) {
   const validPosts = posts.filter((post) => (
     post && typeof post.href === 'string' && /^reports\/.+\.html?$/i.test(normalizeSitePath(post.href))
   ));
@@ -1192,7 +1193,6 @@ export function sitemapXml(posts, { marketSessions = [], rateCodes = [], indicat
     urlEntry(`${PRODUCTION_ORIGIN}/en/basics/glossary/`, '', glossaryAlternates),
     ...toolGroups.flatMap(group => group.slice(0, 2).map(({ href }) => urlEntry(href, '', group))),
     ...categoryEntries,
-    ...marketSessionEntries(marketSessions, urlEntry, rateCodes, indicatorLastmods),
     ...validPosts.map((post) => urlEntry(
       reportSiteUrl(post.href),
       post.updatedAt || post.registeredAt || post.reportDate || post.date,
@@ -1200,37 +1200,6 @@ export function sitemapXml(posts, { marketSessions = [], rateCodes = [], indicat
     ))
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join('')}</urlset>\n`;
-}
-
-function marketSessionEntries(sessions, urlEntry, rateCodes, indicatorLastmods) {
-  const dates = (Array.isArray(sessions) ? sessions : [])
-    .filter((session) => /^\d{4}-\d{2}-\d{2}$/.test(String(session?.market_date || '')));
-  if (!dates.length) return [];
-  const pair = (path) => [
-    { lang: 'ko', href: `${PRODUCTION_ORIGIN}${path}` },
-    { lang: 'en', href: `${PRODUCTION_ORIGIN}/en${path}` },
-    { lang: 'x-default', href: `${PRODUCTION_ORIGIN}${path}` }
-  ];
-  const entries = [];
-  const archive = pair('/market/archive/');
-  const sectors = pair('/market/sectors/');
-  const flows = pair('/market/investor-flows/');
-  entries.push(urlEntry(archive[0].href, dates[0].published_at, archive), urlEntry(archive[1].href, dates[0].published_at, archive));
-  entries.push(urlEntry(sectors[0].href, dates[0].published_at, sectors), urlEntry(sectors[1].href, dates[0].published_at, sectors));
-  entries.push(urlEntry(flows[0].href, dates[0].published_at, flows), urlEntry(flows[1].href, dates[0].published_at, flows));
-  // An optional indicator is listed once a record has its value, a domestic
-  // rate once a day of it is stored (availableIndicatorCodes).
-  for (const indicator of listedIndicators(availableIndicatorCodes(sessions, rateCodes))) {
-    const history = pair(`/market/${indicator.slug}/`);
-    const lastmod = indicatorLastmods[indicator.code];
-    entries.push(urlEntry(history[0].href, lastmod, history, true), urlEntry(history[1].href, lastmod, history, true));
-  }
-  for (const session of dates) {
-    const alternates = pair(`/market/${session.market_date}/`);
-    const lastmod = session.published_at || session.market_date;
-    entries.push(urlEntry(alternates[0].href, lastmod, alternates), urlEntry(alternates[1].href, lastmod, alternates));
-  }
-  return entries;
 }
 
 // Pages binds ASSETS to the deployed revision. Keep only completed reads;

@@ -17,7 +17,6 @@ import {
   parseMarketPagePath
 } from '../functions/_market-date-page.js';
 import { OPTIONAL_INDICATOR_CLOSES_SQL } from '../functions/_market-indicators.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 // Seven indicators added in 2026-11 (copper, Brent, silver, natural gas,
 // CNY/KRW, EUR/KRW, USD/JPY). They are optional in contract 1.2.0: a record
@@ -205,18 +204,7 @@ test('a new indicator has a page once some final record has its value', () => {
   assert.equal(availableIndicatorCodes([{ optional_closes: 'not json' }, { optional_closes: null }]).size, 14);
 });
 
-test('the sitemap and the archive list a new indicator only once it has a value', () => {
-  const before = sitemapXml([], { marketSessions: [{ market_date: '2026-11-20', published_at: '2026-11-20T08:45:00Z', optional_closes: closesFor([]) }] });
-  assert.doesNotMatch(before, /\/market\/(cnykrw|eurkrw|usdjpy|brent|natgas|silver|copper)\//);
-  assert.match(before, /\/market\/wti\//);
-  const after = sitemapXml([], { marketSessions: [
-    { market_date: '2026-11-24', published_at: '2026-11-24T08:45:00Z', optional_closes: closesFor(['BRENT', 'COMEX_COPPER']) },
-    { market_date: '2026-11-23', published_at: '2026-11-23T08:45:00Z', optional_closes: closesFor([]) }
-  ] });
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/market\/copper\/<\/loc><xhtml:link/);
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/en\/market\/brent\/<\/loc>/);
-  assert.doesNotMatch(after, /\/market\/silver\//);
-
+test('the archive lists a new indicator only once it has a value', () => {
   const row = { market_date: '2026-11-24', kospi_close: 1, kospi_pct: 0, kosdaq_close: 1, kosdaq_pct: 0, foreign_net: 0, usdkrw: 1 };
   const nav = html => html.slice(html.indexOf('id="indicators"'), html.indexOf('</nav>', html.indexOf('id="indicators"')));
   const old = nav(marketArchivePageHtml(SHELLS.ko, [row], 'ko'));
