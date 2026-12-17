@@ -667,7 +667,7 @@ That makes the combined index roughly 4.3MB (135 reports), so it is published in
 all emit that set through the shared serializer, so the three writers cannot drift apart.
 
 **Chunked body index (2026-12-17).** The body file made the first typed query download
-~2.5MB. Cloudflare Pages now runs `node scripts/build-search-shards.mjs` as its build
+~2.5MB. Cloudflare Pages now runs `node scripts/build-search-shards.mjs || true` as its build
 command, which writes `data/search-shards/` (not committed, `.gitignore`d) from
 `data/search-index.json` for each deployment (`scripts/search-shards.mjs`):
 
