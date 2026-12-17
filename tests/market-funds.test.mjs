@@ -35,7 +35,6 @@ import {
   parseMarketPagePath
 } from '../functions/_market-date-page.js';
 import { OPTIONAL_INDICATOR_CLOSES_SQL } from '../functions/_market-indicators.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const POSTS = JSON.parse(await readFile(new URL('../data/posts.json', import.meta.url), 'utf8'));
@@ -341,14 +340,8 @@ test('a fund history page: amounts in 조원/억원, the change against the prev
   assert.match(marketIndicatorPageHtml(SHELLS.ko, forced, marketFundSeries(days, forced), 'ko', available), /class="indicator-chart-tick"[^>]*>1[0-9]{2}억</);
 });
 
-test('fund pages are listed (archive, sitemap, related links) only once a day is stored', () => {
+test('fund pages are listed (archive, related links) only once a day is stored', () => {
   const session = { market_date: '2026-11-24', published_at: '2026-11-24T07:10:00Z', optional_closes: null };
-  assert.doesNotMatch(sitemapXml([], { marketSessions: [session] }), /\/market\/deposits\//);
-  const listed = sitemapXml([], { marketSessions: [session], rateCodes: new Set(['DEPOSITS', 'CREDIT', 'FORCED_SALE']) });
-  for (const slug of ['deposits', 'margin-loans', 'forced-selling']) {
-    assert.match(listed, new RegExp(`<loc>https://snowshagal\\.com/market/${slug}/</loc>`));
-    assert.match(listed, new RegExp(`<loc>https://snowshagal\\.com/en/market/${slug}/</loc>`));
-  }
   assert.doesNotMatch(marketArchivePageHtml(SHELLS.ko, [session], 'ko'), /\/market\/margin-loans\//);
   assert.match(marketArchivePageHtml(SHELLS.ko, [session], 'ko', new Set(['CREDIT'])), /href="\/market\/margin-loans\/">신용융자 잔고<\/a>/);
   assert.equal(availableIndicatorCodes([]).has('DEPOSITS'), false);

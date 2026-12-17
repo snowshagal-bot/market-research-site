@@ -315,13 +315,13 @@ Preview hosts remain blocked, and all non-Market mutation APIs keep their existi
 - Titles lead with the full date and the KOSPI close, then name the data: `2026년 10월 28일 코스피 종가 6,012.44(+6.63%) · 투자자별 매매동향·환율 | Snowshagal`. The Daily report title for the same day leads with the editorial close, so the two read differently.
 - Missing or non-final dates, and impossible dates, get the site 404. A path without the trailing slash gets a 301 to the slash form.
 - D1 has 5 s. After that the page answers a no-store 503 with `Retry-After` instead of hanging.
-- `sitemap.xml` lists the archive and every session in both languages when D1 answers within 2 s. The live SEO audit treats these D1-backed URLs as expected.
+- `sitemap.xml` lists only the `/market/` hub of the market section (2026-12-17): sessions, the archive, sectors, investor flows and indicator histories stay linked and indexable but are not listed, so crawlers favour reports. The live SEO audit still accepts these URLs if a sitemap lists them.
 - `/market/` links to the archive, and to the shown session's page once the script renders. `assets/locale.js` keeps the same address when switching KO/EN.
 - **Sector & theme rankings (plan B)**: `/market/sectors/` and `/en/market/sectors/`.
   - Every KRX sector and theme index from the newest session, ranked by change.
   - Top and bottom five, plus the full list, over the last 5 and 20 published sessions. These use `aggregateKrxGroups`, the dashboard's 1W/1M rule; only complete windows are ranked.
   - The page answers 404 when the newest session carries no sectors.
-  - Linked from `/market/`, each session page and the archive; listed in the sitemap.
+  - Linked from `/market/`, each session page and the archive; not listed in the sitemap.
   - The figures are index price moves, not investor flows, and the page says so.
   - English names for all 85 stored KRX sector/theme index codes live in `assets/locale.js` (`KRX_GROUP_NAMES`, `krxGroupName`), used by the English session, sectors and 1W/1M views. `tests/krx-group-names.test.mjs` checks the list.
 - **Investor flows**: `/market/investor-flows/` and `/en/market/investor-flows/` (2026-11-26).
@@ -357,7 +357,7 @@ Preview hosts remain blocked, and all non-Market mutation APIs keep their existi
     - The line and the posts fail soft: without them, the block still links the session.
   - Each page: the latest value, 1-week / 1-month / since-start changes, record high and low, a line chart (SVG plot, HTML labels, a native hover per day), and every value by month linking to the session record.
   - What a value is depends on `kind`: `krx` KRX close; `krxvol` the KRX derivatives close (VKOSPI); `asia` an Asian index's local close dated by its local session, listed once; `us` the U.S. close dated by its U.S. session (`source_date`), listed once even when two records carry it; `fx` (USD, JPY, CNY, EUR against KRW) the 15:30 Hana Bank reference rate, changed against the previous fixing (not the payload's live-quote change); `snapshot` (DXY, USD/JPY, WTI, Brent, natural gas, gold, silver, copper, Bitcoin) the quote when the record was made, changed against the previous record because the provider's previous close is a settlement. Commodity pages name their unit (per barrel, MMBtu, troy ounce, pound).
-  - Linked from every dashboard and session card name, the 1W/1M rows, and the archive's "지표별 일별 기록" list (`#indicators`); listed in the sitemap (28 URLs, up to 58 once the eleven optional ones have values and Domestic Rates are stored). D1 budget 5 s, then 503; no data 404.
+  - Linked from every dashboard and session card name, the 1W/1M rows, and the archive's "지표별 일별 기록" list (`#indicators`); not listed in the sitemap. D1 budget 5 s, then 503; no data 404.
 
 ## Atom feeds (Phase 2, Production — #105)
 

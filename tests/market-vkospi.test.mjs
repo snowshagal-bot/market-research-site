@@ -14,7 +14,6 @@ import {
   marketIndicatorTitle,
   parseMarketPagePath
 } from '../functions/_market-date-page.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 // VKOSPI (KRX 코스피 200 변동성지수), added 2026-11-22. The collector reads
 // its close from KRX Index after the KOSPI 200 options close (15:45 KST) and
@@ -156,14 +155,6 @@ test('the VKOSPI history page: KRX close with high and low, on the 15:45 derivat
   assert.match(ko, /market-indicator-table with-range/);
   const en = marketIndicatorPageHtml(SHELLS.en, VKOSPI, series, 'en', availableIndicatorCodes(rows));
   assert.match(en, /KRX derivatives-session close, 15:45 KST/);
-});
-
-test('the sitemap lists /market/vkospi/ only once a record has VKOSPI', () => {
-  const before = sitemapXml([], { marketSessions: [{ market_date: '2026-11-20', published_at: '2026-11-20T08:45:00Z', optional_closes: closesFor([]) }] });
-  assert.doesNotMatch(before, /\/market\/vkospi\//);
-  const after = sitemapXml([], { marketSessions: [{ market_date: '2026-11-24', published_at: '2026-11-24T08:45:00Z', optional_closes: closesFor(['VKOSPI']) }] });
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/market\/vkospi\/<\/loc>/);
-  assert.match(after, /<loc>https:\/\/snowshagal\.com\/en\/market\/vkospi\/<\/loc>/);
 });
 
 async function dashboard(lang) {

@@ -20,7 +20,6 @@ import {
 } from '../functions/_market-date-page.js';
 import { glossaryEntries, glossaryTermId } from '../functions/_glossary.js';
 import { siteFooter } from '../functions/_footer.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const [SHELL_KO, SHELL_EN, POSTS_JSON, GLOSSARY_JSON, MC_EXAMPLE, MARKET_JS, CSS] = await Promise.all([
@@ -120,7 +119,7 @@ test('every guide link resolves: glossary terms in both languages, related reads
   }
 });
 
-test('served from D1; 404 without a session; listed in the sitemap, the footer and every market page’s links', async () => {
+test('served from D1; 404 without a session; listed in the footer and every market page’s links', async () => {
   const db = new SqliteD1();
   db.database.prepare(`CREATE TABLE market_close_snapshots (market_date TEXT PRIMARY KEY, schema_version TEXT NOT NULL, generated_at TEXT NOT NULL, status TEXT NOT NULL, payload_json TEXT NOT NULL, published_at TEXT NOT NULL, auth_source TEXT NOT NULL, takeaway_ko TEXT NOT NULL DEFAULT '', takeaway_en TEXT NOT NULL DEFAULT '')`).run();
   const call = path => onMarketPageRequest({
@@ -143,9 +142,6 @@ test('served from D1; 404 without a session; listed in the sitemap, the footer a
   assert.match(html, /What Did Foreign Investors Buy and Sell Today\?/);
   assert.equal((await call('/market/investor-flows')).status, 301);
 
-  const sitemap = sitemapXml([], { marketSessions: [{ market_date: '2026-11-25', published_at: '2026-11-25T07:10:00Z', optional_closes: null }] });
-  assert.match(sitemap, /<loc>https:\/\/snowshagal\.com\/market\/investor-flows\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/snowshagal\.com\/en\/market\/investor-flows\/<\/loc>/);
   assert.match(siteFooter('ko'), /<a href="\/market\/investor-flows\/">투자자별 수급<\/a>/);
   assert.match(siteFooter('en'), /<a href="\/en\/market\/investor-flows\/">Investor Flows<\/a>/);
   assert.match(SHELL_KO, /<a href="\/market\/investor-flows\/">투자자별 수급 · 월간 누적 →<\/a>/);

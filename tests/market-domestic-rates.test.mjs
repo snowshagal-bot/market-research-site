@@ -33,7 +33,6 @@ import {
   parseMarketPagePath
 } from '../functions/_market-date-page.js';
 import { OPTIONAL_INDICATOR_CLOSES_SQL } from '../functions/_market-indicators.js';
-import { sitemapXml } from '../functions/_seo.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const [MIGRATION, SCHEMA_SQL, SCHEMA_JSON, EXAMPLE, CONTRACT_MD, SHELL_KO, SHELL_EN, MC_EXAMPLE, LOCALE_JS, MARKET_JS] = await Promise.all([
@@ -272,14 +271,8 @@ test('a rate history page: yields in percent, changes in bp, links only to sessi
   assert.match(marketIndicatorTitle(cd, domesticRateSeries(days, cd), 'ko'), /3\.39%\(\+1\.0bp\)/);
 });
 
-test('rate pages are listed (archive, sitemap, related links) only once a day is stored', () => {
+test('rate pages are listed (archive, related links) only once a day is stored', () => {
   const session = { market_date: '2026-11-20', published_at: '2026-11-20T07:10:00Z', optional_closes: null };
-  assert.doesNotMatch(sitemapXml([], { marketSessions: [session] }), /\/market\/ktb3y\//);
-  const listed = sitemapXml([], { marketSessions: [session], rateCodes: new Set(['KTB3Y', 'KTB10Y', 'CORPAA3Y', 'CD91']) });
-  for (const slug of ['ktb3y', 'ktb10y', 'corpaa3y', 'cd91']) {
-    assert.match(listed, new RegExp(`<loc>https://snowshagal\\.com/market/${slug}/</loc>`));
-    assert.match(listed, new RegExp(`<loc>https://snowshagal\\.com/en/market/${slug}/</loc>`));
-  }
   assert.doesNotMatch(marketArchivePageHtml(SHELLS.ko, [session], 'ko'), /\/market\/ktb10y\//);
   assert.match(marketArchivePageHtml(SHELLS.ko, [session], 'ko', new Set(['KTB10Y'])), /href="\/market\/ktb10y\/">국고채 10년 금리<\/a>/);
   assert.equal(availableIndicatorCodes([]).has('KTB3Y'), false);
