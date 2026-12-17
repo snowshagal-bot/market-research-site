@@ -1447,6 +1447,7 @@ html[data-theme="dark"] .archive-eyebrow {
 }
 
 .archive-layout .report-title { font-size: 17px; }
+.archive-layout :is(.report-title, .report-subtitle) { word-break: keep-all; overflow-wrap: break-word; }
 .report-read-label { margin-right: 5px; }
 
 .report-tags {
@@ -1998,15 +1999,18 @@ html[data-theme="dark"] .calendar-preview-link {
     -webkit-overflow-scrolling: touch;
   }
   .archive-filters::-webkit-scrollbar { display: none; }
+  /* 16px keeps iOS Safari from zooming the page when a select is focused. */
   .filter-select {
     flex: 1 0 auto;
-    font-size: 11px;
+    font-size: 16px;
+    min-height: 40px;
     padding: 5px 8px;
     min-width: 0;
   }
   .filter-reset-btn {
-    font-size: 11px;
-    padding: 5px 10px;
+    font-size: 12px;
+    min-height: 40px;
+    padding: 5px 12px;
     flex-shrink: 0;
   }
   .calendar-card {

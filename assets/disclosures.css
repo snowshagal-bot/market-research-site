@@ -56,7 +56,8 @@ html[data-theme="dark"] {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   position: sticky;
-  top: 64px;
+  /* The editorial header scrolls away on desktop, so the bar sticks to the top. */
+  top: 0;
   z-index: 30;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -218,7 +219,7 @@ html[data-theme="dark"] {
 }
 
 .disclosure-correction-tag {
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 4px;
@@ -228,7 +229,7 @@ html[data-theme="dark"] {
 }
 
 .disclosure-priority-tag {
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 850;
   padding: 2px 6px;
   border-radius: 4px;
@@ -368,7 +369,7 @@ html[data-theme="dark"] .tag-low { background: #2a2e33; color: #9e9e9e; }
 }
 
 .insight-disclaimer-pill {
-  font-size: 9px;
+  font-size: 10.5px;
   color: var(--muted);
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
   border-radius: 99px;
@@ -377,7 +378,7 @@ html[data-theme="dark"] .tag-low { background: #2a2e33; color: #9e9e9e; }
 
 .impact-badge {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 850;
   padding: 2px 7px;
   border-radius: 4px;
@@ -435,7 +436,7 @@ html[data-theme="dark"] .impact-neutral { background: #2a2e33; color: #9e9e9e; }
 }
 
 .insight-limitation {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   margin: 10px 0 0;
   border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
@@ -502,6 +503,13 @@ html[data-theme="dark"] .impact-neutral { background: #2a2e33; color: #9e9e9e; }
 
 /* Responsive */
 @media (max-width: 760px) {
+  /* The phone header stays pinned at 72px (plus the notch inset). */
+  .disclosures-toolbar-section {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+  }
+  /* market-ui.css already makes these 44px tall; widen the arrows to match. */
+  .disclosures-nav-btn { width: 44px; height: 44px; }
+  .disclosures-today-btn { font-size: 12px; }
   .disclosures-toolbar {
     flex-direction: column;
     align-items: stretch;

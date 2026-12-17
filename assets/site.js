@@ -306,7 +306,7 @@
     color: var(--search-muted);
     font-size: 12px;
   }
-  .search-edition-select select { flex: 1; min-width: 0; padding: 0 5px; font-size: 14px; }
+  .search-edition-select select { flex: 1; min-width: 0; padding: 0 5px; font-size: 16px; }
   .search-edition-state, .search-edition .search-dialog-body { padding-inline: 12px; }
   .search-edition .search-dialog-body { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); flex: 1 1 auto; }
 }

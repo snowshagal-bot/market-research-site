@@ -64,7 +64,8 @@ html[data-theme="dark"] {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   position: sticky;
-  top: 64px;
+  /* The editorial header scrolls away on desktop, so the bar sticks to the top. */
+  top: 0;
   z-index: 30;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -438,8 +439,14 @@ html[data-theme="dark"] {
 
 /* Responsive adjustments */
 @media (max-width: 760px) {
-  /* The mobile header includes the 40px navigation row. */
-  .calendar-toolbar-section { top:100px; }
+  /* On a phone the toolbar stacks to about 180px; pinned under the 72px header
+     and above the 56px bottom bar it would leave little room for the month, so
+     it scrolls with the page. */
+  .calendar-toolbar-section { position: static; }
+  /* market-ui.css already makes these 44px tall; widen the arrows to match. */
+  .calendar-nav-btn { width: 44px; height: 44px; }
+  .calendar-today-btn, .calendar-filter-btn { font-size: 12px; }
+  .day-today-tag { font-size: 9px; }
   .calendar-toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -463,7 +470,7 @@ html[data-theme="dark"] {
   /* A phone-width cell is about 45px, so one line shows little past the
      KRX/NYSE prefix. Let the name take a second line, then cut it. */
   .cal-tag {
-    font-size: 8px;
+    font-size: 10px;
     padding: 1px 3px;
     white-space: normal;
     word-break: keep-all;
@@ -481,7 +488,6 @@ html[data-theme="dark"] {
     padding: 3px;
   }
   .cal-tag {
-    font-size: 7.5px;
     padding: 1px 2px;
   }
   .upcoming-events-grid {
@@ -646,6 +652,10 @@ html[data-theme="dark"] {
 .calendar-agenda-item small { display:block; margin-top:4px; font-size:11px; font-weight:400; color:var(--muted); }
 .calendar-agenda-title { min-width:0; overflow-wrap:anywhere; font-size:13px; line-height:1.5; }
 .calendar-agenda-more summary { margin-top:12px; padding:10px 0; color:var(--text-2); font-size:12px; cursor:pointer; }
+/* 16px keeps iOS Safari from zooming the page when the select is focused. */
+@media (max-width:760px) {
+  .calendar-kind-control select { font-size:16px; }
+}
 @media (max-width:480px) {
   .calendar-kind-control { width:100%; justify-content:space-between; }
   .calendar-kind-control select { min-width:190px; }
@@ -653,23 +663,21 @@ html[data-theme="dark"] {
   .calendar-agenda-item { grid-template-columns:65px 36px minmax(0,1fr); gap:8px; }
 }
 
+/* Phone cells are narrow, but text under 10px is hard to read; the chip
+   cuts off with an ellipsis and the full list is in the day card below. */
 @media (max-width: 480px) {
   .cal-event-chip {
-    font-size: 8.5px;
+    font-size: 10px;
     padding: 1px 3px;
   }
   .cal-event-more {
-    font-size: 8.5px;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 430px) {
   .cal-event-chip {
-    font-size: 8px;
     padding: 0 3px;
-  }
-  .cal-event-more {
-    font-size: 8px;
   }
   .cal-event-meta {
     gap: 3px 8px;
