@@ -159,6 +159,13 @@ test('robots permits public crawling, excludes admin APIs, and advertises the ca
   assert.doesNotMatch(robots, /^Disallow: \/(?:api|cdn-cgi|assets|data)\/?$/m);
   assert.match(robots, /Sitemap: https:\/\/snowshagal\.com\/sitemap\.xml/);
   assert.doesNotMatch(robots, /pages\.dev/);
+  // Dated market sessions are not crawled; the hub, archive and indicator pages are.
+  const disallowed = [...robots.matchAll(/^Disallow: (\S+)$/gm)].map(match => match[1]);
+  const blocked = path => disallowed.some(rule => (rule.endsWith('$') ? path === rule.slice(0, -1) : path.startsWith(rule)));
+  for (const path of ['/market/2026-12-17/', '/en/market/2026-11-03/']) assert.ok(blocked(path), path);
+  for (const path of ['/market/', '/en/market/', '/market/archive/', '/market/sectors/', '/market/investor-flows/', '/market/kospi/', '/en/market/usdkrw/', '/reports/2026-12-17_Snowshagal_Daily', '/']) {
+    assert.ok(!blocked(path), path);
+  }
   // Daum Webmaster Tool ownership key: Daum re-reads it from robots.txt on every sign-in, so it must stay.
   assert.match(robots, /^#DaumWebMasterTool:[0-9a-f]{64}:\S+$/m);
 });
