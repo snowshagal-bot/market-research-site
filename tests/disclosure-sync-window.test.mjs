@@ -82,9 +82,12 @@ test('a scheduled run keeps its slot date however late GitHub starts it', () => 
   assert.equal(SCHEDULE_SLOT_UTC.cron, '5 7 * * 1-5');
 });
 
-test('the workflow cron is the slot the script assumes', async () => {
+test('the daily slot runs on the Cloudflare Worker, and the workflow is manual only', async () => {
   const workflow = await readFile(new URL('../.github/workflows/disclosure-daily-sync.yml', import.meta.url), 'utf8');
-  assert.match(workflow, new RegExp(`cron: "${SCHEDULE_SLOT_UTC.cron.replace(/\*/g, '\\*')}"`));
+  assert.doesNotMatch(workflow, /^\s*schedule:/m, 'GitHub no longer runs the daily slot, so it cannot run twice');
+  assert.match(workflow, /^\s*workflow_dispatch:/m);
+  const worker = await readFile(new URL('../workers/disclosure-cron/wrangler.toml', import.meta.url), 'utf8');
+  assert.match(worker, new RegExp(`crons = \\["${SCHEDULE_SLOT_UTC.cron.replace(/\*/g, '\\*')}"\\]`));
 });
 
 // --------------------------------------------------------------------------

@@ -87,7 +87,7 @@ export async function authorizeAdmin(request, env) {
 // The Cloudflare Worker in workers/disclosure-cron holds DISCLOSURE_CRON_KEY as
 // its only secret. The site keeps just the key's SHA-256, so the Pages project
 // needs no new secret; the key is 32 random bytes, so its hash gives nothing away.
-export const DISCLOSURE_CRON_KEY_SHA256 = '__CRON_KEY_SHA256__';
+export const DISCLOSURE_CRON_KEY_SHA256 = '645df9bc2b50c4180f52d085d507776928d54997b4b2a6d954aa56522a4a0f4d';
 
 async function sha256Hex(value) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(value)));
