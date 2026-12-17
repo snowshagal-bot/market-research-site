@@ -1,7 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { reportSiteUrl } from '../functions/_seo.js';
-import { marketDatePath } from '../functions/_market-date-page.js';
 
 export const ORIGIN = 'https://snowshagal.com';
 export const POINTER = 'data/asian-currency-comparison/current.json';
@@ -119,16 +118,6 @@ function redirects(revision) {
   return result;
 }
 
-function sessionIntent(post) {
-  const date = post.reportDate || post.date;
-  if (post.type !== 'daily' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const address = url(ORIGIN + marketDatePath(date, post.lang === 'en' ? 'en' : 'ko'));
-  return {
-    url: address, type: 'added', version: fingerprint('daily-session', address, post.url),
-    kind: 'session', date, report: post.url, reportId: post.id
-  };
-}
-
 // Reconfirm unresolved intentions against the deployed tree even when that
 // URL produced no event in the latest Git range (such as a withdrawn redirect).
 export function intentionsAt(revision) {
@@ -149,11 +138,9 @@ export function intentionsAt(revision) {
       return !post && !redirect && !exists ? entry : null;
     }
     if (redirect) return null;
-    if (kind === 'session') {
-      const daily = posts.get(entry.reportId);
-      const current = daily && sessionIntent(daily);
-      return current?.url === address ? current : null;
-    }
+    // Dated Market sessions are robots-disallowed and no longer announced;
+    // a session still held in the journal is cancelled.
+    if (kind === 'session') return null;
     if (kind === 'report' && post) {
       return fingerprint('report', reportMetadata(post), source(revision, post.path)) === entry.version ? entry : null;
     }
@@ -203,8 +190,6 @@ export function detectChanges(before, after, changedPaths) {
       }
     }
     if (moved) remove(old.url, 'report', old.path);
-    const session = !old && sessionIntent(post);
-    if (session && !out.has(session.url)) out.set(session.url, session);
   }
   for (const [id, old] of oldPosts) if (!posts.has(id)) remove(old.url, 'report', old.path);
 

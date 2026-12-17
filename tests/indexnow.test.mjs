@@ -55,10 +55,9 @@ test('keeps the deployed key and rejects non-public and noncanonical operational
   await assert.rejects(main(['--sitemap']), /Unsupported/);
 });
 
-test('adds KO and EN reports and each corresponding Daily Market route', () => {
+test('adds KO and EN reports without announcing the robots-disallowed dated Market routes', () => {
   const actual = detectChanges(snapshot(), snapshot([pos, en]), [pos.href, en.href]);
-  assert.deepEqual(actual.map(item => [item.url, item.kind]), [[a, 'report'], [ORIGIN + '/market/2026-12-02/', 'session'],
-    [b, 'report'], [ORIGIN + '/en/market/2026-12-02/', 'session']]);
+  assert.deepEqual(actual.map(item => [item.url, item.kind]), [[a, 'report'], [b, 'report']]);
 });
 
 test('detects body changes and meaningful metadata independently of metadata tag order', () => {
@@ -363,24 +362,19 @@ test('withdrawn redirects cancel pending work and changed redirects replace the 
   }
 });
 
-test('rechecks a pending Market session against the latest Daily ID, path and date', async () => {
-  const baseline = snapshot([pos]);
-  const initial = detectChanges(snapshot(), baseline, [pos.href]).filter(item => item.kind === 'session');
-  const newPost = { ...pos, href: 'reports/daily-relocated.html' };
-  const moved = snapshot([newPost], { _redirects: '/reports/a /reports/daily-relocated 301' });
-  const deleted = snapshot();
-  for (const revision of [moved, deleted]) {
-    const h = harness();
-    await h.run({ detect: () => initial, probeFor: () => async () => ({ ready: false, status: 404 }) });
-    h.move(newestSha);
-    h.advance(20);
-    const probed = [];
-    await h.run({ detect: () => [], intentions: () => intentionsAt(revision),
-      probeFor: () => async item => { probed.push(item.report); return { ready: true, status: 200 }; } });
-    assert.deepEqual(probed, revision === moved ? [ORIGIN + '/reports/daily-relocated'] : []);
-    if (revision === moved) assert.notEqual(h.state().entries[0].version, initial[0].version);
-    else assert.equal(h.state().entries.length, 0);
-  }
+test('cancels a Market session still held in the journal instead of submitting it', async () => {
+  const session = entry(ORIGIN + '/market/2026-12-02/', 'session', 'added', { kind: 'session', date: '2026-12-02', report: a, reportId: pos.id });
+  const h = harness();
+  await h.run({ detect: () => [session], probeFor: () => async () => ({ ready: false, status: 404 }) });
+  assert.equal(h.state().entries.length, 1);
+  h.move(newestSha);
+  h.advance(20);
+  const probed = [];
+  await h.run({ detect: () => [], intentions: () => intentionsAt(snapshot([pos])),
+    probeFor: () => async item => { probed.push(item.url); return { ready: true, status: 200 }; } });
+  assert.deepEqual(probed, []);
+  assert.deepEqual(h.posts, []);
+  assert.equal(h.state().entries.length, 0);
 });
 
 test('a stale pending version cannot submit merely because both deployed responses agree', async () => {
