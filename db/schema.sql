@@ -128,6 +128,15 @@ CREATE TABLE IF NOT EXISTS disclosure_state (
   updated_at TEXT NOT NULL
 );
 
+-- DART's registered English company names for the disclosure feed (migration 0008).
+CREATE TABLE IF NOT EXISTS disclosure_company_names (
+  corp_code TEXT PRIMARY KEY,
+  stock_code TEXT NOT NULL DEFAULT '',
+  corp_name_en TEXT NOT NULL DEFAULT '',
+  checked_date TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS admin_announcements (
   id TEXT PRIMARY KEY,
   notice_type TEXT NOT NULL CHECK(notice_type IN ('major', 'general')),
