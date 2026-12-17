@@ -106,6 +106,14 @@ Optional LLM controls:
 
 If `DISCLOSURE_LLM_PROVIDER` is omitted but `GEMINI_API_KEY` exists, Gemini is selected automatically. If no LLM is configured, source sync and deterministic scoring still work; AI queue items remain available.
 
+## English titles
+
+The public feed adds `fact.reportNameEn` (and `fact.correctionTypeEn`) from a fixed table of DART form names, prefixes such as `[기재정정]` and qualifiers such as `(자회사의 주요경영사항)` in `functions/api/disclosures/_title-en.js`. There is no model call and no extra D1 read. A name with any part outside the table gets `null`, and the page then shows the Korean title alone. The KO page shows the English title under the Korean one; the EN page shows English first with the Korean under it. Add new form names to the table as they appear.
+
+Optional switch:
+
+- `DISCLOSURE_TITLE_EN=off` hides the English titles without a code change (the feed's edge cache keeps the old answer for a few minutes).
+
 ## Replacing the LLM provider
 
 The caller imports only `analyzeWithLlm()`. Provider-specific HTTP formats live in `_llm.js`.

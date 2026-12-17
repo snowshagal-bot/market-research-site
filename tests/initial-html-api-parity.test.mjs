@@ -34,7 +34,10 @@ test('the disclosure feed API answers byte-for-byte as before the refactor', asy
   try {
     await withFixedNow(async () => {
       for (const query of FEED_CASES) {
-        const response = await feedGet({ request: new Request(`https://snowshagal.com/api/disclosures/feed${query}`), env: { COMMENTS_DB: db } });
+        // English titles (fact.reportNameEn/correctionTypeEn) were added after
+        // the golden capture; with them switched off the feed must still match
+        // it byte for byte. tests/disclosure-title-en.test.mjs covers them on.
+        const response = await feedGet({ request: new Request(`https://snowshagal.com/api/disclosures/feed${query}`), env: { COMMENTS_DB: db, DISCLOSURE_TITLE_EN: 'off' } });
         assert.deepEqual(await snapshot(response), golden.feed[query], `feed ${query || '(default)'}`);
       }
       const failed = await feedGet({ request: new Request('https://snowshagal.com/api/disclosures/feed'), env: { COMMENTS_DB: broken } });

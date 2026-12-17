@@ -127,7 +127,12 @@ export function renderDisclosureFeed(data, { lang, isExpanded }) {
     const stockCode = escapeHtml(fact.stockCode || '');
     const reportName = escapeHtml(fact.reportName || '');
     const isCorrection = Boolean(fact.isCorrection);
-    const correctionType = escapeHtml(fact.correctionType || (ko ? '[기재정정]' : '[Correction]'));
+    const correctionType = escapeHtml((!ko && fact.correctionTypeEn) || fact.correctionType || (ko ? '[기재정정]' : '[Correction]'));
+    // English title from the fixed DART form table, when every part matched.
+    // KO page: Korean title, English under it. EN page: the other way round.
+    const reportNameEn = escapeHtml(fact.reportNameEn || '');
+    const titleMain = (!ko && reportNameEn) ? reportNameEn : reportName;
+    const titleAlt = reportNameEn ? (ko ? reportNameEn : reportName) : '';
     const sourceUrl = escapeHtml(dartHref(fact.sourceUrl));
     const formattedTime = escapeHtml(fact.formattedDate || fact.receiptDate || '');
     const priorityClass = escapeHtml(item.priority || 'low');
@@ -145,7 +150,8 @@ export function renderDisclosureFeed(data, { lang, isExpanded }) {
               </div>
               <time class="disclosure-time">${formattedTime}</time>
             </div>
-            <h3 class="disclosure-report-title">${reportName}</h3>
+            <h3 class="disclosure-report-title">${titleMain}</h3>
+            ${titleAlt ? `<p class="disclosure-report-title-alt" lang="${ko ? 'en' : 'ko'}">${titleAlt}</p>` : ''}
             <div class="disclosure-card-actions">
               <a class="disclosure-dart-btn" href="${sourceUrl}" target="_blank" rel="noopener noreferrer" aria-label="DART 전자공시 원문 열기">
                 ${copy.dartOriginal}
