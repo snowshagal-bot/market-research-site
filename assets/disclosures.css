@@ -261,6 +261,20 @@ html[data-theme="dark"] .tag-low { background: #2a2e33; color: #9e9e9e; }
   line-height: 1.45;
 }
 
+/* English (KO page) or Korean (EN page) title under the main one. */
+.disclosure-report-title:has(+ .disclosure-report-title-alt) {
+  margin-bottom: 4px;
+}
+
+.disclosure-report-title-alt {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .disclosure-card-actions {
   display: flex;
   align-items: center;
@@ -527,6 +541,9 @@ html[data-theme="dark"] .impact-neutral { background: #2a2e33; color: #9e9e9e; }
   }
   .disclosure-report-title {
     font-size: 15px;
+  }
+  .disclosure-report-title-alt {
+    font-size: 12.5px;
   }
   .disclosure-card-actions {
     flex-direction: column;

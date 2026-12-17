@@ -7,6 +7,7 @@ import {
   kstDate,
   parseJsonObject
 } from './_shared.js';
+import { translateCorrectionType, translateReportName } from './_title-en.js';
 
 /**
  * The public disclosure feed, as one server-side computation.
@@ -65,6 +66,11 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
     ? `${targetReceiptDate.slice(0, 4)}-${targetReceiptDate.slice(4, 6)}-${targetReceiptDate.slice(6, 8)}`
     : targetReceiptDate;
 
+  // English titles come from a fixed table (_title-en.js): string work only,
+  // no extra query. DISCLOSURE_TITLE_EN=off leaves both fields out, so the
+  // feed is exactly what it was before them.
+  const englishTitles = String(env?.DISCLOSURE_TITLE_EN || '').trim().toLowerCase() !== 'off';
+
   const items = rows.results.filter(row => row.rcept_no != null).map(row => {
     const aiResult = parseJsonObject(row.ai_json);
     const baseReportName = extractBaseReportName(row.report_nm);
@@ -79,9 +85,11 @@ export async function loadDisclosureFeed(env, { queryDate = null, showAll = fals
         stockCode: row.stock_code,
         corpCls: row.corp_cls,
         reportName: row.report_nm,
+        ...(englishTitles ? { reportNameEn: translateReportName(row.report_nm) } : {}),
         baseReportName,
         isCorrection,
         correctionType,
+        ...(englishTitles ? { correctionTypeEn: translateCorrectionType(correctionType) } : {}),
         receiptDate: row.rcept_dt,
         formattedDate,
         sourceUrl: row.source_url
