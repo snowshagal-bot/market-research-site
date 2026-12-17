@@ -316,6 +316,7 @@ Preview hosts remain blocked, and all non-Market mutation APIs keep their existi
 - Missing or non-final dates, and impossible dates, get the site 404. A path without the trailing slash gets a 301 to the slash form.
 - D1 has 5 s. After that the page answers a no-store 503 with `Retry-After` instead of hanging.
 - `sitemap.xml` lists only the `/market/` hub of the market section (2026-12-17): sessions, the archive, sectors, investor flows and indicator histories stay linked and indexable but are not listed, so crawlers favour reports. The live SEO audit still accepts these URLs if a sitemap lists them.
+- `robots.txt` disallows dated sessions (`/market/20…`, `/en/market/20…`, 2026-12-17) so crawlers skip them; readers still open them from reports and the archive. The hub, archive, sectors, investor flows and indicator pages stay crawlable.
 - `/market/` links to the archive, and to the shown session's page once the script renders. `assets/locale.js` keeps the same address when switching KO/EN.
 - **Sector & theme rankings (plan B)**: `/market/sectors/` and `/en/market/sectors/`.
   - Every KRX sector and theme index from the newest session, ranked by change.

@@ -4,6 +4,11 @@ Disallow: /admin$
 Disallow: /admin/
 Disallow: /api/admin/
 Disallow: /api/auth/
+# Dated market sessions (/market/YYYY-MM-DD/) stay public for readers but are
+# not crawled, so crawlers spend their visits on reports. The market hub,
+# archive, sectors, investor flows and indicator pages stay crawlable.
+Disallow: /market/20
+Disallow: /en/market/20
 
 Sitemap: https://snowshagal.com/sitemap.xml
 
