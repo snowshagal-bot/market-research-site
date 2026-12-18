@@ -731,9 +731,9 @@ export async function setFilingPublishStatus(db, rceptNo, publishStatus, now = n
   return publicFiling(row);
 }
 
-// The daily sync workflow's cron, `5 7 * * 1-5`: 07:05 UTC on weekdays, which
+// The cron Worker's schedule, `5 7 * * MON-FRI`: 07:05 UTC on weekdays, which
 // is 16:05 KST on the same calendar date.
-export const DISCLOSURE_SCHEDULE_SLOT_UTC = Object.freeze({ hour: 7, minute: 5, cron: '5 7 * * 1-5' });
+export const DISCLOSURE_SCHEDULE_SLOT_UTC = Object.freeze({ hour: 7, minute: 5, cron: '5 7 * * MON-FRI' });
 
 /**
  * The KST date of the latest schedule slot at or before `now`: the day a

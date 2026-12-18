@@ -9,4 +9,5 @@ workers_dev = false
 
 [triggers]
 # 16:05 KST on weekdays, the slot functions/api/disclosures/_shared.js names.
-crons = ["5 7 * * 1-5"]
+# Day names on purpose: Cloudflare counts weekdays 1 = Sunday, so "1-5" would be Sun-Thu.
+crons = ["5 7 * * MON-FRI"]

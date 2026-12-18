@@ -79,7 +79,7 @@ test('a scheduled run keeps its slot date however late GitHub starts it', () => 
   // Monday before its slot belongs to Friday; a weekend start belongs to Friday too.
   assert.equal(scheduledTargetDate(new Date('2026-10-05T01:00:00Z')), '2026-10-02');
   assert.equal(scheduledTargetDate(new Date('2026-10-03T12:00:00Z')), '2026-10-02');
-  assert.equal(SCHEDULE_SLOT_UTC.cron, '5 7 * * 1-5');
+  assert.equal(SCHEDULE_SLOT_UTC.cron, '5 7 * * MON-FRI');
 });
 
 test('the daily slot runs on the Cloudflare Worker, and the workflow is manual only', async () => {

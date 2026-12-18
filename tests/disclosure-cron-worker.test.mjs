@@ -42,6 +42,8 @@ test('the Worker schedule matches the slot the server assumes', async () => {
   assert.match(toml, new RegExp(`crons = \\["${DISCLOSURE_SCHEDULE_SLOT_UTC.cron.replace(/\*/g, '\\*')}"\\]`));
   const source = await readFile(new URL('../workers/disclosure-cron/index.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /^\s*import\s/m, 'the Worker is deployed as one file with no imports');
+  const weekdays = DISCLOSURE_SCHEDULE_SLOT_UTC.cron.split(' ')[4];
+  assert.doesNotMatch(weekdays, /\d/, 'Cloudflare counts weekdays 1 = Sunday, so the schedule names its days');
 });
 
 test('the Worker asks for the catch-up day, then the target day, and fails the run on any failure', async () => {
