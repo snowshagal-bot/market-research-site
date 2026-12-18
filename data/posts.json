@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-18-note-blsyjg",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-18",
+    "reportDate": "2026-12-18",
+    "registeredDate": "2026-12-18",
+    "registeredAt": "2026-12-18T07:48:17.377Z",
+    "legacyImport": false,
+    "title": "Samsung’s chip business earned ₩106.5 trillion in operating profit in Q3. Its mobile and networks businesses posted a second straight quarterly loss.",
+    "seoTitle": "Chipflation: Samsung’s Chip Profits and Mobile Losses",
+    "subtitle": "",
+    "description": "South Korean computer prices rose 33.4% in November. See how rising memory costs are affecting device prices, margins and shipments.",
+    "summary": "Samsung’s smartphone share rose from 18.7% to 22.4% in Q3, but mobile and networks lost ₩0.6tn as costs rose ₩7.8tn and revenue rose ₩3.6tn. Meritz puts memory at 50% of smartphone component costs, up from 14%. Three device categories contributed 0.21 pp to Korea’s 2.9% core inflation, up from 0.03 pp. Global smartphone and PC shipments fell 21.2% and 19.6%. TrendForce sees possible price declines for NAND in Q1 2027 and DRAM in late 2027; IDC sees no stabilization before H2 2028.",
+    "tags": [
+      "korea",
+      "semiconductors",
+      "ai",
+      "earnings"
+    ],
+    "readingMinutes": 19,
+    "href": "reports/en/20261218_Investment_Insight_Chipflation_Device_Prices_EN.html",
+    "translationGroup": "2026-12-18-note-7312va",
+    "coverImage": "covers/2026-12-18-note-blsyjg.webp",
+    "shareCardImage": "covers/share/2026-12-18-note-blsyjg.jpg",
+    "coverThumbnail": "covers/2026-12-18-note-blsyjg-450.webp"
+  },
+  {
     "id": "2026-12-18-note-7312va",
     "type": "note",
     "typeLabel": "투자 인사이트",
