@@ -15,17 +15,18 @@
     "description": "South Korean computer prices rose 33.4% in November. See how rising memory costs are affecting device prices, margins and shipments.",
     "summary": "Samsung’s smartphone share rose from 18.7% to 22.4% in Q3, but mobile and networks lost ₩0.6tn as costs rose ₩7.8tn and revenue rose ₩3.6tn. Meritz puts memory at 50% of smartphone component costs, up from 14%. Three device categories contributed 0.21 pp to Korea’s 2.9% core inflation, up from 0.03 pp. Global smartphone and PC shipments fell 21.2% and 19.6%. TrendForce sees possible price declines for NAND in Q1 2027 and DRAM in late 2027; IDC sees no stabilization before H2 2028.",
     "tags": [
-      "korea",
       "semiconductors",
       "ai",
-      "earnings"
+      "earnings",
+      "korea"
     ],
     "readingMinutes": 19,
     "href": "reports/en/20261218_Investment_Insight_Chipflation_Device_Prices_EN.html",
     "translationGroup": "2026-12-18-note-7312va",
     "coverImage": "covers/2026-12-18-note-blsyjg.webp",
     "shareCardImage": "covers/share/2026-12-18-note-blsyjg.jpg",
-    "coverThumbnail": "covers/2026-12-18-note-blsyjg-450.webp"
+    "coverThumbnail": "covers/2026-12-18-note-blsyjg-450.webp",
+    "updatedAt": "2026-12-18T08:03:00.428Z"
   },
   {
     "id": "2026-12-18-note-7312va",
@@ -43,10 +44,10 @@
     "description": "11월 컴퓨터 소비자물가가 33.4% 올랐고 삼성전자 모바일·네트워크 사업은 두 분기째 적자를 냈다. 메모리값 상승이 기기 가격과 제조사 이익, 출하량에 미친 영향과 2027~2028년 낸드·D램 가격 전망을 짚었다.",
     "summary": "삼성전자는 3분기 세계 스마트폰 출하량 점유율을 18.7%에서 22.4%로 높였지만, 모바일·네트워크 사업은 매출이 3.6조원 느는 동안 영업비용이 7.8조원 늘어 0.6조원 적자를 냈다. 메리츠증권은 스마트폰 부품원가의 메모리 비중이 1년 새 14%에서 50%로 커진 것으로 추정했다. 11월 컴퓨터·휴대전화기·태블릿PC는 12월 18일 개편된 2025년 기준 지수로 계산하면 근원물가 상승률 2.9% 가운데 약 0.21%p를 차지해 1년 전(약 0.03%p)보다 크게 늘었다. 3분기 세계 스마트폰 출하량은 21.2%, PC는 19.6% 줄었다. 트렌드포스는 계약가격이 낸드는 2027년 1분기, D램은 2027년 말에 내릴 수 있다고 봤고, IDC는 메모리값이 빨라야 2028년 하반기에 안정될 것으로 봤다.",
     "tags": [
-      "korea",
       "semiconductors",
       "ai",
-      "earnings"
+      "earnings",
+      "korea"
     ],
     "readingMinutes": 19,
     "href": "reports/20261218_Investment_Insight_Chipflation_Device_Prices.html",
