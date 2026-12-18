@@ -85,6 +85,8 @@ Gemini primary configuration:
 
 The model ID and integration were rechecked against Google's official Gemini documentation on 2026-08-30. `gemini-3.5-flash-lite` is the recommended successor stable model ID that supports structured output. The adapter uses `POST https://generativelanguage.googleapis.com/v1beta/interactions` with top-level `response_format` (`application/json` plus JSON Schema), `generation_config`, and `store=false`. Google's published free-tier availability can change and is not treated as the application's quota; Snowshagal's smaller internal budgets remain authoritative.
 
+Thinking level: Flash-Lite models are sent `thinking_level: minimal` (700 output tokens); other Gemini models are sent `low` (2000 output tokens, since thinking shares the output budget), because `gemini-3.8-flash` refuses `minimal`. Optional `DISCLOSURE_LLM_THINKING_LEVEL` (`minimal`, `low`, `medium`, `high`, or `none` for the model default) overrides this. If Gemini answers 400 about the thinking level, the request is sent once more with no level.
+
 Optional scheduler credential:
 
 - `DISCLOSURE_SYNC_KEY`

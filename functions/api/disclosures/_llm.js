@@ -141,31 +141,62 @@ function geminiModelName(model) {
   return value.startsWith('models/') ? value : `models/${value}`;
 }
 
+const GEMINI_THINKING_LEVELS = new Set(['minimal', 'low', 'medium', 'high']);
+
+/**
+ * The thinking level sent to Gemini. Flash-Lite models take 'minimal'; other
+ * models may refuse it (gemini-3.8-flash answers "THINKING_LEVEL_MINIMAL is not
+ * supported"), so they get 'low'. DISCLOSURE_LLM_THINKING_LEVEL overrides both,
+ * and 'none' sends no level at all (the model's default).
+ */
+export function geminiThinkingLevel(model, env = {}) {
+  const override = String(env.DISCLOSURE_LLM_THINKING_LEVEL || '').trim().toLowerCase();
+  if (override === 'none') return '';
+  if (GEMINI_THINKING_LEVELS.has(override)) return override;
+  return /flash-lite/i.test(String(model || '')) ? 'minimal' : 'low';
+}
+
+function geminiRequestBody(filing, resolvedModel, thinkingLevel) {
+  return JSON.stringify({
+    model: resolvedModel,
+    input: analysisPrompt(filing),
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema: ANALYSIS_SCHEMA
+    },
+    generation_config: {
+      // Thinking tokens share the output budget, so a model that thinks gets more room.
+      max_output_tokens: thinkingLevel === 'minimal' ? 700 : 2000,
+      ...(thinkingLevel ? { thinking_level: thinkingLevel } : {})
+    },
+    store: false
+  });
+}
+
+function unsupportedThinkingLevel(response, payload) {
+  return response.status === 400 && /thinking[ _]?level/i.test(String(payload?.error?.message || ''));
+}
+
 async function geminiAnalyze(filing, env, model) {
   if (!env.GEMINI_API_KEY) throw new DisclosureError('GEMINI_NOT_CONFIGURED', 'GEMINI_API_KEY가 설정되지 않았습니다.', 503);
   const resolvedModel = geminiModelName(model);
-  const response = await fetchWithTimeout(GEMINI_INTERACTIONS_URL, {
+  const send = thinkingLevel => fetchWithTimeout(GEMINI_INTERACTIONS_URL, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
       'x-goog-api-key': env.GEMINI_API_KEY
     },
-    body: JSON.stringify({
-      model: resolvedModel,
-      input: analysisPrompt(filing),
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: ANALYSIS_SCHEMA
-      },
-      generation_config: {
-        max_output_tokens: 700,
-        thinking_level: 'minimal'
-      },
-      store: false
-    })
+    body: geminiRequestBody(filing, resolvedModel, thinkingLevel)
   });
-  const payload = await response.json().catch(() => null);
+  const thinkingLevel = geminiThinkingLevel(resolvedModel, env);
+  let response = await send(thinkingLevel);
+  let payload = await response.json().catch(() => null);
+  // A model that refuses the level gets one more try with no level, its default.
+  if (thinkingLevel && unsupportedThinkingLevel(response, payload)) {
+    response = await send('');
+    payload = await response.json().catch(() => null);
+  }
   if (!response.ok) {
     const rawError = payload?.error?.message || '';
     const message = safeUpstreamMessage(rawError, `Gemini HTTP ${response.status}`);
@@ -275,6 +306,7 @@ export const __test = {
   assertNoUnsupportedFigures,
   interactionOutputText,
   geminiModelName,
+  geminiAnalyze,
   providerConfigured,
   retryableProviderError,
   safeUpstreamMessage
