@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-18-note-7312va",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-18",
+    "reportDate": "2026-12-18",
+    "registeredDate": "2026-12-18",
+    "registeredAt": "2026-12-18T07:23:34.895Z",
+    "legacyImport": false,
+    "title": "삼성전자 반도체는 3분기에 영업이익 106.5조원을 냈다. 모바일·네트워크는 두 분기째 적자다.",
+    "seoTitle": "칩플레이션, 삼성전자 모바일·네트워크 적자",
+    "subtitle": "",
+    "description": "11월 컴퓨터 소비자물가가 33.4% 올랐고 삼성전자 모바일·네트워크 사업은 두 분기째 적자를 냈다. 메모리값 상승이 기기 가격과 제조사 이익, 출하량에 미친 영향과 2027~2028년 낸드·D램 가격 전망을 짚었다.",
+    "summary": "삼성전자는 3분기 세계 스마트폰 출하량 점유율을 18.7%에서 22.4%로 높였지만, 모바일·네트워크 사업은 매출이 3.6조원 느는 동안 영업비용이 7.8조원 늘어 0.6조원 적자를 냈다. 메리츠증권은 스마트폰 부품원가의 메모리 비중이 1년 새 14%에서 50%로 커진 것으로 추정했다. 11월 컴퓨터·휴대전화기·태블릿PC는 12월 18일 개편된 2025년 기준 지수로 계산하면 근원물가 상승률 2.9% 가운데 약 0.21%p를 차지해 1년 전(약 0.03%p)보다 크게 늘었다. 3분기 세계 스마트폰 출하량은 21.2%, PC는 19.6% 줄었다. 트렌드포스는 계약가격이 낸드는 2027년 1분기, D램은 2027년 말에 내릴 수 있다고 봤고, IDC는 메모리값이 빨라야 2028년 하반기에 안정될 것으로 봤다.",
+    "tags": [
+      "korea",
+      "semiconductors",
+      "ai",
+      "earnings"
+    ],
+    "readingMinutes": 19,
+    "href": "reports/20261218_Investment_Insight_Chipflation_Device_Prices.html",
+    "coverImage": "covers/2026-12-18-note-7312va.webp",
+    "shareCardImage": "covers/share/2026-12-18-note-7312va.jpg",
+    "coverThumbnail": "covers/2026-12-18-note-7312va-450.webp"
+  },
+  {
     "id": "2026-12-18-basics-1p8rqmi",
     "type": "basics",
     "typeLabel": "Market Basics",
