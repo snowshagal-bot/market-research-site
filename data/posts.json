@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-19-basics-1in0oez",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-19",
+    "reportDate": "2026-12-19",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-18T23:36:41.922Z",
+    "legacyImport": false,
+    "title": "Korea’s year-end tax deadline: When must you sell foreign stocks?",
+    "seoTitle": "Korea’s Year-End Capital Gains Tax Deadline for Foreign Stocks",
+    "subtitle": "",
+    "description": "Korea taxes foreign stock gains by settlement date. See the 2026 U.S. trading cutoff, the ₩2.5 million deduction, how losses are netted, and the RIA deadline.",
+    "summary": "Under Korea’s rules, the year a foreign stock sale settles in Korea determines when it is taxed. For 2026, the last eligible U.S. trading day is Dec. 29, including after-hours trading into Dec. 30 in Korea. Check your broker’s cutoff. The standard rate is 22% on net gains above the ₩2.5 million annual deduction. A zero tax bill does not remove the May filing duty. Eligible RIA sales must also settle by Dec. 31; the base deduction rate is 50% in this period.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "leveraged-etf",
+      "market-basic"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/Snowshagal_Market_Basics_35_Foreign_Stock_Capital_Gains_Tax_EN.html",
+    "translationGroup": "2026-12-19-basics-1mbgqnn",
+    "coverImage": "covers/2026-12-19-basics-1in0oez.webp",
+    "shareCardImage": "covers/share/2026-12-19-basics-1in0oez.jpg",
+    "coverThumbnail": "covers/2026-12-19-basics-1in0oez-450.webp"
+  },
+  {
     "id": "2026-12-19-basics-1mbgqnn",
     "type": "basics",
     "typeLabel": "시장 입문",
