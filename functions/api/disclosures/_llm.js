@@ -7,7 +7,9 @@ import {
 } from './_shared.js';
 
 const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-const REQUEST_TIMEOUT_MS = 25000;
+// gemini-3.8-flash took over 25s on both auto analyses on 2026-12-18. Waiting
+// on a fetch uses no CPU time, so a longer wait stays within the free plan.
+const REQUEST_TIMEOUT_MS = 60000;
 const MAX_PROMPT_CHARS = 6000;
 
 const ANALYSIS_SCHEMA = {
@@ -299,6 +301,7 @@ export async function analyzeWithLlm({ filing, env, db, now = new Date() }) {
 
 export const __test = {
   GEMINI_INTERACTIONS_URL,
+  REQUEST_TIMEOUT_MS,
   ANALYSIS_SCHEMA,
   analysisPrompt,
   safeJson,
