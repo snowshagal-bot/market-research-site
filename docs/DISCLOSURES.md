@@ -87,6 +87,8 @@ The model ID and integration were rechecked against Google's official Gemini doc
 
 Thinking level: Flash-Lite models are sent `thinking_level: minimal` (700 output tokens); other Gemini models are sent `low` (2000 output tokens, since thinking shares the output budget), because `gemini-3.8-flash` refuses `minimal`. Optional `DISCLOSURE_LLM_THINKING_LEVEL` (`minimal`, `low`, `medium`, `high`, or `none` for the model default) overrides this. If Gemini answers 400 about the thinking level, the request is sent once more with no level.
 
+Each AI request waits up to 60 seconds (`REQUEST_TIMEOUT_MS` in `_llm.js`; 25 seconds before 2026-12-18, which `gemini-3.8-flash` exceeded). The wait is fetch time, not CPU time, so it fits the free plan; a run of two analyses (plus the one thinking-level retry each) stays well inside the cron Worker's wall-time limit.
+
 Optional scheduler credential:
 
 - `DISCLOSURE_SYNC_KEY`

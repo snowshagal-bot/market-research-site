@@ -49,3 +49,7 @@ test('other Gemini errors are not retried', async () => {
   }, () => assert.rejects(llmTest.geminiAnalyze(filing, { GEMINI_API_KEY: 'k' }, 'gemini-3.8-flash')));
   assert.equal(calls, 1);
 });
+
+test('an AI request waits up to 60 seconds', () => {
+  assert.equal(llmTest.REQUEST_TIMEOUT_MS, 60000);
+});
