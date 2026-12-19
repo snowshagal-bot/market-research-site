@@ -55,6 +55,34 @@
     "coverThumbnail": "covers/2026-12-20-basics-ykx4un-450.webp"
   },
   {
+    "id": "2026-12-19-note-1rgecb8",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-19",
+    "reportDate": "2026-12-19",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T14:21:12.000Z",
+    "legacyImport": false,
+    "title": "마이크론 다년 계약, 보증금으로 이행을 받친다. 2028 회계연도 물량은 절반 가까이 계약.",
+    "seoTitle": "마이크론 다년 계약과 보증금, 2028 회계연도 물량은 절반 가까이 계약",
+    "subtitle": "",
+    "description": "마이크론이 12월 공개한 다년 공급계약 29건과 누적 금융 약정 410억달러로 메모리 장기계약의 장치와 한계를 정리했다. 연간 계약까지 합쳐 2028 회계연도 물량은 절반 가까이 계약됐고, 한국 두 회사는 같은 수준의 숫자를 내지 않는다.",
+    "summary": "마이크론은 12월 17일 다년 공급계약 29건, 누적 금융 약정 약 410억달러(대부분 현금 보증금), 최소 가격으로 잰 잔여 수행의무 약 1,720억달러를 공개했다. 보증금을 낸 고객이 최소 구매량을 채우지 못하면 마이크론은 그 돈의 전부나 일부를 가질 수 있고, 계약 건수의 과반은 가격에 하한과 상한이 있다. 다만 하한은 해당 계약의 조건이지 시장 가격이나 회사 이익의 바닥이 아니다. 연간 계약까지 합쳐 2028 회계연도 물량은 절반 가까이 계약됐고, 이 가운데 보증금이나 가격 하한이 적용되는 비율은 공개되지 않았다. 삼성전자는 계약 조건이 고객 수요에 따라 바뀔 수 있다고 주석에 적었다. iM증권 모형의 해지 계산과 한국은행 수출물가로 본 과거 D램 하락폭도 함께 정리했다.",
+    "tags": [
+      "ai",
+      "semiconductors",
+      "korea",
+      "u-s-a",
+      "valuation"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/20261219_Investment_Insight_Memory_Contracts_Floor.html",
+    "coverImage": "covers/2026-12-19-note-1rgecb8.webp",
+    "shareCardImage": "covers/share/2026-12-19-note-1rgecb8.jpg",
+    "coverThumbnail": "covers/2026-12-19-note-1rgecb8-450.webp"
+  },
+  {
     "id": "2026-12-19-weekly-olzyef",
     "type": "weekly",
     "typeLabel": "Weekly",
