@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-20-basics-plmx3d",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-20",
+    "reportDate": "2026-12-20",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T14:18:06.232Z",
+    "legacyImport": false,
+    "title": "S&P 500 ETFs in Korea: What does (H) change?",
+    "seoTitle": "What Does (H) Mean on a Korean S&P 500 ETF?",
+    "subtitle": "",
+    "description": "The (H) suffix on a Korean ETF signals a currency hedge. See how the won–dollar rate, FX forwards and hedging costs can change what an investor earns in won.",
+    "summary": "Two Korea-listed TIGER S&P 500 ETFs returned −14.89% unhedged and −3.46% hedged in the six months to Dec. 9, according to ETF CHECK figures cited by the Seoul Economic Daily. Around the same time, USD/KRW fell 12.7%, from ₩1,512.1 to ₩1,319.9 per dollar. The unhedged return reflects both the index and the exchange rate. A hedge can cushion currency moves, but its cost is reflected in fund value rather than listed separately in the annual fee. Examples and a calculator show how.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "leveraged-etf",
+      "etf"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/basics-36-currency-hedged-etf_EN.html",
+    "translationGroup": "2026-12-20-basics-ykx4un",
+    "coverImage": "covers/2026-12-20-basics-plmx3d.webp",
+    "shareCardImage": "covers/share/2026-12-20-basics-plmx3d.jpg",
+    "coverThumbnail": "covers/2026-12-20-basics-plmx3d-450.webp"
+  },
+  {
     "id": "2026-12-20-basics-ykx4un",
     "type": "basics",
     "typeLabel": "시장 입문",
