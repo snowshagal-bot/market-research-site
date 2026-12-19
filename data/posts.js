@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-19-weekly-olzyef",
+    "type": "weekly",
+    "typeLabel": "Weekly",
+    "lang": "en",
+    "date": "2026-12-19",
+    "reportDate": "2026-12-19",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T13:33:49.995Z",
+    "legacyImport": false,
+    "title": "KOSPI gains 1.70% for the week Foreign selling extends to 11 sessions",
+    "subtitle": "",
+    "description": "The KOSPI gained 1.70% for the week. Foreign net selling extended to 11 sessions. Next week: Micron’s slide, Korean exports and U.S. inflation.",
+    "summary": "The KOSPI dipped below 5,000 intraday on Tuesday, Dec. 15, hit 4,862.12 on Dec. 16 and rebounded on Dec. 17 after a U.S. chip rally. It gained 1.70% to 5,150.48; the KOSDAQ rose 5.52%. Samsung Electronics and SK hynix contributed an estimated 1.4 percentage points. Foreign investors sold a net ₩5.486tn over five days, extending their streak to 11 sessions. Next week: a 6.22% Friday drop in Micron, key closing levels on the KOSPI and chip stocks, foreign flows, Korean exports and U.S. PCE.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "volatility"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/2026-12-19_Snowshagal_Weekly_EN.html",
+    "translationGroup": "2026-12-19-weekly-1mg1q8t",
+    "coverImage": "covers/2026-12-19-weekly-olzyef.webp",
+    "shareCardImage": "covers/share/2026-12-19-weekly-olzyef.jpg",
+    "coverThumbnail": "covers/2026-12-19-weekly-olzyef-450.webp"
+  },
+  {
     "id": "2026-12-19-weekly-1mg1q8t",
     "type": "weekly",
     "typeLabel": "위클리 리포트",
