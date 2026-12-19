@@ -153,6 +153,7 @@ test('robots permits public crawling, excludes admin APIs, and advertises the ca
   assert.match(robots, /^Disallow: \/admin\$$/m);
   assert.match(robots, /^Disallow: \/api\/admin\/$/m);
   assert.match(robots, /^Disallow: \/api\/auth\/$/m);
+  assert.match(robots, /^Disallow: \/api\/comments$/m);
   assert.doesNotMatch(robots, /^Disallow: \/(?:api|cdn-cgi|assets|data)\/?$/m);
   assert.match(robots, /Sitemap: https:\/\/snowshagal\.com\/sitemap\.xml/);
   assert.doesNotMatch(robots, /pages\.dev/);

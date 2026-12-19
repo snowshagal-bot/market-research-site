@@ -4,6 +4,9 @@ Disallow: /admin$
 Disallow: /admin/
 Disallow: /api/admin/
 Disallow: /api/auth/
+# Reader comments load in the browser and are not page content; keeping
+# crawlers off them leaves more of each visit for the reports themselves.
+Disallow: /api/comments
 # The market section (/market/, /en/market/) stays open to readers but is not
 # crawled, so crawlers spend their visits on reports. The collector's publish
 # API lives under /api/market/ and is not affected.

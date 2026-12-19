@@ -317,6 +317,7 @@ Preview hosts remain blocked, and all non-Market mutation APIs keep their existi
 - D1 has 5 s. After that the page answers a no-store 503 with `Retry-After` instead of hanging.
 - `sitemap.xml` lists no market page (2026-12-19; until then it listed the `/market/` hub). The live SEO audit still accepts these URLs if a sitemap lists them.
 - `robots.txt` disallows the whole market section (`/market/`, `/en/market/`, 2026-12-19; dated sessions only since 2026-12-17) so crawlers spend their visits on reports. Readers still open every market page from reports, the menu and the archive. The collector's publish API under `/api/market/` is not affected. Cloudflare WAF custom rules (managed in the dashboard, not in this repository) also block known bots and Exa on these paths.
+- `robots.txt` disallows `/api/comments` (2026-12-19): Googlebot's page rendering fetched it on every report (about 18% of its requests in the week to 12-19). Comments still load for readers.
 - `/market/` links to the archive, and to the shown session's page once the script renders. `assets/locale.js` keeps the same address when switching KO/EN.
 - **Sector & theme rankings (plan B)**: `/market/sectors/` and `/en/market/sectors/`.
   - Every KRX sector and theme index from the newest session, ranked by change.
