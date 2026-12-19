@@ -315,8 +315,8 @@ Preview hosts remain blocked, and all non-Market mutation APIs keep their existi
 - Titles lead with the full date and the KOSPI close, then name the data: `2026년 10월 28일 코스피 종가 6,012.44(+6.63%) · 투자자별 매매동향·환율 | Snowshagal`. The Daily report title for the same day leads with the editorial close, so the two read differently.
 - Missing or non-final dates, and impossible dates, get the site 404. A path without the trailing slash gets a 301 to the slash form.
 - D1 has 5 s. After that the page answers a no-store 503 with `Retry-After` instead of hanging.
-- `sitemap.xml` lists only the `/market/` hub of the market section (2026-12-17): sessions, the archive, sectors, investor flows and indicator histories stay linked and indexable but are not listed, so crawlers favour reports. The live SEO audit still accepts these URLs if a sitemap lists them.
-- `robots.txt` disallows dated sessions (`/market/20…`, `/en/market/20…`, 2026-12-17) so crawlers skip them; readers still open them from reports and the archive. The hub, archive, sectors, investor flows and indicator pages stay crawlable.
+- `sitemap.xml` lists no market page (2026-12-19; until then it listed the `/market/` hub). The live SEO audit still accepts these URLs if a sitemap lists them.
+- `robots.txt` disallows the whole market section (`/market/`, `/en/market/`, 2026-12-19; dated sessions only since 2026-12-17) so crawlers spend their visits on reports. Readers still open every market page from reports, the menu and the archive. The collector's publish API under `/api/market/` is not affected. Cloudflare WAF custom rules (managed in the dashboard, not in this repository) also block known bots and Exa on these paths.
 - `/market/` links to the archive, and to the shown session's page once the script renders. `assets/locale.js` keeps the same address when switching KO/EN.
 - **Sector & theme rankings (plan B)**: `/market/sectors/` and `/en/market/sectors/`.
   - Every KRX sector and theme index from the newest session, ranked by change.

@@ -85,9 +85,9 @@ export async function onRequestGet(context) {
   };
   const readAt = Date.now();
   // A named Cache API namespace keeps the internal JSON off the HTTP cache path.
-  // v2: v1 snapshots still list the market sub-pages.
+  // v3: v2 snapshots still list the market hub, v1 the market sub-pages.
   const cache = globalThis.caches
-    ? await cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v2'))
+    ? await cacheOperation(() => globalThis.caches.open('snowshagal-sitemap-v3'))
     : undefined;
   const previous = await readSnapshot(cache, key);
   if (reusableSnapshot(previous, readAt)) return xmlResponse(previous.xml, true, 'cached');

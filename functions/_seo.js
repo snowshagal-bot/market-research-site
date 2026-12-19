@@ -1115,11 +1115,10 @@ export function reportSeoTags(posts, post, options = {}) {
     + jsonLd;
 }
 
-// Reports are what the site wants found in search. The market section is
-// listed by its hub (/market/, /en/market/) only: dated sessions, the archive,
-// sectors, investor flows and indicator histories stay reachable by links
-// from reports and the hub, but are left out here so crawlers spend their
-// visits on reports, and building the sitemap reads no D1.
+// Reports are what the site wants found in search. The market section
+// (/market/, /en/market/) is disallowed in robots.txt and left out here
+// entirely: readers reach it by links from reports and the menu, crawlers
+// spend their visits on reports, and building the sitemap reads no D1.
 export function sitemapXml(posts) {
   const validPosts = posts.filter((post) => (
     post && typeof post.href === 'string' && /^reports\/.+\.html?$/i.test(normalizeSitePath(post.href))
@@ -1133,11 +1132,6 @@ export function sitemapXml(posts) {
     { lang: 'ko', href: `${PRODUCTION_ORIGIN}/about/` },
     { lang: 'en', href: `${PRODUCTION_ORIGIN}/en/about/` },
     { lang: 'x-default', href: `${PRODUCTION_ORIGIN}/about/` }
-  ];
-  const marketAlternates = [
-    { lang: 'ko', href: `${PRODUCTION_ORIGIN}/market/` },
-    { lang: 'en', href: `${PRODUCTION_ORIGIN}/en/market/` },
-    { lang: 'x-default', href: `${PRODUCTION_ORIGIN}/market/` }
   ];
   const disclosuresAlternates = [
     { lang: 'ko', href: `${PRODUCTION_ORIGIN}/disclosures/` },
@@ -1183,8 +1177,6 @@ export function sitemapXml(posts) {
     urlEntry(`${PRODUCTION_ORIGIN}/en/`, '', homeAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/about/`, '', aboutAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/en/about/`, '', aboutAlternates),
-    urlEntry(`${PRODUCTION_ORIGIN}/market/`, '', marketAlternates),
-    urlEntry(`${PRODUCTION_ORIGIN}/en/market/`, '', marketAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/disclosures/`, '', disclosuresAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/en/disclosures/`, '', disclosuresAlternates),
     urlEntry(`${PRODUCTION_ORIGIN}/calendar/`, '', calendarAlternates),
