@@ -55,6 +55,35 @@ window.RESEARCH_POSTS = [
     "coverThumbnail": "covers/2026-12-20-basics-ykx4un-450.webp"
   },
   {
+    "id": "2026-12-19-note-zp0p45",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-19",
+    "reportDate": "2026-12-19",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T14:23:48.784Z",
+    "legacyImport": false,
+    "title": "Micron uses customer deposits to back multiyear deals. Nearly half of FY2028 volume is under contract.",
+    "seoTitle": "Nearly Half of Micron’s FY2028 Volume Is Under Contract",
+    "subtitle": "",
+    "description": "Micron disclosed 29 multiyear deals and $41 billion in financial commitments. Nearly half of FY2028 volume is under contract; deposit and price-floor coverage is undisclosed.",
+    "summary": "Micron disclosed 29 multiyear supply agreements, $41 billion in cumulative financial commitments, mostly cash deposits, and $172 billion in remaining performance obligations at minimum prices. Nearly half of FY2028 volume is under binding agreements, including annual contracts. Micron has not disclosed how much of that volume is covered by deposits or price floors. Those floors apply to individual contracts; they do not set a floor for memory prices or companywide profits.",
+    "tags": [
+      "ai",
+      "semiconductors",
+      "korea",
+      "u-s-a",
+      "valuation"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/en/20261219_Investment_Insight_Memory_Contracts_Floor_EN.html",
+    "translationGroup": "2026-12-19-note-1rgecb8",
+    "coverImage": "covers/2026-12-19-note-zp0p45.webp",
+    "shareCardImage": "covers/share/2026-12-19-note-zp0p45.jpg",
+    "coverThumbnail": "covers/2026-12-19-note-zp0p45-450.webp"
+  },
+  {
     "id": "2026-12-19-note-1rgecb8",
     "type": "note",
     "typeLabel": "투자 인사이트",
