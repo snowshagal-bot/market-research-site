@@ -319,8 +319,6 @@ test('the sitemap keeps global locale pages when no category has posts', () => {
     `${PRODUCTION_ORIGIN}/en/`,
     `${PRODUCTION_ORIGIN}/about/`,
     `${PRODUCTION_ORIGIN}/en/about/`,
-    `${PRODUCTION_ORIGIN}/market/`,
-    `${PRODUCTION_ORIGIN}/en/market/`,
     `${PRODUCTION_ORIGIN}/disclosures/`,
     `${PRODUCTION_ORIGIN}/en/disclosures/`,
     `${PRODUCTION_ORIGIN}/calendar/`,

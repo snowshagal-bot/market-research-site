@@ -41,11 +41,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PRODUCTION_HOST = new URL(PRODUCTION_ORIGIN).host;
 
 // Pages that exist in both locales at fixed paths. Category landings and
-// reports are derived from data/posts.json.
+// reports are derived from data/posts.json. `sitemap: false` marks a page
+// the sitemap leaves out (robots.txt disallows the market section): its
+// markup is still audited, and a sitemap may list it or not.
 const STATIC_PAGES = [
   { key: 'home', ko: '/', en: '/en/' },
   { key: 'about', ko: '/about/', en: '/en/about/' },
-  { key: 'market', ko: '/market/', en: '/en/market/' },
+  { key: 'market', ko: '/market/', en: '/en/market/', sitemap: false },
   { key: 'disclosures', ko: '/disclosures/', en: '/en/disclosures/' },
   { key: 'calendar', ko: '/calendar/', en: '/en/calendar/' },
   { key: 'glossary', ko: '/basics/glossary/', en: '/en/basics/glossary/' },
@@ -71,7 +73,7 @@ export function buildCorpus(posts) {
   const pages = [];
   for (const page of STATIC_PAGES) {
     for (const lang of ['ko', 'en']) {
-      pages.push({ kind: page.key, lang, path: page[lang], file: shellFile(page[lang]), indexable: true, pair: page });
+      pages.push({ kind: page.key, lang, path: page[lang], file: shellFile(page[lang]), indexable: true, inSitemap: page.sitemap !== false, pair: page });
     }
   }
   for (const type of Object.keys(CATEGORY_SLUGS)) {
@@ -531,12 +533,14 @@ function checkSitemap(report, xml, pages) {
   for (const href of alternates) {
     if (/\.html?$/i.test(href) || !isProductionUrl(href)) fail(report, 'sitemap.hreflang', { url: href }, href, 'extensionless production URL');
   }
-  const expected = new Set(pages.filter(page => page.indexable).map(page => page.canonical));
+  const indexable = pages.filter(page => page.indexable);
+  const expected = new Set(indexable.filter(page => page.inSitemap !== false).map(page => page.canonical));
+  const optional = new Set(indexable.filter(page => page.inSitemap === false).map(page => page.canonical));
   result.missing = [...expected].filter(url => !seen.has(url));
   // Market Close session pages and their archive come from D1, not from
   // files, so the corpus cannot list them; tests/market-date-pages.test.mjs
   // covers their markup. They are not unexpected.
-  result.unexpected = [...seen].filter(url => !expected.has(url) && !MARKET_SESSION_URL.test(url));
+  result.unexpected = [...seen].filter(url => !expected.has(url) && !optional.has(url) && !MARKET_SESSION_URL.test(url));
   for (const url of result.missing) fail(report, 'sitemap.missing', { url }, 'absent', 'listed (public indexable page)');
   for (const url of result.unexpected) fail(report, 'sitemap.unexpected', { url }, 'listed', 'not in the public corpus');
   return result;

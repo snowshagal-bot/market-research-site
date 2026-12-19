@@ -108,6 +108,11 @@ test('a sitemap missing a public URL fails, and one listing an unknown URL fails
   assert.ok(!checks(audit({ sitemap: sessions })).includes('sitemap.unexpected'));
   const lookalike = audit({ sitemap: full.replace('</urlset>', '<url><loc>https://snowshagal.com/market/2026-10-28/extra/</loc></url></urlset>') });
   assert.ok(checks(lookalike).includes('sitemap.unexpected'));
+  // The market hub is robots-disallowed and left out of the sitemap: neither missing nor unexpected.
+  assert.doesNotMatch(full, /snowshagal\.com\/(?:en\/)?market\//);
+  assert.ok(!checks(audit({ sitemap: full })).includes('sitemap.missing'));
+  const withHub = audit({ sitemap: full.replace('</urlset>', '<url><loc>https://snowshagal.com/market/</loc></url></urlset>') });
+  assert.ok(!checks(withHub).includes('sitemap.unexpected'));
 });
 
 test('warnings alone pass', () => {

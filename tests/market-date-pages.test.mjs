@@ -419,21 +419,20 @@ test('session, archive and history pages still answer when the schema init fails
 
 /* ---------------------------------------------------------------- sitemap */
 
-test('the sitemap lists the market hub only: no session, archive, sector, flow or indicator page', () => {
+test('the sitemap lists no market page: no hub, session, archive, sector, flow or indicator page', () => {
   const sessions = [{ market_date: '2026-10-28', published_at: '2026-10-28T07:10:35Z' }, { market_date: '2026-10-27', published_at: '' }];
   // Extra arguments from the old signature are ignored.
   const xml = sitemapXml([], { marketSessions: sessions, rateCodes: new Set(['KTB3Y']) });
   assert.equal(xml, sitemapXml([]));
-  for (const loc of ['/market/', '/en/market/']) assert.match(xml, new RegExp(`<loc>https://snowshagal.com${loc}</loc>`), loc);
   const marketLocs = [...xml.matchAll(/<loc>https:\/\/snowshagal\.com((?:\/en)?\/market\/[^<]*)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(marketLocs, ['/market/', '/en/market/']);
+  assert.deepEqual(marketLocs, []);
 });
 
 test('the sitemap needs no database', async () => {
   const env = { ASSETS: { fetch: async () => new Response('[]', { status: 200 }) } };
   const response = await sitemapGet({ request: new Request('https://snowshagal.com/sitemap.xml'), env });
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /<loc>https:\/\/snowshagal\.com\/market\/<\/loc>/);
+  assert.match(await response.text(), /<loc>https:\/\/snowshagal\.com\/<\/loc>/);
 });
 
 /* ------------------------------------------------------- sectors & themes */

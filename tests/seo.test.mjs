@@ -90,8 +90,7 @@ test('sitemap contains canonical public locale pages and published reports witho
   const xml = sitemapXml(pairedPosts);
   assert.match(xml, /<loc>https:\/\/snowshagal\.com\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/snowshagal\.com\/en\/<\/loc>/);
-  assert.match(xml, /<loc>https:\/\/snowshagal\.com\/market\/<\/loc>/);
-  assert.match(xml, /<loc>https:\/\/snowshagal\.com\/en\/market\/<\/loc>/);
+  assert.doesNotMatch(xml, /snowshagal\.com\/(?:en\/)?market\//);
   assert.match(xml, /https:\/\/snowshagal\.com\/reports\/%ED%95%9C%EA%B5%AD%EC%96%B4<\/loc>/);
   assert.match(xml, /hreflang="en" href="https:\/\/snowshagal\.com\/reports\/en\/report"/);
   const unpairedEntry = xml.match(/<url><loc>https:\/\/snowshagal\.com\/reports\/only<\/loc>[\s\S]*?<\/url>/)?.[0] || '';
@@ -127,8 +126,6 @@ test('repository post metadata references existing public report files without f
     `${PRODUCTION_ORIGIN}/en/`,
     `${PRODUCTION_ORIGIN}/about/`,
     `${PRODUCTION_ORIGIN}/en/about/`,
-    `${PRODUCTION_ORIGIN}/market/`,
-    `${PRODUCTION_ORIGIN}/en/market/`,
     `${PRODUCTION_ORIGIN}/disclosures/`,
     `${PRODUCTION_ORIGIN}/en/disclosures/`,
     `${PRODUCTION_ORIGIN}/calendar/`,
@@ -159,11 +156,13 @@ test('robots permits public crawling, excludes admin APIs, and advertises the ca
   assert.doesNotMatch(robots, /^Disallow: \/(?:api|cdn-cgi|assets|data)\/?$/m);
   assert.match(robots, /Sitemap: https:\/\/snowshagal\.com\/sitemap\.xml/);
   assert.doesNotMatch(robots, /pages\.dev/);
-  // Dated market sessions are not crawled; the hub, archive and indicator pages are.
+  // The market section is not crawled; reports, the home page and the collector's publish API are.
   const disallowed = [...robots.matchAll(/^Disallow: (\S+)$/gm)].map(match => match[1]);
   const blocked = path => disallowed.some(rule => (rule.endsWith('$') ? path === rule.slice(0, -1) : path.startsWith(rule)));
-  for (const path of ['/market/2026-12-17/', '/en/market/2026-11-03/']) assert.ok(blocked(path), path);
-  for (const path of ['/market/', '/en/market/', '/market/archive/', '/market/sectors/', '/market/investor-flows/', '/market/kospi/', '/en/market/usdkrw/', '/reports/2026-12-17_Snowshagal_Daily', '/']) {
+  for (const path of ['/market/', '/en/market/', '/market/2026-12-17/', '/en/market/2026-11-03/', '/market/archive/', '/market/sectors/', '/market/investor-flows/', '/market/kospi/', '/en/market/usdkrw/', '/market/2026-12-17/card.jpg']) {
+    assert.ok(blocked(path), path);
+  }
+  for (const path of ['/reports/2026-12-17_Snowshagal_Daily', '/', '/en/', '/disclosures/', '/calendar/', '/api/market/publish', '/api/market/rates/publish']) {
     assert.ok(!blocked(path), path);
   }
   // Daum Webmaster Tool ownership key: Daum re-reads it from robots.txt on every sign-in, so it must stay.

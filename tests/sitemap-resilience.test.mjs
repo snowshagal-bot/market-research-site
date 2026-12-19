@@ -22,7 +22,7 @@ function fixture(t) {
   Object.defineProperty(globalThis, 'caches', {
     configurable: true,
     value: { open: async (name) => {
-      assert.equal(name, 'snowshagal-sitemap-v2');
+      assert.equal(name, 'snowshagal-sitemap-v3');
       return {
         match: async key => cache.get(key.url)?.clone(),
         put: async (key, response) => { puts.push(key.url); cache.set(key.url, response.clone()); },
@@ -58,7 +58,7 @@ function fixture(t) {
   };
 }
 
-test('the sitemap lists reports and the market hub only, and reads no D1', async (t) => {
+test('the sitemap lists reports, leaves the market section out, and reads no D1', async (t) => {
   const state = fixture(t);
   const response = await state.request();
   assert.equal(response.status, 200);
@@ -66,8 +66,7 @@ test('the sitemap lists reports and the market hub only, and reads no D1', async
   const xml = await response.text();
   const locs = locations(xml);
   assert.ok(locs.has('/reports/test') && locs.has('/reports/en/test'));
-  assert.ok(locs.has('/market/') && locs.has('/en/market/'));
-  assert.ok(![...locs].some(path => /^\/(?:en\/)?market\/.+/.test(path)), 'no market sub-page is listed');
+  assert.ok(![...locs].some(path => /^\/(?:en\/)?market\//.test(path)), 'no market page is listed');
   assert.equal(state.reads().db, 0);
   assert.deepEqual(state.puts, [`${MAIN}/sitemap.xml?__sitemap_last_good=1`]);
 });
