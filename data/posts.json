@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-19-weekly-1mg1q8t",
+    "type": "weekly",
+    "typeLabel": "위클리 리포트",
+    "lang": "ko",
+    "date": "2026-12-19",
+    "reportDate": "2026-12-19",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T13:10:21.332Z",
+    "legacyImport": false,
+    "title": "코스피 한 주 1.70% 상승, 외국인은 11거래일 연속 순매도",
+    "subtitle": "",
+    "description": "코스피는 12월 셋째 주 16일 4,862.12까지 밀린 뒤 반등해 1.70% 올랐고 외국인은 닷새 모두 팔았습니다. 다음 주는 금요일 미국장 뒤 첫 국내 거래일, 21일 수출, 23일 미국 PCE를 봅니다.",
+    "summary": "코스피는 15일 장중 5,000선 아래로 밀리고 16일 4,862.12에서 주중 저점을 찍은 뒤 17일 미국 반도체 급등에 반등해 한 주 +1.70%(5,150.48), 코스닥은 +5.52%. 상승분의 대부분은 삼성전자·SK하이닉스 두 종목의 단순 추정 기여(약 +1.4%p). 외국인은 닷새 모두 순매도해 -5조4,860억, 4일부터 11거래일 연속. 금요일 밤 미국은 3대 지수가 사흘째 올랐지만 마이크론은 -6.22%. 다음 주 세 질문은 코스피의 12월 4일 종가 5,241.55 회복, 두 반도체의 10일 종가 회복, 외국인 나흘 합 순매수 전환. 21일 1~20일 수출, 23일 미국 PCE, 25일 휴장.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "volatility"
+    ],
+    "readingMinutes": 7,
+    "href": "reports/2026-12-19_Snowshagal_Weekly.html",
+    "coverImage": "covers/2026-12-19-weekly-1mg1q8t.webp",
+    "shareCardImage": "covers/share/2026-12-19-weekly-1mg1q8t.jpg",
+    "coverThumbnail": "covers/2026-12-19-weekly-1mg1q8t-450.webp"
+  },
+  {
     "id": "2026-12-19-basics-1in0oez",
     "type": "basics",
     "typeLabel": "Market Basics",
