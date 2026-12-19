@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-20-basics-ykx4un",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-20",
+    "reportDate": "2026-12-20",
+    "registeredDate": "2026-12-19",
+    "registeredAt": "2026-12-19T14:15:38.630Z",
+    "legacyImport": false,
+    "title": "같은 S&P500 ETF인데, (H)가 붙으면 왜 수익률이 다르나",
+    "seoTitle": "환헤지(H) ETF 뜻·환노출 차이·헤지 비용: 같은 S&P500 ETF인데 (H)가 붙으면 왜 수익률이 다르나",
+    "subtitle": "",
+    "description": "ETF 이름 끝 (H)는 환헤지다. 환노출형의 원화 수익률에는 미국 주가와 원·달러 환율이 함께 들어가고, 환헤지형은 환율 영향을 줄이는 대신 보통 약정환율 부담을 진다. 6개월 수익률 11%p 차이와 계산법.",
+    "summary": "같은 S&P500 계열 지수를 따라가는 국내 상장 ETF라도 이름 끝에 (H)가 붙은 환헤지형과 환노출형의 원화 수익률은 다를 수 있다. 서울경제가 인용한 ETF CHECK 자료로 12월 9일 기준 최근 6개월 수익률은 TIGER 미국S&P500 −14.89%, TIGER 미국S&P500(H) −3.46%였고, 같은 무렵 원·달러 환율은 1,512.1원에서 1,319.9원으로 12.7% 내렸다. 환노출형의 원화 수익률은 (1+달러 기준 지수 수익률)×(1+환율 변화율)−1로 어림하고, 실제 ETF에는 보수·분배금 등도 영향을 준다. 환헤지형은 달러를 미리 정한 환율에 파는 선물환 계약으로 환율 영향을 줄이지만, 같은 만기의 달러 금리가 원화 금리보다 높으면 약정환율이 보통 지금보다 낮게 정해지는 부담이 있다. 그래서 환율이 조금만 움직인 구간에서는 환노출형이 앞서기도 한다. 이 부담은 계약 손익과 함께 기준가에 반영되고 총보수 표에는 따로 나오지 않는다.",
+    "tags": [
+      "korea",
+      "u-s-a",
+      "leveraged-etf",
+      "etf"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-36-currency-hedged-etf.html",
+    "coverImage": "covers/2026-12-20-basics-ykx4un.webp",
+    "shareCardImage": "covers/share/2026-12-20-basics-ykx4un.jpg",
+    "coverThumbnail": "covers/2026-12-20-basics-ykx4un-450.webp"
+  },
+  {
     "id": "2026-12-19-weekly-olzyef",
     "type": "weekly",
     "typeLabel": "Weekly",
