@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-21-basics-3of89o",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-21",
+    "reportDate": "2026-12-21",
+    "registeredDate": "2026-12-21",
+    "registeredAt": "2026-12-20T20:07:46.368Z",
+    "legacyImport": false,
+    "title": "무상감자 하면 내 주식과 돈은 어떻게 되나",
+    "seoTitle": "무상감자 뜻·주식병합 차이·단주 처리: 무상감자 하면 내 주식과 돈은 어떻게 되나",
+    "subtitle": "",
+    "description": "무상감자는 주주에게 감자 대가를 주지 않고 자본금을 줄이는 일이다. 10주를 1주로 합치면 주식 수는 10분의 1, 평가가격은 10배. 결손금과 자본잠식, 거래정지와 재개 첫날 시초가, 단주 처리를 숫자로 정리했다.",
+    "summary": "무상감자는 주주에게 감자 대가를 주지 않고 회사의 자본금을 줄이는 일이다. 상장사는 흔히 10주를 1주로 합치는 병합 방식을 쓴다. 주식 수는 10분의 1이 되고 거래소가 다시 계산하는 평가가격은 10배가 되므로, 단주와 다른 자본 거래가 없다면 평가가격으로 따진 금액은 같다. 실제 주가는 거래가 다시 열린 뒤 시장에서 정해진다. 감자만 보면 빚을 뺀 순재산(자본총계)도 그대로다. 감자사유가 결손금 보전이면 줄인 자본금으로 쌓인 결손금을 메우는 장부 정리이고, 감자 자체로 빚이 줄거나 실적이 나아지지는 않는다. 이브이첨단소재는 2026년 7월 10대 1 무상감자를 결정해 9월 9일부터 10월 6일까지 거래가 멈췄고 10월 7일 다시 열렸다. 재개 첫날 시초가는 일반적인 경우 평가가격의 50~150% 안에서 정해지고, 1주가 안 되는 단주는 공시에 정한 값으로 현금 정산한다. 차등감자와 회생 감자는 방식이 다르다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "delisting",
+      "rights-offering",
+      "capital-reduction"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-37-capital-reduction.html",
+    "coverImage": "covers/2026-12-21-basics-3of89o.webp",
+    "shareCardImage": "covers/share/2026-12-21-basics-3of89o.jpg",
+    "coverThumbnail": "covers/2026-12-21-basics-3of89o-450.webp"
+  },
+  {
     "id": "2026-12-20-note-5tlrng",
     "type": "note",
     "typeLabel": "Investment Insights",

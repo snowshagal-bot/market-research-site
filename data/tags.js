@@ -376,5 +376,11 @@ window.TAG_REGISTRY = {
     "en": "Fiscal Policy",
     "group": "macro",
     "custom": true
+  },
+  "capital-reduction": {
+    "ko": "감자·주식병합",
+    "en": "Capital Reduction",
+    "group": "company-policy",
+    "custom": true
   }
 };
