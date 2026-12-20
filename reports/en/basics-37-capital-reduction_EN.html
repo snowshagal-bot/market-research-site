@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="color-scheme" content="only light"/>
+<title>Capital Reductions and Reverse Stock Splits in Korea | Snowshagal</title>
+<meta name="description" content="How Korean capital reductions affect share counts, reopening prices and fractional shares, with a 1-for-10 reverse split example."/>
+<meta name="report-date" content="2026-12-21"/>
+<meta name="report-summary" content="In a capital reduction without a payout, the company lowers share capital and shareholders receive nothing for the reduction. In a 1-for-10 reverse split, the share count falls to one-tenth and the exchange’s reference price rises tenfold. With no fractions or other capital transactions, the holding has the same value at that reference price. The market sets the actual price when trading resumes. In Korea, a reduction to offset accumulated losses changes the accounts, not the company’s debt or operating performance."/>
+<meta name="report-cover-selector" content=".cover"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Snowshagal"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="Capital Reductions in Korea: 10 Shares Become One"/>
+<meta property="og:description" content="Market Basics No. 37 explains why Korean companies reduce share capital, how the opening price is set and what happens to fractional shares."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Capital Reductions in Korea: 10 Shares Become One"/>
+<meta name="twitter:description" content="Market Basics No. 37 explains why Korean companies reduce share capital, how the opening price is set and what happens to fractional shares."/>
+<meta name="theme-color" content="#1C2226"/>
+<style>
+
+
+
+:root{
+  --surface-page:#ECEAE5;
+  --surface-band:#E3E0D9;
+  --surface-inner:#F1EFEA;
+  --surface-detail:#E8E5DF;
+  --surface-muted:#DAD6CE;
+  --ink:#2E2E2C;
+  --ink2:#43423E;
+  --body:#53514C;
+  --sub:#5A5751;
+  --muted:#65625B;
+  --line:#CEC9BF;
+  --line2:#DCD7CE;
+  --green:#46584D;
+  --green-dark:#2F3C34;
+  --green-soft:#DCE3DD;
+  --green-line:#AAB6AC;
+  --green-pale:#A8C6B4;
+  --stk:#3A3632;
+  --l2:#A9784A;
+  --l2-dark:#7A5A34;
+  --l2-soft:#EFE2CF;
+  --l2-line:#D2B48C;
+  --i2:#7A3F44;
+  --i2-soft:#EBDCDD;
+  --rec:#7A3F44;
+  --rec-soft:#F1E3E4;
+  --rec-line:#C29A9E;
+  --up:#B23A47;
+  --down:#3D6595;
+  --board:#2F3C34;
+  --chalk:#ECEAE3;
+  --chalk2:#B9C9BE;
+  --chalk-mark:#E6C98F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:58px;overflow-x:hidden}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--surface-page);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  line-height:1.58;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+  word-break:normal;line-break:auto;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(38px + env(safe-area-inset-bottom,0px));width:100%;position:relative}
+
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+
+
+
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:rgba(236,234,229,.92);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(90,84,74,.13)}
+.tbin{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0)) 18px 9px}
+.tbin .brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tbin .brand i{font-style:normal;color:var(--green)}
+.tbin .ep{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:2px;background:rgba(90,84,74,.10)}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .1s linear}
+
+
+.cover{margin:0 -16px;padding:18px 22px 15px;
+  background:linear-gradient(158deg,#36443B 0%,#2A362E 52%,#1F2721 100%);color:#EFEDE7}
+.cvkick{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#BFD2C6;border:1px solid rgba(168,198,180,.34);border-radius:999px;padding:5px 12px}
+.cvkick b{color:#EFEDE7;font-weight:800}
+.cvdate{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#9FB2A6;letter-spacing:.02em;vertical-align:middle}
+.cvtitle{margin:11px 0 0;font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#F4F2ED}
+.cvtitle span{display:block;color:var(--green-pale)}
+.cvsub{margin:11px 0 0;font-size:14px;line-height:1.58;font-weight:600;color:#C6D2CA}
+.cvmotif{margin:12px 0 0}
+.cvmotif svg{display:block;width:100%;height:auto;max-width:460px}
+.cvidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:11.5px;font-weight:800;color:#D3DED7;background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,198,180,.22);border-radius:999px}
+.cvstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.cvstat div{border:1px dashed rgba(236,234,227,.32);border-radius:10px;padding:8px 9px 9px;background:rgba(255,255,255,.04);min-width:0}
+.cvstat span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#9FB2A6;word-break:keep-all}
+.cvstat b{display:block;margin-top:3px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cvstat .hot b{color:#E6C98F}
+.cvstat em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#E6C98F;word-break:keep-all}
+.cvtime{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#9FB2A6}
+
+
+.tldr{margin:18px 0 0;background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(46,46,44,.85);padding:13px 16px 15px}
+.tlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tlh b{font-size:21px;color:#B23A47;letter-spacing:0}
+.tlh span{font-size:12px;font-weight:800;color:var(--sub)}
+.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.pts li::before{content:"";position:absolute;left:4px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pts li b{color:var(--ink);font-weight:800}
+.pts.sm{gap:6px;margin-top:10px}
+.pts.sm li{font-size:14px;line-height:1.6;padding-left:15px}
+.pts.sm li::before{left:3px;width:5px;height:5px}
+.tiphint{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}
+.tiphint::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:3px;border-bottom:1.5px dashed #8B867E}
+
+
+.ch{margin:22px 0 8px}
+.chtop{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.chn{font-size:12px;font-weight:800;color:#EFEDE7;background:var(--ink);border-radius:4px;padding:3px 8px;letter-spacing:.04em}
+.chk{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--sub)}
+.cht{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.chrule .r1{background:var(--stk)}.chrule .r2{background:var(--l2)}.chrule .r3{background:var(--i2)}.chrule .r4{background:var(--green)}
+
+
+.p{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--body);font-weight:500;text-wrap:pretty}
+.p b{color:var(--ink);font-weight:800}
+.p.lead{font-size:16px;color:var(--ink2);font-weight:600}
+.hd{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.44;text-wrap:balance}
+.hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.q{margin:14px 0 0;font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.ilink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#A9784A;padding:4px 0}
+.ul{font-weight:800;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4.6 Q15 2.6 30 4.4 T60 4.2' fill='none' stroke='%23B23A47' stroke-opacity='.72' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:60px 8px;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{position:relative;margin:8px 2px 0;padding-left:16px;font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);text-wrap:pretty}
+.note::before{content:"※";position:absolute;left:0;top:0;color:var(--muted)}
+
+
+
+
+
+
+
+
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;
+  color:#4A4438;background:var(--l2-soft);border:1px solid var(--l2-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+
+.ans{margin:14px -16px 0;padding:14px 22px;background:var(--green);color:#EFEDE7;position:relative;overflow:hidden}
+.ans:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green-pale)}
+.ans .ak{font-size:12px;font-weight:800;letter-spacing:.14em;color:#C2D2C7;margin-bottom:8px}
+.ans .av{font-size:19px;line-height:1.46;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;text-wrap:balance}
+
+
+
+.pop{margin:14px 0 0;background:var(--surface-inner);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--ink);color:#EDEAE4}
+.poph b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.poph .vb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D9D4CA}
+.popb{padding:13px 14px 14px}
+.popq{margin:0;font-size:15.5px;line-height:1.52;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.opts{display:grid;gap:6px;margin:12px 0 0;grid-template-columns:1fr}
+.opt{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#F7F6F2;border-radius:10px;
+  font-weight:800;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  white-space:normal;text-align:left;padding:10px 13px;font-size:14.5px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.opt:hover{border-color:var(--sub)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#F4F2ED}
+.opt.no{background:#E3E0D9;border-color:#E3E0D9;color:var(--muted);text-decoration:line-through}
+.opt.ok::before{content:"✓ "}
+.opt.no::before{content:"✗ "}
+.opt[aria-disabled="true"]{cursor:default}
+.popans{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line)}
+.popans[hidden]{display:none}
+.verdict{display:inline-block;font-size:12px;font-weight:800;color:#F4F2ED;background:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:8px;white-space:pre-line}
+.verdict:focus{outline:none}
+.verdict:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.popnote{margin:9px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.popnote b{color:var(--ink);font-weight:800}
+
+
+
+
+.board{margin:14px -16px 0;padding:15px 22px 16px;background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.04),transparent 50%)}
+.bdk{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--chalk2);margin-bottom:9px}
+.bdk:before{content:"";width:18px;height:2px;background:var(--chalk-mark);border-radius:2px}
+.bdt{position:relative;margin:0;font-size:20px;line-height:1.42;font-weight:800;letter-spacing:-.04em;color:#F6F4EE;text-wrap:balance}
+.btab{position:relative;display:grid;margin:12px 0 0;border:1px solid rgba(236,234,227,.22);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.btab span{padding:8px 8px;font-size:12.5px;font-weight:800;text-align:left;border-bottom:1px solid rgba(236,234,227,.12);color:#EDEBE4;word-break:keep-all;line-height:1.45}
+.btab span.h{font-size:10.5px;color:var(--chalk2);background:rgba(255,255,255,.05);letter-spacing:.02em}
+.btab span.l{font-size:12.3px}
+.btab span.e{border-bottom:0}
+.btab .hi{color:var(--chalk-mark)}
+.btab .term{padding:6px 3px;border-bottom:0;font-size:inherit;font-weight:inherit;color:inherit}
+.btab .term .tip{padding:9px 11px;border-bottom:0;font-size:12px;font-weight:600;line-height:1.52;color:#F2F0EB;text-align:left}
+
+
+
+
+.sim{margin:14px -16px 0;padding:14px 16px 15px;background:var(--surface-band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.simhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+.simhd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.simhd span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.simp{margin:5px 4px 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.simp b{color:var(--ink);font-weight:800}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface-inner);border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.ddlb{margin:12px 4px 0;font-size:12px;font-weight:800;color:var(--sub)}
+
+
+
+
+
+.iflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.df{background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;padding:7px 4px 8px;text-align:center;transition:background .15s,border-color .15s;min-width:0}
+.df i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;line-height:1.25}
+.df b small{display:block;margin-top:2px;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df.ok{background:var(--green-soft);border-color:var(--green-line)}.df.ok b{color:var(--green-dark)}
+.df.no{background:var(--rec-soft);border-color:var(--rec-line)}.df.no b{color:var(--rec)}
+.df.ok b small,.df.no b small{color:inherit;opacity:.9}
+.simmsg{margin:0;padding:10px 12px;background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink);min-height:6.4em;text-wrap:pretty}
+.simfoot{margin:8px 4px 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+
+
+.foldwrap{margin:14px 0 0}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface-detail);margin:0 0 8px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:11px 15px;font-size:13px;font-weight:800;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";font-size:18px;font-weight:800;color:var(--green);line-height:.9}
+details.fold[open]>summary:after{content:"−"}
+details.fold .fb{padding:0 15px 14px}
+
+
+.fb p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--body);font-weight:600}
+.fb p:last-child{margin-bottom:0}
+.fb p b{color:var(--ink);font-weight:800}
+.gloss{display:grid;grid-template-columns:100px 1fr;gap:7px 11px;margin:2px 0 0;font-size:12.5px}
+.gloss dt{font-weight:800;color:#4B4740}
+.gloss dd{margin:0;color:var(--body);line-height:1.52}
+
+
+
+.src{margin:0;padding-left:26px;display:grid;gap:5px}
+.src li{font-size:12px;line-height:1.52;color:var(--body);font-weight:600}
+.src li b{color:var(--ink)}
+.src a{color:var(--ink2);font-weight:700;text-decoration:underline;text-decoration-color:#A9A49B;text-underline-offset:3px;padding:2px 0;word-break:keep-all}
+.disc{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:12px 8px 0;font-weight:500}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:9px 0 4px;font-weight:800;letter-spacing:-.01em}
+
+
+.term{display:inline;padding:6px 3px;margin:0 -3px;border-bottom:0;line-height:inherit;white-space:nowrap;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;font-weight:800;color:var(--ink);
+  text-decoration:underline dashed #8B867E;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:text;user-select:text;
+  touch-action:manipulation;-webkit-touch-callout:none}
+.term .tip{position:fixed;left:12px;top:0;min-width:160px;max-width:min(248px,calc(100vw - 28px));
+  background:#33322F;color:#F2F0EB;font-size:12px;font-weight:600;line-height:1.52;padding:9px 11px;border-radius:9px;
+  box-shadow:0 8px 22px rgba(0,0,0,.24);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;white-space:normal;text-align:left;text-decoration:none}
+.term .tip:after{content:"";position:absolute;top:100%;left:var(--ax,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:#33322F}
+.term .tip.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#33322F}
+.term.open .tip{opacity:1;visibility:visible;pointer-events:auto}
+.board .term,.ans .term{color:inherit;text-decoration-color:rgba(236,234,227,.55)}
+@media(hover:hover) and (pointer:fine){.term{cursor:help}.term:hover{text-decoration-color:var(--ink)}.board .term:hover{text-decoration-color:#F4F2ED}}
+
+
+.sdefs{position:absolute;width:0;height:0;overflow:hidden}
+.doodle{margin:14px 0 0;padding:8px 6px 4px;background:var(--surface-inner);border:1px solid var(--line);border-radius:14px}
+.doodle svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.doodle figcaption{margin:2px 8px 6px;font-size:12px;line-height:1.5;font-weight:700;color:var(--muted);text-align:center}
+
+
+.chk4{margin:12px 0 0;display:grid;gap:18px}
+.ck{position:relative;padding:14px 14px 12px;background:#FBF3D5;border-radius:4px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);transform:rotate(-.5deg)}
+.ck:nth-child(even){background:#EAF1EA;transform:rotate(.45deg)}
+.ck::before{content:"";position:absolute;top:-8px;left:50%;width:62px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2.5deg);border-radius:2px}
+.ck .ct{margin:1px 0 0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4;text-wrap:balance}
+.ck .ct i{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-style:normal;font-size:18px;font-weight:700;color:#B23A47;letter-spacing:0;margin-right:8px;vertical-align:-1px}
+.ck .cd{margin:5px 0 0;font-size:13.5px;line-height:1.52;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.ck .cd b{color:var(--ink)}
+
+
+.trapwrap{margin:16px 0 0;border:1.5px solid var(--i2);border-radius:12px;overflow:hidden}
+.traphd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--i2);color:#F6EEEF}
+.traphd b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.traphd i{font-style:normal;font-size:11px;font-weight:700;color:#E5C9CC}
+.trap{display:grid;gap:1.5px;background:var(--line)}
+.trap .ti{padding:10px 13px;background:var(--surface-inner)}
+.trap .tk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.trap .tx{margin-top:3px;font-size:14px;font-weight:800;color:var(--i2);line-height:1.48;letter-spacing:-.02em}
+.trap .tx span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 5.2 Q6 2.4 12 4.8 T24 4.6 T36 5.4 T48 4.6' fill='none' stroke='%23B23A47' stroke-opacity='.6' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 60%;background-size:48px 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trap .to{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.56;text-wrap:pretty}
+.trap .to b{color:var(--ink);font-weight:800}
+
+
+.final{margin:16px -16px 0;padding:18px 22px;background:linear-gradient(155deg,#36443B 0%,#232C26 100%);color:#EFEDE7;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-46px;bottom:-58px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,198,180,.18)}
+.final .fk{position:relative;font-size:12px;font-weight:800;letter-spacing:.13em;color:#A0B4A6;margin-bottom:10px}
+.final p{position:relative;margin:0;font-weight:800;letter-spacing:-.04em;color:#F4F2ED}
+.final .f1{font-size:19px;line-height:1.5;text-wrap:balance}
+.final .f1 b{color:var(--green-pale);background:linear-gradient(transparent 58%,rgba(230,201,143,.36) 58%,rgba(230,201,143,.36) 94%,transparent 94%);padding:0 2px}
+.final .f2{margin-top:11px;padding-top:10px;border-top:1px solid rgba(168,198,180,.22);font-size:15px;line-height:1.58;color:#DCE6DE;text-wrap:pretty}
+
+
+
+
+
+
+
+:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.cover :focus-visible{outline-color:#F4F2ED}
+
+
+@media(max-width:360px){
+  .cvtitle{font-size:27px}
+  .cvstat b{font-size:19px}
+  .cvstat div{padding:7px 6px 8px}
+  .q{font-size:17px}
+  .ans .av{font-size:17.5px}
+  .final .f1{font-size:17px}
+  .cht{font-size:21px}
+  .btab span{padding:7px 6px;font-size:11.8px}
+  .gloss{grid-template-columns:86px 1fr}
+}
+
+
+@media(min-width:768px){
+  .app{max-width:770px;padding-left:28px;padding-right:28px}
+  .topbar{margin:0 -28px}
+  .cover{margin:0 -28px;padding:44px 40px 34px}
+  .cvtitle{font-size:44px}
+  .cvsub{font-size:15px;max-width:30em}
+  .cvstat b{font-size:30px}.cvstat span{font-size:12px}
+  .ch{margin-top:48px}
+  .cht{font-size:29px}
+  .q{font-size:24px}
+  .p{font-size:16px}
+  .pts li{font-size:16px}
+  .ans,.board,.sim,.final{margin-left:-28px;margin-right:-28px}
+  .ans{padding:26px 40px}
+  .ans .av{font-size:23px}
+  .board{padding:26px 40px}
+  .bdt{font-size:24px}
+  .sim{padding:24px 34px}
+  .final{padding:32px 40px}
+  .final .f1{font-size:25px}
+  .final .f2{font-size:18px}
+  .chk4{grid-template-columns:1fr 1fr;gap:14px 20px}
+  
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+.rows{margin:12px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.rows .rw{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.rows .rw:first-child{border-top:0}
+.rows .rk{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+.rows .rk small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub)}
+.rows .rk .term{white-space:normal}
+.rows .rv{font-size:14.5px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.rows .rv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.rows .rw.hot .rk{color:#B23A47}
+.rows .rw.hot .rk .term{color:#B23A47}
+.rows.sm{margin:9px 0 2px;padding:0 12px}
+.rows.sm .rw{padding:7px 0;grid-template-columns:96px 1fr}
+.rows.sm .rk,.rows.sm .rv{font-size:13.5px}
+@media(min-width:768px){.rows{padding:4px 18px}.rows .rw{grid-template-columns:118px 1fr;gap:16px}.rows .rv{font-size:15.5px}.rows .rk{font-size:15px}}
+@media(max-width:360px){.rows{padding:2px 11px}.rows .rw{grid-template-columns:80px 1fr;gap:9px}.rows .rv{font-size:14px}.rows.sm .rw{grid-template-columns:88px 1fr}}
+
+
+
+.cvstat span{font-size:11.5px}
+.cvstat em{font-size:12px}
+
+
+.seg{display:grid;gap:6px;margin:6px 0 0}
+
+.seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:5px 3px;
+  font-size:13.5px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;text-align:center}
+.seg .chip small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--sub)}
+.seg .chip.on{color:#F4F2ED}
+.seg .chip.on small{color:#CFCAC0}
+
+@media(max-width:360px){
+  .seg .chip{font-size:12.5px;padding:5px 2px}
+  .seg .chip small{font-size:10.5px}
+  
+}
+
+
+.ck .cl{margin:4px 0 6px;padding-left:18px}
+.ck .cl li{font-size:13.5px;line-height:1.5;font-weight:700;color:var(--ink2);margin:1px 0}
+.ck .cl li::marker{color:#B23A47}
+
+
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media(min-width:768px){.trap{grid-template-columns:1fr 1fr}.trap .ti:last-child:nth-child(odd){grid-column:span 2}}
+
+
+
+
+#bsim .ddlb{margin-top:11px}
+#bsim .iflow{margin-top:12px}
+#bsim .df b{font-size:14px}
+#bsim .simmsg{min-height:8.8em}
+@media(max-width:380px){#bsim .seg.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.paths{margin:13px 0 0;padding-top:11px;border-top:1.5px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.paths>b{grid-column:1/-1;font-size:19px;line-height:1.2;color:var(--ink)}
+.paths a{display:block;padding:8px 10px 9px;border:1.5px solid var(--ink);border-radius:11px;background:var(--surface-inner);text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 rgba(46,46,44,.7)}
+.paths a i{display:block;font-style:normal;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.paths a span{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.4;word-break:keep-all}
+.paths a:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(46,46,44,.7)}
+.hd.qh{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;margin-top:26px}
+.hd.qh i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#F4F2ED;font-style:normal;font-size:19px;line-height:1}
+.qa{margin:7px 0 0;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.55;font-weight:800;color:var(--green-dark);word-break:keep-all}
+.qa b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-soft);border:1.5px solid var(--green-line);color:var(--green-dark);font-size:19px;line-height:1;font-weight:400}
+.cd0.buy{background:var(--green-soft);border:1.5px solid var(--green)}.cd0.buy b{color:var(--green-dark)}
+.cd0.ex{background:var(--rec-soft);border:1.5px solid #B23A47}.cd0.ex b,.cd0.ex i{color:#B23A47}
+.cd0.rec,.cd0.list,.cd0.sell{border:1.5px solid var(--ink);background:#F7F1E1}.cd0.rec b,.cd0.list b,.cd0.sell b{color:var(--ink)}
+.cd0.off{background:transparent;border-style:dashed}.cd0.off i{color:var(--muted)}
+.pts.sm li b{font-weight:800;color:var(--ink)}
+.kcards{margin:12px 0 0;display:grid;gap:8px}
+.kc{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner)}
+.kc.hot{border:2px solid var(--ink);background:#FFFDF7}
+.kc p{margin:0}
+.kc .kh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.kc .kh b{font-size:15.5px;font-weight:800;color:var(--ink)}
+.kc .kh b small{margin-left:4px;font-size:11.5px;font-weight:700;color:var(--sub)}
+.kc .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.kc .tg.no{background:var(--surface-muted);color:var(--sub)}
+.kc .tg.ok{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .kb{margin-top:5px;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--body)}
+.kc .kv{margin-top:4px;font-size:12.8px;line-height:1.5;font-weight:600;color:var(--sub)}
+.kc .kv i{font-style:normal;font-weight:800;color:var(--ink);margin-right:6px}
+@media(min-width:768px){.kcards{grid-template-columns:1fr 1fr}.kc.hot{grid-column:1/-1}.paths{grid-template-columns:repeat(4,1fr)}.ph .phv{font-size:20px}.cd0{min-height:70px}.cd0 i{font-size:12.5px}}
+@media(max-width:340px){.ph .phv{font-size:15.5px}.ph .phx i{font-size:14.5px}.cd0 i{font-size:10.5px}}
+
+
+:root{
+  --surface-page:#F6F8F7;--surface-band:#EDF2F0;--surface-inner:#FFFFFF;--surface-detail:#EFF3F1;--surface-muted:#E2E9E6;
+  --ink:#1B1D24;--ink2:#272A33;--body:#3A3D46;--sub:#5D616C;--muted:#6B6F7A;--line:#E1E4E2;--line2:#ECEFED;
+  --green:#A4501A;--green-dark:#7E3C12;--green-soft:#FCEEE3;--green-line:#EFC3A0;--green-pale:#F5A04F;
+  --rec:#B4372F;--rec-soft:#FBEAE8;--rec-line:#EFB3AC;--i2:#B4372F;--i2-soft:#FBEAE8;
+  --go:#3D6595;--go-soft:#E6EEF7;--go-line:#B5C9E2;
+  --board:#0F3B3A;--chalk:#F3F2EE;--chalk2:#A7C4C0;--chalk-mark:#F5A04F;
+  --dk:#0F3B3A;--ac:#F5A04F;--dim:#A7C4C0;
+  --mono:"SF Mono","Roboto Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+body{counter-reset:fig}
+
+.topbar{background:rgba(15,59,58,.96);border-bottom:0}
+.tbin .brand{color:#F2F5F3;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;font-weight:700}
+.tbin .brand i{color:var(--ac)}
+.tbin .ep{color:var(--dim);font-family:var(--mono)}
+.prog{background:rgba(255,255,255,.10)}.prog i{background:var(--ac)}
+
+.cover{background:var(--surface-page);color:var(--ink);padding:20px 20px 6px}
+.cvkick{border:0;padding:0;border-radius:0;color:var(--green);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+.cvkick b{color:var(--green)}
+.cvdate{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.04em;margin-left:10px}
+.cvmotif{margin:14px 0 0;padding:14px 10px 8px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.cvtitle{color:var(--ink);font-size:33px;line-height:1.24;margin-top:18px;letter-spacing:-.055em}
+.cvtitle span{display:inline-block;max-width:100%;color:var(--ink);background:linear-gradient(transparent 60%,#FBDDBF 60%,#FBDDBF 94%,transparent 94%);padding:0 3px;margin-left:-3px}
+.cvsub{color:var(--body);font-size:15px;line-height:1.7;margin-top:13px}
+.cvstat{grid-template-columns:1fr;gap:9px;margin-top:20px}
+.cvstat div{position:relative;overflow:hidden;background:var(--dk);border:0;border-radius:18px;padding:15px 18px 15px}
+.cvstat div:after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(245,160,79,.22)}
+.cvstat span{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.cvstat b{margin-top:7px;font-size:34px;color:var(--ac);letter-spacing:-.03em}
+.cvstat .hot b{color:#fff}
+.cvstat em{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16);color:#D5E3E0;font-size:13px;font-weight:600}
+.cvtime{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.02em;margin-top:14px}
+
+.tldr{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none;padding:16px 18px 8px;margin-top:16px}
+.tlh b{font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.tlh span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.tldr>.pts{counter-reset:n;gap:0;margin-top:10px}
+.tldr>.pts li{counter-increment:n;padding:12px 0 12px 36px;border-top:1px solid var(--line);font-size:15px}
+.tldr>.pts li::before{content:"0" counter(n);left:0;top:14px;width:auto;height:auto;border-radius:0;background:none;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green)}
+.paths{margin-top:0;padding-top:14px;border-top:1px solid var(--ink);grid-template-columns:1fr;gap:0}
+.paths>b{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--green);padding-bottom:6px}
+.paths a{padding:11px 26px 11px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;position:relative;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline}
+.paths a:after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-4px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg)}
+.paths a i{font-size:14.5px;color:var(--ink)}
+.paths a span{margin-top:0;font-size:13px;color:var(--sub)}
+.tiphint{margin:0;padding:11px 0 6px;border-top:1px solid var(--line)}
+
+.ch{position:relative;overflow:hidden;margin:44px -16px 16px;padding:40px 22px 30px;background:var(--dk);border:0}
+.ch:after{content:attr(data-n);position:absolute;right:10px;top:-14px;font-size:118px;line-height:1;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(245,160,79,.30);pointer-events:none}
+.chtop{position:relative;gap:10px;margin-bottom:12px;align-items:center}
+.chtop:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.chn{font-family:var(--mono);font-size:12px;line-height:1;color:var(--ac);background:none;padding:0;border-radius:0;letter-spacing:.18em;font-weight:700}
+.chn:before{content:"CHAPTER "}
+.chk{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+.cht{position:relative;color:#fff;font-size:28px;line-height:1.28}
+
+.p{font-size:15.5px;line-height:1.76;margin-top:12px}
+.p.lead{font-size:17px;line-height:1.68;color:var(--ink)}
+.q{font-size:22px;margin-top:22px}
+.ilink{text-decoration-color:var(--green)}
+.rows{border-radius:16px}
+.rows .rw.hot .rk,.rows .rw.hot .rk .term{color:var(--rec)}
+.hd{font-size:18px;margin-top:26px}
+.hd.qh{grid-template-columns:26px 1fr;gap:9px;margin-top:30px}
+.hd.qh i{width:26px;height:26px;margin-top:1px;border-radius:7px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:13px;font-weight:700}
+.qa{margin-top:10px;padding:11px 14px 12px;grid-template-columns:auto 1fr;gap:9px;background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 12px 12px 0;color:var(--green-dark)}
+.qa b{width:auto;height:auto;display:block;border:0;border-radius:0;background:none;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1.8;color:var(--green)}
+
+.doodle{position:relative;counter-increment:fig;background:#fff;border-radius:18px;padding-top:36px}
+.doodle:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+
+.ans{background:var(--dk);color:#fff;border-radius:18px;margin-left:0;margin-right:0;padding:18px 20px 19px 22px}
+.ans:before{width:4px;background:var(--ac)}
+.ans .ak{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.ans .av{color:#fff}
+
+.pop{border-radius:18px;border:1px solid var(--line)}
+.poph{background:var(--dk)}
+.poph b{font-family:var(--mono);color:var(--ac);letter-spacing:.12em}
+.opt{background:var(--surface-page);border-color:var(--line);border-radius:12px}
+
+.board{border-radius:18px;margin-left:0;margin-right:0;padding:18px 16px 17px}
+.board:after{display:none}
+.bdk{font-family:var(--mono)}
+
+.sim{background:#fff;border:1px solid var(--line);border-radius:18px;margin-left:0;margin-right:0;padding:16px 14px}
+.simhd span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--green)}
+.simmsg{border-radius:12px;background:var(--surface-page)}
+
+.cd0.ex{background:var(--rec-soft);border-color:var(--rec)}.cd0.ex b,.cd0.ex i{color:var(--rec)}
+.cd0.rec b,.cd0.list b,.cd0.sell b{color:#fff}.cd0.rec i,.cd0.list i,.cd0.sell i{color:var(--ac)}
+.kc{border-radius:16px}
+.kc.hot{border:1.5px solid var(--ink);background:#fff}
+.kc .tg.no{background:var(--surface-muted)}
+.kc .kv i{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green)}
+
+.chk4{gap:10px}
+.ck,.ck:nth-child(even){background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;transform:none;padding:14px 16px 13px}
+.ck::before{display:none}
+.ck .ct i{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green);margin-right:9px;vertical-align:0}
+.ck .cl li::marker{color:var(--green)}
+
+.trapwrap{border-radius:18px;border:1px solid var(--line)}
+.traphd{background:var(--dk);color:#fff}
+.traphd b{font-family:var(--mono);color:var(--ac);letter-spacing:.1em}
+.traphd i{color:var(--dim)}
+.trap .ti{background:#fff}
+.trap .tk{font-family:var(--mono);color:var(--rec)}
+
+.final{background:var(--dk);border-radius:0;margin:28px -16px 0;padding:34px 22px 34px}
+.final:before{display:none}
+.final .fk{font-family:var(--mono);color:var(--ac);letter-spacing:.14em;font-size:11px}
+.final .f1{font-size:21px}
+.final .f1 b{color:var(--ac);background:none;padding:0}
+.final .f2{color:#D5E3E0;border-top-color:rgba(255,255,255,.16)}
+details.fold>summary:after{color:var(--green)}
+@media(min-width:768px){
+  .cover{padding:36px 40px 10px}
+  .cvtitle{font-size:44px}
+  .cvstat{grid-template-columns:repeat(3,1fr)}.cvstat b{font-size:30px}
+  .ch{margin-left:-28px;margin-right:-28px;padding:54px 40px 40px}.ch:after{font-size:170px;right:24px}
+  .cht{font-size:34px}
+  .ans,.board,.sim{margin-left:0;margin-right:0}
+  .final{margin-left:-28px;margin-right:-28px;padding:44px 40px}
+  .paths{grid-template-columns:1fr 1fr;column-gap:28px}
+  .chk4{gap:12px}
+}
+@media(max-width:340px){.cvtitle{font-size:29px}.cvstat b{font-size:30px}.cht{font-size:25px}.paths a{grid-template-columns:104px 1fr}}
+
+
+.cvmotif.hero{margin:14px 0 0;padding:0;background:none;border:0;border-radius:0}
+.cvmotif.hero svg{max-width:none;border-radius:22px}
+.cvtitle{margin-top:20px}
+.essay{margin:16px -16px 4px;padding:18px 16px 14px;background:var(--green-soft)}
+.essay svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.essay figcaption{margin:8px 6px 0;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--green-dark);text-align:center;word-break:keep-all}
+.doodle svg text,.essay svg text,.cvmotif.hero svg text{font-family:var(--sans)}
+.doodle{padding-top:38px}
+@media(min-width:768px){.essay{margin-left:-28px;margin-right:-28px;padding:26px 28px 20px}}
+.cvmotif.hero svg{overflow:hidden}
+.cvstat div{background:#fff;border:1px solid var(--line)}
+.cvstat div:after{display:none}
+.cvstat span{color:var(--muted)}
+.cvstat b{color:var(--green)}
+.cvstat .hot b{color:var(--ink)}
+.cvstat em{color:var(--body);border-top-color:var(--line)}
+
+
+.kc .tg.am,.csh .tg.am{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.kc .tg.go,.csh .tg.go{background:var(--go-soft);color:var(--go);border:1px solid var(--go-line)}
+.kc .tg.st,.csh .tg.st{background:var(--rec-soft);color:var(--rec);border:1px solid var(--rec-line)}
+.kcards.two .kc.hot{grid-column:auto}
+.board .bdt{font-size:19px;line-height:1.48;letter-spacing:-.03em;color:var(--chalk)}
+.btab b.hi{font-weight:800}
+
+.cases{display:grid;gap:10px;margin:14px 0 0}
+.cs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px}
+.cs.go{border-top:4px solid var(--go)}
+.cs.st{border-top:4px solid var(--rec)}
+.csh{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.csh b{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.csh .tg{padding:2px 8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.cst{list-style:none;margin:9px 0 0;padding:0}
+.cst li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13.8px;line-height:1.5;font-weight:600;color:var(--body)}
+.cst li:first-child{border-top:0}
+.cst time{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted);padding-top:2px;white-space:nowrap}
+.cst li.g span{color:var(--go);font-weight:800}
+.cst li.s span{color:var(--rec);font-weight:800}
+.csk{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body)}
+.csk i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--green);margin-bottom:2px}
+@media(max-width:360px){.cst li{grid-template-columns:56px 1fr}}
+
+
+.cvdate,.cvtime{color:var(--sub)}
+.doodle figcaption{color:var(--sub)}
+.cvstat.two{grid-template-columns:1fr 1fr}
+.cvstat.two div{padding:13px 13px 13px}
+.cvstat.two span{font-size:10.5px;letter-spacing:.04em;line-height:1.4}
+.cvstat.two b{font-size:30px}
+.cvstat.two em{font-size:12px;line-height:1.45}
+@media(min-width:768px){.cvstat.two{grid-template-columns:1fr 1fr}.cvstat.two b{font-size:34px}.paths a:last-child{grid-column:1/-1}}
+@media(max-width:340px){.cvstat.two b{font-size:26px}.cvstat.two div{padding:11px 10px}}
+
+
+.cs.am{border-top:4px solid var(--green)}
+.cs .cse{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--sub)}
+.cs.st .cse{color:var(--rec)}.cs.am .cse{color:var(--green)}.cs.go .cse{color:var(--go)}
+.cs .doodle{margin:10px 0 0;border:1px solid var(--line)}
+.rows .rv i.up{font-style:normal;font-weight:800;color:var(--go)}
+
+.notice{position:relative;counter-increment:fig;margin:14px 0 0;padding:42px 12px 12px;background:var(--green-soft);border-radius:18px}
+.notice:before{content:"FIG." counter(fig);position:absolute;left:12px;top:11px;padding:3px 8px 2px;border-radius:5px;background:var(--dk);color:var(--ac);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.notice .nt-h{position:absolute;left:66px;top:12px;margin:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.nt-doc{background:#fff;border:1.5px solid var(--ink);border-radius:6px 6px 14px 14px;box-shadow:4px 4px 0 var(--green-line);overflow:hidden}
+.nt-t{margin:0;padding:10px 13px 10px;background:var(--dk);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.nt-t small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.nt-r{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:11px 12px 12px;border-top:1px dashed var(--line)}
+.nt-r>i{display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700}
+.nt-r p{margin:0}
+.nt-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.nt-v{margin-top:1px !important;font-size:16.5px;line-height:1.38;font-weight:800;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
+.nt-v small{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+.nt-n{margin-top:6px !important;padding:7px 10px 8px;border-radius:9px;background:var(--surface-page);font-size:13.2px;line-height:1.55;font-weight:600;color:var(--body);text-wrap:pretty}
+.nt-n:before{content:"READING NOTES";display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--green);margin-bottom:1px}
+.notice figcaption{margin:12px 2px 0;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--green-dark);text-wrap:pretty}
+
+.how{display:grid;gap:8px;margin:12px 0 0;counter-reset:h}
+.how .hw{counter-increment:h;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px 13px 56px}
+.how .hw:before{content:"0" counter(h);position:absolute;left:14px;top:11px;font-family:var(--mono);font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.04em}
+.how b{display:block;font-size:15px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.how p{margin:3px 0 0;font-size:13.8px;line-height:1.56;font-weight:600;color:var(--body);text-wrap:pretty}
+@media(min-width:768px){.how{grid-template-columns:repeat(3,1fr)}.how .hw{padding:46px 14px 14px}}
+
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#csim .ddlb{margin-top:11px}
+.cmp{margin:14px 0 0;display:grid;gap:7px}
+.cb{position:relative;overflow:hidden;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px 10px;background:#fff}
+.cb .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--surface-detail);transition:width .25s}
+.cb p{position:relative;margin:0}
+.cb .cn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.cb .cn b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cb .cn b small{display:none;margin-left:6px;padding:1px 7px 2px;border-radius:999px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
+.cb .cn em{font-style:normal;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cb .cx{margin-top:3px;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--sub)}
+.cb.top{border-color:var(--green)}.cb.top .bar{background:var(--green-soft)}.cb.top .cn b small{display:inline-block}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+.board .btab.c3{grid-template-columns:.78fr 1fr 1.25fr}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+
+
+.cvmotif.hero svg{display:block;width:100%;height:auto}
+.essay svg{display:block;width:100%;height:auto}
+#csim .ddlb{margin-top:11px}
+#csim .simmsg{margin-top:10px;min-height:6.2em}
+#csim .seg.s3 .chip{min-height:46px}
+.sstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 0}
+.sstat>div{border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;background:var(--surface-page);min-width:0}
+.sstat span{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.35}
+.sstat b{display:block;margin-top:4px;font-size:16.5px;line-height:1.25;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.sstat em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;line-height:1.4;font-weight:600;color:var(--sub);word-break:keep-all}
+.sstat .hot{background:var(--dk);border-color:var(--dk)}
+.sstat .hot span{color:var(--dim)}.sstat .hot b{color:var(--ac)}.sstat .hot em{color:#D5E3E0}
+.sstat.no .hot{background:#fff;border-color:var(--line)}
+.sstat.no .hot span{color:var(--sub)}.sstat.no .hot b{color:var(--ink)}.sstat.no .hot em{color:var(--sub)}
+.board .btab.c3{grid-template-columns:.9fr 1fr 1.2fr}
+@media(max-width:360px){.sstat b{font-size:14.5px}.sstat{gap:5px}.sstat>div{padding:8px 7px 9px}}
+@media(max-width:340px){.nt-v{font-size:15.5px}.cb .cn em{font-size:14px}}
+@media(max-width:420px){
+  .sstat{grid-template-columns:1fr;gap:6px}
+  .sstat>div{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:8px 12px 9px}
+  .sstat span{grid-column:1;grid-row:1}
+  .sstat b{grid-column:2;grid-row:1;margin-top:0;font-size:16px;text-align:right}
+  .sstat em{grid-column:1/-1;grid-row:2}
+}
+
+.ctabw{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface-inner);overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ctab th,.ctab td{padding:9px 8px;text-align:left;vertical-align:top;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.ctab tbody th{white-space:nowrap}
+.ctab thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:13px;font-weight:800;color:var(--ink);padding-top:11px}
+.ctab thead th:first-child,.ctab tbody th{width:66px}
+.ctab tbody tr:first-child th,.ctab tbody tr:first-child td{border-top:0}
+.ctab tbody th{font-size:12.5px;font-weight:800;color:var(--sub)}
+.ctab td{font-weight:600;color:var(--body)}
+.ctab td b{display:block;color:var(--ink);font-weight:800}
+.ctab td small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.ctab tr.hot th{color:var(--rec)}
+.ctab tr.hot td{color:var(--ink);font-weight:700}
+.tnote{margin:8px 2px 0;font-size:12.5px;line-height:1.6;font-weight:600;color:var(--sub)}
+@media (max-width:380px){
+  .ctab th,.ctab td{padding:8px 5px;font-size:12.5px}
+  .ctab thead th:first-child,.ctab tbody th{width:58px}
+  .ctab tbody th{font-size:12px}
+  .ctab thead th{font-size:12px}
+  .ctab td small{font-size:11.5px}
+}
+
+
+.seg.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#csim .seg.s5 .chip{min-height:42px;font-variant-numeric:tabular-nums}
+#csim .seg.s2 .chip{min-height:46px}
+.ctab.src4 thead th:first-child,.ctab.src4 tbody th{width:84px;white-space:normal}
+.ctab.src4 td:last-child,.ctab.src4 thead th:last-child{width:84px}
+.ctab.yr thead th:first-child,.ctab.yr tbody th{width:auto;white-space:normal;color:var(--ink);font-size:13.5px;word-break:keep-all}
+.ctab.yr tbody th small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45}
+.ctab.yr td:last-child,.ctab.yr thead th:last-child{width:92px;text-align:right;white-space:nowrap}
+.ctab.yr td:last-child b{font-family:var(--mono);font-size:13.5px}
+.ctab.yr tr.hot td:last-child b{color:var(--rec)}
+@media (max-width:380px){
+  .ctab.src4 thead th:first-child,.ctab.src4 tbody th{width:66px}
+  .ctab.src4 td:last-child,.ctab.src4 thead th:last-child{width:70px}
+  .ctab.yr thead th:first-child,.ctab.yr tbody th{font-size:12.5px}
+  .ctab.yr td:last-child,.ctab.yr thead th:last-child{width:80px}
+  .ctab.yr td:last-child b{font-size:12.5px}
+  #csim .seg.s5 .chip{font-size:12px;padding:5px 1px}
+}
+
+
+.mdl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mdl li{position:relative;padding-left:15px;font-size:15px;line-height:1.64;font-weight:500;color:var(--body);text-wrap:pretty}
+.mdl li::before{content:"";position:absolute;left:4px;top:.76em;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.mdl li b{font-weight:800;color:var(--ink)}
+.mdl.sm{gap:3px}
+.mdl.sm li{font-size:14px;line-height:1.58;padding-left:13px}
+.mdl.sm li::before{left:3px;width:4px;height:4px;top:.74em}
+.board+.mdl{margin-top:10px}
+.popans .mdl{margin-top:8px}
+.srcw{container-type:inline-size;margin:12px 0 0}
+.srcg{display:grid;grid-template-columns:1fr;gap:8px}
+@container (min-width:470px){.srcg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:980px){.srcg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sg{border:1px solid var(--line);border-radius:14px;background:var(--surface-inner);padding:11px 13px 12px;min-width:0}
+.sgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+.sgh b{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.sgh .tx{flex:none;font-size:11.5px;font-weight:800;line-height:1;padding:5px 8px 5px;border-radius:999px;white-space:nowrap}
+.sgh .tx.on{background:var(--green-soft);color:var(--green-dark);border:1px solid var(--green-line)}
+.sgh .tx.off{background:var(--surface-detail);color:var(--sub);border:1px solid var(--line)}
+.sgh .tx.na{background:#FFFFFF;color:var(--rec);border:1px solid #E7B8B3}
+.sg .mdl{margin-top:7px}
+.sg.hot{border-color:#E7B8B3;background:#FFFAF9}
+.sg.hot .sgh b{color:var(--rec)}
+.kbox{margin:10px 0 0;padding:11px 14px 12px;border-radius:14px;background:var(--surface-detail);border:1px solid var(--line)}
+.kbt{margin:0;font-size:14px;font-weight:800;color:var(--ink)}
+.kbn{margin:7px 0 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+.kbox .mdl{margin-top:6px}
+.rows .rv b{font-weight:800}
+@media(min-width:768px){
+  .mdl li{font-size:16px}
+  .mdl.sm li{font-size:14.5px}
+  .sg{padding:13px 16px 14px}
+  .kbox{padding:14px 18px 15px}
+}
+.mdl li .k{font-weight:700;color:var(--ink)}
+
+
+.srcg.c3{grid-template-columns:1fr}
+@container (min-width:470px){.srcg.c3{grid-template-columns:1fr}}
+@container (min-width:640px){.srcg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.board .btab.c3{grid-template-columns:.82fr 1fr 1.1fr}
+#csim .seg.s3 .chip small{white-space:nowrap}
+@media(min-width:768px){.how{grid-template-columns:repeat(2,1fr)}}
+.jt{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.jt .jh{margin:0;padding:9px 12px;background:var(--surface-band);font-size:12.5px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.jt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.jt th,.jt td{padding:8px 7px;border-top:1px solid var(--line2);text-align:right;vertical-align:top}
+.jt th{font-size:11.5px;line-height:1.3;font-weight:700;color:var(--sub)}
+.jt td{font-size:13.5px;line-height:1.35;font-weight:700;color:var(--body)}
+.jt th:last-child,.jt td:last-child{text-align:left;padding-left:10px}
+.jt td.y{color:var(--go);font-weight:800}
+.jt td.n{color:var(--rec);font-weight:800}
+.jt td small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:var(--sub)}
+.jt tr.hl td{background:var(--green-soft);color:var(--ink)}
+.jt tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--green-pale)}
+.jt table.lab th:first-child,.jt table.lab td:first-child{text-align:left}
+.jt .jn{margin:0;padding:8px 12px 10px;border-top:1px solid var(--line2);font-size:12px;line-height:1.55;font-weight:600;color:var(--sub);text-wrap:pretty}
+@media(min-width:768px){.jt th,.jt td{padding:9px 12px}.jt td{font-size:14.5px}}
+.jt table.lab th:last-child,.jt table.lab td:last-child{text-align:right;padding-left:7px}
+.jt table.txt th,.jt table.txt td{text-align:left;font-size:13px;line-height:1.45}
+.jt table.txt th{font-size:11.5px}
+.jt table.txt td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+@media(min-width:768px){.jt table.txt td{font-size:14px}}
+.jt table.txt th:last-child,.jt table.txt td:last-child{text-align:left}
+
+
+.mk{font-weight:800;color:var(--ink);background:linear-gradient(transparent 55%,rgba(245,160,79,.42) 55%);padding:0 2px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qa .mk,.qa .ul{color:inherit}
+.num{font-size:1.16em;font-weight:800;color:var(--dk);letter-spacing:-.01em}
+.rows .rw.hot .num{color:var(--rec)}
+.pull{margin:20px 0 6px;padding:3px 0 3px 14px;border-left:4px solid var(--ac);font-size:19px;line-height:1.5;font-weight:800;color:var(--dk);letter-spacing:-.01em;word-break:keep-all}
+.tiphint .ul,.tiphint .mk{font-weight:800}
+.qa>span{min-width:0}
+
+.sortb{margin:14px 0 0;display:grid;gap:10px}
+@media(min-width:600px){.sortb{grid-template-columns:1fr 1fr}.sortb .chk{grid-column:1/-1}}
+.sbcol{border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.sbh{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;font-size:14.5px}
+.sbh b{font-weight:800}
+.sbh span{padding:2px 9px;border-radius:20px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff}
+.sbcol ul{margin:0;padding:2px 13px 8px;list-style:none}
+.sbcol li{padding:9px 0 9px 24px;position:relative;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.55;color:var(--body);word-break:keep-all}
+.sbcol li:first-child{border-top:0}
+.sbcol li>b{display:block;margin-bottom:1px;font-size:14.5px;font-weight:800;color:var(--ink)}
+.sbcol li:before{position:absolute;left:0;top:10px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;line-height:1}
+.sbcol.in{border-color:#9FC3B9}.sbcol.in .sbh{background:#E5F1ED;color:#1F5A4E}.sbcol.in .sbh span{background:#1F5A4E}.sbcol.in li:before{content:"✓";background:#1F5A4E}
+.sbcol.out{border-color:var(--rec-line)}.sbcol.out .sbh{background:var(--rec-soft);color:var(--rec)}.sbcol.out .sbh span{background:var(--rec)}.sbcol.out li:before{content:"✕";background:var(--rec)}
+.sbcol.chk{border-color:#EAC99A}.sbcol.chk .sbh{background:#FFF4E2;color:#8A5A14}.sbcol.chk .sbh span{background:#8A5A14}.sbcol.chk li:before{content:"?";background:#8A5A14}
+
+
+
+:root{
+  --surface-page:#F7F8F5;--surface-band:#EEF1EA;--surface-inner:#FFFFFF;--surface-detail:#F1F4EC;--surface-muted:#E3E8DC;
+  --ink:#1A1E1C;--ink2:#252A27;--body:#383E3A;--sub:#5A6062;--muted:#687068;--line:#E1E6DB;--line2:#ECEFE8;
+  --green:#4A6E12;--green-dark:#33500A;--green-soft:#F1F8E4;--green-line:#CFE3A8;--green-pale:#C8F07A;
+  --rec:#B33A27;--rec-soft:#FBEAE6;--rec-line:#EFB5A9;--i2:#B33A27;--i2-soft:#FBEAE6;
+  --go:#2F6DB0;--go-soft:#E7F0FA;--go-line:#B3CDEA;
+  --board:#1C2226;--chalk:#F1F5EC;--chalk2:#B9C8B3;--chalk-mark:#C8F07A;
+  --dk:#1C2226;--ac:#C8F07A;--dim:#B9C8B3;
+  --cap:#2F6DB0;--cap-soft:#E7F0FA;--eq:#4A6E12;--eq-soft:#F1F8E4;--hole:#B33A27;--hole-soft:#FBEAE6;
+}
+.topbar{background:rgba(28,34,38,.96)}
+.cvtitle span{background:linear-gradient(transparent 60%,#E3F5BF 60%,#E3F5BF 94%,transparent 94%)}
+.ch:after{-webkit-text-stroke:1.5px rgba(200,240,122,.30)}
+.final{background:linear-gradient(155deg,#28312E 0%,#171C1E 100%)}
+.final .fk{color:#B9C8B3}
+.final .f2{color:#DCE5D6}
+.sstat .hot em{color:#DCE5D6}
+.cvstat .hot{background:var(--dk);border-color:var(--dk)}
+.cvstat .hot span{color:var(--dim)}
+.cvstat .hot b{color:var(--ac)}
+.cvstat .hot em{color:#E3EBDD;border-top-color:rgba(255,255,255,.16)}
+.ans .av{color:#fff}
+
+.mk{background:linear-gradient(transparent 55%,rgba(255,214,90,.62) 55%)}
+.pull{border-left-color:var(--green-pale)}
+.num{color:var(--green-dark)}
+
+.board .btab.c3{grid-template-columns:.9fr 1.1fr 1fr}
+.btab .neg{color:#FFA48C}
+.btab .pos{color:#9FE0BF}
+.btab .tot{color:var(--ac)}
+
+.tg{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.86em;font-weight:800;line-height:1.5;white-space:nowrap}
+
+.seg.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:380px){.sortb .sbcol.in li>b,.sortb .sbcol.out li>b,.sortb .sbcol.chk li>b{font-size:14.5px}}
+
+.cvtitle span{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.sbcol.chk{font-family:var(--sans);font-size:inherit;font-weight:400;letter-spacing:-.02em;color:var(--body)}
+
+.tldr .scope{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-detail);font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);word-break:keep-all}
+.tldr .scope b{display:block;margin-bottom:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--green-dark)}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pop{position:relative;margin:24px 0 6px;border:2px solid var(--green);border-radius:20px;overflow:hidden;
+  background:linear-gradient(165deg,#F8FBF1 0%,#ECF5DD 100%);box-shadow:0 14px 28px -18px rgba(51,80,10,.45)}
+.pop::after{content:"?";position:absolute;right:-4px;top:30px;font-size:150px;line-height:1;font-weight:900;font-family:var(--sans);
+  color:rgba(74,110,18,.08);pointer-events:none}
+.poph{position:relative;z-index:1;background:var(--green);padding:11px 14px 11px 12px;color:#fff}
+.poph b{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:14px;font-weight:900;letter-spacing:-.01em;color:#fff}
+.poph b::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:#fff;color:var(--green);font-size:14px;font-weight:900;line-height:1}
+.poph .vb{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.popb{position:relative;z-index:1;padding:16px 15px 17px}
+.popq{font-size:17px;line-height:1.55;font-weight:800;letter-spacing:-.035em;color:var(--ink);padding-right:8px}
+.opts{gap:9px;margin:15px 0 0}
+.opt{display:flex;align-items:center;gap:11px;min-height:52px;padding:11px 14px 11px 11px;background:#fff;border:1.5px solid var(--green-line);
+  border-radius:14px;font-size:15px;line-height:1.4;font-weight:700;color:var(--ink);box-shadow:0 2px 0 rgba(74,110,18,.08);
+  transition:transform .15s,border-color .15s,box-shadow .15s,background .15s}
+.opt .on{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:var(--green-soft);border:1.5px solid var(--green-line);color:var(--green-dark);font-family:var(--mono);font-size:13px;font-weight:800;line-height:1}
+.opt .ot{min-width:0}
+.opt.ok::before,.opt.no::before{content:none}
+@media(hover:hover){.opt:not([aria-disabled="true"]):hover{border-color:var(--green);transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(51,80,10,.4)}}
+.opt:not([aria-disabled="true"]):active{transform:translateY(0);background:var(--green-soft)}
+.opt:focus-visible{outline:2px solid var(--green-dark);outline-offset:2px}
+.opt.ok{background:var(--go);border-color:var(--go);color:#fff;box-shadow:0 6px 14px -8px rgba(44,122,95,.7)}
+.opt.ok .on{background:#fff;border-color:#fff;color:var(--go);font-size:0}
+.opt.ok .on::before{content:"✓";font-size:15px;font-family:var(--sans);font-weight:900}
+.opt.no{background:#EEECE7;border-color:#E2DFD8;color:var(--muted);box-shadow:none;text-decoration:none}
+.opt.no .ot{text-decoration:line-through}
+.opt.no .on{background:#D9D5CD;border-color:#D9D5CD;color:#fff;font-size:0}
+.opt.no .on::before{content:"✕";font-size:13px;font-family:var(--sans);font-weight:900}
+.opt[aria-disabled="true"]:not(.ok):not(.no){opacity:.55;box-shadow:none}
+.popans{margin:15px 0 0;padding:0;border-top:0}
+.verdict{font-size:14px;font-weight:900;padding:6px 14px;border-radius:999px;margin:0;background:var(--green-dark);color:#fff}
+.popans.is-ok .verdict{background:var(--go)}
+.popans.is-no .verdict{background:var(--rec)}
+.popnote{margin:10px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--green-line);border-radius:14px;font-size:14px;line-height:1.65}
+
+.jt table.cmp2{table-layout:fixed}
+.jt table.cmp2 caption{caption-side:top;text-align:left}
+.jt table.cmp2 th,.jt table.cmp2 td{text-align:left;padding-left:8px}
+.jt table.cmp2 th:first-child,.jt table.cmp2 td:first-child{width:27%;white-space:normal}
+.jt table.cmp2 thead th:nth-child(2),.jt table.cmp2 td:nth-child(2){width:33%}
+.jt table.cmp2 tbody th{font-size:13px;line-height:1.35;font-weight:800;color:var(--ink)}
+
+[id]{scroll-margin-top:72px}
+.btab .tr{display:contents}
+.popc{margin:8px 0 0;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.7);border:1px dashed var(--green-line);font-size:12.5px;line-height:1.5;font-weight:600;color:var(--sub)}
+.cmpk{margin:14px 0 0;font-size:12px;font-weight:700;color:var(--sub)}
+
+
+.tg.bf{background:var(--surface-muted);color:var(--sub)}
+.tg.af{background:var(--green-soft);color:var(--green-dark)}
+.tg.cap{background:var(--cap-soft);color:var(--cap)}
+.tg.rd{background:var(--rec-soft);color:var(--rec)}
+
+#gsim .seg.s4 .chip{min-height:44px;font-variant-numeric:tabular-nums}
+@media(max-width:380px){#gsim .seg.s4 .chip{font-size:12.5px;padding:5px 1px}}
+.acct{margin:14px 0 0;display:grid;grid-template-columns:1fr;gap:8px}
+.ac2{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 13px 11px}
+.ac2.af{border-color:var(--green)}
+.ac2 p{margin:0}
+.ac2 .ak{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ac2 .ak b{font-size:13px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
+.ac2.af .ak b{color:var(--green-dark)}
+.ac2 .ak em{font-style:normal;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ac2 .ax{margin:4px 0 0;font-size:13px;line-height:1.5;font-weight:600;color:var(--body);font-variant-numeric:tabular-nums}
+.ac2 .ax i{font-style:normal;font-weight:800;color:var(--rec)}
+@media(min-width:560px){.acct{grid-template-columns:1fr 1fr}}
+#gsim .simmsg{margin-top:10px;min-height:5.2em}
+
+.ck3{margin:12px 0 0;display:grid;gap:8px}
+.ck3 .c{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 13px 12px}
+.ck3 .c p{margin:0}
+.ck3 .ch3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:15px;font-weight:800;color:var(--ink)}
+.ck3 .c .mdl{margin-top:6px}
+@media(min-width:768px){.ck3{grid-template-columns:repeat(3,1fr)}}
+
+.simasm{margin:10px 4px 0;padding:10px 12px;border-radius:12px;background:var(--green-soft);border:1px solid var(--green-line);font-size:14.5px;line-height:1.55;font-weight:700;color:var(--green-dark);text-wrap:pretty}
+.ck3 .c .mdl li{word-break:keep-all}
+
+</style>
+<style>
+html[lang=en] .cvtitle{letter-spacing:-.035em;text-wrap:balance}
+html[lang=en] .cvtitle span{display:inline}
+html[lang=en] .qa{grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere}
+html[lang=en] .term{white-space:normal}
+@media (max-width:420px){html[lang=en] .cvstat{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=en] .cvstat>div{padding-inline:10px}html[lang=en] .cvstat b{font-size:clamp(19px,5vw,25px)}}
+@media (max-width:340px){html[lang=en] .cvstat b{font-size:17px}}
+html[lang=en] .cht{text-wrap:balance}
+html[lang=en] #g-rng{white-space:nowrap;font-size:clamp(13px,2vw,16px)}
+html[lang=en] #gsim .ac2 .ak em{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+<span id="top"></span>
+<header class="topbar">
+  <div class="tbin">
+    <span class="brand"><i>Market Basics</i> · No. 37</span>
+    <span class="ep" aria-hidden="true">37</span>
+  </div>
+  <div class="prog"><i id="pg"></i></div>
+</header>
+
+<main>
+
+<div class="cover">
+  <span class="cvkick">MARKET BASICS <b>37</b></span>
+  <time class="cvdate" datetime="2026-12-21">Dec. 21, 2026 · Sources through Dec. 19</time>
+  <div class="cvmotif hero">
+    <svg viewBox="0 0 360 318" role="img" aria-label="A hypothetical account before and after a 1-for-10 reverse split used to reduce share capital. Before: 1,000 shares at ₩600, worth ₩600,000. After: 100 shares at a ₩6,000 reference price, still ₩600,000 on paper. Ten small squares combine into one of the same total area. The comparison assumes no fractions or other capital transactions. The market sets the actual price when trading resumes."><rect width="360" height="318" rx="22" fill="#1C2226"/><text x="18" y="30" font-size="13" font-weight="700" fill="#B9C8B3">1-for-10 reverse split · Example account</text><text x="18" y="58" font-size="12.5" font-weight="800" fill="#B9C8B3">Before</text><text x="212" y="58" font-size="12.5" font-weight="800" fill="#C8F07A">After</text><rect x="18" y="68" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="45" y="68" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="72" y="68" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="99" y="68" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="126" y="68" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="18" y="95" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="45" y="95" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="72" y="95" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="99" y="95" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><rect x="126" y="95" width="23" height="23" rx="3" fill="#3A4547" stroke="#B9C8B3" stroke-opacity=".55"/><path d="M158.0 95.0 L200.0 95.0" stroke="#C8F07A" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M193.8 98.3 L200.0 95.0 L193.8 91.7" fill="none" stroke="#C8F07A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="179" y="84" font-size="12" font-weight="800" fill="#C8F07A" text-anchor="middle">10 → 1</text><rect x="212" y="68" width="73" height="73" rx="5" fill="#C8F07A"/><text x="248.5" y="110" font-size="16" font-weight="800" fill="#1C2226" text-anchor="middle">1 share</text><text x="18" y="160" font-size="12" font-weight="600" fill="#B9C8B3">Area = share price × share count</text><line x1="18" y1="174" x2="342" y2="174" stroke="#B9C8B3" stroke-opacity=".35"/><text x="18" y="200" font-size="12.5" font-weight="700" fill="#B9C8B3">Shares</text><text x="96" y="200" font-size="14.5" font-weight="800" fill="#F4F7F0">1,000 → 100</text><text x="342" y="200" font-size="13" font-weight="800" fill="#B9C8B3" text-anchor="end">1/10</text><text x="18" y="226" font-size="12.5" font-weight="700" fill="#B9C8B3">Ref. price</text><text x="96" y="226" font-size="14.5" font-weight="800" fill="#F4F7F0">₩600 → ₩6,000</text><text x="342" y="226" font-size="13" font-weight="800" fill="#B9C8B3" text-anchor="end">×10</text><text x="18" y="252" font-size="12.5" font-weight="700" fill="#B9C8B3">Value</text><text x="96" y="252" font-size="14.5" font-weight="800" fill="#C8F07A">₩600,000 → ₩600,000</text><text x="342" y="252" font-size="13" font-weight="800" fill="#C8F07A" text-anchor="end">Same</text><text x="18" y="282" font-size="13" font-weight="600" fill="#B9C8B3">At the reference price; no fractions</text><text x="18" y="304" font-size="13" font-weight="800" fill="#C8F07A">The market sets the actual price at reopening.</text></svg>
+  </div>
+  <h1 class="cvtitle">Capital Reductions in Korea: <span>What Happens to Your Shares</span></h1>
+  <p class="cvsub">When a Korean company uses a 1-for-10 reverse split to reduce share capital without paying shareholders, it combines every 10 common shares into one. The share count falls to one-tenth, and the exchange’s reference price for the opening auction rises tenfold. With no fractional shares or other capital transactions, the holding has the same value at that reference price. The actual price is set by the market when trading resumes.</p>
+  <div class="cvstat two">
+    <div class="hot"><span>1-for-10 reverse split</span><b>1/10 · ×10</b><em>One-tenth as many shares<br/>10× reference price</em></div>
+    <div><span>Reopening price range</span><b>50–150%</b><em>Typical capital reduction<br/>Check the KRX notice</em></div>
+  </div>
+  <p class="cvtime">About 13 min read · 3 quizzes · 1 calculator</p>
+</div>
+
+<div class="tldr">
+  <div class="tlh"><b>The short version</b><span>Three takeaways</span></div>
+  <ul class="pts">
+    <li>In a capital reduction without a payout, the company lowers share capital and shareholders receive nothing for the reduction. It often involves a reverse stock split. In a 1-for-10 reverse split, <span class="mk">the reference price rises tenfold as the share count falls to one-tenth.</span></li>
+    <li>A reduction to offset an accumulated deficit leaves total equity (assets minus liabilities) unchanged, apart from fractional-share settlements and costs. It uses share capital to absorb past losses on paper. <span class="ul">It does not pay down debt or improve operating performance.</span></li>
+    <li>You cannot buy or sell during the exchange’s trading halt. Fractions are settled in cash at the price specified in the disclosure. On the day trading resumes, the market sets the opening price using the exchange’s reference price as a starting point.</li>
+  </ul>
+  <p class="scope"><b>Scope</b>The account examples cover capital reductions without a payout for Korean-listed common shares, where all holders’ shares are consolidated at the same ratio. A reduction that only lowers par value leaves your share count unchanged.</p>
+  <div class="paths">
+    <b>Start with what you need</b>
+    <a href="#s-acct"><i>My share count changed</i><span>Share count ÷ 10, reference price × 10</span></a>
+    <a href="#s-why"><i>Why companies reduce capital</i><span>Accumulated deficits and capital impairment</span></a>
+    <a href="#s-day"><i>Price on the first day back</i><span>Reference price and 50–150% range</span></a>
+    <a href="#s-odd"><i>Less than one whole share</i><span>Cash for fractional shares</span></a>
+    <a href="#gsim"><i>Try it with your shares</i><span>16 scenarios</span></a>
+  </div>
+  <p class="tiphint">Tap or click a dotted term for its definition. <span class="mk">Highlights</span> mark key points; <span class="ul">red underlines</span> flag common mistakes.</p>
+</div>
+
+
+<div class="ch" id="p1" data-n="01">
+  <div class="chtop"><span class="chn">01</span><span class="chk">The case</span></div>
+  <h2 class="cht">10 shares become one.<br/>The reference price rises tenfold.</h2>
+</div>
+
+<p class="p lead">On July 13, 2026, EV Advanced Material, listed on Korea’s KOSDAQ exchange, announced a <span class="term">capital reduction without a payout<span class="tip">A reduction in share capital without paying shareholders for the reduction. Methods include consolidating shares or lowering their par value.</span></span> through a 1-for-10 reverse split of its common shares. The stated purpose was to offset accumulated losses on its books. An extraordinary shareholders’ meeting followed in August. Trading was halted from Sept. 9 and resumed on Oct. 7.</p>
+<figure class="doodle">
+  <svg viewBox="0 0 340 248" role="img" aria-label="EV Advanced Material’s 2026 capital reduction applied the same 1-for-10 ratio to all holders. July 13: reduction announced. July 28: voting record date. Aug. 26: ordinary resolution at an extraordinary shareholders’ meeting. Sept. 9: trading halt begins and runs through Oct. 6. Sept. 10: capital reduction record date. Oct. 7: amended listing and trading resumes."><rect width="340" height="248" rx="16" fill="#F7F8F5"/><text x="16" y="26" font-size="13" font-weight="800" fill="#1A1E1C">EV Advanced Material · 2026 timeline</text><line x1="26" y1="54" x2="26" y2="209" stroke="#D5DCCD" stroke-width="2"/><rect x="38" y="132" width="290" height="56" rx="7" fill="#FBEAE6"/><circle cx="26" cy="51" r="5.5" fill="#fff" stroke="#1A1E1C" stroke-width="2"/><text x="46" y="56" font-size="12.5" font-weight="700" fill="#1A1E1C" font-family="ui-monospace,Menlo,Consolas,monospace">Jul 13</text><text x="122" y="56" font-size="13" font-weight="600" fill="#1A1E1C">1-for-10 reduction announced</text><circle cx="26" cy="82" r="5.5" fill="#fff" stroke="#1A1E1C" stroke-width="2"/><text x="46" y="87" font-size="12.5" font-weight="700" fill="#1A1E1C" font-family="ui-monospace,Menlo,Consolas,monospace">Jul 28</text><text x="122" y="87" font-size="13" font-weight="600" fill="#1A1E1C">Voting record date</text><circle cx="26" cy="113" r="5.5" fill="#fff" stroke="#1A1E1C" stroke-width="2"/><text x="46" y="118" font-size="12.5" font-weight="700" fill="#1A1E1C" font-family="ui-monospace,Menlo,Consolas,monospace">Aug 26</text><text x="122" y="118" font-size="13" font-weight="600" fill="#1A1E1C">Meeting: ordinary resolution</text><circle cx="26" cy="144" r="5.5" fill="#B33A27" stroke="#B33A27" stroke-width="2"/><text x="46" y="149" font-size="12.5" font-weight="700" fill="#B33A27" font-family="ui-monospace,Menlo,Consolas,monospace">Sep 9</text><text x="122" y="149" font-size="13" font-weight="800" fill="#B33A27">Trading halt begins (to Oct. 6)</text><circle cx="26" cy="175" r="5.5" fill="#B33A27" stroke="#B33A27" stroke-width="2"/><text x="46" y="180" font-size="12.5" font-weight="700" fill="#B33A27" font-family="ui-monospace,Menlo,Consolas,monospace">Sep 10</text><text x="122" y="180" font-size="13" font-weight="800" fill="#B33A27">Reduction record date</text><rect x="38" y="194" width="290" height="25" rx="7" fill="#F1F8E4"/><circle cx="26" cy="206" r="5.5" fill="#4A6E12" stroke="#4A6E12" stroke-width="2"/><text x="46" y="211" font-size="12.5" font-weight="700" fill="#4A6E12" font-family="ui-monospace,Menlo,Consolas,monospace">Oct 7</text><text x="122" y="211" font-size="13" font-weight="800" fill="#4A6E12">Amended listing; reopening</text><text x="324" y="240" font-size="12" font-weight="600" fill="#5A6062" text-anchor="end">Filings and Asia Economy, July 13</text></svg>
+  <figcaption>July 28 determined who could vote at the extraordinary shareholders’ meeting. Sept. 10 was the record date for the capital reduction itself. The initial disclosure sets out the planned trading halt.</figcaption>
+</figure>
+<p class="p">The company said the reduction would leave its assets, liabilities and total equity unchanged. When trading resumed on Oct. 7, the stock opened at ₩8,500 and closed at ₩7,960, according to market data from AlphaSquare.</p>
+<ul class="mdl">
+  <li><span class="k">Your account</span> · The effect of a 1-for-10 reverse split on your holding</li>
+  <li><span class="k">The books</span> · Why a company reduces its share capital</li>
+  <li><span class="k">The timeline</span> · The trading halt, reopening price and fractional shares</li>
+</ul>
+
+<h3 class="q" id="s-acct">Your holding at the<br/>new reference price</h3>
+<div class="ans">
+  <div class="ak">Short answer</div>
+  <div class="av">The reduction itself does not shrink the value calculated at the exchange’s reference price. The exchange adjusts that price in proportion to the drop in share count. With no fractions or other capital transactions, the calculated value is the same as before. When trading resumes, the market sets the price, taking into account the company’s circumstances, including why it reduced capital.</div>
+</div>
+<p class="note">Your broker usually adjusts the displayed average purchase price by the same ratio: 10 times the old price in a 1-for-10 split. If you have no fractional shares and your broker adjusts the price this way, the total purchase cost excluding fees is unchanged. The method and timing can vary by broker.</p>
+
+<div class="pop" id="quiz1">
+  <div class="poph"><b>Quiz 1</b><span class="vb">Hypothetical</span></div>
+  <div class="popb">
+    <p class="popq">You own 200 shares that closed at ₩1,000 before trading was halted. The company reduces capital without a payout through a 1-for-10 reverse split. What is your holding worth at the reference price just before trading resumes?</p>
+    <p class="popc">Multiply the pre-halt closing price by 10.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">1</span><span class="ot"><span class="sr">Option 1. </span>200 shares × ₩1,000 = ₩200,000</span></button>
+      <button class="opt" type="button" data-ok="1"><span class="on" aria-hidden="true">2</span><span class="ot"><span class="sr">Option 2. </span>20 shares × ₩10,000 = ₩200,000</span></button>
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">3</span><span class="ot"><span class="sr">Option 3. </span>20 shares × ₩1,000 = ₩20,000</span></button>
+    </div>
+    <div class="popans" hidden>
+      <span class="verdict" tabindex="-1">Answer: 2</span>
+      <p class="popnote">You now have 20 shares and the reference price is ₩1,000 × 10 = ₩10,000. Your holding is still worth ₩200,000 at that price. Once trading resumes, buy and sell orders determine the market price.</p>
+    </div>
+    <noscript><p class="popnote">Answer: 2 · 200 shares ÷ 10 = 20 shares; ₩1,000 × 10 = ₩10,000</p></noscript>
+  </div>
+</div>
+
+
+<div class="ch" id="p2" data-n="02">
+  <div class="chtop"><span class="chn">02</span><span class="chk">The accounting</span></div>
+  <h2 class="cht">A capital reduction lowers<br/>share capital on the books</h2>
+</div>
+
+<p class="p lead">A capital reduction lowers a company’s <span class="term">share capital<span class="tip">For shares with a par value, this is the sum of the par values of all issued shares. It is one line within shareholders’ equity.</span></span>. For par-value shares, share capital equals the <span class="term">par value<span class="tip">The nominal amount assigned to one share, not the price it trades at. Korea’s Commercial Act sets a ₩100 minimum for par-value shares.</span></span> multiplied by the number of issued shares. A company can lower either number.</p>
+<figure class="doodle">
+  <svg viewBox="0 0 340 254" role="img" aria-label="For par-value shares, share capital equals par value times the number of shares. Example: ₩1,000 times 10 million shares is ₩10 billion. A 1-for-10 reverse split leaves 1 million shares at ₩1,000 par, or ₩1 billion. Alternatively, reducing par value from ₩1,000 to ₩100 leaves 10 million shares and the same ₩1 billion in share capital. Par value cannot fall below ₩100."><rect width="340" height="254" rx="16" fill="#F7F8F5"/><text x="16" y="27" font-size="14" font-weight="800" fill="#1A1E1C">Share capital = par × shares</text><text x="324" y="27" font-size="12" font-weight="600" fill="#5A6062" text-anchor="end">Example</text><text x="16" y="56" font-size="13" font-weight="800" fill="#5A6062">Before</text><text x="16" y="76" font-size="13.5" font-weight="700" fill="#1A1E1C">₩1,000 × 10m shares = ₩10bn</text><rect x="16" y="84" width="308" height="13" rx="4" fill="none" stroke="#D5DCCD" stroke-dasharray="3 3"/><rect x="16" y="84" width="308.0" height="13" rx="4" fill="#2F6DB0"/><text x="16" y="118" font-size="13" font-weight="800" fill="#4A6E12">① Fewer shares · 10 become 1</text><text x="16" y="138" font-size="13.5" font-weight="700" fill="#1A1E1C">₩1,000 × 1m shares = ₩1bn</text><rect x="16" y="146" width="308" height="13" rx="4" fill="none" stroke="#D5DCCD" stroke-dasharray="3 3"/><rect x="16" y="146" width="30.8" height="13" rx="4" fill="#2F6DB0"/><text x="16" y="180" font-size="13" font-weight="800" fill="#4A6E12">② Lower par value · ₩1,000 to ₩100</text><text x="16" y="200" font-size="13.5" font-weight="700" fill="#1A1E1C">₩100 × 10m shares = ₩1bn</text><rect x="16" y="208" width="308" height="13" rx="4" fill="none" stroke="#D5DCCD" stroke-dasharray="3 3"/><rect x="16" y="208" width="30.8" height="13" rx="4" fill="#2F6DB0"/><text x="324" y="246" font-size="12.5" font-weight="700" fill="#5A6062" text-anchor="end">Both cut capital to 1/10 · Minimum par: ₩100</text></svg>
+  <figcaption>The disclosure’s “Method of Capital Reduction” field tells you whether the company will consolidate shares or lower their par value. Only the first method reduces the number of shares in your account.</figcaption>
+</figure>
+
+<h3 class="hd qh"><i>Q</i>Capital reductions with and without a payout</h3>
+<p class="qa"><b>A</b><span>The difference is <span class="mk">whether shareholders receive a payout</span>. A reverse stock split that raises par value proportionally may look the same in your account, but it leaves share capital unchanged.</span></p>
+<div class="ck3">
+  <div class="c">
+    <p class="ch3">Reduction without a payout <span class="tg af">This guide</span></p>
+    <ul class="mdl sm">
+      <li><span class="k">Payout</span> · None (fractional shares are handled separately)</li>
+      <li><span class="k">Share capital</span> · Falls</li>
+      <li><span class="k">Total equity</span> · Unchanged apart from fractional settlements and costs</li>
+      <li><span class="k">Common purpose</span> · Offset accumulated losses</li>
+    </ul>
+  </div>
+  <div class="c">
+    <p class="ch3">Reduction with a payout</p>
+    <ul class="mdl sm">
+      <li><span class="k">Payout</span> · Yes</li>
+      <li><span class="k">Share capital</span> · Falls</li>
+      <li><span class="k">Total equity</span> · Falls by the amount returned</li>
+      <li><span class="k">Common purpose</span> · Return excess capital</li>
+    </ul>
+  </div>
+  <div class="c">
+    <p class="ch3">Reverse split only <span class="tg bf">No reduction</span></p>
+    <ul class="mdl sm">
+      <li><span class="k">Payout</span> · None (fractional shares are handled separately)</li>
+      <li><span class="k">Share capital</span> · Unchanged because par value rises</li>
+      <li><span class="k">Total equity</span> · Unchanged apart from fractional settlements</li>
+      <li><span class="k">Common purpose</span> · Raise the price per share</li>
+    </ul>
+  </div>
+</div>
+<p class="note">Both can look the same on a brokerage screen: 10 shares become one. Check the disclosure title for “Decision on Capital Reduction” or “Decision on Share Consolidation.” For more on reverse splits intended to raise the per-share price, see <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_23_Penny_Stock_Delisting_EN">Korea’s penny-stock delisting rules</a>.</p>
+
+<div class="rows sm">
+  <div class="rw"><span class="rk">Share capital</span><span class="rv">For par-value shares, the sum of issued shares’ par values. This is the figure reduced.</span></div>
+  <div class="rw"><span class="rk">Total equity</span><span class="rv">Assets minus liabilities on the balance sheet.</span></div>
+</div>
+
+<h3 class="hd qh" id="s-why"><i>Q</i>Why companies reduce share capital</h3>
+<p class="qa"><b>A</b><span>Often, accumulated losses have pushed total equity below share capital. This is called <span class="term">capital impairment<span class="tip">When accumulated losses leave total equity below share capital. The impairment ratio is (share capital − total equity) ÷ share capital.</span></span>. A reduction without a payout creates a <span class="term">capital reduction surplus<span class="tip">The amount of reduced share capital not paid back to shareholders. It can be used to offset an accumulated deficit.</span></span> that can offset the <span class="term">accumulated deficit<span class="tip">The negative balance that accumulates when losses exceed profits over time.</span></span> on the books.</span></p>
+<figure class="doodle">
+  <svg viewBox="0 0 340 262" role="img" aria-label="Hypothetical company accounts in units of ₩100 million. Before: share capital 100, total equity 30 and 70% capital impairment. After a 1-for-10 capital reduction without a payout: share capital 10 and total equity 30, so there is no impairment. The reduction creates a surplus of 90 to offset a deficit of 90. Total equity stays at 30."><rect width="340" height="262" rx="16" fill="#F7F8F5"/><text x="16" y="27" font-size="14" font-weight="800" fill="#1A1E1C">Company accounts · Units of ₩100m</text><text x="16" y="54" font-size="13" font-weight="800" fill="#5A6062">Before</text><text x="16" y="80" font-size="12.5" font-weight="700" fill="#5A6062">Share capital</text><rect x="118" y="66" width="200" height="20" rx="4" fill="#E7F0FA" stroke="#2F6DB0" stroke-width="1.5"/><text x="310.0" y="81" font-size="13" font-weight="800" fill="#2F6DB0" text-anchor="end">100</text><text x="16" y="110" font-size="12.5" font-weight="700" fill="#5A6062">Total equity</text><rect x="178" y="96" width="140" height="20" rx="4" fill="#FBEAE6" stroke="#B33A27" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="118" y="96" width="60" height="20" rx="4" fill="#4A6E12"/><text x="126" y="111" font-size="13" font-weight="800" fill="#fff">30</text><text x="248" y="111" font-size="13" font-weight="800" fill="#B33A27" text-anchor="middle">70% impaired</text><text x="16" y="152" font-size="13" font-weight="800" fill="#4A6E12">After · 1 for 10</text><text x="16" y="178" font-size="12.5" font-weight="700" fill="#5A6062">Share capital</text><rect x="118" y="164" width="20" height="20" rx="4" fill="#E7F0FA" stroke="#2F6DB0" stroke-width="1.5"/><text x="146" y="179" font-size="13" font-weight="800" fill="#2F6DB0">10</text><text x="16" y="208" font-size="12.5" font-weight="700" fill="#5A6062">Total equity</text><rect x="118" y="194" width="60" height="20" rx="4" fill="#4A6E12"/><text x="126" y="209" font-size="13" font-weight="800" fill="#fff">30</text><text x="188" y="209" font-size="13" font-weight="800" fill="#4A6E12">No impairment</text><line x1="16" y1="228" x2="324" y2="228" stroke="#D5DCCD"/><text x="16" y="250" font-size="12.5" font-weight="700" fill="#33500A">Reduction alone: total equity stays at 30</text></svg>
+  <figcaption>The impairment ratio is (100 − 30) ÷ 100 = 70%. Under KRX guidance, a KOSDAQ company can be placed on the delisting watchlist if the ratio is 50% or higher at year-end. Full capital impairment is a ground for delisting.</figcaption>
+</figure>
+<div class="board">
+  <div class="bdk">Worked example · Company accounts · Units of ₩100m</div>
+  <p class="bdt">The reduction frees up 90 in share capital<br/>to offset a deficit of 90</p>
+  <div class="btab c3" role="table" aria-label="The accounts before and after a 1-for-10 capital reduction without a payout">
+    <div class="tr" role="row"><span class="h" role="columnheader">Line item</span><span class="h" role="columnheader">Before</span><span class="h" role="columnheader">After</span></div>
+    <div class="tr" role="row"><span class="l" role="rowheader">Share capital</span><span role="cell">100</span><span class="pos" role="cell">10</span></div>
+    <div class="tr" role="row"><span class="l" role="rowheader">Other equity</span><span role="cell">20</span><span role="cell">20</span></div>
+    <div class="tr" role="row"><span class="l" role="rowheader">Accumulated deficit</span><span class="neg" role="cell">−90</span><span class="pos" role="cell">0</span></div>
+    <div class="tr" role="row"><span class="l e" role="rowheader">Total equity</span><span class="e" role="cell">30</span><span class="e tot" role="cell">30</span></div>
+  </div>
+</div>
+<p class="pull">Ignoring other transactions and costs, total equity stays at ₩3 billion. The ₩9 billion reduction in share capital offsets the ₩9 billion deficit, bringing that line to zero.</p>
+
+<div class="pop" id="quiz2">
+  <div class="poph"><b>Quiz 2</b><span class="vb">Hypothetical</span></div>
+  <div class="popb">
+    <p class="popq">A company with ₩10 billion in share capital and ₩4 billion in total equity uses a 1-for-10 capital reduction without a payout to offset its deficit. What is total equity after the reduction?</p>
+    <p class="popc">The balance sheet shows ₩10 billion in share capital plus ₩3 billion in other equity minus a ₩9 billion deficit. There are no other transactions.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">1</span><span class="ot"><span class="sr">Option 1. </span>₩400 million. It falls to one-tenth.</span></button>
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">2</span><span class="ot"><span class="sr">Option 2. </span>₩1 billion. It equals the new share capital.</span></button>
+      <button class="opt" type="button" data-ok="1"><span class="on" aria-hidden="true">3</span><span class="ot"><span class="sr">Option 3. </span>₩4 billion. It stays the same.</span></button>
+    </div>
+    <div class="popans" hidden>
+      <span class="verdict" tabindex="-1">Answer: 3</span>
+      <p class="popnote">The company makes no payout. The ₩9 billion taken out of share capital offsets the ₩9 billion deficit. Total equity is still ₩1 billion + ₩3 billion + ₩0 = ₩4 billion. Capital impairment falls from 60% to zero.</p>
+    </div>
+    <noscript><p class="popnote">Answer: 3 · Total equity stays at ₩4 billion</p></noscript>
+  </div>
+</div>
+
+<h3 class="hd qh"><i>Q</i>Why investors may take it as bad news</h3>
+<p class="qa"><b>A</b><span>A capital reduction without a payout to offset a deficit leaves total equity unchanged if you set aside fractional-share settlements and costs. As in EV Advanced Material’s case, it offsets past losses on paper without changing the company’s debt or operations. A follow-on share issue can also affect the stock price.</span></p>
+<ul class="mdl">
+  <li><span class="k">New share issues</span> · Some companies plan a capital reduction and a new share issue together. On Sept. 22, EV Advanced Material disclosed a small offering worth about ₩3 billion. Investors paid in full on Oct. 8, the day after trading resumed. See <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_26_Rights_Offering_EN_v2">How a new share issue can affect the stock price</a>.</li>
+</ul>
+
+
+<div class="ch" id="p3" data-n="03">
+  <div class="chtop"><span class="chn">03</span><span class="chk">Your brokerage account</span></div>
+  <h2 class="cht">Trading halts, and fractional<br/>shares can be paid in cash</h2>
+</div>
+
+<p class="p lead">After a capital reduction through consolidation is approved, the number of shares in your account changes according to the published schedule. The exchange halts trading for a set period and calculates a new reference price for reopening.</p>
+
+<h3 class="hd qh"><i>Q</i>Why trading halts and how long it lasts</h3>
+<p class="qa"><b>A</b><span>Trading is halted while the electronic share register is updated for the consolidation. KRX notices give changes or cancellations in electronic registration (including share consolidations and splits) as the reason, and the halt runs through the day before the <span class="term">amended listing<span class="tip">The exchange lists the shares with their revised share count or par value. This is the scheduled date for trading to resume.</span></span>.</span></p>
+<ul class="mdl sm">
+  <li><span class="k">EV Advanced Material</span> · Sept. 9 through Oct. 6, about four weeks</li>
+  <li><span class="k">Advance notice</span> · The company posts a public notice and notifies shareholders at least two weeks before the consolidation record date (Article 65 of Korea’s Electronic Securities Act).</li>
+  <li><span class="k">Where to look</span> · Start with the planned trading halt and listing date in the company’s disclosure. Follow up with the exchange’s notices announcing and lifting the halt.</li>
+</ul>
+
+<h3 class="hd qh" id="s-day"><i>Q</i>The opening price when trading resumes</h3>
+<p class="qa"><b>A</b><span>The exchange multiplies the last closing price before the halt by the consolidation ratio to set a <span class="term">reference price<span class="tip">The exchange’s starting point for setting an opening price when trading resumes. In the examples here, multiply the pre-halt close by the consolidation ratio.</span></span>. For a typical consolidation-based capital reduction with no other capital transaction, the opening auction matches orders <span class="mk">within 50–150% of that price</span>. Once the opening price is set, it becomes the basis for the ±30% trading limit that day.</span></p>
+<figure class="doodle">
+  <svg viewBox="0 0 340 210" role="img" aria-label="Example of pricing on the first day back. Multiply the ₩600 pre-halt close by 10 for a ₩6,000 reference price. The opening auction sets a price between ₩3,000 and ₩9,000, or 50–150% of the reference price. If the stock opens at ₩7,000, its trading range for the day is ₩4,900–₩9,100, or 30% on either side."><rect width="340" height="210" rx="16" fill="#F7F8F5"/><text x="16" y="27" font-size="14" font-weight="800" fill="#1A1E1C">Pricing when trading resumes</text><text x="324" y="27" font-size="12" font-weight="600" fill="#5A6062" text-anchor="end">Example</text><text x="16" y="54" font-size="13" font-weight="800" fill="#4A6E12">① Reference price</text><text x="324" y="54" font-size="13.5" font-weight="800" fill="#1A1E1C" text-anchor="end">₩600 × 10 = ₩6,000</text><text x="16" y="84" font-size="13" font-weight="800" fill="#4A6E12">② Opening range: 50–150% of reference</text><rect x="45.2" y="94" width="230.4" height="14" rx="4" fill="#F1F8E4" stroke="#4A6E12" stroke-width="1.4"/><line x1="160.4" y1="90" x2="160.4" y2="112" stroke="#33500A" stroke-width="2"/><text x="45.2" y="127" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">3,000</text><text x="160.4" y="127" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">6,000</text><text x="275.6" y="127" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">9,000</text><text x="16" y="156" font-size="13" font-weight="800" fill="#2F6DB0">③ ₩7,000 open sets the ±30% limit</text><rect x="118.2" y="166" width="161.3" height="14" rx="4" fill="#E7F0FA" stroke="#2F6DB0" stroke-width="1.4"/><circle cx="198.8" cy="173" r="5.5" fill="#2F6DB0"/><text x="118.2" y="199" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">4,900</text><text x="198.8" y="199" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">7,000</text><text x="279.4" y="199" font-size="12.5" font-weight="700" fill="#1A1E1C" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">9,100</text></svg>
+  <figcaption>If a new share issue or an ex-rights adjustment coincides with the reduction, a different formula and range may apply. Check the KRX notice before trading resumes.</figcaption>
+</figure>
+
+<h3 class="hd qh" id="s-odd"><i>Q</i>How fractional shares are settled</h3>
+<p class="qa"><b>A</b><span>The company pools and sells <span class="term">fractional shares<span class="tip">An entitlement to less than one whole share left over after a share consolidation or split.</span></span>, then distributes the proceeds to the holders (Article 443 of Korea’s Commercial Act). Listed shares with a quoted market price are sold on the exchange.</span></p>
+<ul class="mdl sm">
+  <li><span class="k">Example</span> · In a 1-for-10 split, 1,003 old shares become 100 whole shares plus a 0.3-share entitlement. If the company says it will use the first day’s closing price and that price is ₩8,000, the cash for the fraction is 0.3 × ₩8,000 = ₩2,400. These numbers are hypothetical; check the payment date separately.</li>
+  <li><span class="k">Settlement price</span> · Check the company’s disclosure first. If it gives no payment date, check with the company or your broker. EV Advanced Material said it would pay cash for fractions based on the closing price on the amended listing date.</li>
+  <li><span class="k">Small holdings</span> · If you own seven shares in a 1-for-10 split and the company settles fractions in cash, you receive no whole shares. You get cash for 0.7 of a share and cease to be a shareholder.</li>
+</ul>
+
+<div class="pop" id="quiz3">
+  <div class="poph"><b>Quiz 3</b><span class="vb">Hypothetical</span></div>
+  <div class="popb">
+    <p class="popq">You own 2,505 shares. What remains after a 1-for-10 reverse split used for a capital reduction without a payout?</p>
+    <p class="popc">The company’s disclosure says it will pay cash for fractional shares.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="on" aria-hidden="true">1</span><span class="ot"><span class="sr">Option 1. </span>250 shares plus cash for 0.5 of a share</span></button>
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">2</span><span class="ot"><span class="sr">Option 2. </span>251 shares. The fraction rounds up.</span></button>
+      <button class="opt" type="button" data-ok="0"><span class="on" aria-hidden="true">3</span><span class="ot"><span class="sr">Option 3. </span>250 shares. The fraction is lost.</span></button>
+    </div>
+    <div class="popans" hidden>
+      <span class="verdict" tabindex="-1">Answer: 1</span>
+      <p class="popnote">The first 2,500 shares become 250 whole shares. The remaining five old shares entitle you to half of one new share. You receive cash for that fraction rather than having it rounded up.</p>
+    </div>
+    <noscript><p class="popnote">Answer: 1 · 250 shares plus cash for 0.5 of a share</p></noscript>
+  </div>
+</div>
+
+<h3 class="hd qh"><i>Q</i>Not all reductions use the same ratio</h3>
+<p class="qa"><b>A</b><span>A <span class="term">non-uniform capital reduction<span class="tip">A reduction that applies different ratios to different shareholders. In some cases, it cancels more of the controlling shareholder’s shares to hold that shareholder accountable for past management.</span></span> may only affect the controlling shareholder. Other reductions take place under court-supervised rehabilitation. The effect on your share count and ownership percentage depends on the terms.</span></p>
+<div class="ck3">
+  <div class="c">
+    <p class="ch3">Pro rata reduction via reverse split <span class="tg af">This guide</span></p>
+    <ul class="mdl sm">
+      <li><span class="k">Your share count</span> · Falls by the same ratio for every holder</li>
+      <li><span class="k">Your ownership stake</span> · Unchanged, apart from fractional shares</li>
+      <li><span class="k">Who approves</span> · Shareholders at a general meeting</li>
+      <li><span class="k">Example</span> · EV Advanced Material, 1 for 10</li>
+    </ul>
+  </div>
+  <div class="c">
+    <p class="ch3">Non-uniform reduction</p>
+    <ul class="mdl sm">
+      <li><span class="k">Your share count</span> · Unchanged if only the controlling shareholder’s shares are canceled</li>
+      <li><span class="k">Your ownership stake</span> · Rises if only the controlling shareholder’s shares are canceled and nothing else changes</li>
+      <li><span class="k">Who approves</span> · Shareholders at a general meeting</li>
+      <li><span class="k">Example</span> · Cellumed proposed canceling 19 million shares held by its largest shareholder, or 22.83% of all issued shares before the reduction. The Nov. 30 extraordinary meeting lacked a quorum, so the proposal was not put to a vote. In an amended filing, Cellumed said it planned to proceed again on the same terms.</li>
+    </ul>
+  </div>
+  <div class="c">
+    <p class="ch3">Reduction in rehabilitation</p>
+    <ul class="mdl sm">
+      <li><span class="k">Your share count</span> · Falls at the ratio specified in the rehabilitation plan</li>
+      <li><span class="k">Your ownership stake</span> · A <span class="term">debt-to-equity swap<span class="tip">A lender receives newly issued shares in exchange for its claim. The extra shares dilute existing shareholders’ stakes.</span></span> can sharply dilute your stake if it creates new shares.</li>
+      <li><span class="k">Who approves</span> · Court approval takes the place of a shareholder resolution</li>
+      <li><span class="k">Example</span> · KD’s Dec. 14 filing set out a planned debt-to-equity swap followed by a capital reduction. The company planned to seek court permission to cancel fractional shares without payment.</li>
+    </ul>
+  </div>
+</div>
+<p class="note">A reduction can be pro rata or non-uniform. Rehabilitation describes the legal process, not the ratio. A rehabilitation plan can apply different ratios to different shareholders.</p>
+<p class="note"><span class="ul">A reduction in rehabilitation can cancel fractional shares without payment.</span> Read the “Other Matters Relevant to Investment Decisions” section of the company’s reduction notice.</p>
+
+
+<div class="ch" id="p4" data-n="04">
+  <div class="chtop"><span class="chn">04</span><span class="chk">Practice</span></div>
+  <h2 class="cht">Calculate your holding<br/>before and after the reduction</h2>
+</div>
+
+<p class="p lead">Three numbers are enough to work it out.</p>
+<div class="rows sm">
+  <div class="rw"><span class="rk">New share count</span><span class="rv">Divide your old share count by the ratio and round down to a whole share.</span></div>
+  <div class="rw"><span class="rk">Reference price</span><span class="rv">Pre-halt closing price × consolidation ratio.</span></div>
+  <div class="rw hot"><span class="rk">Cash for the fraction</span><span class="rv">Fractional entitlement × settlement price. The disclosure specifies which price to use.</span></div>
+</div>
+
+<div class="sim" id="gsim">
+  <div class="simhd"><b>Before-and-after calculator</b><span>Example · ₩700 pre-halt close</span></div>
+  <p class="simasm">For practice, this calculator assumes that fractions settle at the exchange’s reference price. For a real transaction, use the settlement price specified in the disclosure. Check the payment date there or with the company or broker.</p>
+  <p class="simp">The pre-halt closing price is fixed at ₩700. Choose a share count and a ratio to see how many whole shares you keep and what the holding would be worth if fractions settled at the reference price. Choose seven shares and a 1-for-10 split to see how an investor can end up with no shares.</p>
+  <p class="ddlb">Shares you own</p>
+  <div class="seg s4" role="group" aria-label="Shares you own">
+    <button class="chip sv" type="button" data-k="n" data-v="a" aria-pressed="false">7 shares</button>
+    <button class="chip sv" type="button" data-k="n" data-v="b" aria-pressed="false">95 shares</button>
+    <button class="chip sv" type="button" data-k="n" data-v="c" aria-pressed="false">1,000 shares</button>
+    <button class="chip sv on" type="button" data-k="n" data-v="d" aria-pressed="true">1,234 shares</button>
+  </div>
+  <p class="ddlb">Consolidation ratio</p>
+  <div class="seg s4" role="group" aria-label="Consolidation ratio">
+    <button class="chip sv" type="button" data-k="r" data-v="a" aria-pressed="false">1 for 2</button>
+    <button class="chip sv" type="button" data-k="r" data-v="b" aria-pressed="false">1 for 3</button>
+    <button class="chip sv" type="button" data-k="r" data-v="c" aria-pressed="false">1 for 5</button>
+    <button class="chip sv on" type="button" data-k="r" data-v="d" aria-pressed="true">1 for 10</button>
+  </div>
+  <div class="acct">
+    <div class="ac2"><p class="ak"><b>Before the reduction</b><em id="g-bf-em">₩863,800</em></p><p class="ax" id="g-bf-ax">1,234 shares × ₩700</p></div>
+    <div class="ac2 af"><p class="ak"><b>After (incl. assumed cash)</b><em id="g-af-em">₩863,800</em></p><p class="ax" id="g-af-ax">123 shares × ₩7,000 + ₩2,800 in assumed cash proceeds</p></div>
+  </div>
+  <div class="sstat" id="gstat">
+    <div><span>Whole shares after</span><b id="g-new">123 shares</b><em id="g-newx">Fraction: 0.4 share</em></div>
+    <div><span>Reference price</span><b id="g-px">₩7,000</b><em id="g-pxx">₩700 × 10</em></div>
+    <div class="hot"><span>Opening price range</span><b id="g-rng">₩3,500–₩10,500</b><em>Typical case · 50–150%</em></div>
+  </div>
+  <p class="simmsg" id="gmsg" aria-live="polite">Groups of 10 turn 1,234 old shares into 123 whole shares, with 4 shares left over. Those give you 0.4 of a new share. At the reference price, that fraction would pay ₩2,800. Including any assumed cash proceeds, the holding is still worth ₩863,800 on paper.</p>
+  <p class="simfoot">If the company uses a different settlement price, the cash payment will change. The opening range assumes no other capital transaction. The example excludes fees and taxes.</p>
+</div>
+
+<h3 class="hd">How to read a capital reduction notice</h3>
+<div class="how">
+  <div class="hw"><b>Title</b><p>Look for “Capital Reduction.” That tells you the transaction reduces share capital.</p></div>
+  <div class="hw"><b>Purpose and method</b><p>Check whether it covers a deficit, applies the same ratio to all holders, affects only the largest shareholder, or follows a court-supervised rehabilitation plan.</p></div>
+  <div class="hw"><b>Dates</b><p>Note the first day of the halt and the day trading is due to resume. You cannot sell in between.</p></div>
+  <div class="hw"><b>Fractions and next steps</b><p>Check the settlement price and payment date. If the notice gives no date, look for company or broker guidance. Check for a planned share or convertible bond issue around the same time.</p></div>
+</div>
+
+<div class="trapwrap">
+  <div class="traphd"><b>Common mistakes</b><i>Four claims to watch for</i></div>
+  <div class="trap">
+    <div class="ti">
+      <div class="tk">Myth 01</div>
+      <div class="tx"><span>“A 1-for-10 capital reduction cuts my holding’s value by 90%.”</span></div>
+      <div class="to">The share count falls to one-tenth. The exchange’s reference price rises tenfold. With no fractions or other capital transactions, the holding is worth the same at that price. The market price can move once trading resumes.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Myth 02</div>
+      <div class="tx"><span>“The price is ten times higher, so I made money.”</span></div>
+      <div class="to">The tenfold increase in the reference price only reflects the lower share count. The first trade when the market reopens and the closing price that day can also differ.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Myth 03</div>
+      <div class="tx"><span>“A capital reduction without a payout drains the company’s cash.”</span></div>
+      <div class="to">There is no payout for the reduction itself. Treat any cash for fractional shares or a concurrent share issue separately. A capital reduction with a payout does return money to shareholders.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Myth 04</div>
+      <div class="tx"><span>“If 10 shares became one, the company reduced capital.”</span></div>
+      <div class="to">A reverse split without a capital reduction looks the same on your brokerage screen. To see whether share capital actually fell, check the disclosure title and the transaction method.</div>
+    </div>
+  </div>
+</div>
+
+<div class="final">
+  <div class="fk">The takeaway</div>
+  <p class="f1">A capital reduction without a payout to cover losses uses <b>share capital to offset the accumulated deficit on the balance sheet</b>. In a 1-for-10 consolidation with no fractional shares or concurrent share issue, the holding has the same value at the KRX reference price. What it is actually worth depends on the price once trading resumes.</p>
+  <p class="f2">When reading the disclosure, look for why the losses piled up and what the company plans to do after the reduction.</p>
+</div>
+
+<div class="foldwrap">
+<details class="fold">
+  <summary>Further reading: Voting, share issues, penny-stock rules and market trends</summary>
+  <div class="fb">
+    <ul class="pts sm">
+      <li><b>Shareholder approval</b> · A capital reduction normally requires a special shareholder resolution. To offset a deficit, an ordinary resolution is enough: a majority of the voting rights represented at the meeting and at least one-quarter of the issued shares. The creditor objection procedure does not apply (Korea’s Commercial Act, Articles 438(2) and 439(2), proviso). EV Advanced Material used an ordinary resolution at an extraordinary meeting.</li>
+      <li><b>Issuing shares below par</b> · When the stock trades below par, issuing new shares near the market price can mean issuing below par. As a rule, this is not permitted. A Korean listed company can do so by special shareholder resolution under the applicable provisions (Commercial Act, Articles 330 and 417; Capital Markets Act, Article 165-8). This is one reason a company may reduce capital before issuing shares.</li>
+      <li><b>Penny-stock rules and the 1-for-10 ratio</b> · Under the KOSDAQ rules that took effect in July 2026, a stock that closes below ₩1,000 for 30 consecutive trading days is placed on the delisting watchlist. If an amended listing after a reverse split or capital reduction is completed within 90 trading days of designation, it is grounds for delisting if either the combined ratio exceeds 10 old shares to one new share or another such amended listing was completed in the year before designation. Amended listings completed before July 1, 2026, do not count toward that lookback. The separate recovery requirement calls for a close of at least ₩1,000 for 45 consecutive trading days within the same 90-trading-day period. In late November, KRX proposed easing that requirement from January 2027; the change was still a proposal as of this guide’s cutoff.</li>
+      <li><b>More reductions in 2026</b> · In the two months after the February penny-stock delisting plan was announced, KOSPI and KOSDAQ companies announced about 70 capital reductions, up from 18 in the same period a year earlier (SBS Biz). In June, News1 reported that 14 of 15 companies that had completed reverse splits to lift their share prices above ₩1,000 fell sharply. These reports cover different groups and periods and do not establish that the reverse splits caused the declines.</li>
+      <li><b>Longer trading halts</b> · If trading was already suspended for a separate reason, that issue still needs to be resolved even after the capital reduction. See <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_30_Listing_Review_EN_v2">What happens when a Korean stock is suspended</a>.</li>
+      <li><b>The reverse case</b> · A bonus share issue increases the share count and reduces the price per share on paper. See <a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_29_Bonus_Issue_EN">How a bonus share issue affects the share price</a>.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Glossary</summary>
+  <div class="fb">
+    <dl class="gloss">
+      <dt>Capital reduction</dt><dd>A decrease in share capital, with or without a payout to shareholders.</dd>
+      <dt>Capital reduction without a payout</dt><dd>A decrease in share capital without paying shareholders for the reduction itself. Total equity is unchanged apart from fractional settlements and costs.</dd>
+      <dt>Capital reduction with a payout</dt><dd>A decrease in share capital that returns money to shareholders and reduces total equity.</dd>
+      <dt>Share capital</dt><dd>For par-value shares, the sum of the par values of all issued shares.</dd>
+      <dt>Total equity</dt><dd>Assets minus liabilities, as shown on the balance sheet.</dd>
+      <dt>Accumulated deficit</dt><dd>The negative balance that builds up when losses exceed profits over time.</dd>
+      <dt>Capital reduction surplus</dt><dd>The portion of the reduction in share capital that is not paid out to shareholders.</dd>
+      <dt>Capital impairment</dt><dd>A condition in which total equity is below share capital.</dd>
+      <dt>Reverse stock split with no capital reduction</dt><dd>A share consolidation with a proportionate increase in par value, leaving share capital unchanged.</dd>
+      <dt>Fractional share</dt><dd>An entitlement to less than one whole share after consolidation. It is usually settled in cash as specified in the disclosure.</dd>
+      <dt>Reference price</dt><dd>The starting point for the reopening auction. In these examples, it equals the pre-halt close multiplied by the consolidation ratio.</dd>
+      <dt>Amended listing</dt><dd>Listing the shares on their revised terms after a change such as a new share count or par value.</dd>
+      <dt>Non-uniform capital reduction</dt><dd>A capital reduction that applies different ratios to different shareholders.</dd>
+      <dt>Debt-to-equity swap</dt><dd>The exchange of a claim on the company for shares.</dd>
+      <dt>UK and US terminology</dt><dd>Share consolidation is common in the UK; reverse stock split is common in the US. Both describe combining shares. Neither term alone tells you whether share capital is reduced.</dd>
+    </dl>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>How to read the figures</summary>
+  <div class="fb">
+    <p><b>EV Advanced Material</b> · The timeline comes from Asia Economy’s July 13 report; the record date and fractional settlement basis from the Oct. 6 amended filing; and the reopening date from the KRX notice lifting the suspension on Oct. 1. The ₩8,500 open and ₩7,960 close come from AlphaSquare’s daily market data. Other developments can move the stock once trading resumes.</p>
+    <p><b>Hypothetical figures</b> · The cover, figures 2–4, worked examples, quizzes and calculator use illustrative numbers.</p>
+    <p><b>Opening price range</b> · The 50–150% range comes from the KRX English-language guide and the schedule to the KOSDAQ Market Business Regulation Enforcement Rules for capital reductions. The schedule sets an upper bound of 150% for capital reductions and 200% for other cases. If more than one ground applies, use the lowest applicable ratio.</p>
+    <p><b>Capital impairment ratio</b> · For its watchlist assessment, KRX uses equity excluding non-controlling interests when a company files consolidated financial statements.</p>
+            <p><b>Cutoff</b> · Disclosures and reporting published through Dec. 19, 2026.</p>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Sources and methodology</summary>
+  <div class="fb">
+    <ol class="src">
+      <li><b>EV Advanced Material’s July 13, 2026, decision: capital reduction without a payout using a 1-for-10 reverse split to offset the deficit without changing total equity. Voting record date July 28; extraordinary meeting Aug. 26; trading halt Sept. 9–Oct. 6; amended listing and trading resumed Oct. 7.</b> · <a href="https://core.asiae.co.kr/article/2026071313353604584" target="_blank" rel="noopener">Asia Economy, July 13, 2026</a> · <a href="https://dealsite.co.kr/articles/165217" target="_blank" rel="noopener">DealSite, July 13, 2026</a></li>
+      <li><b>EV Advanced Material: Oct. 7 open ₩8,500, close ₩7,960</b> · <a href="https://alphasquare.co.kr/home/stock-summary?code=131400" target="_blank" rel="noopener">AlphaSquare daily prices</a></li>
+      <li><b>Amended EV Advanced Material filing (Oct. 6, 2026): Sept. 10 reduction record date; cash for fractional shares based on the closing price when trading resumed. The amendment corrected only the share count affected by the reduction.</b> · <a href="https://samara.kr/disclosure/20261006000073" target="_blank" rel="noopener">Full amended filing (mirror)</a></li>
+      <li><b>EV Advanced Material: KRX lifted the trading halt for the amended listing; trading resumed Oct. 7.</b> · <a href="https://www.bosoop.com/disclosures/20261001900431/" target="_blank" rel="noopener">KRX notice, Oct. 1, 2026 (mirror)</a></li>
+      <li><b>EV Advanced Material small offering (Sept. 22 filing): 402,144 common shares allotted to third parties at ₩7,460, totaling about ₩3 billion. Subscription Oct. 6; payment Oct. 8.</b> · <a href="https://samara.kr/disclosure/20260922000449" target="_blank" rel="noopener">Full offering filing (mirror)</a> · <a href="https://samara.kr/disclosure/20261008900406" target="_blank" rel="noopener">Issuance results, Oct. 8: 402,144 shares; ₩2,999,994,240 paid in full (mirror)</a></li>
+      <li><b>About 70 capital reduction decisions across KOSPI and KOSDAQ in the two months after the February penny-stock delisting plan, versus 18 a year earlier.</b> · <a href="https://biz.sbs.co.kr/amp/article/20000302382" target="_blank" rel="noopener">SBS Biz, April 6, 2026</a></li>
+      <li><b>Fourteen of 15 stocks fell sharply after completing reverse splits ahead of the July penny-stock delisting rules.</b> · <a href="https://www.news1.kr/amp/finance/general-stock/6212508" target="_blank" rel="noopener">News1, June 30, 2026</a></li>
+      <li><b>Reference price = last close × consolidation ratio (or share retirement ratio, as applicable); opening auction range 50–150% of reference.</b> · <a href="https://global.krx.co.kr/contents/GLB/06/0602/0602010201/GLB0602010201T6.jsp" target="_blank" rel="noopener">KRX: Base Price</a></li>
+      <li><b>KOSDAQ schedule: minimum quote ratio 50%; maximum 150% for capital reductions and 200% in other cases; lowest applicable ratio when grounds overlap.</b> · <a href="https://govbrief.kr/scan/KRX000113/17/" target="_blank" rel="noopener">Schedule under Article 17 of the Enforcement Rules (mirror)</a> · <a href="https://rule.krx.co.kr/out/index.do" target="_blank" rel="noopener">KRX Rules Portal</a></li>
+      <li><b>On the reopening day after a capital reduction, the trading price limit is ±30% around the opening price, according to a KRX official.</b> · <a href="https://www.newstomato.com/ReadNews.aspx?no=1236163" target="_blank" rel="noopener">NewsTomato, July 25, 2024</a></li>
+      <li><b>Reductions to offset losses: ordinary resolution (Commercial Act, Article 438(2)); creditor protection procedure waived (Article 439(2), proviso); distinction between reductions with and without a payout.</b> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029456727" target="_blank" rel="noopener">Korean Law Information Center: Commercial Act, Article 438</a> · <a href="https://shinkim.com/kor/media/newsletter/128" target="_blank" rel="noopener">Shin &amp; Kim legal newsletter</a></li>
+      <li><b>Electronically registered shares: public and shareholder notice at least two weeks before the consolidation record date (Electronic Securities Act, Article 65). Fractions are pooled and sold and the proceeds distributed (Commercial Act, Article 443). Losing shareholder status because only a fraction remains is not in itself unlawful (Supreme Court, 2018Da283315).</b> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032335709" target="_blank" rel="noopener">Korean Law Information Center: Commercial Act, Article 443</a> · <a href="https://korea.legal/wiki/%EC%A3%BC%EC%8B%9D%EB%B3%91%ED%95%A9/" target="_blank" rel="noopener">Legal wiki: Share consolidation</a> · <a href="https://korea.legal/wiki/%EB%8B%A8%EC%A3%BC/" target="_blank" rel="noopener">Legal wiki: Fractional shares</a> · <a href="https://korea.legal/wiki/%EA%B2%B0%EC%86%90%EB%B3%B4%EC%A0%84-%EA%B0%90%EC%9E%90/" target="_blank" rel="noopener">Legal wiki: Capital reduction to offset a deficit</a></li>
+      <li><b>Share consolidation halt: changes or cancellations in electronic registration, including consolidation and splits; from the first day of the halt through the day before the amended listing (KOSDAQ Market Business Regulations, Article 25).</b> · <a href="https://kormedi.com/2840684/" target="_blank" rel="noopener">Kormedi, July 31, 2026 (KRX notice)</a></li>
+      <li><b>KOSDAQ year-end assessment: capital impairment of 50% or higher may trigger watchlist designation. Full capital impairment is grounds for delisting. Use equity excluding non-controlling interests for consolidated statements.</b> · <a href="https://kind.krx.co.kr/external/notice/dst/20260202/kosdaq_2.pdf" target="_blank" rel="noopener">KRX KIND: 2026 year-end assessment guide</a></li>
+      <li><b>Penny stocks: designation after 30 consecutive closes below ₩1,000; delisting if there are not 45 consecutive closes at or above ₩1,000 within 90 trading days after designation. Anti-circumvention rule: completing an amended listing within that period after consolidation or capital reduction is grounds for delisting if either the combined ratio exceeds 10 old shares to one new share or another such amended listing occurred in the preceding year. Effective July 1, 2026.</b> · <a href="https://www.fsc.go.kr/no010101/86875" target="_blank" rel="noopener">Financial Services Commission, May 13, 2026</a> · <a href="https://kind.krx.co.kr/external/dst/notice/11762/%EC%BD%94%EC%8A%A4%EB%8B%A5%EC%8B%9C%EC%9E%A5%20%EC%83%81%EC%9E%A5%EA%B7%9C%EC%A0%95%20%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EA%B7%9C%EC%A0%95.pdf" target="_blank" rel="noopener">KRX: Amendment to KOSDAQ Listing Rules</a></li>
+      <li><b>The anti-circumvention rule is not retroactive: it applies to reverse splits or reductions with amended listings completed on or after July 1, 2026.</b> · <a href="https://news.bizwatch.co.kr/article/market/2026/04/17/0034" target="_blank" rel="noopener">Bizwatch, April 17, 2026</a></li>
+      <li><b>Proposed amendment announced Nov. 30: the recovery tests would require both 10 consecutive and 30 cumulative qualifying trading days, including for penny stocks. Proposed effective date: Jan. 1, 2027.</b> · <a href="https://news.mtn.co.kr/article/2026112910190975535" target="_blank" rel="noopener">MTN, Nov. 29, 2026</a> · <a href="https://dealsite.co.kr/articles/173723" target="_blank" rel="noopener">DealSite, Nov. 30, 2026</a></li>
+      <li><b>Cellumed’s initial non-uniform reduction filing (Nov. 12): cancel 18,761,339 of its largest shareholder’s 28,192,370 shares without payment; 22.54% reduction; Dec. 15 record date; purpose was to cover accumulated losses.</b> · <a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=485084" target="_blank" rel="noopener">Special Times, Nov. 12, 2026 (full filing)</a></li>
+      <li><b>Cellumed’s Nov. 30 extraordinary meeting: quorum not met.</b> · <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130901147" target="_blank" rel="noopener">DART filing 20261130901147</a> · <a href="https://dartbrief.com/disclosures/20261130901147" target="_blank" rel="noopener">Meeting result summary (mirror)</a></li>
+      <li><b>Cellumed amended filing after the Nov. 30 meeting (20261130001795): the proposal was not put to a vote for lack of a quorum. The company plans to proceed again on the same terms: cancel 19,000,000 of its largest shareholder’s shares without payment, or 22.83% of the 83,226,192 issued shares. Record date, planned meeting date and trading halt period were left blank.</b> · <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001795" target="_blank" rel="noopener">DART filing 20261130001795</a> · <a href="https://samara.kr/disclosure/20261130001795" target="_blank" rel="noopener">Full amended filing (mirror)</a> · <a href="https://gongsi.gwirae.com/issue/20261130001795" target="_blank" rel="noopener">Amended filing data (mirror)</a></li>
+      <li><b>KD’s Dec. 14 filing describes a proposed debt-to-equity swap followed by consolidation under a rehabilitation plan. Court approval replaces a shareholder resolution; KD plans to seek court approval to cancel fractions without payment.</b> · <a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=498240" target="_blank" rel="noopener">Special Times, Dec. 14, 2026 (full filing)</a></li>
+      <li><b>Company explanation: a reverse split with a corresponding increase in par value does not reduce share capital.</b> · <a href="https://dealsite.co.kr/articles/78539" target="_blank" rel="noopener">DealSite, 2021</a></li>
+      <li><b>Minimum par value ₩100 (Commercial Act, Article 329(3)); general prohibition and exceptions for issuance below par (Articles 330 and 417); listed companies may issue below par by special resolution (Capital Markets Act, Article 165-8).</b> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028615453" target="_blank" rel="noopener">Korean Law Information Center: Commercial Act, Article 329</a> · <a href="https://korea.legal/wiki/%EC%95%A1%EB%A9%B4%EB%AF%B8%EB%8B%AC%EB%B0%9C%ED%96%89/" target="_blank" rel="noopener">Legal wiki: Issuance below par</a> · <a href="https://korea.legal/wiki/%EC%95%A1%EB%A9%B4%EC%A3%BC%EC%8B%9D-1%EC%A3%BC%EC%9D%98-%EA%B8%88%EC%95%A1%EC%95%A1%EB%A9%B4%EA%B0%80%EA%B3%BC-%EB%AC%B4%EC%95%A1%EB%A9%B4%EC%A3%BC%EC%8B%9D/" target="_blank" rel="noopener">Legal wiki: Par-value and no-par shares</a></li>
+      <li>Reference price = pre-halt close × consolidation ratio (e.g., ₩600 × 10 = ₩6,000). Opening price range = 50–150% of the reference price. Capital impairment ratio = (share capital − total equity) ÷ share capital. The calculator multiplies leftover old shares by the pre-halt close, which is equivalent to multiplying the fractional entitlement by the reference price. Use the company’s disclosure for the actual settlement price.</li>
+    </ol>
+  </div>
+</details>
+</div>
+</main>
+
+<p class="disc">This guide is for education only and does not recommend buying or selling any security. Check company disclosures for each capital reduction schedule and fractional-share settlement terms.</p>
+<p class="foot">Market Basics · No. 37</p>
+
+</div>
+
+<script>
+
+
+(function(){
+  if(window.__mwWords37) return; window.__mwWords37 = true;
+
+  
+  var pg=document.getElementById('pg');
+  function updateProg(){
+    if(!pg) return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var y=window.scrollY||window.pageYOffset||0;
+    pg.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProg,{passive:true});
+  window.addEventListener('resize',updateProg);
+  updateProg();
+
+  
+  var openedAt=0;
+  function resetTip(el){ var tp=el.querySelector('.tip'); if(tp){ tp.classList.remove('below'); tp.removeAttribute('style'); } }
+  function clampTip(t){
+    var tip=t.querySelector('.tip'); if(!tip) return;
+    var vw=window.innerWidth, pad=12;
+    var w=Math.min(248, vw-2*pad);
+    tip.style.position='fixed'; tip.style.bottom='auto'; tip.style.transform='none';
+    tip.style.width=w+'px'; tip.style.left='0px'; tip.style.top='0px';
+    var tr=t.getBoundingClientRect();
+    var th=tip.getBoundingClientRect().height;
+    var left=tr.left+tr.width/2-w/2;
+    if(left<pad) left=pad;
+    if(left+w>vw-pad) left=vw-pad-w;
+    var top=tr.top-th-9, below=false;
+    if(top<pad+50){ top=tr.bottom+9; below=true; }
+    var vh=window.innerHeight;
+    if(top+th>vh-pad){ top=vh-pad-th; }
+    if(top<pad){ top=pad; }
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(top)+'px';
+    var tb=tip.getBoundingClientRect();
+    var dx=tb.left-left, dy=tb.top-top;
+    if(dx||dy){ tip.style.left=Math.round(left-dx)+'px'; tip.style.top=Math.round(top-dy)+'px'; }
+    tip.classList.toggle('below', below);
+    var ax=tr.left+tr.width/2-left;
+    ax=Math.max(12, Math.min(w-12, ax));
+    tip.style.setProperty('--ax', Math.round(ax)+'px');
+  }
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function closeTerms(except){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++){ if(open[i]!==except){ open[i].classList.remove('open'); open[i].setAttribute('aria-expanded','false'); resetTip(open[i]); } }
+  }
+  var tipN=0;
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function(t){
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+    var tp=t.querySelector('.tip'); if(tp){ tp.id='tip'+(++tipN); tp.setAttribute('role','tooltip'); t.setAttribute('aria-describedby',tp.id); }
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } if(e.key==='Escape'){ closeTerms(null); } });
+    t.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var willOpen=canHover?true:!t.classList.contains('open');
+      closeTerms(t);
+      t.classList.toggle('open', willOpen);
+      t.setAttribute('aria-expanded', willOpen?'true':'false');
+      if(willOpen){ openedAt=Date.now(); clampTip(t); }
+    });
+    t.setAttribute('aria-expanded','false');
+    if(canHover){
+      t.addEventListener('mouseenter', function(){ closeTerms(t); t.classList.add('open'); t.setAttribute('aria-expanded','true'); openedAt=Date.now(); clampTip(t); });
+      t.addEventListener('mouseleave', function(){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); });
+    }
+    t.addEventListener('focusout', function(){ if(t.classList.contains('open')){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); } });
+  });
+  document.addEventListener('click', function(){ closeTerms(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeTerms(null); });
+  window.addEventListener('scroll', function(){ if(Date.now()-openedAt>700) closeTerms(null); }, {passive:true});
+  window.addEventListener('resize', function(){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++) clampTip(open[i]);
+  });
+
+  
+  Array.prototype.forEach.call(document.querySelectorAll('.pop'), function(card){
+    var opts=card.querySelectorAll('.opt'), ans=card.querySelector('.popans');
+    var done=false;
+    Array.prototype.forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if(done) return; done=true;
+        Array.prototype.forEach.call(opts, function(o){
+          o.setAttribute('aria-disabled','true');
+          if(o.getAttribute('data-ok')==='1') o.classList.add('ok');
+          else if(o===b) o.classList.add('no');
+        });
+        b.setAttribute('aria-pressed','true');
+        if(ans){
+          ans.hidden=false;
+          ans.classList.add(b.getAttribute('data-ok')==='1'?'is-ok':'is-no');
+          var v=ans.querySelector('.verdict');
+          if(v){ v.textContent=(b.getAttribute('data-ok')==='1'?'Correct · ':'Not quite · ')+v.textContent; try{ v.focus({preventScroll:true}); }catch(e){ v.focus(); } }
+        }
+      });
+    });
+  });
+
+
+  
+  var GS={n:'d', r:'d'};
+  var NV={a:7, b:95, c:1000, d:1234}, RV={a:2, b:3, c:5, d:10};
+  var P0=700;
+  function grp(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function whole(n){ return grp(n)+(n===1?' whole share':' whole shares'); }
+  function shares(n){ return grp(n)+(n===1?' share':' shares'); }
+  function won(n){ return '₩'+grp(n); }
+  function fr(rem, r){ var v=rem/r; var t=(Math.round(v*100)/100).toFixed(2).replace(/0+$/,'').replace(/\.$/,''); return (Math.abs(v*100-Math.round(v*100))>1e-9?'about ':'')+t; }
+  function setTxt(id, t){ var el=document.getElementById(id); if(el) el.textContent=t; }
+  function grender(){
+    Array.prototype.forEach.call(document.querySelectorAll('#gsim .chip.sv'),function(b){
+      var on=(GS[b.getAttribute('data-k')]===b.getAttribute('data-v')); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var n=NV[GS.n], r=RV[GS.r];
+    var nw=Math.floor(n/r), rem=n-nw*r, px=P0*r, before=n*P0, stock=nw*px, cash=rem*P0;
+    setTxt('g-bf-em', won(before));
+    setTxt('g-bf-ax', shares(n)+' × '+won(P0));
+    setTxt('g-af-em', won(stock+cash));
+    setTxt('g-af-ax', nw? shares(nw)+' × '+won(px)+(rem? ' + '+won(cash)+' in assumed cash proceeds' : '') : 'No whole shares · '+won(cash)+' in assumed cash proceeds');
+    setTxt('g-new', shares(nw));
+    setTxt('g-newx', rem? 'Fraction: '+fr(rem,r)+' share' : 'No fractional share');
+    setTxt('g-px', won(px));
+    setTxt('g-pxx', won(P0)+' × '+r);
+    setTxt('g-rng', won(px/2)+'–'+won(px*3/2));
+    var msg;
+    if(nw===0){
+      msg='Your '+shares(n)+' do not make a full group of '+r+'. You have no whole shares left, so you cease to be a shareholder. Under the same assumption, you would receive '+won(cash)+' for '+fr(rem,r)+' of a share.';
+    }else if(rem){
+      msg='Groups of '+r+' turn '+grp(n)+' old shares into '+whole(nw)+', with '+shares(rem)+' left over. '+(rem===1?'That gives':'Those give')+' you '+fr(rem,r)+' of a new share. At the reference price, that fraction would pay '+won(cash)+'.';
+    }else{
+      msg=grp(n)+' old shares divide evenly into groups of '+r+', giving you '+whole(nw)+'. There is no fractional share.';
+    }
+    msg+=' Including any assumed cash proceeds, the holding is still worth '+won(before)+' on paper.';
+    setTxt('gmsg', msg);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#gsim .chip.sv'),function(b){
+    b.addEventListener('click',function(){ GS[b.getAttribute('data-k')]=b.getAttribute('data-v'); grender(); });
+  });
+  grender();
+})();
+
+</script>
+</body>
+</html>

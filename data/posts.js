@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-21-basics-ntsrgw",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-21",
+    "reportDate": "2026-12-21",
+    "registeredDate": "2026-12-21",
+    "registeredAt": "2026-12-20T20:45:05.345Z",
+    "legacyImport": false,
+    "title": "Capital Reductions in Korea: What Happens to Your Shares",
+    "seoTitle": "Capital Reductions and Reverse Stock Splits in Korea",
+    "subtitle": "",
+    "description": "How Korean capital reductions affect share counts, reopening prices and fractional shares, with a 1-for-10 reverse split example.",
+    "summary": "In a capital reduction without a payout, the company lowers share capital and shareholders receive nothing for the reduction. In a 1-for-10 reverse split, the share count falls to one-tenth and the exchange’s reference price rises tenfold. With no fractions or other capital transactions, the holding has the same value at that reference price. The market sets the actual price when trading resumes. In Korea, a reduction to offset accumulated losses changes the accounts, not the company’s debt or o",
+    "tags": [
+      "korea",
+      "market-basic",
+      "delisting",
+      "rights-offering",
+      "capital-reduction"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-37-capital-reduction_EN.html",
+    "translationGroup": "2026-12-21-basics-3of89o",
+    "coverImage": "covers/2026-12-21-basics-ntsrgw.webp",
+    "shareCardImage": "covers/share/2026-12-21-basics-ntsrgw.jpg",
+    "coverThumbnail": "covers/2026-12-21-basics-ntsrgw-450.webp"
+  },
+  {
     "id": "2026-12-21-basics-3of89o",
     "type": "basics",
     "typeLabel": "시장 입문",
