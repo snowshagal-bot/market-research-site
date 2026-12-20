@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-20-note-5tlrng",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-20",
+    "reportDate": "2026-12-20",
+    "registeredDate": "2026-12-21",
+    "registeredAt": "2026-12-20T19:19:25.198Z",
+    "legacyImport": false,
+    "title": "Korea’s Future Fund: The ₩19.6tn equity figure includes overseas stocks",
+    "seoTitle": "Korea’s Future Fund: ₩19.6tn Includes Overseas Stocks",
+    "subtitle": "",
+    "description": "Korea’s Future Fund targets 61.9% bonds and 15.2% equities. The ₩19.6tn figure includes overseas stocks and is based on the projected end-2027 balance.",
+    "summary": "Korea’s Future Fund targets 61.9% bonds and 15.2% equities under its initial investment guidelines. The ₩19.6tn equity figure includes overseas stocks and applies to the projected ₩129.2tn year-end 2027 balance. Using the ministry’s ₩84.9tn average balance instead gives ₩52.6tn in bonds and ₩12.9tn in equities, of which ₩2.5–12.9tn could be Korean stocks under the initial weights. The government plans a ₩39.4tn transfer by year-end 2026. Purchase amounts and timing are undisclosed.",
+    "tags": [
+      "korea",
+      "fiscal-policy",
+      "flows",
+      "korea-treasury-bond",
+      "kospi"
+    ],
+    "readingMinutes": 20,
+    "href": "reports/en/20261220_Investment_Insight_Future_Fund_Bonds_Stocks_EN.html",
+    "translationGroup": "2026-12-20-note-emm3mr",
+    "coverImage": "covers/2026-12-20-note-5tlrng.webp",
+    "shareCardImage": "covers/share/2026-12-20-note-5tlrng.jpg",
+    "coverThumbnail": "covers/2026-12-20-note-5tlrng-450.webp"
+  },
+  {
     "id": "2026-12-20-note-emm3mr",
     "type": "note",
     "typeLabel": "투자 인사이트",
