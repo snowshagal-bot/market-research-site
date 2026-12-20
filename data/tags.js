@@ -370,5 +370,11 @@ window.TAG_REGISTRY = {
     "en": "Holding company",
     "group": "company-policy",
     "custom": true
+  },
+  "fiscal-policy": {
+    "ko": "재정",
+    "en": "Fiscal Policy",
+    "group": "macro",
+    "custom": true
   }
 };

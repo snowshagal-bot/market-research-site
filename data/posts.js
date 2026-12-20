@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-20-note-emm3mr",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-20",
+    "reportDate": "2026-12-20",
+    "registeredDate": "2026-12-20",
+    "registeredAt": "2026-12-20T11:47:15.008Z",
+    "legacyImport": false,
+    "title": "미래대응기금 '주식 19.6조원', 국내 증시 매수액은 아니다.",
+    "seoTitle": "미래대응기금 '주식 19.6조원', 국내 증시 매수액은 아니다",
+    "subtitle": "",
+    "description": "미래대응기금은 여유자금의 61.9%를 채권에, 15.2%를 주식에 둔다. 보도된 '주식 19.6조원'은 2027년 말 예상 잔액에 국내외 주식 비중을 곱한 값이다. 연평균 잔액 84.9조원 기준 국내 주식 평균 보유액과 국고채 매수 여력, 돈이 들어오는 시점을 짚었다.",
+    "summary": "미래대응기금은 12월 17일 출범하며 정한 한시 운용지침에서 여유자금의 61.9%를 채권에, 15.2%를 주식에 두기로 했다. 보도에 쓰인 주식 19.6조원은 2027년 말 잔액 129.2조원에 국내외 주식 비중을 곱한 값으로, 국내 주식 매수액이 아니다. 기획예산처는 운용 규모의 기준인 2027년 연평균 잔액을 84.9조원으로 추정했다. 여기에 초기 비중을 그대로 적용하면 채권 52.6조원, 국내외 주식 12.9조원이고, 국내 주식은 2.5조~12.9조원 범위다. 주식을 모두 국내에 둬도 국내 채권 비중이 국내 주식의 약 3.3배다. 정부는 올해 내국세 기준 초과세수 56.2조원 가운데 39.4조원을 연내 기금에 넣을 계획이다. 국고채 매수 여력 추정은 한화투자증권 18.5조원, iM증권 30.8조원으로 가정이 다르고, 실제 매수액과 시점은 공개되지 않았다.",
+    "tags": [
+      "korea",
+      "fiscal-policy",
+      "flows",
+      "korea-treasury-bond",
+      "kospi"
+    ],
+    "readingMinutes": 19,
+    "href": "reports/20261220_Investment_Insight_Future_Fund_Bonds_Stocks.html",
+    "coverImage": "covers/2026-12-20-note-emm3mr.webp",
+    "shareCardImage": "covers/share/2026-12-20-note-emm3mr.jpg",
+    "coverThumbnail": "covers/2026-12-20-note-emm3mr-450.webp"
+  },
+  {
     "id": "2026-12-20-basics-plmx3d",
     "type": "basics",
     "typeLabel": "Market Basics",
