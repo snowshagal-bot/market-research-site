@@ -1,4 +1,5 @@
 import {
+  DEFAULT_ANTHROPIC_MODEL,
   DisclosureError,
   addTokenUsage,
   disclosureConfig,
@@ -7,6 +8,15 @@ import {
 } from './_shared.js';
 
 const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+// The site deploys without a build step, so there is no npm bundle for the
+// Anthropic SDK; the Messages API is called with fetch, like the other providers.
+const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
+const ANTHROPIC_VERSION = '2026-10-21';
+// Gemini answers "experiencing high demand" (503) or 429 straight away when it
+// is busy. Those get a short wait and another try; a timeout does not, since it
+// has already used the full wait.
+const GEMINI_RETRY_DELAYS_MS = [2000, 6000];
+const RETRYABLE_UPSTREAM_STATUSES = new Set([429, 500, 502, 503, 504]);
 // gemini-3.8-flash took over 25s on both auto analyses on 2026-12-18. Waiting
 // on a fetch uses no CPU time, so a longer wait stays within the free plan.
 const REQUEST_TIMEOUT_MS = 60000;
@@ -24,6 +34,16 @@ const ANALYSIS_SCHEMA = {
     limitation: { type: 'string', description: 'Disclaimer that this is a metadata-based explanation and the original DART filing must be reviewed.' }
   },
   required: ['summary', 'what_it_means', 'watch_points', 'impact', 'importance', 'limitation']
+};
+
+// Structured outputs on the Claude API take a narrower JSON Schema, so the
+// array length limit is left out here; normalizedAnalysis keeps four points.
+const ANTHROPIC_ANALYSIS_SCHEMA = {
+  ...ANALYSIS_SCHEMA,
+  properties: {
+    ...ANALYSIS_SCHEMA.properties,
+    watch_points: { type: 'array', items: { type: 'string' }, description: ANALYSIS_SCHEMA.properties.watch_points.description }
+  }
 };
 
 function safeJson(text) {
@@ -119,12 +139,6 @@ function safeUpstreamMessage(value, fallback) {
   return safe.slice(0, 220);
 }
 
-function retryableProviderError(error) {
-  const upstream = Number(error?.upstreamStatus || 0);
-  return error?.code === 'LLM_TIMEOUT' || error?.code === 'LLM_BAD_OUTPUT' || error?.code === 'LLM_UNSUPPORTED_FIGURE'
-    || upstream === 429 || upstream >= 500;
-}
-
 function interactionOutputText(payload) {
   if (payload?.output_text) return String(payload.output_text).trim();
   const outputs = [];
@@ -218,6 +232,89 @@ async function geminiAnalyze(filing, env, model) {
   };
 }
 
+function retryableProviderError(error) {
+  const upstream = Number(error?.upstreamStatus || 0);
+  return error?.code === 'LLM_TIMEOUT' || error?.code === 'LLM_BAD_OUTPUT' || error?.code === 'LLM_UNSUPPORTED_FIGURE'
+    || error?.code === 'LLM_LOCATION_BLOCKED' || upstream === 429 || upstream >= 500;
+}
+
+/** DISCLOSURE_LLM_RETRY_DELAYS_MS, e.g. "2000,6000", sets the waits; "0,0" retries at once. */
+export function geminiRetryDelays(env = {}) {
+  const raw = String(env.DISCLOSURE_LLM_RETRY_DELAYS_MS ?? '').trim();
+  if (!raw) return GEMINI_RETRY_DELAYS_MS;
+  const delays = raw.split(',').map(item => Number(item.trim()));
+  if (delays.length > 3 || delays.some(ms => !Number.isInteger(ms) || ms < 0 || ms > 20000)) return GEMINI_RETRY_DELAYS_MS;
+  return delays;
+}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/** Gemini with a short wait and another try when it says it is busy. */
+async function geminiAnalyzeWithRetry(filing, env, model, { delays = GEMINI_RETRY_DELAYS_MS, wait = sleep } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await geminiAnalyze(filing, env, model);
+    } catch (error) {
+      const busy = RETRYABLE_UPSTREAM_STATUSES.has(Number(error?.upstreamStatus || 0));
+      if (!busy || attempt >= delays.length) throw error;
+      await wait(delays[attempt]);
+    }
+  }
+}
+
+function anthropicOutputText(payload) {
+  return (Array.isArray(payload?.content) ? payload.content : [])
+    .filter(block => block?.type === 'text' && block.text)
+    .map(block => block.text)
+    .join('\n')
+    .trim();
+}
+
+async function anthropicAnalyze(filing, env, model) {
+  if (!env.ANTHROPIC_API_KEY) throw new DisclosureError('ANTHROPIC_NOT_CONFIGURED', 'ANTHROPIC_API_KEY가 설정되지 않았습니다.', 503);
+  const resolvedModel = String(model || DEFAULT_ANTHROPIC_MODEL).trim();
+  const response = await fetchWithTimeout(ANTHROPIC_MESSAGES_URL, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': env.ANTHROPIC_API_KEY,
+      'anthropic-version': ANTHROPIC_VERSION
+    },
+    body: JSON.stringify({
+      model: resolvedModel,
+      // Thinking shares this budget; low effort keeps a short JSON answer quick.
+      max_tokens: 4000,
+      output_config: {
+        effort: 'low',
+        format: { type: 'json_schema', schema: ANTHROPIC_ANALYSIS_SCHEMA }
+      },
+      messages: [{ role: 'user', content: analysisPrompt(filing) }]
+    })
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const message = safeUpstreamMessage(payload?.error?.message, `Claude HTTP ${response.status}`)
+      .replace(/sk-ant-[0-9A-Za-z_-]+/g, '[redacted]');
+    const error = new DisclosureError('ANTHROPIC_API_ERROR', message, response.status === 429 ? 429 : 502);
+    error.upstreamStatus = response.status;
+    throw error;
+  }
+  if (payload?.stop_reason === 'refusal') {
+    throw new DisclosureError('LLM_REFUSED', 'AI가 이 공시 해설 요청을 거절했습니다.', 502);
+  }
+  if (payload?.stop_reason === 'max_tokens') {
+    throw new DisclosureError('LLM_BAD_OUTPUT', 'AI 응답이 길이 제한에서 끊겼습니다.', 502);
+  }
+  const parsed = normalizedAnalysis(safeJson(anthropicOutputText(payload)), filing);
+  return {
+    provider: 'anthropic',
+    model: String(payload?.model || resolvedModel),
+    result: parsed,
+    inputTokens: Number(payload?.usage?.input_tokens || 0),
+    outputTokens: Number(payload?.usage?.output_tokens || 0)
+  };
+}
+
 async function openAiCompatibleAnalyze(filing, env, model, config) {
   const apiKey = env.DISCLOSURE_LLM_API_KEY;
   const baseUrl = config.openAiBaseUrl.replace(/\/+$/, '');
@@ -257,7 +354,8 @@ async function openAiCompatibleAnalyze(filing, env, model, config) {
 }
 
 async function executeProvider(provider, model, filing, env, config) {
-  if (provider === 'gemini') return geminiAnalyze(filing, env, model || config.primaryModel);
+  if (provider === 'gemini') return geminiAnalyzeWithRetry(filing, env, model || config.primaryModel, { delays: geminiRetryDelays(env) });
+  if (provider === 'anthropic') return anthropicAnalyze(filing, env, model);
   if (provider === 'openai-compatible') return openAiCompatibleAnalyze(filing, env, model || config.fallbackModel, config);
   throw new DisclosureError('LLM_PROVIDER_UNSUPPORTED', `지원하지 않는 AI 공급자입니다: ${provider}`, 503);
 }
@@ -265,6 +363,7 @@ async function executeProvider(provider, model, filing, env, config) {
 function providerConfigured(provider, env, config) {
   if (provider === 'gemini') return Boolean(env.GEMINI_API_KEY);
   if (provider === 'openai-compatible') return Boolean(env.DISCLOSURE_LLM_API_KEY && config.openAiBaseUrl);
+  if (provider === 'anthropic') return Boolean(env.ANTHROPIC_API_KEY);
   return false;
 }
 
@@ -301,6 +400,9 @@ export async function analyzeWithLlm({ filing, env, db, now = new Date() }) {
 
 export const __test = {
   GEMINI_INTERACTIONS_URL,
+  ANTHROPIC_MESSAGES_URL,
+  ANTHROPIC_ANALYSIS_SCHEMA,
+  GEMINI_RETRY_DELAYS_MS,
   REQUEST_TIMEOUT_MS,
   ANALYSIS_SCHEMA,
   analysisPrompt,
@@ -310,6 +412,9 @@ export const __test = {
   interactionOutputText,
   geminiModelName,
   geminiAnalyze,
+  geminiAnalyzeWithRetry,
+  anthropicAnalyze,
+  executeProvider,
   providerConfigured,
   retryableProviderError,
   safeUpstreamMessage

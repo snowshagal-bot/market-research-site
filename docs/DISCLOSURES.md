@@ -136,7 +136,11 @@ A fallback can be configured while retaining Gemini as primary:
 - `DISCLOSURE_LLM_FALLBACK_PROVIDER=openai-compatible`
 - `DISCLOSURE_LLM_FALLBACK_MODEL=<provider-model>`
 
-The fallback is attempted only for retryable upstream failures such as rate limiting, server errors, timeouts or malformed structured output. Authentication/configuration failures do not fall through to another provider and hide the real setup problem. Upstream errors are sanitized before they can reach the API response; provider authentication values and full upstream URLs never reach the browser.
+Claude (Anthropic) is the built-in fallback: adding the Pages secret `ANTHROPIC_API_KEY` alone makes `claude-haiku-5-5` the fallback when `DISCLOSURE_LLM_FALLBACK_PROVIDER` is not set (`DISCLOSURE_LLM_FALLBACK_PROVIDER=none` turns it off; `DISCLOSURE_LLM_FALLBACK_MODEL` picks another Claude model). It gets the same prompt, with the analysis schema as structured output, at effort `low`. `ai_provider`/`ai_model` record which model wrote each commentary. The Messages API is called with `fetch` because the site deploys without a build step, so there is no npm bundle for the Anthropic SDK.
+
+Before falling back, Gemini is tried again when it answers 429 or 5xx (for example 503 "experiencing high demand", which failed both analyses on 2026-12-21): after 2 s and then 6 s, three tries in all. `DISCLOSURE_LLM_RETRY_DELAYS_MS` (for example `2000,6000`, at most three values up to 20000) changes the waits. A timeout is not retried, since it has already used the full 60 seconds.
+
+The fallback is attempted only for retryable upstream failures such as rate limiting, server errors, timeouts, a location block or malformed structured output. Authentication/configuration failures do not fall through to another provider and hide the real setup problem. Upstream errors are sanitized before they can reach the API response; provider authentication values and full upstream URLs never reach the browser.
 
 For a provider that is not OpenAI-compatible, add one provider function in `_llm.js`, normalize its response to the existing analysis contract, and route it through `callProvider()`. No downstream code should change.
 
