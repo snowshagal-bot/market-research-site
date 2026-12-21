@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-22-basics-1tbvi0w",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-22",
+    "reportDate": "2026-12-22",
+    "registeredDate": "2026-12-22",
+    "registeredAt": "2026-12-21T18:18:52.247Z",
+    "legacyImport": false,
+    "title": "Where to Find the KOSPI's P/E and How to Compare Reported and Forward P/Es",
+    "seoTitle": "KOSPI P/E: Where to Find It and How to Compare It",
+    "subtitle": "",
+    "description": "Find the KOSPI's reported and 12-month forward P/E, then check the date, stock coverage and method before comparing the figures. Korea Exchange screens, KOSIS, KIND and broker reports, with a December 2026 case.",
+    "summary": "The exchange's P/E divides price by earnings already reported; the forward P/E divides by forecasts for the next 12 months. At end-September the exchange's KOSPI P/E was 11.40x, and FnGuide's forward P/E around then was 5.38x; the two may not share stocks or method. From May to June the KOSPI barely moved, yet the exchange P/E fell from 32.28x to 23.06x. On Nov. 5, Mirae Asset put the KOSPI forward P/E at 3.8x, or 6.2x without Samsung Electronics and SK hynix.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "valuation"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/basics-data-guide-08-kospi-per_EN.html",
+    "translationGroup": "2026-12-22-basics-122aptm",
+    "coverImage": "covers/2026-12-22-basics-1tbvi0w.webp",
+    "shareCardImage": "covers/share/2026-12-22-basics-1tbvi0w.jpg",
+    "coverThumbnail": "covers/2026-12-22-basics-1tbvi0w-450.webp"
+  },
+  {
     "id": "2026-12-22-basics-122aptm",
     "type": "basics",
     "typeLabel": "시장 입문",
