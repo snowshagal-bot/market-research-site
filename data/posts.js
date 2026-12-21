@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-22-basics-122aptm",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-22",
+    "reportDate": "2026-12-22",
+    "registeredDate": "2026-12-22",
+    "registeredAt": "2026-12-21T18:16:37.799Z",
+    "legacyImport": false,
+    "title": "코스피 PER은 몇 배인가 거래소와 증권사 숫자는 왜 다른가",
+    "seoTitle": "코스피 PER 어디서 보나: 거래소 PER과 선행 PER은 왜 다른가",
+    "subtitle": "",
+    "description": "코스피 PER은 어디서 보고, 거래소 숫자와 증권사 선행 PER은 왜 다를까. 한국거래소 정보데이터시스템, KOSIS 코스피 주가이익비율(PER) 월말 통계, KIND 종목별 PER의 산출 기준과 12개월 선행 PER(12MF)이 나오는 곳을 2026년 12월 「선행 PER 3.47배」 기사와 반도체 이익 전망 사례로 정리했다.",
+    "summary": "거래소 PER은 이미 공시된 지난 실적으로, 선행 PER은 앞으로 12개월 이익 전망으로 주가를 나눈다. 9월 말 거래소 통계의 코스피 PER은 11.40배, 같은 무렵 에프앤가이드 집계 선행 PER은 5.38배였다. 두 값은 집계 대상과 계산 방식이 같은지도 확인되지 않는다. 5월 말과 6월 말 코스피는 거의 같았지만 거래소 PER은 32.28배에서 23.06배로 내려가, 지수로 역산한 분모가 약 1.40배가 됐다. 11월 5일 미래에셋증권 집계에선 코스피 선행 PER 3.8배, 삼성전자·SK하이닉스를 빼면 6.2배였다. 거래소 PER은 정보데이터시스템(12월 25일부터 로그인 없이 조회)과 KOSIS 월말 통계, 종목별 PER은 KIND에서 보고, 선행 PER은 집계처별 전망치로 증권사 보고서와 기사에 나온다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "valuation"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-data-guide-08-kospi-per.html",
+    "coverImage": "covers/2026-12-22-basics-122aptm.webp",
+    "shareCardImage": "covers/share/2026-12-22-basics-122aptm.jpg",
+    "coverThumbnail": "covers/2026-12-22-basics-122aptm-450.webp"
+  },
+  {
     "id": "2026-12-21-daily-7z9r9l",
     "type": "daily",
     "typeLabel": "Daily",
