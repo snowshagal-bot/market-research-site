@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-23-basics-1k5xxml",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-23",
+    "registeredAt": "2026-12-22T17:40:38.454Z",
+    "legacyImport": false,
+    "title": "Why do preferred shares trade at a discount?",
+    "seoTitle": "Preferred Shares in Korea: Why They Trade at a Discount",
+    "subtitle": "",
+    "description": "Why do Korean preferred shares trade at a discount? Compare voting rights, dividend yields, Hyundai Motor’s share classes and KRX trading rules.",
+    "summary": "Hyundai Motor’s first preferred class paid just ₩50 more per share for FY2025, but closed at ₩152,900 on Dec. 21, versus ₩314,000 for the common. That 51.3% discount lifts the historical dividend yield from 3.2% to 6.6%, without guaranteeing a better total return. This guide explains how preferred-share names, voting and dividend terms, liquidity and Korea Exchange rules affect the comparison.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "market-basic",
+      "korea",
+      "allocation"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-38-preferred-stock_EN.html",
+    "translationGroup": "2026-12-23-basics-ihvbuj",
+    "coverImage": "covers/2026-12-23-basics-1k5xxml.webp",
+    "shareCardImage": "covers/share/2026-12-23-basics-1k5xxml.jpg",
+    "coverThumbnail": "covers/2026-12-23-basics-1k5xxml-450.webp"
+  },
+  {
     "id": "2026-12-23-basics-ihvbuj",
     "type": "basics",
     "typeLabel": "시장 입문",
