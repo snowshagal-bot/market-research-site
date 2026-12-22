@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-23-basics-ihvbuj",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-23",
+    "registeredAt": "2026-12-22T17:37:16.064Z",
+    "legacyImport": false,
+    "title": "같은 회사인데 우선주는 왜 더 싼가",
+    "seoTitle": "우선주 뜻·보통주 차이·괴리율·2우B: 같은 회사인데 우선주는 왜 더 싼가",
+    "subtitle": "",
+    "description": "우선주는 배당 조건이 보통주와 다르고 보통 의결권이 없는 주식이다. 현대차우 주가는 현대차의 절반에 못 미친다. 우·2우B 읽는 법, 배당 차이, 괴리율 계산, 우선주가 싼 이유와 급등락 규칙을 숫자로 정리했다.",
+    "summary": "우선주는 배당 조건이 보통주와 다르고 보통 의결권이 없는 주식이다. 더 받는 배당은 작아서 2025년 현대차우는 한 주에 50원, 삼성전자우는 1원을 더 받았다. 2026년 12월 21일 종가는 현대차 314,000원, 현대차우 152,900원으로 괴리율이 51.3%다. 배당수익률은 현대차 3.2%, 현대차우 6.6%이며 차이는 대부분 주가에서 나온다. 의결권이 없고, 코스피200 심사 대상이 아니며, 거래가 뜸한 종목이 많고, 자사주 매입에서 빠질 수 있다는 점이 가격을 낮춘다. 보통주가 올라도 괴리율이 벌어지면 우선주에서는 손실이 날 수 있다. 상장주식이 적은 우선주는 급등락이 크고, 단일가매매와 상장폐지 기준이 따로 있다.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "market-basic",
+      "korea",
+      "allocation"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-38-preferred-stock.html",
+    "coverImage": "covers/2026-12-23-basics-ihvbuj.webp",
+    "shareCardImage": "covers/share/2026-12-23-basics-ihvbuj.jpg",
+    "coverThumbnail": "covers/2026-12-23-basics-ihvbuj-450.webp"
+  },
+  {
     "id": "2026-12-22-note-l3qwaw",
     "type": "note",
     "typeLabel": "Investment Insights",
