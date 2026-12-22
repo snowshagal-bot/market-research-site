@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-22-note-l3qwaw",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-22",
+    "reportDate": "2026-12-22",
+    "registeredDate": "2026-12-22",
+    "registeredAt": "2026-12-22T11:13:16.068Z",
+    "legacyImport": false,
+    "title": "The KOSPI rose in 14 of 26 Santa windows. The dates to watch: Dec. 28 and 29.",
+    "seoTitle": "KOSPI Santa Claus Rally: 14 Gains in 26 Seasons",
+    "subtitle": "",
+    "description": "The KOSPI rose in 14 of 26 Santa Claus rally windows. See what dividend adjustments change and why Dec. 28 and 29 matter in Korea.",
+    "summary": "Since 2000, the KOSPI has gained in 14 of 26 Santa windows. Adjusting for the exchange's estimated ex-dividend drop lifted the count from 12 to 15 out of 22 seasons (2000–2021) and the average return from 0.5% to 2.0%. In the 17 seasons with estimates for both indexes, the KOSDAQ's lead narrowed from 2.63 to 1.87 percentage points. The KOSPI fell in all five past seasons when it entered the window more than 20% below its annual closing high. On Dec. 22, it was 43.2% below that high.",
+    "tags": [
+      "flows",
+      "volatility",
+      "kospi",
+      "kosdaq",
+      "korea"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/en/20261222_Investment_Insight_Santa_Rally_Korea_Calendar_EN.html",
+    "translationGroup": "2026-12-22-note-1054l96",
+    "coverImage": "covers/2026-12-22-note-l3qwaw.webp",
+    "shareCardImage": "covers/share/2026-12-22-note-l3qwaw.jpg",
+    "coverThumbnail": "covers/2026-12-22-note-l3qwaw-450.webp"
+  },
+  {
     "id": "2026-12-22-note-1054l96",
     "type": "note",
     "typeLabel": "투자 인사이트",
