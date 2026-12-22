@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-22-note-1054l96",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-22",
+    "reportDate": "2026-12-22",
+    "registeredDate": "2026-12-22",
+    "registeredAt": "2026-12-22T11:10:59.520Z",
+    "legacyImport": false,
+    "title": "코스피 산타랠리는 26번 중 14번. 올해 볼 날은 12월 28일과 29일.",
+    "seoTitle": "산타랠리, 코스피는 26번 중 14번: 12월 28일과 29일",
+    "subtitle": "",
+    "description": "2000년 이후 산타랠리 구간에 S&P500은 26번 중 19번, 코스피는 14번 올랐다. 연내 결제가 끝나는 12월 28일과 배당락일 29일에 볼 것, 배당 몫을 더한 코스피와 코스닥 성적, 3월 말까지의 등락을 정리했다.",
+    "summary": "한국의 산타 구간에는 12월 말이 배당 기준일인 종목의 배당락일이 들어 있어 코스피가 이론상 배당만큼 낮아진다. 2000~2021년 22번에서 배당으로 빠진 몫을 더하면 코스피가 오른 해는 12번에서 15번으로 늘고 평균 상승률은 0.5%에서 2.0%로 높아진다. 두 시장을 모두 확인한 2005~2021년에는 코스닥이 코스피보다 더 오른 폭이 2.63%p에서 1.87%p로 좁아졌다. 연중 고점보다 20% 넘게 내린 다섯 해에는 코스피가 모두 하락했고 올해 낙폭은 43.2%다.",
+    "tags": [
+      "flows",
+      "volatility",
+      "kospi",
+      "kosdaq",
+      "korea"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/20261222_Investment_Insight_Santa_Rally_Korea_Calendar.html",
+    "coverImage": "covers/2026-12-22-note-1054l96.webp",
+    "shareCardImage": "covers/share/2026-12-22-note-1054l96.jpg",
+    "coverThumbnail": "covers/2026-12-22-note-1054l96-450.webp"
+  },
+  {
     "id": "2026-12-22-daily-v8j8ye",
     "type": "daily",
     "typeLabel": "Daily",
