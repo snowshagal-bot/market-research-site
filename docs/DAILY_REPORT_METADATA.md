@@ -90,6 +90,15 @@ node scripts/stamp-daily-takeaway.mjs "reports/8월 27일 주식리포트_커버
 - 서버도 같은 목록으로 막는다. `/api/publish`는 기본 문장을 빈 값으로 저장하고, `/api/manage`는 게시물에 이미 있던 기본 문장을 그대로 두는 저장만 허용한다(과거 글은 별도 보정 작업에서 정리한다).
 - 빈 설명은 `description: ""`로 저장한다.
 
+**검색 결과에 나가는 설명** — 리포트 페이지의 `description`, `og:description`, `twitter:description`, JSON-LD는 같은 값이다. 저장된 값이 아니라 업로드한 HTML의 head에서 아래 순서로 고르며, 앞의 값이 없거나 비어 있을 때만 다음으로 넘어간다(2026-12-23, 국문·영문·모든 카테고리 공통).
+
+1. `meta[name="report-seo-description"]` — 쓴 그대로, 자르지 않는다.
+2. `meta[name="description"]` — 쓴 그대로, 자르지 않는다. 위의 카테고리 기본 문장은 없는 것으로 본다.
+3. `meta[name="report-summary"]` 앞부분 — 180자에서 자른다.
+4. 사이트가 만드는 문장 — Daily/Weekly는 `report-takeaway`와 마감 수치, 그 밖에는 저장된 요약·설명, 없으면 날짜·카테고리·제목.
+
+1이나 2가 있는 리포트는 관리 화면에서 설명을 고쳐도 검색 설명이 바뀌지 않는다. HTML을 고쳐 교체해야 한다.
+
 **summary** — 독자에게 글의 핵심을 알려주는 짧은 편집 요약. 이 순서로 읽는다.
 
 1. `meta[name="report-summary"]`

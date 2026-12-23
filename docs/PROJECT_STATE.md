@@ -463,7 +463,10 @@ Research, Note and Basics post now has a `seoTitle`.
 The rule (`SEO_TITLE_TYPES`, `seoTitleText`) lives in `assets/report-metadata.js` and is applied
 by `/api/publish`, `/api/manage` and `postSeoTitle()` in `functions/_seo.js`. A Daily or a Weekly
 never takes one, in Korean or in English: an English Daily gets the English close-based title
-from the same Market Close row, so a translated report needs no `<title>` of its own. Daily descriptions carry the KOSPI and
+from the same Market Close row, so a translated report needs no `<title>` of its own. A description is
+first the uploaded file's own (`report-seo-description`, `description`, then the opening of
+`report-summary`; see the middleware section below). What follows is the site's text for an upload
+with none of the three. Daily descriptions carry the KOSPI and
 KOSDAQ close with change, foreign/institution net flows, then the row takeaway, post takeaway
 or summary; Weekly descriptions carry the week's move and tag themes, then the post's summary
 only (never its description, which repeats the week's numbers). Without a published close a
@@ -806,13 +809,18 @@ Measured on the Preview against Production, same profile:
 
 The URLs already ask for `display=swap`, so the text started in the fallback font before this change too.
 
-The same middleware injects canonical `snowshagal.com` metadata into published report responses and marks non-Production hosts `noindex, nofollow` by response header. It generates the report `<title>` from the real report date, category, and editorial title, or from the post's stored search title (see above). The report's own `<title>`, description, Open Graph, X and `application/ld+json` blocks are removed so each appears exactly once: the site's JSON-LD (Article + BreadcrumbList) is the only structured data on a report page. The description is `reportDescription()` (see the report `<title>` / description rules above): Market Close facts for a Daily or Weekly that has them, otherwise the editorial blurb as written, otherwise the factual date · category · title line; meta, Open Graph, X and JSON-LD all carry that one text, and whatever pieces exist are used so it is never empty. It adds `hreflang` only when both sides of an explicit `translationGroup` exist, so untranslated reports never point to invented English pages.
+The same middleware injects canonical `snowshagal.com` metadata into published report responses and marks non-Production hosts `noindex, nofollow` by response header. It generates the report `<title>` from the real report date, category, and editorial title, or from the post's stored search title (see above). The report's own `<title>`, description, Open Graph, X and `application/ld+json` blocks are removed so each appears exactly once: the site's JSON-LD (Article + BreadcrumbList) is the only structured data on a report page. The description is `reportDescription()` (see the report `<title>` / description rules above): the uploaded file's own words when it has them, else Market Close facts for a Daily or Weekly that has them, otherwise the editorial blurb as written, otherwise the factual date · category · title line; meta, Open Graph, X and JSON-LD all carry that one text, and whatever pieces exist are used so it is never empty. It adds `hreflang` only when both sides of an explicit `translationGroup` exist, so untranslated reports never point to invented English pages.
 
-Since 2026-11-17 the middleware also reads three metas from the uploaded file's own `<head>` as it streams (HTMLRewriter handlers; `reportHeadMeta()` on the string path), and writes the site's head tags at `</head>`, after them:
+Since 2026-11-17 the middleware also reads metas from the uploaded file's own `<head>` as it streams (HTMLRewriter handlers; `reportHeadMeta()` on the string path), and writes the site's head tags at `</head>`, after them:
 - `report-seo-title` becomes the `<title>` exactly as written (it already ends in ` | Snowshagal`; nothing is added). Any category.
-- `report-seo-description` becomes the meta, Open Graph, X and JSON-LD description, as written.
-- `report-takeaway`, when there is no `report-seo-description`, opens a Daily or Weekly description, with the Market Close numbers after it.
-- og:title, twitter:title and the JSON-LD headline stay the H1. Uploads without these metas (every report before the 11-18 Daily) render as before.
+- The meta, Open Graph, X and JSON-LD description is the first of these that is present and not blank (owner decision 2026-12-23, KO and EN, every category):
+  1. `report-seo-description`, as written;
+  2. `description`, as written. A category default sentence (`assets/report-metadata.js`) does not count;
+  3. the opening of `report-summary`, cut at 180 characters;
+  4. the site's own text: Market Close numbers, the stored blurb, or the factual line.
+- 1 and 2 are never cut. They are read from the file at request time, so a report whose file has them does not show a `description` edited in `/admin/manage/`; change the file instead. The stored value still feeds cards, search and the Atom feed.
+- `report-takeaway`, when none of the first three exists, opens a Daily or Weekly description, with the Market Close numbers after it.
+- og:title, twitter:title and the JSON-LD headline stay the H1. Uploads with none of these metas render as before.
 
 JSON-LD `datePublished` is the upload time in Korean time (`2026-11-18T16:42:05+09:00`) when `registeredAt` falls within three days of the report date and the post is not a legacy import; otherwise it stays the plain report date. `dateModified` is the last `/admin/manage/` save (`updatedAt`) when later, else the same as `datePublished`. A report uploaded again is a new upload, so both move with it. The head repeats them as `article:published_time` / `article:modified_time` (any `article:published_time` the upload carried is dropped), because Daum otherwise dated pages from the first date-like text in the body, such as a 2006 Fed decision quoted in a note.
 

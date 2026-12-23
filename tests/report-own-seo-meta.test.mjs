@@ -106,7 +106,7 @@ test('the middleware reads the uploaded file\'s metas and writes one title, one 
     '<meta name="description" content="old">',
     '<title>Uploaded title</title>'
   ].join('');
-  assert.deepEqual(reportHeadMeta(head), { seoTitle: ownTitle, seoDescription: ownDescription, takeaway });
+  assert.deepEqual(reportHeadMeta(head), { seoTitle: ownTitle, seoDescription: ownDescription, takeaway, description: 'old' });
 
   const corpus = [daily, ...posts];
   const html = await (await onRequest({
@@ -124,4 +124,174 @@ test('the middleware reads the uploaded file\'s metas and writes one title, one 
   assert.deepEqual(html.match(/<meta name="description" content="[^"]*">/g), [`<meta name="description" content="${ownDescription}">`]);
   assert.equal((html.match(/article:published_time/g) || []).length, 1, 'the upload\'s own published_time is replaced');
   assert.match(html, /<meta property="article:published_time" content="2026-11-18T16:42:05\+09:00">/);
+});
+
+// The description's order: report-seo-description, description, the opening
+// of report-summary, then the site's own text (owner decision 2026-12-23).
+const LONG = {
+  ko: {
+    seo: '검색용으로 쓴 설명이다. '.repeat(20).trim(),
+    description: '우선주는 배당 조건이 보통주와 다르고 보통 의결권이 없는 주식이다. '.repeat(8).trim(),
+    summary: '같은 회사 주식인데 우선주는 왜 더 싼지 배당과 의결권으로 풀어 본다. '.repeat(8).trim()
+  },
+  en: {
+    seo: 'A description written for search. '.repeat(10).trim(),
+    description: "Hyundai Motor's preferred shares trade at a discount to its common stock. ".repeat(5).trim(),
+    summary: 'The same company, two prices: voting rights and dividends explain part of the gap. '.repeat(5).trim()
+  }
+};
+const attribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;');
+const meta = (name, value) => (value === undefined ? '' : `<meta name="${name}" content="${attribute(value)}">`);
+const uploadHead = ({ seo, description, summary, takeaway: line }) => [
+  '<title>Uploaded title</title>',
+  meta('description', description),
+  '<meta property="og:description" content="uploaded og">',
+  '<meta name="twitter:description" content="uploaded x">',
+  meta('report-summary', summary),
+  meta('report-takeaway', line),
+  meta('report-seo-description', seo)
+].join('');
+
+async function renderUpload(post, head) {
+  const response = await onRequest({
+    request: new Request(new URL(encodeURI(`/${post.href.replace(/\.html$/, '')}`), 'https://snowshagal.com')),
+    next: async () => new Response(`<!doctype html><html><head>${head}</head><body><h1>${post.title}</h1></body></html>`, { headers: { 'content-type': 'text/html' } }),
+    env: { ASSETS: { fetch: async request => {
+      const pathname = new URL(request.url || request).pathname;
+      if (pathname === '/data/posts.json') return Response.json([post, ...posts.filter(item => item.id !== post.id)]);
+      if (pathname === '/data/tags.json') return Response.json(tags);
+      return new Response('', { status: 404 });
+    } } }
+  });
+  return response.text();
+}
+
+// The one description a page states, after checking every tag agrees.
+function pageDescription(html, label) {
+  assert.equal((html.match(/<meta\b[^>]*\bname="description"/g) || []).length, 1, `${label}: one description`);
+  assert.equal((html.match(/og:description/g) || []).length, 1, `${label}: one og:description`);
+  assert.equal((html.match(/twitter:description/g) || []).length, 1, `${label}: one twitter:description`);
+  const value = jsonLd(html).description;
+  const written = html.match(/<meta name="description" content="([^"]*)">/)[1];
+  for (const name of ['og:description', 'twitter:description']) assert.equal(metaTag(name, html), written, `${label}: ${name}`);
+  assert.equal(reportHeadMeta(`<meta name="description" content="${written}">`).description, value, `${label}: JSON-LD`);
+  return value;
+}
+
+test('the description is the first of report-seo-description, description, report-summary and the site text', async () => {
+  for (const lang of ['ko', 'en']) {
+    const { seo, description, summary } = LONG[lang];
+    const post = {
+      id: `priority-${lang}`, type: 'basics', lang, title: lang === 'en' ? 'Why Preferred Shares Trade Lower' : '우선주는 왜 더 싼가',
+      reportDate: '2026-12-23', date: '2026-12-23', registeredAt: '2026-12-23T02:00:00.000Z',
+      // What the publisher stored from the same upload: the summary used to win.
+      summary, description, href: `reports/${lang === 'en' ? 'en/' : ''}priority-check.html`, tags: []
+    };
+    const bare = { ...post, summary: '', description: '' };
+    const show = async (upload, item = post) => pageDescription(await renderUpload(item, uploadHead(upload)), `${lang} ${Object.keys(upload)}`);
+
+    // 1 and 2 are written for search and never cut, however long.
+    assert.ok(seo.length > 180 && description.length > 180 && summary.length > 180);
+    assert.equal(await show({ seo, description, summary }), seo);
+    assert.equal(await show({ description, summary }), description);
+    // 3 is cut at 180 characters, as before.
+    const cut = await show({ summary }, bare);
+    assert.ok(cut.length <= 180 && cut.endsWith('…') && summary.startsWith(cut.slice(0, -1)), cut);
+    assert.equal(await show({ summary: 'Short summary.' }, bare), 'Short summary.');
+    // 4 is what the site wrote before.
+    assert.equal(await show({}, bare), reportDescription(bare));
+    assert.equal(await show({}), reportDescription(post));
+
+    // A blank value counts as missing at every step.
+    assert.equal(await show({ seo: '  ', description, summary }), description);
+    assert.equal(await show({ seo: '', description: ' \n ', summary }, bare), cut);
+    assert.equal(await show({ seo: '', description: '', summary: ' ' }, bare), reportDescription(bare));
+  }
+});
+
+test('an uploaded category sentence is not a description', () => {
+  const sentence = globalThis.REPORT_METADATA.CATEGORY_DEFAULT_DESCRIPTIONS.find(entry => entry.type === 'basics' && entry.lang === 'ko').text;
+  const post = { id: 'boilerplate', type: 'basics', lang: 'ko', title: '제목', reportDate: '2026-12-23', href: 'reports/boilerplate.html' };
+  assert.equal(reportDescription(post, { reportMeta: { description: sentence, summary: '요약이다.' } }), '요약이다.');
+  assert.equal(reportDescription(post, { reportMeta: { description: sentence } }), reportDescription(post));
+});
+
+test('a Daily with a description of its own uses it; the takeaway and figures stay for one without', () => {
+  const description = '코스피가 5,000선을 내준 하루를 수급으로 정리했다.';
+  assert.equal(reportDescription(daily, { facts, reportMeta: { description, takeaway } }), description);
+  assert.ok(reportDescription(daily, { facts, reportMeta: { description: '', takeaway } }).startsWith(`${takeaway}.`));
+});
+
+test('the description order changes nothing else in the head', () => {
+  const post = posts.find(item => item.href === 'reports/basics-38-preferred-stock.html');
+  const without = head => {
+    const article = jsonLd(head);
+    return {
+      tags: head.replace(/<meta (?:name|property)="(?:og:|twitter:)?description" content="[^"]*">/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''),
+      article: { ...article, description: '' }
+    };
+  };
+  const before = reportSeoTags(posts, post);
+  const after = reportSeoTags(posts, post, { reportMeta: { description: LONG.ko.description } });
+  assert.notEqual(after, before);
+  assert.deepEqual(without(after), without(before));
+});
+
+test('published reports state the description their files were uploaded with', async () => {
+  const cases = [
+    ['reports/basics-38-preferred-stock.html', '우선주는 배당 조건이 보통주와 다르고 보통 의결권이 없는 주식이다. 현대차우 주가는 현대차의 절반에 못 미친다.'],
+    ['reports/basics-25-short-selling.html', '공매도가 평소보다 크게 늘어'],
+    ['reports/en/basics-38-preferred-stock_EN.html', 'Why do Korean preferred shares trade at a discount?']
+  ];
+  for (const [href, opening] of cases) {
+    const post = posts.find(item => item.href === href);
+    const upload = await read(href);
+    const own = reportHeadMeta(upload);
+    const shown = pageDescription(await renderUpload(post, upload.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)[1]), href);
+    assert.ok(shown.startsWith(opening), shown);
+    assert.equal(shown, own.description);
+    assert.ok(own.summary && !shown.startsWith(own.summary.slice(0, 40)), href);
+  }
+  const guide = 'reports/basics-data-guide-09-margin-loan-ratio.html';
+  const upload = await read(guide);
+  const shown = pageDescription(await renderUpload(posts.find(item => item.href === guide), upload.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)[1]), guide);
+  assert.equal(shown, reportHeadMeta(upload).seoDescription);
+});
+
+test('the streaming path reads the uploaded description before removing it', async () => {
+  // HTMLRewriter runs an element's handlers in the order they were added.
+  const calls = [];
+  const order = [];
+  globalThis.HTMLRewriter = class {
+    constructor() { this.handlers = []; }
+    on(selector, handler) { this.handlers.push([selector, handler]); return this; }
+    transform(response) {
+      const uploaded = { 'report-summary': LONG.ko.summary, description: LONG.ko.description };
+      for (const [name, content] of Object.entries(uploaded)) {
+        let removed = false;
+        for (const [selector, handler] of this.handlers) {
+          if (selector !== `meta[name="${name}"]`) continue;
+          handler.element({
+            getAttribute: key => { assert.equal(removed, false, `${name} is read before it is removed`); order.push(`read ${name}`); return key === 'content' ? content : name; },
+            remove: () => { removed = true; order.push(`remove ${name}`); }
+          });
+        }
+      }
+      for (const [selector, handler] of this.handlers) {
+        const element = { setAttribute() {}, append() {}, prepend() {} };
+        if (selector === 'head') handler.element({ ...element, onEndTag: callback => callback({ name: 'head', before: html => calls.push(html) }) });
+        if (selector === 'body' || selector === 'html') handler.element({ ...element, onEndTag: callback => callback({ name: selector }) });
+      }
+      return response;
+    }
+  };
+  try {
+    const post = posts.find(item => item.href === 'reports/basics-38-preferred-stock.html');
+    await renderUpload(post, '');
+  } finally {
+    delete globalThis.HTMLRewriter;
+  }
+  assert.equal(calls.length, 1);
+  assert.deepEqual(order, ['read report-summary', 'read description', 'remove description']);
+  assert.equal(pageDescription(calls[0], 'streaming'), LONG.ko.description);
 });
