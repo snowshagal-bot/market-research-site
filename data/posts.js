@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-23-note-iycwb4",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-23T16:47:31.678Z",
+    "legacyImport": false,
+    "title": "Korea plans ₩2.5tn in annual industrial power rate cuts. Pyeongtaek and Hwaseong get none.",
+    "seoTitle": "Korea's ₩2.5tn Industrial Power Rate Cuts",
+    "subtitle": "",
+    "description": "Korea plans regional industrial power rate cuts from April 2027. About 95% of savings go outside the capital region; Pyeongtaek and Hwaseong get none.",
+    "summary": "Korea's final proposal implies ₩2.507tn in annual savings at 2025 KEPCO sales volumes. Seven industrial crisis-response areas receive 27.2%; Pyeongtaek and Hwaseong receive none. Only power bought from KEPCO qualifies. KEPCO's net burden after government support and wholesale price changes is undisclosed. Residential rates are reviewed separately. Reports conflict on whether KEPCO's board has approved the amended terms; ministerial approval is unconfirmed.",
+    "tags": [
+      "korea",
+      "ai",
+      "utility",
+      "semiconductors"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/20261223_Investment_Insight_Industrial_Power_Tariff_EN.html",
+    "translationGroup": "2026-12-23-note-18ocmjz",
+    "coverImage": "covers/2026-12-23-note-iycwb4.webp",
+    "shareCardImage": "covers/share/2026-12-23-note-iycwb4.jpg",
+    "coverThumbnail": "covers/2026-12-23-note-iycwb4-450.webp"
+  },
+  {
     "id": "2026-12-23-note-18ocmjz",
     "type": "note",
     "typeLabel": "투자 인사이트",
