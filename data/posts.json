@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-23-note-18ocmjz",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-23T16:42:57.826Z",
+    "legacyImport": false,
+    "title": "산업용 전기료 연 2.5조원 인하안. 평택·화성은 할인 0원.",
+    "seoTitle": "산업용 전기료 지역요금제, 2.5조원은 어디로 가나",
+    "subtitle": "",
+    "description": "내년 4월부터 산업용 전기료가 지역마다 달라진다. 한전 판매량에 정부안의 인하 폭을 곱하면 할인액의 95%는 비수도권으로 가고 평택·화성은 0원이다. 어느 공장이 얼마나 아끼는지, 한전 수입과 집 전기료는 어떻게 되는지 정리했다.",
+    "summary": "정부 최종안을 지난해 시·군·구별 산업용 전력 판매량에 1년 동안 적용하면 할인액은 약 2조5,070억원이다. 산업위기지역 7곳이 27.2%를 받고, 산업용 전기를 가장 많이 사는 평택과 화성은 할인이 없다. 할인은 한전에서 산 전기에만 붙어 같은 지역에서도 회사마다 절감액이 다르다. 한전 판매 수입은 할인액만큼 줄지만 예산 지원과 도매가격 변화까지 넣은 최종 부담액은 공개되지 않았다. 집 전기료는 이번 제도의 대상이 아니며, 정부는 주택용 요금 조정을 따로 검토하고 있다. 한전 이사회가 약관 변경안을 의결했는지는 보도가 엇갈리고, 장관 인가도 확인되지 않았다.",
+    "tags": [
+      "korea",
+      "ai",
+      "utility",
+      "semiconductors"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/20261223_Investment_Insight_Industrial_Power_Tariff.html",
+    "coverImage": "covers/2026-12-23-note-18ocmjz.webp",
+    "shareCardImage": "covers/share/2026-12-23-note-18ocmjz.jpg",
+    "coverThumbnail": "covers/2026-12-23-note-18ocmjz-450.webp"
+  },
+  {
     "id": "2026-12-23-basics-w6oh4g",
     "type": "basics",
     "typeLabel": "Market Basics",
