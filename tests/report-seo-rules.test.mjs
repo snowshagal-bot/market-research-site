@@ -241,8 +241,8 @@ test('loadReportFacts reads the Market Close row for the report date and never t
 
 test('the middleware injects fact-based tags for a published report and dated fallbacks without a Market Close row', async () => {
   const posts = [koDaily, enDaily];
-  const source = '<!doctype html><html><head><title>2026.09.15 Snowshagal Daily · Cover Edition</title><meta name="description" content="uploaded"></head><body><h1>The Wind Moved Elsewhere</h1></body></html>';
-  const render = async (env) => (await middlewareRequest({
+  const upload = (description = '') => `<!doctype html><html><head><title>2026.09.15 Snowshagal Daily · Cover Edition</title>${description}<meta property="og:description" content="uploaded"></head><body><h1>The Wind Moved Elsewhere</h1></body></html>`;
+  const render = async (env, source = upload()) => (await middlewareRequest({
     request: new Request('https://snowshagal.com/reports/en/2026-09-15_KOSPI_Daily_Report_EN_publish'),
     env,
     next: async () => new Response(source, { headers: { 'content-type': 'text/html' } })
@@ -259,6 +259,15 @@ test('the middleware injects fact-based tags for a published report and dated fa
   const withoutFacts = await render({ ASSETS: assets });
   assert.match(withoutFacts, /<title>Sep 15 KOSPI &amp; KOSDAQ Close · The Wind Moved Elsewhere \| Snowshagal<\/title>/);
   assert.doesNotMatch(withoutFacts, /6,627/);
+
+  // A description the file was uploaded with comes before the figures; the
+  // title is still the close.
+  const described = await render(
+    { ASSETS: assets, COMMENTS_DB: fakeDb({ '2026-09-15': { payload: snapshot('2026-09-15') } }) },
+    upload('<meta name="description" content="What moved the market on Sep 15.">')
+  );
+  assert.deepEqual(described.match(/<meta name="description" content="[^"]*">/g), ['<meta name="description" content="What moved the market on Sep 15.">']);
+  assert.match(described, /<title>Sep 15 KOSPI 6,627\.26 · KOSDAQ 812\.41 Close &amp; Flows \| Snowshagal<\/title>/);
 });
 
 test('every published post still gets a unique, non-empty title and description with and without facts', async () => {
