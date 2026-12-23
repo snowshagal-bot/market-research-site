@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-23-basics-1nywgp0",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-23",
+    "registeredAt": "2026-12-23T08:52:25.190Z",
+    "legacyImport": false,
+    "title": "내 종목에 빚투가 얼마나 쌓였나 신용잔고율 보는 법",
+    "seoTitle": "신용잔고율 보는 법: 종목별 신용잔고 조회와 공여율 차이",
+    "subtitle": "",
+    "description": "내 종목에 빚투가 얼마나 쌓였는지 보는 신용잔고율. 토스증권 웹에서 로그인 없이 종목별 신용잔고를 조회하는 길, 잔고율과 공여율의 차이, 표의 날짜가 2거래일 늦은 이유, 잔고가 하루 거래량의 며칠치인지 셈하는 법을 삼성전자·SK하이닉스·에코프로 숫자로 정리했다.",
+    "summary": "신용잔고율은 상장주식 가운데 증권사 돈을 빌려 사서 아직 갚지 않은 주식의 비율이다. PC로 연 토스증권 웹의 「거래현황 › 신용거래」에서 로그인 없이 종목별로 볼 수 있다. 표의 날짜는 결제일이라 12월 21일 칸에는 17일 매매가 들어 있다. 11월 12일 SK하이닉스 신용융자는 3조 3,311억 원이었지만 잔고율은 0.32%였다. 잔고수량을 하루 평균 거래량으로 나누면 크기가 드러난다. 12월 21일 기준으로 SK하이닉스는 0.5일치, 에코프로는 3.6일치, 동운아나텍은 8.7일치였다. 주가가 12.4% 떨어진 11월 25일 매매분에선 SK하이닉스 신용잔고가 6만 3,204주 늘었다.",
+    "tags": [
+      "leveraged-etf",
+      "market-basic",
+      "volatility",
+      "flows",
+      "korea"
+    ],
+    "readingMinutes": 5,
+    "href": "reports/basics-data-guide-09-margin-loan-ratio.html",
+    "coverImage": "covers/2026-12-23-basics-1nywgp0.webp",
+    "shareCardImage": "covers/share/2026-12-23-basics-1nywgp0.jpg",
+    "coverThumbnail": "covers/2026-12-23-basics-1nywgp0-450.webp"
+  },
+  {
     "id": "2026-12-23-daily-1cr8e3s",
     "type": "daily",
     "typeLabel": "Daily",
