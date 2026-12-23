@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-23-daily-1cr8e3s",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-23",
+    "registeredAt": "2026-12-23T08:42:44.744Z",
+    "legacyImport": false,
+    "title": "KOSPI gains 0.97%. Hyundai E&C jumps 9%, Doosan Enerbility gains 8%. Institutions buy a net ₩959.6bn",
+    "subtitle": "",
+    "description": "The KOSPI closed at 5,223.44, up 0.97%, after giving back 64% of its morning gain. Nuclear and construction shares led the rebound.",
+    "summary": "The KOSPI rose 0.97% to 5,223.44 after falling 2.21% on Dec. 22, giving back 64% of its morning gain. Nuclear and construction shares rallied after EU approval of Czech nuclear aid and Korea's public agency relocation announcement. Rare-earth stocks rose after China warned of retaliation. Institutions net bought ₩959.6 billion in the preliminary tally; reports differed on foreign flows. Watch foreign flows and whether SK hynix and Doosan Enerbility hold their Dec. 23 closes.",
+    "takeaway": "The KOSPI rebounds as nuclear, construction and rare-earth stocks rally, with institutions buying a net ₩959.6 billion in the preliminary tally.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "nuclear"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-23_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-23-daily-1qs3g6l",
+    "coverImage": "covers/2026-12-23-daily-1cr8e3s.webp",
+    "shareCardImage": "covers/share/2026-12-23-daily-1cr8e3s.jpg",
+    "coverThumbnail": "covers/2026-12-23-daily-1cr8e3s-450.webp"
+  },
+  {
     "id": "2026-12-23-daily-1qs3g6l",
     "type": "daily",
     "typeLabel": "주식 리포트",
