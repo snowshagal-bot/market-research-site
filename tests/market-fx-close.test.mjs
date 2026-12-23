@@ -18,7 +18,7 @@ import { onRequestGet as latestRequest } from '../functions/api/market/latest.js
 import { onRequestGet as rangeRequest } from '../functions/api/market/range.js';
 import { loadTrend } from '../functions/api/market/trend.js';
 import { INDICATOR_GUIDES, onMarketPageRequest } from '../functions/_market-date-page.js';
-import { cardSourceKey, marketCardIsStale } from '../functions/_market-card.js';
+import { cardReadingStamp, cardSourceKey, marketCardIsStale } from '../functions/_market-card.js';
 import { marketBlogPost } from '../functions/_market-share-text.js';
 import { glossaryEntries, glossaryTermId } from '../functions/_glossary.js';
 import '../assets/locale.js';
@@ -213,7 +213,7 @@ test('the API, session page, TODAY labels, archive, history, range, trend, card 
   assert.deepEqual(trend.series.USDKRW, [1336.2, 1345.9, null, 1343.2, 1342.7]);
 
   // The card is drawn again once the 15:30 rate replaces the provisional rate.
-  const meta = { sourceKey: cardSourceKey('2026-11-26T16:05:00+09:00', '', 'fxp') };
+  const meta = { sourceKey: cardSourceKey('2026-11-26T16:05:00+09:00', '', 'fxp~b1') };
   const record = JSON.parse(MC_EXAMPLE);
   record.meta.generated_at = '2026-11-26T16:05:00+09:00';
   record.meta.market_date = '2026-11-26';
@@ -325,7 +325,7 @@ test('share card keeps its key for a previous-value-only correction and changes 
   const record = JSON.parse(MC_EXAMPLE);
   record.meta.market_date = '2026-11-26';
   const original = applyFxClose(structuredClone(record), fxDay('2026-11-26'));
-  const meta = { sourceKey: cardSourceKey(record.meta.generated_at, '', fxCloseStamp(original)) };
+  const meta = { sourceKey: cardSourceKey(record.meta.generated_at, '', cardReadingStamp(original)) };
   const correctedPrevious = applyFxClose(structuredClone(record), fxDay('2026-11-26', {
     items: [{ code: 'USDKRW', value: 1342.7, previous_value: 1340 }]
   }));

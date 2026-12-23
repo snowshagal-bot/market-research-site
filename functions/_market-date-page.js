@@ -29,7 +29,7 @@ import {
 import '../assets/locale.js';
 import '../assets/market-ui.js';
 import '../assets/market-company-data.js';
-import { TABLE_NAME, ensureMarketTable, normalizeKrwPairs } from './api/market/_shared.js';
+import { TABLE_NAME, ensureMarketTable, normalizeStoredPayload } from './api/market/_shared.js';
 import { applyFxClose } from './api/market/_fx-merge.js';
 import { temporaryDataPage } from './_temporary-page.js';
 import { EDGE_TTL, EDGE_TTL_HEADER, edgeCachedResponse, edgeCachedValue } from './_edge-cache.js';
@@ -1207,7 +1207,7 @@ export async function loadMarketDate(env, date, { budgetMs = MARKET_DATE_TIME_BU
         (SELECT MIN(market_date) FROM ${TABLE_NAME} WHERE market_date > ?1 AND status = 'final') AS next_date
       FROM ${TABLE_NAME} WHERE market_date = ?1 LIMIT 1`).bind(date).first();
     if (!row || row.status !== 'final') return null;
-    const payload = normalizeKrwPairs(JSON.parse(row.payload_json));
+    const payload = normalizeStoredPayload(JSON.parse(row.payload_json));
     if (payload?.meta?.market_date !== date || payload?.meta?.status !== 'final') {
       throw new Error(`Invalid final market snapshot for ${date}`);
     }

@@ -11,6 +11,7 @@ import {
   CARD_VERSION,
   __test,
   cardImageUrl,
+  cardReadingStamp,
   CARD_FILL_PER_DAY,
   cardSourceKey,
   cardTakeaway,
@@ -18,13 +19,14 @@ import {
   ensureMarketCard,
   ensureMarketCards,
   marketCardHtml,
+  marketCardIsStale,
   marketCardPath,
   onMarketCardRequest,
   parseMarketCardPath,
   readMarketCardImage,
   readMarketCardMeta
 } from '../functions/_market-card.js';
-import { TABLE_NAME, ensureMarketTable } from '../functions/api/market/_shared.js';
+import { TABLE_NAME, ensureMarketTable, normalizeStoredPayload } from '../functions/api/market/_shared.js';
 import { marketDatePageHtml, onMarketPageRequest } from '../functions/_market-date-page.js';
 import { SqliteD1 } from './helpers/initial-html-fixtures.mjs';
 
@@ -124,7 +126,7 @@ test('a final record is captured once and stored; the same record is not drawn t
 
   const row = await db.prepare(`SELECT * FROM ${CARD_TABLE} WHERE market_date = ? AND lang = 'ko'`).bind(DATE).first();
   assert.equal(row.status, 'ready');
-  assert.equal(row.source_key, cardSourceKey(EXAMPLE.meta.generated_at));
+  assert.equal(row.source_key, cardSourceKey(EXAMPLE.meta.generated_at, '', 'b1'), 'the example day has two KOSPI limit-up stocks');
   assert.equal(row.source_key.startsWith(`${CARD_VERSION}:`), true);
   assert.equal(row.content_type, 'image/jpeg');
   assert.deepEqual(Array.from(__test.bytesOf(row.image)), Array.from(JPEG));
@@ -354,7 +356,7 @@ test('a Daily published after the record redraws the card with its line, and Tel
   assert.equal((await ensureMarketCard(env, DATE, 'ko', { now: later, fetchImpl: second.fetchImpl, posts: Promise.resolve(posts()) })).status, 'ready');
   assert.ok(second.calls[0].body.html.includes(`<p class="say">${DAILY_KO}</p>`));
   const row = await db.prepare(`SELECT source_key FROM ${CARD_TABLE} WHERE market_date = ? AND lang = 'ko'`).bind(DATE).first();
-  assert.equal(row.source_key, cardSourceKey(EXAMPLE.meta.generated_at, DAILY_KO));
+  assert.equal(row.source_key, cardSourceKey(EXAMPLE.meta.generated_at, DAILY_KO, 'b1'));
   // Same line again: nothing to do.
   assert.deepEqual(await ensureMarketCard(env, DATE, 'ko', { now: new Date(later.getTime() + __test.RETRY_AFTER_MS * 2), fetchImpl: second.fetchImpl, posts: Promise.resolve(posts()) }), { status: 'skipped' });
   assert.equal(second.calls.length, 1);
@@ -370,6 +372,31 @@ test('a Daily published after the record redraws the card with its line, and Tel
   assert.deepEqual(Array.from(image.bytes), Array.from(JPEG));
   assert.equal(await readMarketCardImage(env, DATE, 'ko', '2026-09-15T18:00:00+09:00'), null);
   assert.equal(await readMarketCardImage(env, DATE, 'ko', EXAMPLE.meta.generated_at.slice(0, -1)), null, 'a key that only starts the same does not match');
+});
+
+test('a card drawn while limit-up stocks were counted twice is stale, and serves until it is redrawn', async () => {
+  const stored = clone(EXAMPLE);
+  Object.assign(stored.market_breadth.KOSPI, { upper_limit: 2, rise: 682, flat: 36, fall: 190, lower_limit: 0, rise_count: 684, fall_count: 190 });
+  const payload = normalizeStoredPayload(stored);
+  assert.ok(marketCardHtml(payload, 'ko').includes('상승 682'));
+  assert.ok(!marketCardHtml(payload, 'ko').includes('684'));
+
+  const old = { sourceKey: cardSourceKey(payload.meta.generated_at) };
+  assert.equal(marketCardIsStale(old, payload, ''), true);
+  assert.equal(marketCardIsStale({ sourceKey: cardSourceKey(payload.meta.generated_at, '', cardReadingStamp(payload)) }, payload, ''), false);
+
+  // A day without KOSPI limit stocks was right all along: its card stays.
+  Object.assign(payload.market_breadth.KOSPI, { upper_limit: 0, lower_limit: 0 });
+  assert.equal(marketCardIsStale(old, payload, ''), false);
+
+  // Until the new drawing is stored, the old image still answers.
+  const { db, env } = await database();
+  await db.prepare(`INSERT INTO ${CARD_TABLE} (market_date, lang, status, source_key, content_type, image, attempted_at) VALUES (?, 'ko', 'ready', ?, 'image/jpeg', ?, '2026-09-15T07:10:05.000Z')`)
+    .bind(DATE, cardSourceKey(EXAMPLE.meta.generated_at), JPEG).run();
+  assert.ok(await readMarketCardImage(env, DATE, 'ko', EXAMPLE.meta.generated_at));
+  const drawn = renderer();
+  assert.equal((await ensureMarketCard(env, DATE, 'ko', { now: new Date('2026-09-16T07:10:05.000Z'), fetchImpl: drawn.fetchImpl, posts: [] })).status, 'ready');
+  assert.equal((await readMarketCardMeta(env, DATE, 'ko')).sourceKey, cardSourceKey(EXAMPLE.meta.generated_at, '', 'b1'));
 });
 
 test('older sessions are filled a few a day, one a minute; the latest session is never held back', async () => {

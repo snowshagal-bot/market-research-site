@@ -83,6 +83,11 @@ Price basis (2026-11-23, after a Codex review): a past date opened on TODAY
 (`/market/?date=…`) reads exactly like that date's own page, row by row (value and
 basis line), and the parity test checks it. The basis of a record figure is the
 same on both:
+- **Rising and falling stocks** (`market_breadth`): KRX counts limit-up stocks among the rising ones and limit-down stocks among the falling ones.
+  - The collector added them once more until 2026-12-23, so stored `rise_count`, `fall_count` and both ratios are too high on days with such stocks (12-23 KOSPI: 684 instead of 682).
+  - `normalizeBreadth` (`functions/api/market/_shared.js`) recomputes the four from `rise`, `flat` and `fall` whenever a stored record is read. The stored records are not rewritten.
+  - `normalizeStoredPayload` applies this and `normalizeKrwPairs`: a new reader of `payload_json` should call it.
+  - Share cards of days with KOSPI limit stocks count as stale (`cardReadingStamp`) and are redrawn on visits, within the daily allowance; the old image serves until then.
 - **KRW pairs** (USD/KRW, JPY/KRW, CNY/KRW, EUR/KRW): the record's `close` only.
   - **What the value is:** Hana Bank's posted rate from its last round before 15:30 KST (via Naver Finance).
   - **Labels:** 하나은행 고시 / Hana Bank rate (2026-11-26). It is never called "15:30 매매기준율" or a "15:30 fixing". 기초 데이터 가이드 3편 teaches that the 15:30 rate, the official 매매기준율 and a bank's posted rate are three different numbers.
