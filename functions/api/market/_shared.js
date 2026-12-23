@@ -86,9 +86,39 @@ export function normalizeKrwPairs(payload) {
   return payload;
 }
 
-// Bumped whenever normalizeKrwPairs or applyFxClose changes what a stored record
-// reads as, so a cached copy (ETag) of the old reading is not reused.
-const PAYLOAD_READING_VERSION = 'krw-move-2';
+// KRX counts a limit-up stock among the rising ones and a limit-down stock among
+// the falling ones (checked against the KRX sector totals of 58 sessions). The
+// collector added them once more until 2026-12-23, so the stored `rise_count`,
+// `fall_count` and both ratios are too high on days with such stocks. `rise`,
+// `flat` and `fall` are KRX's own numbers: every reader takes the counts and
+// ratios from them. A record from the corrected collector reads the same.
+export const BREADTH_MARKETS = Object.freeze(['KOSPI', 'KOSDAQ']);
+
+export function normalizeBreadth(payload) {
+  const breadth = payload?.market_breadth;
+  if (!breadth || typeof breadth !== 'object') return payload;
+  for (const market of BREADTH_MARKETS) {
+    const item = breadth[market];
+    if (!item || typeof item !== 'object') continue;
+    const { rise, flat, fall } = item;
+    if (![rise, flat, fall].every(value => typeof value === 'number' && Number.isFinite(value))) continue;
+    const total = rise + flat + fall;
+    item.rise_count = rise;
+    item.fall_count = fall;
+    item.rise_ratio = total > 0 ? rise / total : null;
+    item.fall_ratio = total > 0 ? fall / total : null;
+  }
+  return payload;
+}
+
+/** What a stored record reads as, whatever collector version wrote it. */
+export function normalizeStoredPayload(payload) {
+  return normalizeBreadth(normalizeKrwPairs(payload));
+}
+
+// Bumped whenever normalizeStoredPayload or applyFxClose changes what a stored
+// record reads as, so a cached copy (ETag) of the old reading is not reused.
+const PAYLOAD_READING_VERSION = 'krw-move-2|breadth-1';
 
 // What the day's FX Close row adds to the ETag: unavailable, missing, or the row.
 function fxDayStamp(fxDay) {
@@ -112,7 +142,7 @@ export function formatMarketResponse(row, request, extraHeaders = {}, fxDay = un
     });
   }
   let payload;
-  try { payload = applyFxClose(normalizeKrwPairs(JSON.parse(row.payload_json)), fxDay); }
+  try { payload = applyFxClose(normalizeStoredPayload(JSON.parse(row.payload_json)), fxDay); }
   catch (error) {
     console.error('stored market close payload is invalid', error);
     return json({ error: 'INVALID_STORED_DATA', message: '저장된 Market Close 데이터를 읽을 수 없습니다.' }, 500);
