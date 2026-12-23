@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-23-daily-1qs3g6l",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-23",
+    "reportDate": "2026-12-23",
+    "registeredDate": "2026-12-23",
+    "registeredAt": "2026-12-23T08:36:23.193Z",
+    "legacyImport": false,
+    "title": "코스피 0.97% 상승, 현대건설 9%, 두산에너빌리티 8% 강세, 기관 9,596억 순매수",
+    "subtitle": "",
+    "description": "체코 원전 지원 승인과 공공기관 지방 이전 발표에 원전주·건설주가 올라 12월 23일 코스피 5,223.44(+0.97%) 마감 · 기관 9,596억 순매수(잠정), 오전 상승폭 64%는 반납 · 상승 이유와 다음 거래일 확인할 것",
+    "summary": "22일 2.21% 급락한 코스피가 23일 5,223.44(+0.97%)로 반등 · 유럽연합의 체코 원전 지원 승인과 공공기관 174곳 지방 이전 발표에 원전주와 건설주가 급등, 중국의 반격 경고 뒤 희토류 관련주가 오르고 고려아연도 상승 · 9시 39분 5,312.77까지 올랐다가 12시 30분 5,177.49까지 밀린 뒤 마감, 오전 상승폭의 64%를 내줌 · 필라델피아 반도체지수가 4.57% 내렸지만 삼성전자 +1.06%, SK하이닉스 -0.42% · 코스피 오른 종목 682개, 내린 종목 190개 · 정규장 마감 직후 잠정 집계로 기관 9,596억 순매수, 개인 9,839억 순매도, 외국인 30억 순매도(14거래일째) · 정부 미래대응기금이 이날 운용을 시작했지만 주식 매수 시점과 규모는 비공개 · 다음 거래일은 외국인 순매수 전환과 SK하이닉스, 두산에너빌리티의 23일 종가 유지 확인",
+    "takeaway": "원전·건설·희토류 관련주 급등과 기관 매수에 하루 만에 반등",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "nuclear"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-23_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-23-daily-1qs3g6l.webp",
+    "shareCardImage": "covers/share/2026-12-23-daily-1qs3g6l.jpg",
+    "coverThumbnail": "covers/2026-12-23-daily-1qs3g6l-450.webp"
+  },
+  {
     "id": "2026-12-23-basics-1k5xxml",
     "type": "basics",
     "typeLabel": "Market Basics",
