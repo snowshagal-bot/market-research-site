@@ -30,6 +30,7 @@ html[data-theme="dark"] .market-close-page {
   outline-offset: 2px;
 }
 .market-wrap { width: min(calc(100% - 48px), 1220px); }
+@media (min-width: 761px) { .market-section-nav .section-tabs-inner { width: min(calc(100% - 48px), 1220px); } }
 .market-tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-block: 6px; }
 .market-tools a {
   display: flex;

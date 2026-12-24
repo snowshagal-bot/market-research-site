@@ -1123,7 +1123,9 @@
     const fold = document.getElementById('archive-fold');
     const count = document.getElementById('archive-count');
     if (count) count.textContent = localeApi?.archiveCount?.(posts.length, locale) || '';
-    if (fold && (activeCategory !== 'all' || location.hash === '#archive-heading')) fold.open = true;
+    if (!fold || (activeCategory === 'all' && location.hash !== '#archive-heading')) return;
+    fold.open = true;
+    fold.scrollIntoView?.();
   }
 
   function renderNavigation(){
