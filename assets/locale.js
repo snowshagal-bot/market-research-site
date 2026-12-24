@@ -398,7 +398,7 @@
       if (view === '1w' || view === '1m') return `${base}?view=${encodeURIComponent(view)}`;
       return base;
     }
-    const categoryMatch = path.match(/^\/(?:en\/)?(daily|weekly|research|basics|notes)\/?$/i);
+    const categoryMatch = path.match(/^\/(?:en\/)?(daily|weekly|research|analysis|basics|notes)\/?$/i);
     if (categoryMatch) {
       const slug = categoryMatch[1].toLowerCase();
       return targetLanguage === 'en' ? `/en/${slug}/` : `/${slug}/`;

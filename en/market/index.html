@@ -84,14 +84,21 @@
   <div class="market-wrap">
     <div class="mk-datebar market-history-strip" role="toolbar" aria-label="Market navigation">
       <span class="mk-datebar-label">Trading day</span>
-      <div class="mk-datebar-nav market-history-nav"><span class="market-current-date">Latest Trading Session</span></div>
+      <div class="mk-datebar-nav market-history-nav">
+        <button class="market-nav-step mk-step" type="button" disabled aria-label="Previous session">‹<span class="mk-step-text"> Previous session</span></button>
+        <button class="market-calendar-toggle mk-date-btn" type="button" disabled aria-label="Select date from calendar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span class="market-current-date">Latest Trading Session</span><span class="mk-caret" aria-hidden="true">▾</span></button>
+        <button class="market-nav-step mk-step" type="button" disabled aria-label="Next session"><span class="mk-step-text">Next session </span>›</button>
+      </div>
       <div class="mk-datebar-modes">
         <div class="market-history-modes" role="group" aria-label="View">
           <button class="market-mode-btn active" type="button" data-market-action="today" aria-current="page">Latest close</button>
-          <button class="market-mode-btn" type="button" data-market-action="view-1w">1W</button>
-          <button class="market-mode-btn" type="button" data-market-action="view-1m">1M</button>
+          <button class="market-mode-btn" type="button" data-market-action="view-1w">5 sessions</button>
+          <button class="market-mode-btn" type="button" data-market-action="view-1m">20 sessions</button>
         </div>
-        <a class="mk-archive-link" href="/en/market/archive/">All sessions <span aria-hidden="true">↗</span></a>
+        <span class="mk-datebar-links">
+          <a class="mk-archive-link" href="/en/market/archive/">All sessions <span aria-hidden="true">↗</span></a>
+          <a class="mk-archive-link mk-indicator-link" href="/en/market/archive/#indicators">Indicator history <span aria-hidden="true">↗</span></a>
+        </span>
       </div>
     </div>
     <div id="market-calendar-drawer" class="market-calendar-drawer" hidden></div>
@@ -283,7 +290,7 @@
         <h2 style="font-size: 13px; margin: 0 0 8px;">About Market Close Data</h2>
         <p style="font-size: 11px; color: var(--text-2); line-height: 1.6; margin: 0;">
           This dashboard updates every trading day around 16:05 KST following the official 15:30 KST close.
-          Use the <strong>1W</strong> and <strong>1M</strong> tabs above to examine cumulative 5-session and 20-session performance,
+          Use the <strong>5 sessions</strong> and <strong>20 sessions</strong> tabs above to examine cumulative 5-session and 20-session performance,
           or select <strong>HISTORY</strong> and the interactive calendar to look back at any prior trading session.
         </p>
       </div>
@@ -390,7 +397,7 @@
 </dialog>
 
 <script src="/data/posts.js"></script>
-<script src="/assets/locale.js?v=41279ef988"></script>
+<script src="/assets/locale.js?v=ad17b8a060"></script>
 <script src="/assets/site.js?v=5318bee0b6"></script>
 <script src="/assets/market-company-data.js?v=22c3937bfe"></script>
 <script src="/assets/market-ui.js?v=fa3475dab8"></script>

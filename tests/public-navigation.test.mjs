@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import vm from 'node:vm';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const navBlocks = html => [...html.matchAll(/<nav class="(?:main-nav|mobile-quick-nav)"[\s\S]*?<\/nav>/g)].map(match => match[0]);
@@ -86,4 +87,30 @@ test('report and category Clean URL behavior remains intact', async () => {
   assert.match(shell, /replace\(\/\\\.html\?\$\/i, ''\)/);
   assert.match(categoryClient, /cleanReportUrl/);
   assert.doesNotMatch(categoryClient, /href[^\n]*\.html["']/);
+});
+
+test('the header language link leads to the same page before and after scripts run', async () => {
+  const context = vm.createContext({ URLSearchParams, URL, Intl, window: {} });
+  vm.runInContext(await read('assets/locale.js'), context);
+  const api = [...Object.values(context.window), ...Object.values(context)].find(value => value?.pageLanguagePath);
+  for (const prefix of ['', 'en/']) {
+    for (const [file] of PAGES) {
+      const [, target, href] = (await read(prefix + file)).match(/class="language-pill" data-language-choice="(..)" href="([^"]*)"/);
+      assert.equal(api.pageLanguagePath(`/${prefix}${file.replace('index.html', '')}`, target, ''), href, prefix + file);
+    }
+  }
+});
+
+test('the market page loads with the same date bar the data fills in', async () => {
+  for (const [file, modes] of [['market/index.html', ['5거래일', '20거래일']], ['en/market/index.html', ['5 sessions', '20 sessions']]]) {
+    const html = await read(file);
+    const nav = html.match(/<div class="mk-datebar-nav market-history-nav">([\s\S]*?)<\/div>/)[1];
+    assert.equal([...nav.matchAll(/<button [^>]*disabled/g)].length, 3, file);
+    for (const mode of modes) assert.ok(html.includes(`>${mode}</button>`), `${file} ${mode}`);
+  }
+});
+
+test('the category pages link to the full report list on the home page', async () => {
+  assert.match(await read('analysis/index.html'), /category-landing-home" href="\/#archive-heading"/);
+  assert.match(await read('en/analysis/index.html'), /category-landing-home" href="\/en\/#archive-heading"/);
 });
