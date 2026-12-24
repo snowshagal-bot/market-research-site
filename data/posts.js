@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-24-basics-1v1ylk0",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T14:31:56.773Z",
+    "legacyImport": false,
+    "title": "내 종목에 ‘저PBR’ 꼬리표가 붙었다, 뭐가 달라지나",
+    "seoTitle": "저PBR 뜻·PBR 계산·저PBR 기업 명단 기준: 내 종목에 저PBR 꼬리표가 붙었다, 뭐가 달라지나",
+    "subtitle": "",
+    "description": "저PBR 표시가 붙어도 주식을 사고파는 방법은 그대로다. 한국거래소가 같은 업종에서 PBR이 누적 3년 동안 하위권이던 151곳을 골라 공개했다. PBR 뜻과 계산법, 저PBR 기업 명단 보는 곳, 선정 기준, 표시가 없어지는 때, PBR과 PER 차이, PBR이 낮다고 모두 싼 주식이 아닌 이유를 정리했다.",
+    "summary": "저PBR 표시가 붙어도 매매 제한은 생기지 않는다. 한국거래소가 2026년 11월 2일 처음 공개한 저PBR 기업 151곳의 종목명 옆에 붙는 표시다. PBR은 시가총액을 순자산으로 나눈 값이고, 명단은 업종별로 코스피 하위 25%, 코스닥 하위 10%에 누적 3년 동안 든 회사로 만든다. 거래소가 10월 22일 기준으로 계산한 이마트의 PBR은 0.15배다. 이익이 적은 회사나 보유 주식과 땅의 장부 값이 오른 회사도 PBR이 낮을 수 있어, 싼 주식인지는 ROE와 순자산의 내용을 확인해야 한다. 다음 명단은 2027년 5월 4일에 나온다.",
+    "tags": [
+      "market-basic",
+      "korea",
+      "kospi",
+      "valuation",
+      "policy"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-39-low-pbr-label.html",
+    "coverImage": "covers/2026-12-24-basics-1v1ylk0.webp",
+    "shareCardImage": "covers/share/2026-12-24-basics-1v1ylk0.jpg",
+    "coverThumbnail": "covers/2026-12-24-basics-1v1ylk0-450.webp"
+  },
+  {
     "id": "2026-12-24-note-2l352g",
     "type": "note",
     "typeLabel": "Investment Insights",
