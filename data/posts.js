@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-24-daily-anubcg",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T11:10:46.488Z",
+    "legacyImport": false,
+    "title": "KOSPI rises 0.44%; Samsung Electronics up 1.6%, Hyundai Motor up 3.2%; institutions buy a net ₩1.54tn",
+    "subtitle": "",
+    "description": "The KOSPI rose 0.44% to 5,246.43 on Dec. 24 as a U.S. chip rebound and trade truce extension lifted Samsung Electronics. Decliners led advancers 490 to 368.",
+    "summary": "The KOSPI rose 0.44% to 5,246.43 on Dec. 24 but gave back two-thirds of its opening gain. U.S. chip stocks rebounded and the U.S.-China truce was extended to July 10, 2027. By our estimate, Samsung Electronics accounted for most of the index gain. Most KOSPI stocks fell, and rare-earth stocks tumbled. In preliminary figures, institutions net bought ₩1.54tn and foreign investors net sold ₩406.7bn. Dec. 28 is the last day to buy Samsung for its year-end dividend, pending shareholder approval.",
+    "takeaway": "Samsung Electronics rises on a U.S. chip rebound and an extended U.S.-China truce, while rare-earth stocks tumble.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "autos"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-24_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-24-daily-9dq5x0",
+    "coverImage": "covers/2026-12-24-daily-anubcg.webp",
+    "shareCardImage": "covers/share/2026-12-24-daily-anubcg.jpg",
+    "coverThumbnail": "covers/2026-12-24-daily-anubcg-450.webp"
+  },
+  {
     "id": "2026-12-24-daily-9dq5x0",
     "type": "daily",
     "typeLabel": "주식 리포트",
