@@ -131,6 +131,11 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true,
     await flush();
   }
 
+  /** Completes a locale's metadata, however many parts its size splits it into. */
+  async function settleMeta(metaLang) {
+    for (const src of metaSrcs(files, metaLang)) await settle(src);
+  }
+
   return {
     requests,
     pending,
@@ -140,6 +145,7 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true,
     empty,
     window,
     settle,
+    settleMeta,
     async open() { for (const fn of trigger.listeners.click || []) fn(); await flush(); },
     async close() { for (const fn of closeButton.listeners.click || []) fn(); await flush(); },
     async type(value) {
@@ -157,6 +163,11 @@ export async function bootSearch({ lang, siteSource, files, preloadPosts = true,
 }
 
 export const metaSrc = (lang, part = 0) => '/' + searchMetadataPath(lang, part);
+/** Every metadata part the given files hold for a locale, in the order it is requested. */
+export const metaSrcs = (files, lang) => Array.from(
+  { length: localeMetaPart(files[metaSrc(lang)], lang).total },
+  (_, part) => metaSrc(lang, part)
+);
 export const bodySrc = (lang) => `/data/search-index-body-${lang}.js`;
 
 export function legacyMetaRows(script) {
