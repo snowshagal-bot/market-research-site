@@ -32,16 +32,17 @@ Language navigation:
 
 - Korean remains the first-visit default at `/`; English uses `/en/` without browser-language redirects. After an explicit English choice, only a later `/` visit may restore `/en/` (preserving `?category=`); explicit About and report URLs never redirect from saved preference.
 - desktop uses a restrained text `KO | EN` control beside the theme toggle;
-- mobile puts a `Language` section at the bottom of the hamburger menu instead of adding another header button;
+- the same `EN` / `KO` link stands in the header on phones and on desktop;
 - no flag icons;
 - explicit homepage language switches preserve the current `?category=` value, and About switches between `/about/` and `/en/about/`;
 - the active locale is clear but visually secondary to report navigation.
 
 Header labels:
 
-- The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
-- Header category links use the `assets/locale.js` category labels word for word (KO `시장 입문`, not `시장 입문서`), the same names as the category page heading, footer, admin and report titles. Only the mobile quick nav shortens two of them: KO `인사이트` / `입문`, EN `Insights` / `Basics`. `tests/category-naming.test.mjs` enforces this.
-- The mobile bottom bar holds six tabs in this order: Home, Insights, Research, Basics, Daily, Market (KO 홈 · 인사이트 · 리서치 · 입문 · 데일리 · 마켓). Weekly stays in the 더보기 / More menu, which repeats nothing the bar already has. At 360px and below the tab labels drop to 10px so every label stays on one line. `scripts/editorial-header.mjs` generates it; `404.html` gets the same header.
+- The site has three menus: 마켓 · 분석 · 입문 (EN Market · Analysis · Basics). Desktop shows them in one centred row under the logo, phones in a fixed bottom bar after 홈 / Home, and reports in their own bar (desktop) and the same bottom bar (phones). Everything else is a tab inside one of the three. Do not add a fourth menu; add a tab.
+- A page lights the menu it belongs to: 데일리, 위클리, 공시, 캘린더 and every market page light 마켓; 투자 인사이트 and 리서치 light 분석; 용어 사전 lights 입문. `scripts/editorial-header.mjs` decides it from the address; `404.html` gets the same header.
+- 더보기 / More holds only what is not a menu: 저장한 글, 환율 도구, 소개 and the light/dark switch.
+- Page headings, the footer, admin and report titles keep the `assets/locale.js` category labels word for word (`투자 인사이트`, `시장 입문`); the menus use the short names above. `tests/public-navigation.test.mjs` and `tests/category-naming.test.mjs` enforce this.
 - Pages that share a subject are joined by a row of tabs under the header (`.section-tabs`): 분석 = 전체 / 투자 인사이트 / 리서치 (`/analysis/`, `/notes/`, `/research/`), 입문 = 글 / 데이터 길라잡이 / 용어 사전, 마켓 = 오늘 / 데일리 / 위클리. `/analysis/` is a list of Insights and Research together, not a post type; a post stays `note` or `research`. The first two groups come from `sectionTabs` in `scripts/editorial-header.mjs`.
 - Every market page, 공시 and 캘린더 also carry six data links, each a line icon with its written name (`MARKET_UI.navigation`): 마감 요약, 날짜별 기록, 투자자별 수급, 업종·테마, 공시, 캘린더. On phones they are a 3 × 2 grid on `/market/` and one compact row elsewhere. Never show an icon without its name. `tests/section-tabs.test.mjs` checks both rows.
 - Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The site introduces itself with one line, `brandCopy` in `scripts/editorial-header.mjs` (KO `종목 추천 대신, 시장을 읽는 법`): in the masthead on desktop, at the top of the homepage on phones (`.home-intro`, it scrolls away) and on the 40 px line under the bar of every Korean report. The footer and About add the second sentence. Do not write another slogan elsewhere.

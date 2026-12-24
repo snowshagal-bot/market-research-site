@@ -16,8 +16,8 @@ test('homepage desktop and mobile navigation include Market and retain About in 
 
 test('shared report shell links to Market', async () => {
   const shell = await read('assets/report-shell.js');
-  assert.match(shell, /const marketPath = locale === 'en' \? '\/en\/market\/' : '\/market\/'/);
-  assert.match(shell, /href="\$\{marketPath\}">\$\{copy\.market\}<\/a>/);
+  assert.match(shell, /market: '마켓', analysis: '분석', basics: '입문'/);
+  assert.match(shell, /`<a href="\$\{sectionPath\(section\)\}"/);
 });
 
 test('About page contains editorial introduction, contact, and simplified footer', async () => {
@@ -70,18 +70,4 @@ test('common site script exits before homepage-only initialization on static pag
   const guard = script.indexOf('const isHomepage = Boolean(');
   assert.ok(guard > script.indexOf("themeBtn?.addEventListener('click'"));
   assert.ok(script.indexOf('if(!isHomepage) return;', guard) < script.indexOf('renderEdition();'));
-});
-
-test('Home, About and Market expose the six mobile destinations and a secondary menu', async () => {
-  for (const prefix of ['', 'en/']) {
-    for (const path of ['index.html', 'market/index.html', 'about/index.html']) {
-      const html = await read(prefix+path);
-      const mobile = /<nav class="mobile-quick-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
-      assert.deepEqual([...mobile.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['', 'notes/', 'research/', 'basics/', 'daily/', 'market/'].map(slug => '/'+prefix+slug));
-      const more = /<details class="editorial-more">[\s\S]*?<\/details>/.exec(html)[0];
-      for (const path of ['weekly/', 'about/']) assert.ok(more.includes('href="/'+prefix+path+'"'));
-      // Daily and Market are already in the bar; the menu does not repeat them.
-      for (const path of ['daily/', 'market/']) assert.ok(!more.includes('href="/'+prefix+path+'"'));
-    }
-  }
 });

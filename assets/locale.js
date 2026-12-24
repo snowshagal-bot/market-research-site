@@ -10,8 +10,8 @@
         basics: { label: '시장 입문', english: 'MARKET BASICS', description: '경제와 투자의 기본 개념을 차분히 설명합니다.' },
         note: { label: '투자 인사이트', english: 'INVESTMENT INSIGHTS', description: '데일리·위클리·리서치에 담기 애매하지만 놓치기 아까운 시장 변수와 투자 아이디어를 기록합니다.' }
       },
-      themeDark: '다크 모드로 전환',
-      themeLight: '라이트 모드로 전환',
+      themeDark: '어두운 화면으로',
+      themeLight: '밝은 화면으로',
       menuOpen: '메뉴 열기',
       menuClose: '메뉴 닫기',
       representative: '대표 리포트',
@@ -32,8 +32,8 @@
         basics: { label: 'Market Basics', english: 'MARKET BASICS', description: 'Clear explanations of economic and investing fundamentals.' },
         note: { label: 'Investment Insights', english: 'INVESTMENT INSIGHTS', description: 'Timely observations, market variables, and investment ideas.' }
       },
-      themeDark: 'Switch to dark mode',
-      themeLight: 'Switch to light mode',
+      themeDark: 'Dark mode',
+      themeLight: 'Light mode',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       representative: 'featured report',

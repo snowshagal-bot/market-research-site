@@ -107,7 +107,7 @@ test('report translation counterpart lookup and locale homepage fallback are det
   assert.match(shell, /findCounterpart\(posts, location\.pathname, targetLocale\)/);
   assert.match(shell, /const fallback = localeApi\.homepagePath\(targetLocale\)/);
   assert.match(shell, /Comments/);
-  assert.match(shell, /Market Basics/);
+  assert.match(shell, /basics: 'Basics'/);
   assert.match(shell, /attachShadow\(\{ mode: 'open' \}\)/);
 });
 
@@ -126,8 +126,8 @@ test('English and Korean page shells expose restrained desktop and mobile langua
   assert.match(pages[1], />Report Archive</);
   assert.match(pages[1], />All</);
   assert.match(pages[1], /No English reports match these filters yet|assets\/site\.js/);
-  assert.match(pages[0], /data-nav-category="research"[^>]*>[\s\S]*?<span>리서치<\/span><\/a>/);
-  assert.match(pages[2], /data-nav-category="research"[^>]*>[\s\S]*?<span>리서치<\/span><\/a>/);
+  assert.match(pages[0], /data-nav-section="analysis"[^>]*>[\s\S]*?<span>분석<\/span><\/a>/);
+  assert.match(pages[2], /data-nav-section="analysis"[^>]*>[\s\S]*?<span>분석<\/span><\/a>/);
   assert.doesNotMatch(pages[0], />비정기<\/a>|>비정기<\/button>/);
 });
 

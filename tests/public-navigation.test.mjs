@@ -5,111 +5,56 @@ import test from 'node:test';
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const navBlocks = html => [...html.matchAll(/<nav class="(?:main-nav|mobile-quick-nav)"[\s\S]*?<\/nav>/g)].map(match => match[0]);
 
-const KO_CATEGORY_LINKS = {
-  daily: '/daily/',
-  weekly: '/weekly/',
-  research: '/research/',
-  basics: '/basics/',
-  note: '/notes/'
-};
+// Three menus on desktop, the same three after Home on phones. A page lights the
+// menu it belongs to; every other page is a tab inside one of the three.
+const MENUS = ['market', 'analysis', 'basics'];
+const PAGES = [
+  ['index.html', 'home', 'page'], ['about/index.html', '', ''],
+  ['market/index.html', 'market', 'page'], ['daily/index.html', 'market', 'true'], ['weekly/index.html', 'market', 'true'],
+  ['disclosures/index.html', 'market', 'true'], ['calendar/index.html', 'market', 'true'],
+  ['analysis/index.html', 'analysis', 'page'], ['notes/index.html', 'analysis', 'true'], ['research/index.html', 'analysis', 'true'],
+  ['basics/index.html', 'basics', 'page'], ['basics/glossary/index.html', 'basics', 'true']
+];
 
-const EN_CATEGORY_LINKS = {
-  daily: '/en/daily/',
-  weekly: '/en/weekly/',
-  research: '/en/research/',
-  basics: '/en/basics/',
-  note: '/en/notes/'
-};
-
-function assertDirectCategoryLinks(nav, links, lang = 'ko') {
-  const isEn = lang === 'en';
-  const prefix = isEn ? '/en' : '';
-  assert.match(nav, new RegExp(`href="${prefix}\\/market\\/"`));
-  for (const [type, href] of Object.entries(links)) {
-    if (nav.includes("mobile-quick-nav") && type === "weekly") continue;
-    assert.match(nav, new RegExp(`data-nav-category="${type}"[^>]*href="${href.replaceAll('/', '\\/')}"`));
+test('every public page has the three menus on desktop, four tabs on phones, and lights its own', async () => {
+  for (const prefix of ['', 'en/']) {
+    const base = prefix ? '/en' : '';
+    for (const [file, section, current] of PAGES) {
+      const navs = navBlocks(await read(prefix + file));
+      assert.equal(navs.length, 2, prefix + file);
+      const [desktop, mobile] = navs.map(nav => [...nav.matchAll(/<a data-nav-section="([a-z]+)"([^>]*)>/g)]);
+      assert.deepEqual(desktop.map(match => match[1]), MENUS, prefix + file);
+      assert.deepEqual(mobile.map(match => match[1]), ['home', ...MENUS], prefix + file);
+      for (const [, key, attributes] of [...desktop, ...mobile]) {
+        assert.match(attributes, new RegExp(`href="${base}/${key === 'home' ? '' : `${key}/`}"`));
+        assert.equal(/aria-current="([a-z]+)"/.exec(attributes)?.[1] || '', key === section ? current : '', `${prefix}${file} ${key}`);
+        assert.equal(attributes.includes('class="active"'), key === section);
+      }
+    }
   }
-  assert.doesNotMatch(nav, /\?category=/);
-}
-
-test('KO and EN homepage desktop and mobile navigation use category landings', async () => {
-  const [ko, en] = await Promise.all([read('index.html'), read('en/index.html')]);
-  const koNavs = navBlocks(ko);
-  const enNavs = navBlocks(en);
-  assert.equal(koNavs.length, 2);
-  assert.equal(enNavs.length, 2);
-  koNavs.forEach(nav => assertDirectCategoryLinks(nav, KO_CATEGORY_LINKS, 'ko'));
-  enNavs.forEach(nav => assertDirectCategoryLinks(nav, EN_CATEGORY_LINKS, 'en'));
 });
 
-test('KO About desktop and mobile navigation use category landings', async () => {
-  const navs = navBlocks(await read('about/index.html'));
-  assert.equal(navs.length, 2);
-  navs.forEach(nav => assertDirectCategoryLinks(nav, KO_CATEGORY_LINKS, 'ko'));
-});
-
-test('EN About desktop and mobile navigation use category landings', async () => {
-  const navs = navBlocks(await read('en/about/index.html'));
-  assert.equal(navs.length, 2);
-  navs.forEach(nav => assertDirectCategoryLinks(nav, EN_CATEGORY_LINKS, 'en'));
-});
-
-test('KO Market desktop and mobile navigation use category landings and keep Market active', async () => {
-  const html = await read('market/index.html');
-  const navs = navBlocks(html);
-  assert.equal(navs.length, 2);
-  navs.forEach(nav => {
-    assertDirectCategoryLinks(nav, KO_CATEGORY_LINKS, 'ko');
-    assert.match(nav, /class="active" href="\/market\/" aria-current="page">[\s\S]*?<span>마켓<\/span><\/a>/);
-  });
-});
-
-test('EN Market desktop and mobile navigation use category landings and keep Market active', async () => {
-  const html = await read('en/market/index.html');
-  const navs = navBlocks(html);
-  assert.equal(navs.length, 2);
-  navs.forEach(nav => {
-    assertDirectCategoryLinks(nav, EN_CATEGORY_LINKS, 'en');
-    assert.match(nav, /class="active" href="\/en\/market\/" aria-current="page">[\s\S]*?<span>Market<\/span><\/a>/);
-  });
-});
-
-test('all ten category landing shells and their generator retain direct navigation URLs', async () => {
-  const pages = [
-    ['daily/index.html', KO_CATEGORY_LINKS, 'ko'],
-    ['weekly/index.html', KO_CATEGORY_LINKS, 'ko'],
-    ['research/index.html', KO_CATEGORY_LINKS, 'ko'],
-    ['basics/index.html', KO_CATEGORY_LINKS, 'ko'],
-    ['notes/index.html', KO_CATEGORY_LINKS, 'ko'],
-    ['en/daily/index.html', EN_CATEGORY_LINKS, 'en'],
-    ['en/weekly/index.html', EN_CATEGORY_LINKS, 'en'],
-    ['en/research/index.html', EN_CATEGORY_LINKS, 'en'],
-    ['en/basics/index.html', EN_CATEGORY_LINKS, 'en'],
-    ['en/notes/index.html', EN_CATEGORY_LINKS, 'en']
-  ];
-  for (const [path, links, lang] of pages) {
-    const navs = navBlocks(await read(path));
-    assert.equal(navs.length, 2, path);
-    navs.forEach(nav => assertDirectCategoryLinks(nav, links, lang));
+test('the 더보기 menu holds saved posts, currency tools, About and the theme switch, and nothing else', async () => {
+  for (const prefix of ['', 'en/']) {
+    for (const [file] of PAGES) {
+      const more = /<details class="editorial-more">[\s\S]*?<\/details>/.exec(await read(prefix + file))[0];
+      assert.deepEqual([...more.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [`/${prefix}#my-library`, `/${prefix}tools/`, `/${prefix}about/`]);
+      assert.equal((more.match(/<button[^>]*data-theme-toggle/g) || []).length, 1);
+    }
   }
-  const generator = await read('scripts/build-category-pages.mjs');
-  assert.match(generator, /categoryLandingPath\(type, lang\)/);
-  assert.doesNotMatch(generator, /\?category=/);
 });
 
-test('Report Shell uses locale category paths while preserving active state', async () => {
+test('report pages carry the same menus: in the bar on desktop, at the bottom on phones', async () => {
   const shell = await read('assets/report-shell.js');
-  assert.match(shell, /function categoryPath\(type\)/);
-  assert.match(shell, /const prefix = locale === 'en' \? '\/en' : ''/);
-  assert.match(shell, /const slug = type === 'note' \? 'notes' : type/);
-  assert.match(shell, /const disclosuresPath = locale === 'en' \? '\/en\/disclosures\/' : '\/disclosures\/'/);
-  assert.match(shell, /const calendarPath = locale === 'en' \? '\/en\/calendar\/' : '\/calendar\/'/);
-  assert.match(shell, /href="\$\{disclosuresPath\}"/);
-  assert.match(shell, /href="\$\{calendarPath\}"/);
-  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
-  assert.match(shell, /href="\$\{categoryPath\(currentType\)\}" aria-current="true"/);
-  assert.match(shell, /types\.filter\(type => type !== currentType\)\.map/);
-  assert.match(shell, /href="\$\{categoryPath\(type\)\}"/);
+  assert.match(shell, /\['market', 'analysis', 'basics'\]\.map\(menu\)/);
+  assert.match(shell, /note: 'analysis', research: 'analysis', basics: 'basics', daily: 'market', weekly: 'market'/);
+  assert.match(shell, /return section === 'home' \? homePath : `\$\{homePath\}\$\{section\}\/`/);
+  const bar = shell.slice(shell.indexOf('function mountBottomBar()'), shell.indexOf('function openReportSearch('));
+  // The host is the bar's own spacer after the footer, so the bar covers nothing.
+  assert.match(bar, /document\.body\.appendChild\(host\)/);
+  assert.match(bar, /@media\(max-width:760px\)\{:host\{display:block;height:calc\(59px \+ env\(safe-area-inset-bottom,0px\)\)/);
+  assert.match(bar, /nav\{position:fixed;inset:auto 0 0/);
+  assert.match(bar, /@media print\{:host\{display:none\}\}/);
   assert.doesNotMatch(shell, /href="\$\{homePath\}\?category=/);
 });
 

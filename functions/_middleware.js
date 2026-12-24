@@ -598,7 +598,7 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=787a07ff23"></script><script src="/assets/report-shell.js?v=bf89164e07" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=9e78019388"${translationAttr}></script>${engagement}`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=c0b2e95cc5"></script><script src="/assets/report-shell.js?v=0979bccf10" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=70835e934c"${translationAttr}></script>${engagement}`;
   const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the

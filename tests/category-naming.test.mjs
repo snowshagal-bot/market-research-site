@@ -26,13 +26,6 @@ function archiveFilters(html) {
     .map(([, type, label]) => ({ type, label: label.trim() }));
 }
 
-function navCategories(html, navClass) {
-  const block = new RegExp(`<nav class="${navClass}"[^>]*>([\\s\\S]*?)</nav>`).exec(html)?.[1] || '';
-  return [...block.matchAll(/<a data-nav-category="([a-z]+)"[^>]*>[\s\S]*?<span>([^<]*)<\/span><\/a>/g)]
-    .map(([, type, label]) => ({ type, label: label.trim() }))
-    .filter(({ type }) => type !== 'all');
-}
-
 for (const lang of ['ko', 'en']) {
   test(`${lang.toUpperCase()} HOME archive filter lists daily → weekly → research → note → basics`, async () => {
     const filters = archiveFilters(await read(HOMES[lang]));
@@ -45,18 +38,6 @@ for (const lang of ['ko', 'en']) {
     for (const { type, label } of filters) {
       assert.equal(label, LOCALE.copy[lang].categories[type].label, `${lang} ${type}`);
     }
-  });
-
-  test(lang.toUpperCase()+' primary navigation gives the three editorial categories priority', async () => {
-    const html = await read(HOMES[lang]);
-    const nav = navCategories(html, 'main-nav');
-    assert.deepEqual(nav.map(item => item.type), ['note', 'research', 'basics', 'daily', 'weekly']);
-    // The header spells each category exactly as the locale.js label, so the
-    // menu, the category page heading and the footer never disagree.
-    assert.deepEqual(nav.map(item => item.label), nav.map(item => LOCALE.copy[lang].categories[item.type].label));
-    const mobile = navCategories(html, 'mobile-quick-nav');
-    assert.deepEqual(mobile.map(item => item.type), ['note', 'research', 'basics', 'daily']);
-    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics','Daily'] : ['인사이트','리서치','입문','데일리']);
   });
 }
 

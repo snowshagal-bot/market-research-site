@@ -5,7 +5,7 @@
   const targetLocale = locale === 'en' ? 'ko' : 'en';
   const localeApi = window.MARKET_LOCALE;
   const copy = locale === 'en' ? {
-    navLabel: 'Report site menu', search: 'Search', more: 'More', searchFailed: 'Search unavailable. Try again.', home: '← Home', market: 'Market', disclosures: 'Disclosures', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics', switchLabel: 'Read in Korean', switchText: 'KO',
+    navLabel: 'Report site menu', barLabel: 'Mobile navigation', search: 'Search', more: 'More', searchFailed: 'Search unavailable. Try again.', switchLabel: 'Read in Korean', switchText: 'KO',
     comments: 'Comments', write: 'Write a comment', close: 'Close', nickname: 'Nickname', password: 'Deletion password', body: 'Write a comment.', website: 'Website', noteText: 'No account required · The password is used only for deletion.', submit: 'Post comment', loading: 'Loading comments…', empty: 'No comments yet.', delete: 'Delete',
     loadError: 'Could not load comments.', dbTitle: 'Comments are being prepared', dbText: 'Comments will be available after the database is connected.', retry: 'Please try again later.', posting: 'Posting…', postError: 'Could not post the comment.', posted: 'Comment posted.', deletePrompt: 'Enter the deletion password.', deleteError: 'Could not delete the comment.',
     shareHeading: 'Share', sharePrompt: 'Share this report', shareAction: 'Share', shareCopy: 'Copy link',
@@ -13,7 +13,7 @@
     shareAppsHint: 'Use your device share menu for Instagram and other apps',
     prevLabel: 'Previous', nextLabel: 'Next', relatedHeading: 'Related Reading', readMinSuffix: 'min read'
   } : {
-    navLabel: '리포트 사이트 메뉴', search: '검색', more: '더보기', searchFailed: '검색을 열지 못했습니다. 다시 시도하세요.', home: '← 홈', market: '마켓', disclosures: '공시', calendar: '캘린더', daily: '데일리', weekly: '위클리', research: '리서치', note: '투자 인사이트', basics: '시장 입문', switchLabel: '영어로 읽기', switchText: 'EN',
+    navLabel: '리포트 사이트 메뉴', barLabel: '모바일 주 메뉴', search: '검색', more: '더보기', searchFailed: '검색을 열지 못했습니다. 다시 시도하세요.', switchLabel: '영어로 읽기', switchText: 'EN',
     comments: '댓글', write: '댓글 쓰기', close: '닫기', nickname: '닉네임', password: '삭제용 비밀번호', body: '댓글을 입력하세요.', website: '웹사이트', noteText: '회원가입 없이 작성 · 비밀번호는 삭제할 때만 사용됩니다.', submit: '댓글 등록', loading: '댓글을 불러오는 중…', empty: '아직 댓글이 없습니다.', delete: '삭제',
     loadError: '댓글을 불러오지 못했습니다.', dbTitle: '댓글 기능 준비 중', dbText: '데이터베이스 연결 후 사용할 수 있습니다.', retry: '잠시 후 다시 시도해주세요.', posting: '등록 중…', postError: '댓글을 등록하지 못했습니다.', posted: '댓글이 등록되었습니다.', deletePrompt: '댓글 삭제 비밀번호를 입력하세요.', deleteError: '댓글을 삭제하지 못했습니다.',
     shareHeading: '공유', sharePrompt: '이 리포트를 공유하기', shareAction: '공유하기', shareCopy: '링크 복사',
@@ -21,14 +21,13 @@
     shareAppsHint: 'Instagram·KakaoTalk 등은 기기 공유 메뉴에서 선택',
     prevLabel: '이전 글', nextLabel: '다음 글', relatedHeading: '이어서 읽기', readMinSuffix: '분'
   };
+  copy.menus = locale === 'en' ? { home: 'Home', market: 'Market', analysis: 'Analysis', basics: 'Basics' }
+    : { home: '홈', market: '마켓', analysis: '분석', basics: '입문' };
   const homePath = locale === 'en' ? '/en/' : '/';
-  const marketPath = locale === 'en' ? '/en/market/' : '/market/';
-  const disclosuresPath = locale === 'en' ? '/en/disclosures/' : '/disclosures/';
-  const calendarPath = locale === 'en' ? '/en/calendar/' : '/calendar/';
-  function categoryPath(type) {
-    const prefix = locale === 'en' ? '/en' : '';
-    const slug = type === 'note' ? 'notes' : type;
-    return `${prefix}/${slug}/`;
+  // The site's three menus; the report's own type decides which one is lit.
+  const currentSection = { note: 'analysis', research: 'analysis', basics: 'basics', daily: 'market', weekly: 'market' }[active] || '';
+  function sectionPath(section) {
+    return section === 'home' ? homePath : `${homePath}${section}/`;
   }
   const BAR_H = 52;
   // One quiet line under the bar says what this site is to a reader who came
@@ -107,8 +106,7 @@
     spacer.removeAttribute('aria-hidden');
     spacer.appendChild(host);
     const root = host.attachShadow({ mode: 'open' });
-    const types = ['note', 'research', 'basics', 'daily', 'weekly'];
-    const currentType = types.includes(active) ? active : null;
+    const menu = section => `<a href="${sectionPath(section)}"${section === currentSection ? ' aria-current="true"' : ''}>${copy.menus[section]}</a>`;
     root.innerHTML = `
       <style>
         :host{all:initial;--shell-paper:#faf7f0;--shell-tint:#f0ebe1;--shell-ink:#172b41;--shell-muted:#59616a;--shell-line:#d9d2c5;--shell-gold:#785b32}
@@ -120,9 +118,9 @@
         a:hover,button:hover,summary:hover{background:var(--shell-tint)}
         a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--shell-gold);outline-offset:-2px}
         .home{font:700 19px/1 Georgia,serif;letter-spacing:-.02em}
-        .home-small{display:none}
-        .category{min-width:0;color:var(--shell-gold);border-left:1px solid var(--shell-line)}
-        .category span{overflow:hidden;text-overflow:ellipsis}
+        .menus{display:flex;gap:6px;margin-left:10px}
+        .menus a{padding:0 12px;font-size:15px}
+        .menus a[aria-current]{color:var(--shell-gold);box-shadow:inset 0 -2px var(--shell-gold)}
         .utilities{margin-left:auto;display:flex;gap:3px;align-items:center;flex:0 0 auto}
         .language{font-size:12px}
         button[hidden]{display:none}
@@ -137,29 +135,27 @@
         .intro a>span:first-child{overflow:hidden;text-overflow:ellipsis}
         .intro a>span+span{font:500 12.5px/1 system-ui,'Noto Sans KR',sans-serif;color:var(--shell-muted)}
         @media(min-width:1024px){.home{font-size:23px}}
+        @media(max-width:760px){.menus{display:none}}
         @media(max-width:600px){
-          .inner{gap:3px;padding:0 5px}
-          a,button,summary{padding-inline:5px;font-size:12px}
-          .home{font:650 12px/1.2 system-ui,sans-serif}
-          .home-wide{display:none}.home-small{display:inline}
+          .inner{gap:3px;padding:0 6px}
+          a,button,summary{padding-inline:6px;font-size:13px}
           .utilities{gap:0}
           .search svg{display:none}
           .intro a{padding:0 14px}
         }
       </style>
       <nav class="bar" aria-label="${copy.navLabel}"><div class="inner">
-        <a class="home" href="${homePath}" aria-label="${copy.home}"><span class="home-wide">Snowshagal</span><span class="home-small">${copy.home}</span></a>
-        ${currentType ? `<a class="category" href="${categoryPath(currentType)}" aria-current="true"><span>${copy[currentType]}</span></a>` : ''}
+        <a class="home" href="${homePath}" aria-label="Snowshagal ${copy.menus.home}">Snowshagal</a>
+        <div class="menus">${['market', 'analysis', 'basics'].map(menu).join('')}</div>
         <div class="utilities">
           <button type="button" data-library-current hidden></button>
           <button class="search" id="report-search-trigger" type="button" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>${copy.search}</span></button>
           <a class="language" id="report-language-switch" href="${targetLocale === 'en' ? '/en/' : '/'}" aria-label="${copy.switchLabel}">${copy.switchText}</a>
           <details><summary>${copy.more}</summary>
             <div class="other-links">
-              ${types.filter(type => type !== currentType).map(type => `<a href="${categoryPath(type)}">${copy[type]}</a>`).join('')}
-              <a href="${marketPath}">${copy.market}</a><a href="${disclosuresPath}">${copy.disclosures}</a><a href="${calendarPath}">${copy.calendar}</a>
-              <a href="${homePath}tools/">${locale === 'en' ? 'Currency Tools' : '환율 도구'}</a>
               <a href="${homePath}#my-library" data-library-open aria-haspopup="dialog">${locale === 'en' ? 'Saved' : '저장한 글'}</a>
+              <a href="${homePath}tools/">${locale === 'en' ? 'Currency Tools' : '환율 도구'}</a>
+              <a href="${homePath}about/">${locale === 'en' ? 'About' : '소개'}</a>
             </div>
           </details>
         </div>
@@ -170,16 +166,16 @@
       searchTrigger.focus({ preventScroll: true });
       openReportSearch(searchTrigger);
     });
-    const menu = root.querySelector('details');
-    menu?.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !menu.open) return;
+    const more = root.querySelector('details');
+    more?.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !more.open) return;
       event.preventDefault();
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
+      more.open = false;
+      more.querySelector('summary')?.focus();
     });
     // A tap anywhere outside the menu closes it (the menu lives in a shadow root).
     document.addEventListener('click', event => {
-      if (menu?.open && !event.composedPath().includes(menu)) menu.open = false;
+      if (more?.open && !event.composedPath().includes(more)) more.open = false;
     });
 
     const languageLink = root.getElementById('report-language-switch');
@@ -188,6 +184,39 @@
     });
     void resolveReportLanguageLink(languageLink);
     window.READER_LIBRARY?.connectReport(root, fetchAllPosts());
+  }
+
+  // The same four tabs every other page has at the bottom of a phone screen.
+  // The host sits after the footer and keeps the bar's height free there.
+  function mountBottomBar() {
+    if (document.getElementById('mrs-bar-host')) return;
+    // Nine weeklies of summer 2026 have page buttons of their own down there.
+    if (document.querySelector('.pagenav,.tocbtn')) return;
+    const host = document.createElement('div');
+    host.id = 'mrs-bar-host';
+    shellHosts.push(host);
+    applyShellTheme();
+    host.style.setProperty('flex', '0 0 100%', 'important');
+    document.body.appendChild(host);
+    const root = host.attachShadow({ mode: 'open' });
+    const icons = {
+      home: '<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-6h6v6"/>',
+      market: '<path d="M3 3v18h18M6 16l5-5 4 2 6-7m-5 0h5v5"/>',
+      analysis: '<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 11l2-2 2 1 2-3"/>',
+      basics: '<path d="M12 20a9 9 0 0 0-9-3V5a9 9 0 0 1 9 3 9 9 0 0 1 9-3v12a9 9 0 0 0-9 3zm0 0V8"/>'
+    };
+    root.innerHTML = `
+      <style>
+        :host{all:initial;display:none;--paper:#faf7f0;--tint:#f0ebe1;--muted:#59616a;--line:#d9d2c5;--gold:#785b32}
+        :host([data-theme="dark"]){--paper:#121c28;--tint:#202e3d;--muted:#adb7bf;--line:#354452;--gold:#d6bd91}
+        @media(max-width:760px){:host{display:block;height:calc(59px + env(safe-area-inset-bottom,0px));background:var(--tint)}}
+        @media print{:host{display:none}}
+        nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px env(safe-area-inset-bottom,0px);background:var(--paper);border-top:1px solid var(--line)}
+        a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;color:var(--muted);font:600 12.5px/1.2 system-ui,'Noto Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+        a[aria-current]{color:var(--gold);background:var(--tint)}
+        a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+      </style>
+      <nav aria-label="${copy.barLabel}">${Object.keys(icons).map(section => `<a href="${sectionPath(section)}"${section === currentSection ? ' aria-current="true"' : ''}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[section]}</svg><span>${copy.menus[section]}</span></a>`).join('')}</nav>`;
   }
 
   function openReportSearch(trigger) {
@@ -1054,6 +1083,7 @@
 
   function mount() {
     mountReportNav();
+    mountBottomBar();
     mountDiscovery();
     mountShare();
     mountComments();

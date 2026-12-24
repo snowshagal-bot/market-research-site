@@ -58,13 +58,6 @@
     note: 'INVESTMENT INSIGHTS'
   };
 
-  document.querySelectorAll('[data-nav-category]').forEach((link) => {
-    const current = link.dataset.navCategory === category;
-    link.classList.toggle('active', current);
-    if (current) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-
   if (!posts.length) {
     if (featuredSection) featuredSection.hidden = true;
     if (archiveSection) archiveSection.hidden = false;

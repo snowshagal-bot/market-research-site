@@ -26,7 +26,6 @@ test('homepage exposes category state and has no placeholder footer links', asyn
   assert.match(html, /data-filter="all" aria-pressed="true"/);
   assert.equal((html.match(/data-filter="(?:daily|weekly|research|basics|note)" aria-pressed="false"/g) || []).length, 5);
   assert.match(script, /setAttribute\('aria-pressed',String\(selected\)\)/);
-  assert.match(script, /setAttribute\('aria-current','page'\)/);
   assert.doesNotMatch(html, /<footer[\s\S]*?href="#"/);
   assert.match(html, /<footer[\s\S]*?href="\/about\/">소개<\/a>/);
   assert.doesNotMatch(html, /<footer[\s\S]*?>Tistory</);
@@ -44,12 +43,11 @@ test('shared report shell reuses site theme and exposes accessible comment field
   const script = await read('assets/report-shell.js');
   assert.match(script, /localStorage\.getItem\('site-theme'\)/);
   assert.match(script, /host\.dataset\.theme = theme/);
-  assert.match(script, /href="\$\{categoryPath\(currentType\)\}" aria-current="true"/);
-  assert.equal((script.match(/aria-current="true"/g) || []).length, 1);
+  assert.match(script, /section === currentSection \? ' aria-current="true"'/);
+  assert.equal((script.match(/aria-current="true"/g) || []).length, 2, 'the bar and the phone tabs');
   assert.match(script, /nickname: '닉네임'/);
   assert.match(script, /password: '삭제용 비밀번호'/);
   assert.match(script, /body: '댓글을 입력하세요\.'/);
-  assert.match(script, /research: '리서치'/);
   assert.match(script, /aria-label="\$\{copy\.nickname\}"/);
   assert.match(script, /aria-label="\$\{copy\.password\}"/);
   assert.match(script, /aria-label="\$\{copy\.body\}"/);

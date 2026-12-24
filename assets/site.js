@@ -30,7 +30,6 @@
 
   const themeBtn = document.querySelector('[data-theme-toggle]');
   const languageLinks = Array.from(document.querySelectorAll('[data-language-choice]'));
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-category]'));
   const listedTypes = [...coreTypes];
   const postPublicationDate = post => String(post.registeredDate || post.registeredAt || '').slice(0, 10);
 
@@ -88,8 +87,9 @@
     const homeTheme = body.classList.contains('home-page');
     if(themeMeta) themeMeta.setAttribute('content', actual === 'dark' ? (homeTheme ? '#101722' : '#161816') : (homeTheme ? '#f7f4ec' : '#f5f0e6'));
     if(themeBtn){
-      themeBtn.setAttribute('aria-label', actual === 'dark' ? messages.themeLight : messages.themeDark);
-      themeBtn.textContent = actual === 'dark' ? '☀' : '◐';
+      const action = actual === 'dark' ? messages.themeLight : messages.themeDark;
+      themeBtn.setAttribute('aria-label', action);
+      themeBtn.textContent = themeBtn.classList?.contains('editorial-theme') ? action : actual === 'dark' ? '☀' : '◐';
     }
   }
   if (!reportSearchOnly) {
@@ -103,19 +103,6 @@
     applyTheme(next);
   });
 
-  function scrollActiveMobileNavIntoView(){
-    const quickNav = document.querySelector('.mobile-quick-nav');
-    if (!quickNav) return;
-    const activeItem = quickNav.querySelector('a.active, a[aria-current="page"]');
-    if (activeItem) {
-      const navRect = quickNav.getBoundingClientRect();
-      const itemRect = activeItem.getBoundingClientRect();
-      if (itemRect.left < navRect.left || itemRect.right > navRect.right) {
-        quickNav.scrollLeft = Math.max(0, (activeItem.offsetLeft + activeItem.offsetWidth / 2) - (quickNav.clientWidth / 2));
-      }
-    }
-  }
-
   languageLinks.forEach(link=>{
     const target = link.dataset.languageChoice;
     if(!localeApi?.validLanguages.includes(target)) return;
@@ -124,8 +111,6 @@
       try { localStorage.setItem('site-language', target); } catch (_) {}
     });
   });
-
-    scrollActiveMobileNavIntoView();
   }
 
   /* ==========================================================================
@@ -1099,13 +1084,6 @@
 
   function renderNavigation(){
     body.dataset.category = activeCategory;
-    navLinks.forEach(link => {
-      const current = link.dataset.navCategory === activeCategory;
-      link.classList.toggle('active', current);
-      if (current) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
-    });
-    scrollActiveMobileNavIntoView();
   }
 
   function renderArchiveIndex(){

@@ -177,8 +177,7 @@ test('notes category is a core category and visible across navigation', async ()
 
   assert.match(site, /const coreTypes = \['daily', 'weekly', 'research', 'note', 'basics'\];/);
   assert.match(site, /const validTypes = \['all', \.\.\.coreTypes\];/);
-  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
-  assert.match(shell, /href="\$\{categoryPath\(type\)\}">\$\{copy\[type\]\}/);
+  assert.match(shell, /note: 'analysis', research: 'analysis'/);
 });
 
 test('notes category is activated and promoted to core categories', async () => {
@@ -199,17 +198,14 @@ test('no note posts state exposes Investment Insights in KO and EN navs and in r
     read('functions/_middleware.js')
   ]);
 
+  // Insights and Research share the Analysis menu, and Insights has its own tab there.
   for (const [html, prefix] of [[koHome, ''], [enHome, '/en']]) {
     for (const selector of ['main-nav', 'mobile-quick-nav']) {
       const nav = new RegExp('<nav class="'+selector+'"[^>]*>([\\s\\S]*?)<\\/nav>').exec(html)[1];
-      assert.ok(nav.includes('data-nav-category="note" href="'+prefix+'/notes/"'));
-      assert.ok(nav.indexOf('data-nav-category="note"') < nav.indexOf('data-nav-category="research"'));
+      assert.ok(nav.includes('data-nav-section="analysis" href="'+prefix+'/analysis/"'));
     }
+    assert.ok(html.includes('href="'+prefix+'/notes/"'));
   }
-
-  // Core content stays accessible through the direct or secondary category link.
-  assert.match(shell, /const types = \['note', 'research', 'basics', 'daily', 'weekly'\]/);
-  assert.match(shell, /types\.includes\(active\) \? active : null/);
 
   // Dead gating removal check: no hasNotes or data-notes attribute in report-shell or middleware
   assert.doesNotMatch(shell, /hasNotes/);
