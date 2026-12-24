@@ -14,7 +14,7 @@
   const editorialBlurb = (post) => localeApi?.editorialBlurb?.(post) || '';
   const allPosts = Array.isArray(window.RESEARCH_POSTS) ? window.RESEARCH_POSTS : [];
   const posts = (localeApi?.sortPosts(localeApi?.localePosts(allPosts, lang)) || allPosts)
-    .filter((post) => post?.type === category);
+    .filter((post) => category === 'analysis' ? post?.type === 'note' || post?.type === 'research' : post?.type === category);
 
   function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, (character) => ({

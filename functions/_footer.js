@@ -28,7 +28,10 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
         research: 'Research',
         note: 'Investment Insights',
         basics: 'Market Basics',
+        analysis: 'Analysis',
+        guides: 'Data Guides',
         glossary: 'Glossary',
+        tools: 'Currency Tools',
         market: 'Market',
         marketArchive: 'Close Archive',
         marketSectors: 'Sectors &amp; Themes',
@@ -46,7 +49,10 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
         research: '리서치',
         note: '투자 인사이트',
         basics: '시장 입문',
+        analysis: '분석',
+        guides: '데이터 길라잡이',
         glossary: '용어 사전',
+        tools: '환율 도구',
         market: '마켓',
         marketArchive: '날짜별 마감 기록',
         marketSectors: '업종·테마',
@@ -83,9 +89,11 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
           <nav class="site-footer-nav" aria-label="${reportsNavAria}">
             <a href="${prefix}/daily/">${labels.daily}</a>
             <a href="${prefix}/weekly/">${labels.weekly}</a>
+            <a href="${prefix}/analysis/">${labels.analysis}</a>
             <a href="${prefix}/research/">${labels.research}</a>
             <a href="${prefix}/notes/">${labels.note}</a>
             <a href="${prefix}/basics/">${labels.basics}</a>
+            <a href="${prefix}/basics/#data-guides">${labels.guides}</a>
             <a href="${prefix}/basics/glossary/">${labels.glossary}</a>
           </nav>
         </div>
@@ -112,6 +120,7 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
           <p class="site-footer-heading" aria-hidden="true">${siteHeading}</p>
           <nav class="site-footer-nav" aria-label="${siteNavAria}">
             <a href="${prefix}/about/">${labels.about}</a>
+            <a href="${prefix}/tools/">${labels.tools}</a>
             <a href="mailto:contact@snowshagal.com">${labels.contact}</a>
             ${languageLink}
           </nav>

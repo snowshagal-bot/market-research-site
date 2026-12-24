@@ -1101,7 +1101,7 @@ export function applyMarketShell(shell, page) {
   const segment = page.canonical.split('/').filter(Boolean).at(-1);
   const active = segment === 'investor-flows' ? 'flows' : segment === 'sectors' ? 'sectors'
     : segment === 'archive' || ISO_DATE.test(segment) ? 'archive' : 'indicator';
-  out = out.replace(/<nav class="market-section-nav"[^>]*>[\s\S]*?<\/nav>/, () => globalThis.MARKET_UI.navigation(page.lang, active));
+  out = out.replace(/<nav class="market-section-nav[^>]*>[\s\S]*?<\/nav>/, () => globalThis.MARKET_UI.navigation(page.lang, active));
   // The dashboard script uses this list for its Daily-report links. These
   // server-rendered pages already have their links.
   out = out.replace(/<script src="\/data\/posts\.js"><\/script>\n?/, '');

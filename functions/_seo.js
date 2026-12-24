@@ -92,6 +92,21 @@ export const CATEGORY_LANDINGS = Object.freeze({
       heading: 'Investment Insights',
       lead: 'What market developments and new data mean for investors.'
     }
+  },
+  // Not a post type: Investment Insights and Research in one list.
+  analysis: {
+    ko: {
+      title: '한국 시장 분석: 투자 인사이트와 리서치 | Snowshagal',
+      description: '시장에서 논란이 되는 문제를 숫자로 따지는 투자 인사이트와 산업·정책을 길게 파고드는 리서치를 최신순으로 함께 보여 줍니다.',
+      heading: '분석',
+      lead: '그 숫자가 왜 나왔는지 따져 봅니다.'
+    },
+    en: {
+      title: 'Korean Market Analysis: Insights and Research | Snowshagal',
+      description: 'Investment Insights that test one market question with numbers, and in-depth Research on Korean industries and policy, newest first in one list.',
+      heading: 'Analysis',
+      lead: 'Why the numbers moved, one question at a time.'
+    }
   }
 });
 
@@ -100,8 +115,16 @@ export const CATEGORY_SLUGS = Object.freeze({
   weekly: 'weekly',
   research: 'research',
   basics: 'basics',
-  note: 'notes'
+  note: 'notes',
+  analysis: 'analysis'
 });
+
+const LANDING_POST_TYPES = Object.freeze({ analysis: ['note', 'research'] });
+
+/** Whether a landing lists the post: its own type, or both analytical types on /analysis/. */
+export function landingIncludes(type, post) {
+  return (LANDING_POST_TYPES[type] || [type]).includes(post?.type);
+}
 
 // Having a cover does not mean a card exists: composing one can fail, and
 // publishing continues without it. Only `shareCardImage`, written when a card
@@ -196,7 +219,7 @@ export function categoryLandingPath(type, lang = 'ko') {
 
 export function categoryLandingFromPath(pathname) {
   const normalized = `/${normalizeSitePath(pathname).replace(/\/+$/, '')}/`;
-  const match = normalized.match(/^\/(en\/)?(daily|weekly|research|basics|notes)\/$/i);
+  const match = normalized.match(/^\/(en\/)?(daily|weekly|research|basics|notes|analysis)\/$/i);
   if (!match) return null;
   const lang = match[1] ? 'en' : 'ko';
   const slug = match[2].toLowerCase();
@@ -206,7 +229,7 @@ export function categoryLandingFromPath(pathname) {
 
 export function categoryHasPosts(posts, type, lang) {
   return (Array.isArray(posts) ? posts : []).some((post) => (
-    post?.type === type
+    landingIncludes(type, post)
     && postLanguage(post) === lang
     && normalizeSitePath(post?.href)
   ));
@@ -732,7 +755,7 @@ export function categoryFeaturedCards(posts, type, lang, tagRegistry = null) {
     note: 'INVESTMENT INSIGHTS'
   };
   return (Array.isArray(posts) ? posts : [])
-    .filter((post) => postLanguage(post) === lang && post?.type === type && normalizeSitePath(post?.href))
+    .filter((post) => postLanguage(post) === lang && landingIncludes(type, post) && normalizeSitePath(post?.href))
     .sort((left, right) => {
       const byDate = String(right?.reportDate || right?.date || '').localeCompare(String(left?.reportDate || left?.date || ''));
       return byDate || String(right?.registeredAt || '').localeCompare(String(left?.registeredAt || ''));
@@ -772,7 +795,7 @@ export function categoryFeaturedCards(posts, type, lang, tagRegistry = null) {
 
 export function categoryArchiveLinks(posts, type, lang, tagRegistry = null) {
   return (Array.isArray(posts) ? posts : [])
-    .filter((post) => postLanguage(post) === lang && post?.type === type && normalizeSitePath(post?.href))
+    .filter((post) => postLanguage(post) === lang && landingIncludes(type, post) && normalizeSitePath(post?.href))
     .sort((left, right) => {
       const byDate = String(right?.reportDate || right?.date || '').localeCompare(String(left?.reportDate || left?.date || ''));
       return byDate || String(right?.registeredAt || '').localeCompare(String(left?.registeredAt || ''));
@@ -784,7 +807,7 @@ export function categoryArchiveLinks(posts, type, lang, tagRegistry = null) {
 
 export function categoryReportLinks(posts, type, lang, tagRegistry = null) {
   return (Array.isArray(posts) ? posts : [])
-    .filter((post) => postLanguage(post) === lang && post?.type === type && normalizeSitePath(post?.href))
+    .filter((post) => postLanguage(post) === lang && landingIncludes(type, post) && normalizeSitePath(post?.href))
     .sort((left, right) => {
       const byDate = String(right?.reportDate || right?.date || '').localeCompare(String(left?.reportDate || left?.date || ''));
       return byDate || String(right?.registeredAt || '').localeCompare(String(left?.registeredAt || ''));
@@ -850,7 +873,8 @@ export const CATEGORY_BREADCRUMB_NAMES = Object.freeze({
   weekly: { ko: '위클리', en: 'Weekly' },
   research: { ko: '리서치', en: 'Research' },
   basics: { ko: '시장 입문', en: 'Market Basics' },
-  note: { ko: '투자 인사이트', en: 'Investment Insights' }
+  note: { ko: '투자 인사이트', en: 'Investment Insights' },
+  analysis: { ko: '분석', en: 'Analysis' }
 });
 
 export function serializeJsonLd(data) {

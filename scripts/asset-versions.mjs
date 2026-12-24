@@ -140,11 +140,13 @@ export const STAMP_TARGETS = [
   'research/index.html',
   'basics/index.html',
   'notes/index.html',
+  'analysis/index.html',
   'en/daily/index.html',
   'en/weekly/index.html',
   'en/research/index.html',
   'en/basics/index.html',
-  'en/notes/index.html'
+  'en/notes/index.html',
+  'en/analysis/index.html'
 ];
 
 /**

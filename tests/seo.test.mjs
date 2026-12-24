@@ -139,7 +139,7 @@ test('repository post metadata references existing public report files without f
     `${PRODUCTION_ORIGIN}/tools/asian-currency-comparison/`,
     `${PRODUCTION_ORIGIN}/en/tools/asian-currency-comparison/`,
     ...Object.keys(CATEGORY_SLUGS).flatMap((type) => ['ko', 'en']
-      .filter((lang) => posts.some((post) => post.type === type && (post.lang === 'en' ? 'en' : 'ko') === lang))
+      .filter((lang) => posts.some((post) => (post.type === type || type === 'analysis' && ['note', 'research'].includes(post.type)) && (post.lang === 'en' ? 'en' : 'ko') === lang))
       .map((lang) => `${PRODUCTION_ORIGIN}${categoryLandingPath(type, lang)}`)),
     ...posts.map((post) => reportSiteUrl(post.href))
   ];

@@ -23,6 +23,26 @@ const icons = {
 };
 const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
 
+// The pages that share a menu entry, as tabs under the header. The market tabs
+// are in assets/market-ui.js, because the server draws them on its own pages.
+const tabGroups = {
+  analysis: {
+    label: { ko: '분석', en: 'Analysis' },
+    tabs: [['analysis', '/analysis/', '전체', 'All'], ['note', '/notes/', '투자 인사이트', 'Investment Insights'], ['research', '/research/', '리서치', 'Research']]
+  },
+  basics: {
+    label: { ko: '시장 입문', en: 'Market Basics' },
+    tabs: [['basics', '/basics/', '글', 'Articles'], ['guides', '/basics/#data-guides', '데이터 길라잡이', 'Data Guides'], ['glossary', '/basics/glossary/', '용어 사전', 'Glossary']]
+  }
+};
+
+export function sectionTabs(group, lang, current) {
+  const base = lang === 'en' ? '/en' : '';
+  return '<nav class="section-tabs" aria-label="'+tabGroups[group].label[lang]+'"><div class="section-tabs-inner">'
+    + tabGroups[group].tabs.map(([key, path, ko, en]) => '<a href="'+base+path+'"'+(key === current ? ' aria-current="page"' : '')+'>'+(lang === 'en' ? en : ko)+'</a>').join('')
+    + '</div></nav>';
+}
+
 export function editorialHeader(lang, pathname, current) {
   const en = lang === 'en';
   const base = en ? '/en' : '';

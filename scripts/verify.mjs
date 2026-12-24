@@ -260,18 +260,20 @@ runStep(3, 'Checking repository invariants & git diff whitespace checks', () => 
     }
   }
 
-  // C. 10 Category landing pages presence
+  // C. Category landing pages presence
   const categoryLandings = [
     'daily/index.html',
     'weekly/index.html',
     'research/index.html',
     'basics/index.html',
     'notes/index.html',
+    'analysis/index.html',
     'en/daily/index.html',
     'en/weekly/index.html',
     'en/research/index.html',
     'en/basics/index.html',
-    'en/notes/index.html'
+    'en/notes/index.html',
+    'en/analysis/index.html'
   ];
   for (const cFile of categoryLandings) {
     if (!fs.existsSync(path.join(rootDir, cFile))) {

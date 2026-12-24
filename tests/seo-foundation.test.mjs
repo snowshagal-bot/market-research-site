@@ -177,7 +177,8 @@ test('category lists contain only their locale and category and every link resol
   for (const type of Object.keys(CATEGORY_SLUGS)) {
     for (const lang of ['ko', 'en']) {
       const links = hrefs(categoryReportLinks(posts, type, lang));
-      const expected = posts.filter((post) => postLanguage(post) === lang && post.type === type);
+      const expected = posts.filter((post) => postLanguage(post) === lang
+        && (type === 'analysis' ? ['note', 'research'].includes(post.type) : post.type === type));
       assert.deepEqual(new Set(links), new Set(expected.map((post) => cleanReportHref(post.href))));
       for (const post of expected) await access(fileURLToPath(new URL(`../${post.href}`, import.meta.url)));
     }

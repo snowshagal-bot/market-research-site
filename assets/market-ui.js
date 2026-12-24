@@ -1,12 +1,12 @@
 (function (root) {
   const copy = {
     ko: {
-      navigation: '마켓 탐색', destinations: ['최근 마감', '투자자별 수급', '업종·테마', '시장 지표', '마감 기록'],
+      navigation: '마켓', tabs: ['오늘', '데일리', '위클리'], tools: ['마감 요약', '날짜별 기록', '투자자별 수급', '업종·테마', '공시', '캘린더'],
       quotes: '주요 해외 지표·환율', date: '관측일', recent: '최근 20개', all: '전체',
       net: '현물 순매수', flow: ['외국인', '기관', '개인']
     },
     en: {
-      navigation: 'Market navigation', destinations: ['Today', 'Investor Flows', 'Sectors & Themes', 'Indicators', 'Archive'],
+      navigation: 'Market', tabs: ['Today', 'Daily', 'Weekly'], tools: ['Close Summary', 'By Date', 'Investor Flows', 'Sectors & Themes', 'Disclosures', 'Calendar'],
       quotes: 'Global Markets & FX', date: 'Observation date', recent: 'Last 20', all: 'All',
       net: 'Net stock flows', flow: ['Foreign', 'Institutional', 'Retail']
     }
@@ -82,13 +82,37 @@
     return `<h4 class="subsection-title">${heading}</h4><div class="concentration-grid">${rows || `<p class="unit-note">${unavailable}</p>`}</div>`;
   }
 
+  // The six data pages, each with an icon and its name.
+  const tools = [
+    ['today', '/market/', 'M3 3v18h18M7 15l4-4 3 2 5-6'],
+    ['archive', '/market/archive/', 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2'],
+    ['flows', '/market/investor-flows/', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5.3a3 3 0 0 1 0 5.4M18 15.3c1.9.7 3 2.2 3 4.7'],
+    ['sectors', '/market/sectors/', 'M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z'],
+    ['disclosures', '/disclosures/', 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5'],
+    ['calendar', '/calendar/', 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4']
+  ];
+
+  function tabRow(lang, current) {
+    const base = lang === 'en' ? '/en' : '';
+    return '<div class="section-tabs-inner">'+['market', 'daily', 'weekly'].map((slug, i) => {
+      const here = (slug === 'market' ? 'today' : slug) === current;
+      return '<a href="'+base+'/'+slug+'/"'+(here ? ' aria-current="page"' : '')+'>'+escape(copy[lang].tabs[i])+'</a>';
+    }).join('')+'</div>';
+  }
+
+  /** Today · Daily · Weekly, for the Daily and Weekly lists. */
+  function tabs(lang, current) {
+    return '<nav class="section-tabs" aria-label="'+escape(copy[lang].navigation)+'">'+tabRow(lang, current)+'</nav>';
+  }
+
+  /** The same tabs and the data pages, for every market page. */
   function navigation(lang, current = 'today') {
-    const labels = copy[lang];
-    const base = lang === 'en' ? '/en/market/' : '/market/';
-    const paths = ['', 'investor-flows/', 'sectors/', 'archive/#indicators', 'archive/'];
-    const sections = ['today', 'flows', 'sectors', 'indicator', 'archive'];
-    return '<nav class="market-section-nav" aria-label="'+escape(labels.navigation)+'"><div class="market-wrap market-section-nav-inner">'
-      +paths.map((path, i) => '<a href="'+base+path+'"'+(sections[i] === current ? ' aria-current="true"' : '')+'>'+escape(labels.destinations[i])+'</a>').join('')
+    const base = lang === 'en' ? '/en' : '';
+    return '<nav class="market-section-nav section-tabs'+(current === 'today' ? ' is-today' : '')+'" aria-label="'+escape(copy[lang].navigation)+'">'+tabRow(lang, current)
+      +'<div class="market-wrap market-tools">'+tools.map(([key, path, icon], i) =>
+        '<a href="'+base+path+'"'+(key === current ? ' aria-current="page"' : '')+'>'
+        +'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg>'
+        +'<span>'+escape(copy[lang].tools[i])+'</span></a>').join('')
       +'</div></nav>';
   }
 
@@ -165,7 +189,7 @@
     guide.hidden = false;
   }
 
-  root.MARKET_UI = { navigation, tape, flowSummary, chartControls, marketCompanyIdentity, marketCompanyLabel, marketCompanyName, marketCompanyCredit, marketConcentration };
+  root.MARKET_UI = { tabs, navigation, tape, flowSummary, chartControls, marketCompanyIdentity, marketCompanyLabel, marketCompanyName, marketCompanyCredit, marketConcentration };
   if (typeof document !== 'undefined') {
     const ready = () => document.querySelectorAll('.indicator-chart').forEach(enhanceChart);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once:true });

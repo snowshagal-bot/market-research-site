@@ -6,7 +6,7 @@ const SITE_HOSTS = new Set(['snowshagal.com', 'www.snowshagal.com']);
 const PLAIN_HOST = /^(?:https?:)?\/\/([a-z\d.-]+)(?::\d+)?(?=[/?#]|$)/i;
 const BILINGUAL_HUBS = new Set(['/market/', '/basics/', '/daily/', '/notes/']);
 const REVIEW_HUBS = new Set([
-  ...BILINGUAL_HUBS, '/weekly/', '/research/', '/disclosures/', '/calendar/', '/about/',
+  ...BILINGUAL_HUBS, '/weekly/', '/research/', '/analysis/', '/disclosures/', '/calendar/', '/about/',
   '/basics/glossary/', '/market/archive/', '/market/sectors/', '/market/investor-flows/'
 ]);
 const PENDING_REPORTS = new Set(['/reports/basics-22-settlement']);

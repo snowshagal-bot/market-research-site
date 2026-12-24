@@ -4,6 +4,7 @@ import {
   categoryAlternateTags,
   categoryHasPosts,
   categoryLandingFromPath,
+  landingIncludes,
   categoryFeaturedCards,
   categoryArchiveLinks,
   categoryReportLinks,
@@ -464,7 +465,7 @@ export async function onRequest(context) {
       }
       if (posts && landing) {
         const categoryPosts = (Array.isArray(posts) ? posts : [])
-          .filter((p) => postLanguage(p) === landing.lang && p?.type === landing.type && normalizeSitePath(p?.href));
+          .filter((p) => postLanguage(p) === landing.lang && landingIncludes(landing.type, p) && normalizeSitePath(p?.href));
         body = replaceElementContentsById(body, 'category-featured-cards', categoryFeaturedCards(posts, landing.type, landing.lang, tags));
         body = replaceElementContentsById(body, 'category-report-list', categoryArchiveLinks(posts, landing.type, landing.lang, tags));
         if (landing.type === 'basics') {
@@ -506,7 +507,7 @@ export async function onRequest(context) {
     }
     if (posts && landing) {
       const categoryPosts = (Array.isArray(posts) ? posts : [])
-        .filter((p) => postLanguage(p) === landing.lang && p?.type === landing.type && normalizeSitePath(p?.href));
+        .filter((p) => postLanguage(p) === landing.lang && landingIncludes(landing.type, p) && normalizeSitePath(p?.href));
       const featuredCards = categoryFeaturedCards(posts, landing.type, landing.lang, tags);
       const archiveLinks = categoryArchiveLinks(posts, landing.type, landing.lang, tags);
       rewriter = rewriter

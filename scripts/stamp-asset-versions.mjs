@@ -24,7 +24,8 @@ const STATIC_TARGETS = STAMP_TARGETS.filter((t) =>
   !t.endsWith('weekly/index.html') &&
   !t.endsWith('research/index.html') &&
   !t.endsWith('basics/index.html') &&
-  !t.endsWith('notes/index.html')
+  !t.endsWith('notes/index.html') &&
+  !t.endsWith('analysis/index.html')
 );
 
 syncStaticFooters(root);
