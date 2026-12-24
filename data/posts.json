@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-24-note-2l352g",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T14:24:08.570Z",
+    "legacyImport": false,
+    "title": "Seoul jeonse deposits up 8.7%, nationwide 3.9%. Rents added 0.19 percentage points to inflation.",
+    "seoTitle": "Seoul Jeonse Up 8.7%: 2027 Outlook and Inflation Impact",
+    "subtitle": "",
+    "description": "Seoul apartment prices have fallen for four weeks, but jeonse deposits are up 8.7% in a year. Why they diverged, the 2027 outlook and the effect on inflation.",
+    "summary": "In the year through November 2026, jeonse deposits rose 8.7% in Seoul, 3.9% nationwide and 1.4% outside the capital region. Weekly Seoul apartment jeonse gains slowed from 0.31% in early July to 0.03% in December, and one forecast puts the 2027 rise at 3.7%. Seoul apartment completions fall to 14,615 in 2028. Rents contributed an estimated 0.19 pp to November's 2.8% inflation. The burden on Seoul tenants barely shows up in national inflation and could last through 2028 even if inflation eases.",
+    "tags": [
+      "korea",
+      "policy",
+      "real-estate",
+      "price"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/20261224_Investment_Insight_Seoul_Jeonse_Inflation_EN.html",
+    "translationGroup": "2026-12-24-note-118ozgv",
+    "coverImage": "covers/2026-12-24-note-2l352g.webp",
+    "shareCardImage": "covers/share/2026-12-24-note-2l352g.jpg",
+    "coverThumbnail": "covers/2026-12-24-note-2l352g-450.webp"
+  },
+  {
     "id": "2026-12-24-note-118ozgv",
     "type": "note",
     "typeLabel": "투자 인사이트",
