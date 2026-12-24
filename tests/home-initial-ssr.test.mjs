@@ -349,7 +349,7 @@ test('the lead uses the newest published eligible report in its own locale', asy
     assert.ok(edition.includes('<a class="feat-card" href="/'+path+'lead">'));
     assert.ok(edition.includes('<strong>Lead &lt;A&gt;</strong>'));
     assert.ok(edition.includes('<time datetime="2026-09-21">2026-09-21</time>'));
-    assert.match(edition, /12 min read|12분 읽기/);
+    assert.match(edition, /12 min read|12분/);
     assert.match(edition, /Fallback description/);
     assert.doesNotMatch(edition, /OTHER/);
   }

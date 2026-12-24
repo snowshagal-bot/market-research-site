@@ -64,7 +64,7 @@ test('featured covers use the stored image, load the first at once and the rest 
   const fixtures = [1, 2].map(n => ({ type: 'note', title: 'N'+n, href: `reports/n${n}.html`, coverImage: `covers/n${n}.webp`, coverThumbnail: `covers/n${n}-450.webp`, registeredAt: `2026-11-2${n}T12:00:00Z`, reportDate: `2026-11-2${n}`, readingMinutes: 9 }));
   const html = renderEdition(fixtures, 'ko');
   assert.deepEqual(cards(html), ['/reports/n2', '/reports/n1']);
-  assert.match(html, /<time datetime="2026-11-22">2026-11-22<\/time><span>9분 읽기<\/span>/);
+  assert.match(html, /<time datetime="2026-11-22">2026-11-22<\/time><span>9분<\/span>/);
   assert.match(html, /feat-cover-note"><img src="\/covers\/n2\.webp" srcset="\/covers\/n2-450\.webp 450w, \/covers\/n2\.webp 900w"[^>]*fetchpriority="high"/);
   assert.match(html, /<img src="\/covers\/n1\.webp"[^>]*loading="lazy"/);
 });

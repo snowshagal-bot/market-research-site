@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Static images and the deploy-time search slices (data/search-shards) skip Pages Functions (docs/DEPLOYMENT.md). Other scripts, styles and data stay included so the admin host policy in functions/_middleware.js still applies to them.",
+  "description": "Static images and the deploy-time search slices (data/search-shards) and the site's own font files skip Pages Functions (docs/DEPLOYMENT.md). Other scripts, styles and data stay included so the admin host policy in functions/_middleware.js still applies to them.",
   "include": ["/*"],
-  "exclude": ["/covers/*", "/report-images/*", "/assets/brand/*", "/assets/social/*", "/data/search-shards/*"]
+  "exclude": ["/covers/*", "/report-images/*", "/assets/brand/*", "/assets/social/*", "/data/search-shards/*", "/assets/fonts/*"]
 }

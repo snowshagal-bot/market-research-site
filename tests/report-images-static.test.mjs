@@ -180,6 +180,6 @@ test('_routes.json keeps static images off Functions and everything else on', ()
     // Nothing under an excluded folder may need a Function, a script or the admin host policy.
     assert.ok(!existsSync(new URL(`functions/${dir}`, ROOT)), `functions/${dir} would be skipped`);
     const files = readdirSync(new URL(`${dir}/`, ROOT), { recursive: true }).filter(name => /\.[a-z0-9]+$/i.test(name));
-    for (const name of files) assert.match(name, /\.(?:webp|jpe?g|png|gif|svg|ico)$/i, `${dir}/${name}`);
+    for (const name of files) assert.match(name, /\.(?:webp|jpe?g|png|gif|svg|ico|woff2)$/i, `${dir}/${name}`);
   }
 });

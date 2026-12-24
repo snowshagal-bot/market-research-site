@@ -441,7 +441,7 @@ Reports carry most pictures as inline base64. The middleware moves every image o
 
 **After publishing or replacing a report with large inline images**, run the script, check `node scripts/extract-report-images.mjs --check`, and commit `report-images/` with `data/report-images.json`. The admin publisher does not run it: a Worker cannot hash a multi-megabyte report within the free CPU limit, and a separate bot commit would race the publisher's `force: false` ref update. Recent Daily reports have no images above the threshold.
 
-`_routes.json` excludes only image folders (`/covers/*`, `/report-images/*`, `/assets/brand/*`, `/assets/social/*`). Scripts, styles and `/data/*` stay on Functions so the admin-host allow-list in the middleware still applies to them. Excluded paths no longer receive the middleware's Preview `X-Robots-Tag` header.
+`_routes.json` excludes only image and font folders (`/covers/*`, `/report-images/*`, `/assets/brand/*`, `/assets/social/*`, `/assets/fonts/*`). Scripts, styles and `/data/*` stay on Functions so the admin-host allow-list in the middleware still applies to them. Excluded paths no longer receive the middleware's Preview `X-Robots-Tag` header.
 
 ### Market data edge cache and D1 reads
 

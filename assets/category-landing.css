@@ -21,7 +21,7 @@
   max-width: 780px;
   margin: 0;
   color: var(--ink);
-  font-family: Georgia, 'Noto Serif KR', serif;
+  font-family: var(--ed-serif, Georgia, 'Noto Serif KR', serif);
   font-size: clamp(28px, 4.4vw, 48px);
   font-weight: 600;
   line-height: 1.2;
@@ -271,7 +271,7 @@
 
 .category-featured-title {
   margin: 12px 0 0;
-  font-family: Georgia, 'Noto Serif KR', serif;
+  font-family: var(--ed-serif, Georgia, 'Noto Serif KR', serif);
   font-size: clamp(20px, 2vw, 25px);
   font-weight: 600;
   line-height: 1.32;

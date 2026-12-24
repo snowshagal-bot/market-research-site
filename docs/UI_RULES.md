@@ -67,22 +67,25 @@ The current category should have a clear but restrained active state. The report
 
 English report pages use the same isolated top bar with English category and comment copy. Their KO/EN switch should prefer a matching `translationGroup` report and fall back to the selected locale homepage when no counterpart exists.
 
-## Snowshagal homepage hero
+## Homepage
 
-The homepage opens with the Snowshagal brand rather than a rotating post or a generic research-archive title.
+Five blocks and nothing else, in this order. `assets/home-editorial.js` draws the reports for the server and the browser alike.
 
-- keep `SNOWSHAGAL` visually primary and treat `MARKET RESEARCH` as a small descriptor;
-- preserve the Korean headline `하루의 움직임에서, 다음 흐름까지.`; supporting copy describes connecting prices, flows, rates and currencies, with matching English copy;
-- use the owner-approved research-desk watercolor (`snowshagal-research-desk.webp`) once in the brand hero, with ivory negative space, printed research charts and an annotating hand; no repeated watercolor decoration in the data or report sections;
-- avoid photorealistic winter/travel imagery and avoid decorative red/blue finance colors outside actual data;
-- on desktop, keep the copy readable on the left and let the illustration breathe across the right side;
-- at 320–480px, show the headline and supporting copy first, then continue the artwork below as a deliberate mobile composition rather than a scaled desktop spread;
-- keep Daily / Weekly / Investment Insights / Research as concise hero entry points, while Market Basics remains in the main navigation and archive;
-- the second hero slide shows the newest same-locale report in each of those four categories with its real cover thumbnail and a direct reading link; the latest-reports grid follows the same four-category selection;
-- do not repeat the removed Daily/reading-guide editorial block between the market strip and latest reports;
-- the latest report cards must continue to render from localized post data and may use the existing optional `coverImage` or a restrained CSS fallback;
-- card and preview copy (HOME latest cards, Latest Research slide, category featured cards and archive rows, calendar preview, Related Reading) is the editorial blurb from `assets/locale.js` `editorialBlurb()`: `summary`, else `description`, else nothing. `subtitle` and the Daily `takeaway` never stand in for it, and without a blurb the element is left out rather than rendered empty or filled with a category sentence;
-- respect `prefers-reduced-motion` and keep hover movement subtle.
+1. The one-line introduction (`brandCopy`) with a link to About. On desktop it stands in the masthead.
+2. One market line, a single link to `/market/`: KOSPI and USD/KRW, each with its own date. Where the text is too large for two figures the second drops out. A status line appears under it only when the KRX is closed or the close on screen is older than expected. The day's one-liner (`takeaway`) stands on `/market/`, not here.
+3. 대표 리포트: the newest four Insights and the newest Research. Swipe on phones, with the next card showing at the edge; arrows on desktop. It never moves by itself. The frame crops a cover to its chart, because its small text cannot be read at that size.
+4. 최신 글: five posts per tab (전체, 리서치, 인사이트, 입문, 데일리). 전체 leaves out the five above; 데일리 includes 위클리. Every list is in the HTML; a tab only shows it.
+5. 전체 글에서 찾기: the archive with its filters, folded. `?category=` and `#archive-heading` open it.
+
+A notice, when one is posted, stands between 2 and 3.
+
+- The hidden `h1` names the site; section headings are 17px on phones, list titles 15px, dates 12px.
+- Card and preview copy is the editorial blurb from `assets/locale.js` `editorialBlurb()`: `summary`, else `description`, else nothing. `subtitle` and the Daily `takeaway` never stand in for it, and without a blurb the element is left out.
+- Respect `prefers-reduced-motion` and keep hover movement subtle.
+
+## Korean heading font
+
+Korean pages load Noto Serif KR 700 from `assets/fonts` for headings, so a title does not mix the phone's own fonts. The common file (about 110 KB) holds the 732 syllables used in titles and summaries on 2026-12-24; the second (about 240 KB) has the rest of KS X 1001 and loads only when a page needs one of them. File names are cached for a year: give a changed file a new name.
 
 ## One name per page
 
@@ -90,6 +93,7 @@ A page has one public name everywhere: 용어 사전 / Glossary, 캘린더 / Cal
 
 ## Homepage archive
 
+- the archive opens from a folded line at the end of the homepage;
 - on desktop, use a restrained two-column editorial layout: the recent-report list takes the flexible main column and a 270–300px category index sits alongside it;
 - calculate category counts from the loaded post data, including explicit zero counts, and reuse the existing `?category=` navigation;
 - keep report rows compact and omit empty subtitle markup so missing subtitles do not create artificial space;
