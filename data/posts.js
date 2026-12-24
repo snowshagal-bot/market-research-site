@@ -460,7 +460,7 @@ window.RESEARCH_POSTS = [
     "registeredDate": "2026-12-21",
     "registeredAt": "2026-12-21T08:48:40.800Z",
     "legacyImport": false,
-    "title": "KOSPI climbs 2.72%; Hyundai Motor up 15%, Samsung Electronics up 4%; institutions buy a net ₩1.3tn",
+    "title": "KOSPI climbs 2.72%Hyundai Motor up 15% Samsung Electronics up 4%Institutions buy a net ₩1.3tn",
     "subtitle": "",
     "description": "The KOSPI closed up 2.72% at 5,290.34. Hyundai Motor jumped 15.23%, chipmakers gained ground in the afternoon, and institutions bought a net ₩1.2962tn.",
     "summary": "After Micron fell 6.22% and the Philadelphia Semiconductor Index rose just 0.14% on Dec. 18, the KOSPI opened up 1.21%, held above Friday’s close and ended up 2.72% at 5,290.34. Hyundai Motor jumped 15.23% after Kia outlined its CES robotics plans. Samsung Electronics and SK hynix extended gains in the afternoon. Chip exports rose 237.3% year over year on Dec. 1–20. Preliminary flows: institutions bought a net ₩1.2962tn; foreign investors sold a net ₩421bn, their 12th straight session.",
@@ -1274,7 +1274,7 @@ window.RESEARCH_POSTS = [
       "korea",
       "market-basic"
     ],
-    "readingMinutes": 10,
+    "readingMinutes": 5,
     "href": "reports/basics-33-covered-call-etf.html",
     "coverImage": "covers/2026-12-16-weekly-50v12i.webp",
     "shareCardImage": "covers/share/2026-12-16-weekly-50v12i.jpg",
