@@ -1,7 +1,7 @@
 // One line says what the site is, wherever the site introduces itself.
 export const brandCopy = {
-  ko: { tagline: '종목 추천 대신, 시장을 읽는 법', mobileTagline: '종목 추천 대신, 시장을 읽는 법' },
-  en: { tagline: 'MARKET DATA · ECONOMIC ANALYSIS', mobileTagline: 'KOREAN MARKET DATA · ECONOMIC ANALYSIS' }
+  ko: '종목 추천 대신, 시장을 읽는 법',
+  en: 'How to read the market, not what to buy'
 };
 
 // Three menus. Everything else sits one tap inside one of them, as tabs.
@@ -43,7 +43,6 @@ export function editorialHeader(lang, pathname) {
   const en = lang === 'en';
   const base = en ? '/en' : '';
   const home = base + '/';
-  const brand = brandCopy[lang];
   const local = pathname.slice(base.length) || '/';
   const section = sections.find(([, pattern]) => pattern.test(local))?.[0];
   const alternate = (en ? '' : '/en') + local;
@@ -57,7 +56,7 @@ export function editorialHeader(lang, pathname) {
   <div class="site-wrap editorial-masthead">
     <a class="editorial-wordmark" href="${home}" aria-label="Snowshagal Market Research">
       <span class="editorial-brand-lockup"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256"><strong>Snowshagal</strong></span>
-      <small><span class="editorial-tagline-desktop">${brand.tagline}</span><span class="editorial-tagline-mobile">${brand.mobileTagline}</span></small>
+      <small>${brandCopy[lang]}</small>
     </a>
     <div class="header-actions editorial-actions">
       <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="${en ? 'Search' : '검색'}">${icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>')}<span>${en ? 'Search' : '검색'}</span></button>

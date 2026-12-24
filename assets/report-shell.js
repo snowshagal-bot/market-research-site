@@ -32,8 +32,8 @@
   const BAR_H = 52;
   // One quiet line under the bar says what this site is to a reader who came
   // straight from search. It scrolls away with the bar.
-  const INTRO = locale === 'en' ? '' : '종목 추천 대신, 시장을 읽는 법';
-  const INTRO_H = INTRO ? 40 : 0;
+  const INTRO = locale === 'en' ? 'How to read the market, not what to buy' : '종목 추천 대신, 시장을 읽는 법';
+  const INTRO_H = 40;
   const HEAD_H = BAR_H + INTRO_H;
   function cleanReportUrl(href) {
     const str = String(href || '').trim();
@@ -159,7 +159,7 @@
             </div>
           </details>
         </div>
-      </div></nav>${INTRO ? `<div class="intro"><a href="/about/"><span>${INTRO}</span><span>소개 ›</span></a></div>` : ''}`;
+      </div></nav><div class="intro"><a href="${homePath}about/"><span>${INTRO}</span><span>${locale === 'en' ? 'About' : '소개'} ›</span></a></div>`;
 
     const searchTrigger = root.getElementById('report-search-trigger');
     searchTrigger?.addEventListener('click', () => {

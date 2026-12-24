@@ -10,7 +10,7 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
   const homePath = isEn ? '/en/' : '/';
   const feedHref = isEn ? '/en/rss.xml' : '/rss.xml';
 
-  const tagline = isEn ? 'A clearer read on the market.' : '종목 추천 대신, 시장을 읽는 법. 한국 경제를 더 알고 싶은 사람을 위한 리서치.';
+  const tagline = isEn ? 'How to read the market, not what to buy. Research on the Korean economy and markets.' : '종목 추천 대신, 시장을 읽는 법. 한국 경제를 더 알고 싶은 사람을 위한 리서치.';
   const reportsHeading = isEn ? 'Reports' : '리포트';
   const marketHeading = isEn ? 'Market' : '마켓';
   const siteHeading = isEn ? 'Site' : '사이트';

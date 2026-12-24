@@ -277,11 +277,10 @@ test('the top bar spacer is in the first HTML, so the report never drops when th
   const shellSource = await read('assets/report-shell.js');
   const barHeight = Number(shellSource.match(/const BAR_H = (\d+);/)?.[1]);
   assert.equal(barHeight, 52);
-  // Korean reports carry the 40 px line that introduces the site under the bar.
-  assert.match(shellSource, /const INTRO_H = INTRO \? 40 : 0;\s*const HEAD_H = BAR_H \+ INTRO_H;/);
-  assert.deepEqual({ ...REPORT_HEAD_HEIGHT }, { ko: barHeight + 40, en: barHeight });
-  assert.match(reportNavSpacer('en'), /height:52px!important/);
-  const spacer = reportNavSpacer('ko');
+  // Reports carry the 40 px line that introduces the site under the bar.
+  assert.match(shellSource, /const INTRO_H = 40;\s*const HEAD_H = BAR_H \+ INTRO_H;/);
+  assert.equal(REPORT_HEAD_HEIGHT, barHeight + 40);
+  const spacer = reportNavSpacer();
   assert.match(spacer, /height:92px!important/);
   assert.match(spacer, /^<div id="mrs-nav-spacer" aria-hidden="true"/);
 
@@ -318,7 +317,7 @@ test('the streaming middleware prepends the same spacer to <body>', async () => 
   };
   try {
     await render(POST, withHead(''));
-    assert.deepEqual(prepended, [[reportNavSpacer('ko'), { html: true }]]);
+    assert.deepEqual(prepended, [[reportNavSpacer(), { html: true }]]);
     assert.equal(appended.length, 1);
     assert.match(appended[0], /<script src="\/assets\/report-shell\.js/);
   } finally {

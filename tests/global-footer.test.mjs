@@ -41,7 +41,7 @@ test('siteFooter("en") generates canonical English footer markup with correct na
   assert.match(footer, /<footer id="site-footer" class="footer site-footer">/);
   assert.match(footer, /<a class="footer-brand site-footer-brand" href="\/en\/" aria-label="Snowshagal Market Research">/);
   assert.match(footer, /<img class="footer-brand-owl site-footer-brand-owl" src="\/assets\/brand\/snowshagal-owl\.webp" alt="" width="232" height="256" loading="lazy" aria-hidden="true">/);
-  assert.match(footer, /<p class="footer-tagline site-footer-tagline">A clearer read on the market\.<\/p>/);
+  assert.match(footer, /<p class="footer-tagline site-footer-tagline">How to read the market, not what to buy\. Research on the Korean economy and markets\.<\/p>/);
 
   // Nav Groups
   assert.match(footer, /<p class="site-footer-heading" aria-hidden="true">Reports<\/p>/);
@@ -128,7 +128,7 @@ test('middleware injects footer CSS into head and siteFooter into body for repor
   const enBody = await enRes.text();
   assert.match(enBody.split('</head>')[0], /<style id="site-footer-css">[\s\S]*?<\/style>/);
   assert.match(enBody, /<footer id="site-footer" class="footer site-footer">[\s\S]*?<\/footer>[\s\S]*?<script src="\/assets\/locale\.js/);
-  assert.match(enBody, /A clearer read on the market\./);
+  assert.match(enBody, /How to read the market, not what to buy\. Research on the Korean economy and markets\./);
 });
 
 test('report-shell.js defines appendBeforeGlobalFooter and mounts discovery, share, and comments before site-footer', async () => {
