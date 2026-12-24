@@ -382,5 +382,11 @@ window.TAG_REGISTRY = {
     "en": "Capital Reduction",
     "group": "company-policy",
     "custom": true
+  },
+  "real-estate": {
+    "ko": "부동산",
+    "en": "Real estate",
+    "group": "market",
+    "custom": true
   }
 };

@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-24-note-118ozgv",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T14:20:08.077Z",
+    "legacyImport": false,
+    "title": "서울 전세 8.7% 상승, 전국은 3.9%. 전월세가 올린 물가는 0.19%p.",
+    "seoTitle": "서울 전세 8.7% 상승, 내년 전망과 물가 영향",
+    "subtitle": "",
+    "description": "서울 아파트값은 4주째 내렸지만 전세는 98주째 올랐다. 1년 상승률은 서울 8.7%, 전국 3.9%다. 집값과 전세가 다르게 움직이는 이유와 내년 서울 전세 전망, 2028년 입주 물량, 전월세가 물가와 금리에 주는 영향을 정리했다.",
+    "summary": "2026년 11월까지 1년 동안 서울 전세는 8.7%, 전국은 3.9%, 비수도권은 1.4% 올랐다. 서울 아파트 전세의 주간 상승률은 7월 첫째 주 0.31%에서 12월 셋째 주 0.03%로 낮아졌고, 주택산업연구원은 내년 서울 전세가 3.7% 오른다고 전망했다. 서울 아파트 입주는 2028년에 1만4,615가구까지 줄어든다. 2025년 기준 소비자물가에서 전월세가 올린 몫은 2.8% 가운데 0.19%p다. 서울의 전세 부담은 전국 물가에 잘 드러나지 않으며, 내년에 물가상승률이 낮아지더라도 2028년까지 이어질 수 있다.",
+    "tags": [
+      "korea",
+      "policy",
+      "real-estate",
+      "price"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/20261224_Investment_Insight_Seoul_Jeonse_Inflation.html",
+    "coverImage": "covers/2026-12-24-note-118ozgv.webp",
+    "shareCardImage": "covers/share/2026-12-24-note-118ozgv.jpg",
+    "coverThumbnail": "covers/2026-12-24-note-118ozgv-450.webp"
+  },
+  {
     "id": "2026-12-24-daily-anubcg",
     "type": "daily",
     "typeLabel": "Daily",
