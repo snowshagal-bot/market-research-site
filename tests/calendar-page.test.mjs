@@ -24,8 +24,8 @@ test('Calendar pages expose canonical SEO, alternates, and secondary navigation'
   assert.match(en, /hreflang="en" href="https:\/\/snowshagal\.com\/en\/calendar\/"/);
 
   // Active navigation
-  assert.match(ko, /<a href="\/calendar\/" aria-current="page">경제 캘린더<\/a>/);
-  assert.match(en, /<a href="\/en\/calendar\/" aria-current="page">Economic calendar<\/a>/);
+  assert.match(ko, /<a href="\/calendar\/" aria-current="page">캘린더<\/a>/);
+  assert.match(en, /<a href="\/en\/calendar\/" aria-current="page">Calendar<\/a>/);
 
   // Script tags
   assert.match(ko, /<script src="\/assets\/calendar\.js(\?v=[a-f0-9]+)?"><\/script>/);

@@ -39,9 +39,8 @@ html[data-theme="dark"] .editorial-shell-page {
   width: min(calc(100% - 48px), 1180px);
 }
 .editorial-utility { border-bottom: 1px solid var(--ed-rule); }
-.editorial-utility-inner { display: flex; justify-content: space-between; align-items: center; min-height: 39px; }
-.editorial-utility-inner > p, .editorial-wordmark small {
-  margin: 0;
+.editorial-utility-inner { display: flex; justify-content: flex-end; align-items: center; min-height: 39px; }
+.editorial-wordmark small {
   color: var(--ed-muted);
   font-size: 10px;
   text-transform: uppercase;
@@ -181,6 +180,7 @@ html[data-theme="dark"] .editorial-shell-page {
 .editorial-home-page .today-strip-grid { gap: 5px; }
 .editorial-home-page .today-strip-grid > * { padding-top: 5px; padding-bottom: 5px; }
 .editorial-home-page .today-takeaway-row { margin-top: 5px; padding-top: 5px; }
+.home-intro { display: none; }
 .home-notice {
   display: flex;
   align-items: center;
@@ -222,6 +222,13 @@ html[data-theme="dark"] .editorial-shell-page {
   line-height: 1.16;
 }
 .edition-lead h2 { margin: 9px 0; font-size: clamp(23px, 3.2vw, 43px); overflow-wrap: anywhere; }
+html[lang="ko"] .editorial-wordmark small {
+  color: var(--ed-body);
+  font-family: var(--ed-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
 html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
 .edition-lead-summary {
   color: var(--ed-body);
@@ -294,7 +301,7 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .site-header.editorial-header { position: sticky; }
   .editorial-utility { border: 0; position: absolute; top: env(safe-area-inset-top, 0px); right: 7px; }
   .editorial-utility .editorial-utility-inner { width: auto; min-height: 55px; }
-  .editorial-utility-inner > p, .editorial-actions button span, .editorial-actions summary span { display: none; }
+  .editorial-actions button span, .editorial-actions summary span { display: none; }
   .editorial-actions { gap: 0; }
   .editorial-header .editorial-actions :is(button, a, summary) { min-height: 44px; min-width: 44px; padding-inline: 5px; }
   .editorial-masthead { padding: 5px 0 7px; justify-content: flex-start; }
@@ -304,6 +311,12 @@ html[lang="ko"] .edition-lead h2 { word-break: keep-all; line-height: 1.25; }
   .editorial-wordmark small { margin-top: 1px; font-size: 10px; line-height: 14px; letter-spacing: .04em; }
   .editorial-tagline-desktop { display: none; }
   .editorial-tagline-mobile { display: inline; }
+  /* On phones the line sits at the top of the homepage and scrolls away,
+     instead of taking height in the sticky header of every page. */
+  html[lang="ko"] .editorial-wordmark small { display: none; }
+  .home-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home-intro p { flex: 1; min-width: 0; margin: 0; color: var(--ed-body); font: 600 14px/1.4 var(--ed-serif); letter-spacing: -.01em; word-break: keep-all; }
+  .home-intro a { display: inline-flex; align-items: center; gap: 3px; min-height: 42px; padding-left: 12px; color: var(--ed-muted); font-size: 12.5px; white-space: nowrap; }
   .editorial-header .main-nav { display: none; }
   .editorial-header .mobile-quick-nav {
     display: grid;

@@ -1,10 +1,9 @@
 import { categoryLandingPath } from '../functions/_seo.js';
 
-export const BRAND_TAGLINE_HTML = 'KOREA MACRO &amp; MARKET RESEARCH';
-
+// One line says what the site is, wherever the site introduces itself.
 export const brandCopy = {
-  ko: { scope: '한국 증시 · 기업 · 거시경제', tagline: '데이터로 읽는 시장, 분석으로 보는 경제', mobileTagline: '한국 증시 데이터 · 경제 분석' },
-  en: { scope: 'KOREAN STOCKS, COMPANIES AND MACRO', tagline: 'MARKET DATA · ECONOMIC ANALYSIS', mobileTagline: 'KOREAN MARKET DATA · ECONOMIC ANALYSIS' }
+  ko: { tagline: '종목 추천 대신, 시장을 읽는 법', mobileTagline: '종목 추천 대신, 시장을 읽는 법' },
+  en: { tagline: 'MARKET DATA · ECONOMIC ANALYSIS', mobileTagline: 'KOREAN MARKET DATA · ECONOMIC ANALYSIS' }
 };
 
 const order = ['all', 'note', 'research', 'basics', 'daily', 'weekly', 'market'];
@@ -41,15 +40,14 @@ export function editorialHeader(lang, pathname, current) {
     return '<a'+category+state+' href="'+destination(key)+'"'+selected+'>'+ (mobile ? icon(icons[key]) : '') +'<span>'+label+'</span></a>';
   }).join('\n      ');
   const tools = [
-    ['/market/', en ? 'Market overview' : '마켓 요약'], ['/disclosures/', en ? 'Disclosures' : '공시'],
-    ['/calendar/', en ? 'Economic calendar' : '경제 캘린더'], ['/basics/glossary/', en ? 'Glossary' : '용어집'],
+    ['/weekly/', labels[lang][5]], ['/disclosures/', en ? 'Disclosures' : '공시'], ['/calendar/', en ? 'Calendar' : '캘린더'],
+    ['/basics/glossary/', en ? 'Glossary' : '용어 사전'],
     ['/basics/#data-guides', en ? 'Data guides' : '데이터 길라잡이'], ['/market/investor-flows/', en ? 'Investor flows' : '투자자별 수급'],
     ['/market/sectors/', en ? 'Sectors and themes' : '업종·테마'], ['/about/', en ? 'About' : '소개'],
-    ['/tools/', en ? 'Research Tools' : '리서치 도구']
+    ['/tools/', en ? 'Currency Tools' : '환율 도구']
   ];
   return `<header class="site-header editorial-header">
   <div class="editorial-utility"><div class="site-wrap editorial-utility-inner">
-    <p>${brand.scope}</p>
     <div class="header-actions editorial-actions">
       <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="${en ? 'Search' : '검색'}">${icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>')}<span>${en ? 'Search' : '검색'}</span></button>
       <a class="language-pill" data-language-choice="${en ? 'ko' : 'en'}" href="${alternate}" aria-label="${en ? '한국어로 보기' : 'Read in English'}">${en ? 'KO' : 'EN'}</a>
@@ -57,12 +55,11 @@ export function editorialHeader(lang, pathname, current) {
       <details class="editorial-more">
         <summary aria-label="${en ? 'More options' : '더보기'}">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}<span>${en ? 'More' : '더보기'}</span></summary>
         <div class="editorial-more-menu"><nav aria-label="${en ? 'More links' : '더보기 링크'}">
-          <a href="${destination('daily')}">${labels[lang][4]}</a><a href="${destination('weekly')}">${labels[lang][5]}</a>
           ${tools.map(([href, text]) => {
             const state = pathname === base+href ? ' aria-current="page"' : '';
             return '<a href="'+base+href+'"'+state+'>'+text+'</a>';
           }).join('\n          ')}
-        </nav><a class="editorial-library-link" data-library-open href="${home}#my-library" aria-haspopup="dialog">${en ? 'My Library' : '나의 서가'}</a></div>
+        </nav><a class="editorial-library-link" data-library-open href="${home}#my-library" aria-haspopup="dialog">${en ? 'Saved' : '저장한 글'}</a></div>
       </details>
     </div>
   </div></div>

@@ -10,7 +10,7 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
   const homePath = isEn ? '/en/' : '/';
   const feedHref = isEn ? '/en/rss.xml' : '/rss.xml';
 
-  const tagline = isEn ? 'A clearer read on the market.' : '시장을 읽어주는 사이트.';
+  const tagline = isEn ? 'A clearer read on the market.' : '종목 추천 대신, 시장을 읽는 법. 한국 경제를 더 알고 싶은 사람을 위한 리서치.';
   const reportsHeading = isEn ? 'Reports' : '리포트';
   const marketHeading = isEn ? 'Market' : '마켓';
   const siteHeading = isEn ? 'Site' : '사이트';
@@ -33,7 +33,7 @@ export function siteFooter(lang = 'ko', { reportTranslationHref = '' } = {}) {
         marketArchive: 'Close Archive',
         marketSectors: 'Sectors &amp; Themes',
         marketFlows: 'Investor Flows',
-        disclosures: 'Disclosure',
+        disclosures: 'Disclosures',
         calendar: 'Calendar',
         about: 'About',
         contact: 'Contact',

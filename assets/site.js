@@ -319,7 +319,7 @@
     error: 'Some results could not load.', retry: 'Try again', count: n => n+' results'
   } : {
     search: '통합 검색', field: '주제, 제목, 종목명 검색', close: '검색 닫기', exit: '닫기', clear: '검색어 지우기',
-    published: '발행', reportDate: '기준일', filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어집', market: '시장 데이터',
+    published: '발행', reportDate: '기준일', filters: '콘텐츠 유형', all: '전체', guides: '데이터 길라잡이', glossary: '용어 사전', market: '시장 데이터',
     tags: '추천 검색어', loading: '검색 중…', more: '리포트 본문 검색 중…', empty: '검색 결과가 없습니다.',
     error: '일부 검색 결과를 불러오지 못했습니다.', retry: '다시 시도', count: n => '검색 결과 '+n+'개'
   };

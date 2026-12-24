@@ -95,13 +95,19 @@ function insertAfterOpeningTag(body, tag, markup) {
 }
 
 /**
- * The 52 px space under the report top bar, in the first HTML. report-shell.js
+ * The space under the report top bar, in the first HTML. report-shell.js
  * used to insert it when it ran at the end of the body, so a visitor without
  * the script cached saw the report paint and then drop 52 px: the layout shift
  * Web Analytics recorded on report pages. The shell now reuses this node.
- * Keep the height equal to BAR_H in assets/report-shell.js.
+ * Keep the heights equal to HEAD_H in assets/report-shell.js: the 52 px bar
+ * and, on Korean reports, the 40 px line that introduces the site.
  */
-export const REPORT_NAV_SPACER = '<div id="mrs-nav-spacer" aria-hidden="true" style="display:block!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;margin:0!important;padding:0!important;border:0!important;flex:0 0 52px!important"></div>';
+export const REPORT_HEAD_HEIGHT = Object.freeze({ ko: 92, en: 52 });
+
+export function reportNavSpacer(lang) {
+  const height = `${REPORT_HEAD_HEIGHT[lang === 'en' ? 'en' : 'ko']}px`;
+  return `<div id="mrs-nav-spacer" aria-hidden="true" style="display:block!important;width:100%!important;height:${height}!important;min-height:${height}!important;max-height:${height}!important;margin:0!important;padding:0!important;border:0!important;flex:0 0 ${height}!important"></div>`;
+}
 
 
 /**
@@ -591,7 +597,7 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=e1f3f338cc" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=e170f8fc5c"${translationAttr}></script>${engagement}`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=787a07ff23"></script><script src="/assets/report-shell.js?v=bf89164e07" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=9e78019388"${translationAttr}></script>${engagement}`;
   const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the
@@ -652,7 +658,7 @@ export async function onRequest(context) {
       // Large inline images become files (functions/_report-images.js).
       body = await rewriteInlineImages(body, url.pathname, imageManifest);
       body = insertBeforeClosingTag(body, 'head', `${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`);
-      body = insertAfterOpeningTag(body, 'body', REPORT_NAV_SPACER);
+      body = insertAfterOpeningTag(body, 'body', reportNavSpacer(lang));
       body = insertBeforeClosingTag(body, 'body', `${readingNavigation}${footerMarkup}${shell}`);
       body = setHtmlLang(body, lang);
       body = appendGa4ToHtml(body, ga4);
@@ -722,7 +728,7 @@ export async function onRequest(context) {
       .on('body', {
         element(element) {
           element.onEndTag(end => { bodyClosed = end.name === 'body'; });
-          element.prepend(REPORT_NAV_SPACER, { html: true });
+          element.prepend(reportNavSpacer(lang), { html: true });
           element.append(`${readingNavigation}${footerMarkup}${shell}`, { html: true });
         }
       })

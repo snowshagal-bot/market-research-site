@@ -189,7 +189,7 @@ test('About is indexable and describes the archive in each language', async () =
   assert.match(ko, /<title>Snowshagal 소개 \| 한국 증시 데이터와 리서치<\/title>/);
   assert.match(ko, /rel="canonical" href="https:\/\/snowshagal\.com\/about\/"/);
   assert.match(ko, /<meta property="og:locale" content="ko_KR">/);
-  assert.match(ko, /거시경제와 금융시장, 산업과 정책의 연결고리를 분석합니다/);
+  assert.match(ko, /종목 추천 대신, 시장을 읽는 법\. 한국 경제를 더 알고 싶은 사람을 위한 리서치\./);
   assert.match(ko, /한 명의 운영자가 필명으로/);
 
   assert.match(en, /<title>About Snowshagal \| Korean Stock Market Data &amp; Research<\/title>/);

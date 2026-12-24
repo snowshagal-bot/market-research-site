@@ -5,7 +5,7 @@
   const targetLocale = locale === 'en' ? 'ko' : 'en';
   const localeApi = window.MARKET_LOCALE;
   const copy = locale === 'en' ? {
-    navLabel: 'Report site menu', search: 'Search', more: 'More', searchFailed: 'Search unavailable. Try again.', home: '← Home', market: 'Market', disclosures: 'Disclosure', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics', switchLabel: 'Read in Korean', switchText: 'KO',
+    navLabel: 'Report site menu', search: 'Search', more: 'More', searchFailed: 'Search unavailable. Try again.', home: '← Home', market: 'Market', disclosures: 'Disclosures', calendar: 'Calendar', daily: 'Daily', weekly: 'Weekly', research: 'Research', note: 'Investment Insights', basics: 'Market Basics', switchLabel: 'Read in Korean', switchText: 'KO',
     comments: 'Comments', write: 'Write a comment', close: 'Close', nickname: 'Nickname', password: 'Deletion password', body: 'Write a comment.', website: 'Website', noteText: 'No account required · The password is used only for deletion.', submit: 'Post comment', loading: 'Loading comments…', empty: 'No comments yet.', delete: 'Delete',
     loadError: 'Could not load comments.', dbTitle: 'Comments are being prepared', dbText: 'Comments will be available after the database is connected.', retry: 'Please try again later.', posting: 'Posting…', postError: 'Could not post the comment.', posted: 'Comment posted.', deletePrompt: 'Enter the deletion password.', deleteError: 'Could not delete the comment.',
     shareHeading: 'Share', sharePrompt: 'Share this report', shareAction: 'Share', shareCopy: 'Copy link',
@@ -31,6 +31,11 @@
     return `${prefix}/${slug}/`;
   }
   const BAR_H = 52;
+  // One quiet line under the bar says what this site is to a reader who came
+  // straight from search. It scrolls away with the bar.
+  const INTRO = locale === 'en' ? '' : '종목 추천 대신, 시장을 읽는 법';
+  const INTRO_H = INTRO ? 40 : 0;
+  const HEAD_H = BAR_H + INTRO_H;
   function cleanReportUrl(href) {
     const str = String(href || '').trim();
     const match = str.match(/^([^?#]*)([?#].*)?$/);
@@ -85,8 +90,8 @@
       else document.body.appendChild(spacer);
     }
     for (const [key, value] of Object.entries({
-      display: 'block', width: '100%', height: BAR_H + 'px', minHeight: BAR_H + 'px',
-      maxHeight: BAR_H + 'px', margin: '0', padding: '0', border: '0', flex: '0 0 ' + BAR_H + 'px'
+      display: 'block', width: '100%', height: HEAD_H + 'px', minHeight: HEAD_H + 'px',
+      maxHeight: HEAD_H + 'px', margin: '0', padding: '0', border: '0', flex: '0 0 ' + HEAD_H + 'px'
     })) spacer.style.setProperty(key, value, 'important');
 
     const host = document.createElement('div');
@@ -95,7 +100,7 @@
     applyShellTheme();
     const hostStyles = {
       all: 'initial', position: 'relative', display: 'block', width: '100%',
-      height: BAR_H + 'px', margin: '0', padding: '0', border: '0'
+      height: HEAD_H + 'px', margin: '0', padding: '0', border: '0'
     };
     for (const [key, value] of Object.entries(hostStyles)) host.style.setProperty(key, value, 'important');
 
@@ -127,6 +132,10 @@
         details>summary::-webkit-details-marker{display:none}
         .other-links{position:absolute;z-index:2;right:0;top:100%;width:max-content;max-width:min(250px,90vw);padding:4px 6px;background:var(--shell-paper);border:1px solid var(--shell-line);display:grid}
         .other-links a{white-space:normal}
+        .intro{height:40px;background:var(--shell-paper);border-bottom:1px solid var(--shell-line);color:var(--shell-ink)}
+        .intro a{display:flex;justify-content:space-between;gap:12px;width:min(1180px,100%);height:39px;min-height:0;margin:auto;padding:0 22px;font:600 14px/1.3 Georgia,'Noto Serif KR',serif;letter-spacing:-.01em}
+        .intro a>span:first-child{overflow:hidden;text-overflow:ellipsis}
+        .intro a>span+span{font:500 12.5px/1 system-ui,'Noto Sans KR',sans-serif;color:var(--shell-muted)}
         @media(min-width:1024px){.home{font-size:23px}}
         @media(max-width:600px){
           .inner{gap:3px;padding:0 5px}
@@ -135,6 +144,7 @@
           .home-wide{display:none}.home-small{display:inline}
           .utilities{gap:0}
           .search svg{display:none}
+          .intro a{padding:0 14px}
         }
       </style>
       <nav class="bar" aria-label="${copy.navLabel}"><div class="inner">
@@ -148,12 +158,12 @@
             <div class="other-links">
               ${types.filter(type => type !== currentType).map(type => `<a href="${categoryPath(type)}">${copy[type]}</a>`).join('')}
               <a href="${marketPath}">${copy.market}</a><a href="${disclosuresPath}">${copy.disclosures}</a><a href="${calendarPath}">${copy.calendar}</a>
-              <a href="${homePath}tools/">${locale === 'en' ? 'Research Tools' : '리서치 도구'}</a>
-              <a href="${homePath}#my-library" data-library-open aria-haspopup="dialog">${locale === 'en' ? 'My Library' : '나의 서가'}</a>
+              <a href="${homePath}tools/">${locale === 'en' ? 'Currency Tools' : '환율 도구'}</a>
+              <a href="${homePath}#my-library" data-library-open aria-haspopup="dialog">${locale === 'en' ? 'Saved' : '저장한 글'}</a>
             </div>
           </details>
         </div>
-      </div></nav>`;
+      </div></nav>${INTRO ? `<div class="intro"><a href="/about/"><span>${INTRO}</span><span>소개 ›</span></a></div>` : ''}`;
 
     const searchTrigger = root.getElementById('report-search-trigger');
     searchTrigger?.addEventListener('click', () => {

@@ -19,7 +19,7 @@ test('siteFooter("ko") generates canonical Korean footer markup with correct nav
   assert.match(footer, /<footer id="site-footer" class="footer site-footer">/);
   assert.match(footer, /<a class="footer-brand site-footer-brand" href="\/" aria-label="Snowshagal Market Research">/);
   assert.match(footer, /<img class="footer-brand-owl site-footer-brand-owl" src="\/assets\/brand\/snowshagal-owl\.webp" alt="" width="232" height="256" loading="lazy" aria-hidden="true">/);
-  assert.match(footer, /<p class="footer-tagline site-footer-tagline">시장을 읽어주는 사이트\.<\/p>/);
+  assert.match(footer, /<p class="footer-tagline site-footer-tagline">종목 추천 대신, 시장을 읽는 법\. 한국 경제를 더 알고 싶은 사람을 위한 리서치\.<\/p>/);
 
   // Nav Groups
   assert.match(footer, /<p class="site-footer-heading" aria-hidden="true">리포트<\/p>/);
@@ -48,7 +48,7 @@ test('siteFooter("en") generates canonical English footer markup with correct na
   assert.match(footer, /<nav class="site-footer-nav" aria-label="Footer Reports menu">[\s\S]*?<a href="\/en\/daily\/">Daily<\/a>[\s\S]*?<a href="\/en\/weekly\/">Weekly<\/a>[\s\S]*?<a href="\/en\/research\/">Research<\/a>[\s\S]*?<a href="\/en\/notes\/">Investment Insights<\/a>[\s\S]*?<a href="\/en\/basics\/">Market Basics<\/a>/);
 
   assert.match(footer, /<p class="site-footer-heading" aria-hidden="true">Market<\/p>/);
-  assert.match(footer, /<nav class="site-footer-nav" aria-label="Footer Market menu">[\s\S]*?<a href="\/en\/market\/">Market<\/a>[\s\S]*?<a href="\/en\/disclosures\/">Disclosure<\/a>[\s\S]*?<a href="\/en\/calendar\/">Calendar<\/a>/);
+  assert.match(footer, /<nav class="site-footer-nav" aria-label="Footer Market menu">[\s\S]*?<a href="\/en\/market\/">Market<\/a>[\s\S]*?<a href="\/en\/disclosures\/">Disclosures<\/a>[\s\S]*?<a href="\/en\/calendar\/">Calendar<\/a>/);
 
   assert.match(footer, /<p class="site-footer-heading" aria-hidden="true">Site<\/p>/);
   assert.match(footer, /<nav class="site-footer-nav" aria-label="Footer Site menu">[\s\S]*?<a href="\/en\/about\/">About<\/a>[\s\S]*?<a href="mailto:contact@snowshagal\.com">Contact<\/a>[\s\S]*?<a href="\/">한국어<\/a>/);
@@ -117,7 +117,7 @@ test('middleware injects footer CSS into head and siteFooter into body for repor
   const koBody = await koRes.text();
   assert.match(koBody.split('</head>')[0], /<style id="site-footer-css">[\s\S]*?<\/style>/);
   assert.match(koBody, /<footer id="site-footer" class="footer site-footer">[\s\S]*?<\/footer>[\s\S]*?<script src="\/assets\/locale\.js/);
-  assert.match(koBody, /시장을 읽어주는 사이트\./);
+  assert.match(koBody, /종목 추천 대신, 시장을 읽는 법\./);
 
   // EN Report
   const enRes = await middlewareRequest({

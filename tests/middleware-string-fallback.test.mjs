@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-import { FONT_CSS_ONLOAD, isGoogleFontsStylesheet, onRequest as middleware, REPORT_NAV_SPACER, removeTags, tagAttributes } from '../functions/_middleware.js';
+import { FONT_CSS_ONLOAD, isGoogleFontsStylesheet, onRequest as middleware, REPORT_HEAD_HEIGHT, reportNavSpacer, removeTags, tagAttributes } from '../functions/_middleware.js';
 import { FAVICON_TAGS, findTranslationCounterpart, postLanguage, reportSiteUrl } from '../functions/_seo.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -277,16 +277,21 @@ test('the top bar spacer is in the first HTML, so the report never drops when th
   const shellSource = await read('assets/report-shell.js');
   const barHeight = Number(shellSource.match(/const BAR_H = (\d+);/)?.[1]);
   assert.equal(barHeight, 52);
-  assert.match(REPORT_NAV_SPACER, new RegExp(`height:${barHeight}px!important`));
-  assert.match(REPORT_NAV_SPACER, /^<div id="mrs-nav-spacer" aria-hidden="true"/);
+  // Korean reports carry the 40 px line that introduces the site under the bar.
+  assert.match(shellSource, /const INTRO_H = INTRO \? 40 : 0;\s*const HEAD_H = BAR_H \+ INTRO_H;/);
+  assert.deepEqual({ ...REPORT_HEAD_HEIGHT }, { ko: barHeight + 40, en: barHeight });
+  assert.match(reportNavSpacer('en'), /height:52px!important/);
+  const spacer = reportNavSpacer('ko');
+  assert.match(spacer, /height:92px!important/);
+  assert.match(spacer, /^<div id="mrs-nav-spacer" aria-hidden="true"/);
 
   const source = '<!doctype html><html lang="ko"><head><title>old</title></head><body class="report" data-note=\'a>b\'><header class="top">report</header><p>body</p></body></html>';
   const html = await render(POST, source);
   const bodyOpen = html.match(/<body\b(?:[^>"']|"[^"]*"|'[^']*')*>/)?.[0];
   assert.equal(bodyOpen, '<body class="report" data-note=\'a>b\'>');
-  assert.ok(html.includes(`${bodyOpen}${REPORT_NAV_SPACER}<header class="top">`), 'first child of <body>');
+  assert.ok(html.includes(`${bodyOpen}${spacer}<header class="top">`), 'first child of <body>');
   assert.equal(html.split('id="mrs-nav-spacer"').length - 1, 1, 'exactly once');
-  assert.ok(html.indexOf(REPORT_NAV_SPACER) < html.indexOf('<script src="/assets/report-shell.js'));
+  assert.ok(html.indexOf(spacer) < html.indexOf('<script src="/assets/report-shell.js'));
 
   // The shell takes the server's node instead of adding a second one.
   const mount = shellSource.slice(shellSource.indexOf('function mountReportNav'), shellSource.indexOf('function resolveReportLanguageLink'));
@@ -313,7 +318,7 @@ test('the streaming middleware prepends the same spacer to <body>', async () => 
   };
   try {
     await render(POST, withHead(''));
-    assert.deepEqual(prepended, [[REPORT_NAV_SPACER, { html: true }]]);
+    assert.deepEqual(prepended, [[reportNavSpacer('ko'), { html: true }]]);
     assert.equal(appended.length, 1);
     assert.match(appended[0], /<script src="\/assets\/report-shell\.js/);
   } finally {

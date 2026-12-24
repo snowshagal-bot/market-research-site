@@ -79,7 +79,9 @@ test('Home, About and Market expose the six mobile destinations and a secondary 
       const mobile = /<nav class="mobile-quick-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
       assert.deepEqual([...mobile.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['', 'notes/', 'research/', 'basics/', 'daily/', 'market/'].map(slug => '/'+prefix+slug));
       const more = /<details class="editorial-more">[\s\S]*?<\/details>/.exec(html)[0];
-      for (const path of ['daily/', 'weekly/', 'about/']) assert.ok(more.includes('href="/'+prefix+path+'"'));
+      for (const path of ['weekly/', 'about/']) assert.ok(more.includes('href="/'+prefix+path+'"'));
+      // Daily and Market are already in the bar; the menu does not repeat them.
+      for (const path of ['daily/', 'market/']) assert.ok(!more.includes('href="/'+prefix+path+'"'));
     }
   }
 });

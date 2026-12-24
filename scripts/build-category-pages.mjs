@@ -53,9 +53,9 @@ function page(type, lang) {
   const home = en ? '/en/' : '/';
   // Market Basics points to the glossary built from every report's tooltips.
   const glossaryLink = type === 'basics'
-    ? `<p class="category-landing-glossary"><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Market Glossary' : '시장 용어집 보기'} <span aria-hidden="true">→</span></a></p>`
+    ? `<p class="category-landing-glossary"><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Market Glossary' : '용어 사전 보기'} <span aria-hidden="true">→</span></a></p>`
     : '';
-  const guideSection = type === 'basics' ? `<section class="category-data-guides site-wrap" id="data-guides" aria-labelledby="data-guides-heading"><div class="category-landing-list-head"><h2 id="data-guides-heading">${en ? 'Data Guides' : '데이터 길라잡이'}</h2><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Glossary' : '용어집'} →</a></div><div id="category-data-guide-list"></div></section>` : '';
+  const guideSection = type === 'basics' ? `<section class="category-data-guides site-wrap" id="data-guides" aria-labelledby="data-guides-heading"><div class="category-landing-list-head"><h2 id="data-guides-heading">${en ? 'Data Guides' : '데이터 길라잡이'}</h2><a class="category-landing-home" href="${en ? '/en/basics/glossary/' : '/basics/glossary/'}">${en ? 'Glossary' : '용어 사전'} →</a></div><div id="category-data-guide-list"></div></section>` : '';
   const featuredHeading = FEATURED_HEADINGS[type]?.[lang] || (en ? 'Latest Reports' : '최신 리포트');
   const eyebrow = CATEGORY_EYEBROWS[type] || type.toUpperCase();
   return `<!doctype html>
@@ -72,7 +72,7 @@ ${feedDiscoveryTag(lang)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Snowshagal"><meta property="og:locale" content="${en ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(text.title)}"><meta property="og:description" content="${escapeHtml(text.description)}"><meta property="og:url" content="${PRODUCTION_ORIGIN}${canonicalPath}"><meta property="og:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(text.title)}"><meta name="twitter:description" content="${escapeHtml(text.description)}"><meta name="twitter:image" content="${PRODUCTION_ORIGIN}/assets/social/snowshagal-home.jpg">
 ${structuredDataScript(categoryStructuredData(type, lang))}
 <link rel="stylesheet" href="/assets/site.css?v=dbb58d2411"><link rel="stylesheet" href="/assets/brand.css?v=e9db46679f"><link rel="stylesheet" href="/assets/language.css?v=0c4ca7f4fc"><link rel="stylesheet" href="/assets/category-state.css?v=4328e4b8c2"><link rel="stylesheet" href="/assets/ui-polish.css?v=6ec39e1026"><link rel="stylesheet" href="/assets/home-v2.css?v=ecba2f1fd5"><link rel="stylesheet" href="/assets/category-landing.css?v=a21e70c90c">
-<link rel="stylesheet" href="/assets/editorial-shell.css?v=4847f4d9e4">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=911f540a5b">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body class="home-page category-page editorial-shell-page editorial-category-page" data-category="${type}">
@@ -80,7 +80,7 @@ ${editorialHeader(lang, canonicalPath, type)}
 <main><section class="category-landing-hero"><div class="site-wrap"><p class="category-landing-eyebrow">${eyebrow}</p><h1>${escapeHtml(text.heading)}</h1><p class="category-landing-lead">${escapeHtml(text.lead)}</p>${glossaryLink}</div></section><section class="category-landing-featured-section" id="category-featured-section" aria-labelledby="category-featured-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-featured-heading">${escapeHtml(featuredHeading)}</h2></div><div id="category-featured-cards" class="category-featured-grid" data-category-featured-cards></div></div></section>${guideSection}<section class="category-landing-list-section" id="category-archive-section" aria-labelledby="category-list-heading"><div class="site-wrap"><div class="category-landing-list-head"><h2 id="category-list-heading">${en ? 'Previous Reports' : '지난 리포트'}</h2><a class="category-landing-home" href="${home}">${en ? 'All reports' : '전체 리포트'} <span aria-hidden="true">→</span></a></div><div id="category-report-list" class="report-list" data-category-report-list data-category="${type}"></div></div></section></main>
 ${siteFooter(lang)}
 ${searchDialog(lang)}
-<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/site.js?v=e170f8fc5c"></script>${type === 'basics' ? '<script src="/assets/home-editorial.js?v=20aa5d0c45"></script>' : ''}<script src="/assets/category-landing.js?v=45f19ccd2f"></script>
+<script src="/data/tags.js"></script><script src="/data/posts.js"></script><script src="/assets/locale.js?v=787a07ff23"></script><script src="/assets/site.js?v=9e78019388"></script>${type === 'basics' ? '<script src="/assets/home-editorial.js?v=1e0583e814"></script>' : ''}<script src="/assets/category-landing.js?v=45f19ccd2f"></script>
 </body></html>
 `;
 }

@@ -6,13 +6,16 @@ import '../assets/market-ui.js';
 
 export function syncEditorialHeaders(root) {
   for (const { file, lang } of STATIC_PUBLIC_PAGES) {
-    if (file === '404.html') continue;
     const location = '/'+file.replace(/index\.html$/, '');
     const full = path.join(root, file);
     const text = fs.readFileSync(full, 'utf8');
     const headerPattern = /<header class="site-header(?: editorial-header)?">[\s\S]*?<\/header>/;
     if (!headerPattern.test(text)) throw new Error('Missing public header in '+file);
-    let updated = text.replace(headerPattern, () => editorialHeader(lang, location));
+    let updated = text.replace(headerPattern, () => {
+      const header = editorialHeader(lang, location);
+      // The error page has no English copy of itself to switch to.
+      return file === '404.html' ? header.replace('/en/404.html', '/en/') : header;
+    });
     if (!updated.includes('/assets/editorial-shell.css')) {
       updated = updated.replace('</head>', '<link rel="stylesheet" href="/assets/editorial-shell.css">\n</head>');
     }

@@ -4,7 +4,7 @@
 .tools-brand img { width: auto; height: .92em; margin-inline: -.15em; object-fit: contain; }
 .tools-brand-copy { color: var(--ed-muted); font-size: .625rem; line-height: 1.25; font-weight: 650; }
 .tools-brand-copy span { display: block; }
-.tools-brand-copy :is(.tools-brand-scope, .tools-brand-desktop) { display: none; }
+.tools-brand-copy .tools-brand-desktop { display: none; }
 .tools-landing .tools-intro { padding-block: clamp(1.4rem, 4vw, 2.75rem) clamp(1.15rem, 3vw, 1.75rem); }
 .tools-landing .tools-intro h1 { font-size: clamp(1.85rem, 3.6vw, 3rem); }
 .tools-intro h1 + p { margin-top: .65rem; }
@@ -63,7 +63,7 @@
 @media (min-width: 48rem) {
   .tools-brand { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
   .tools-brand-copy { border-inline-start: 1px solid var(--ed-rule); padding-inline-start: 1rem; letter-spacing: .06em; }
-  .tools-brand-copy :is(.tools-brand-scope, .tools-brand-desktop) { display: block; }
+  .tools-brand-copy .tools-brand-desktop { display: block; }
   .tools-brand-copy .tools-brand-mobile { display: none; }
   .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tool-card { grid-row: span 7; grid-template-rows: subgrid; row-gap: .65rem; }

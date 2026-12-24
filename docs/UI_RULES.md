@@ -41,9 +41,9 @@ Header labels:
 
 - The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
 - Header category links use the `assets/locale.js` category labels word for word (KO `시장 입문`, not `시장 입문서`), the same names as the category page heading, footer, admin and report titles. Only the mobile quick nav shortens two of them: KO `인사이트` / `입문`, EN `Insights` / `Basics`. `tests/category-naming.test.mjs` enforces this.
-- The mobile bottom bar holds six tabs in this order: Home, Insights, Research, Basics, Daily, Market (KO 홈 · 인사이트 · 리서치 · 입문 · 데일리 · 마켓). Weekly stays in the 더보기 / More menu. At 360px and below the tab labels drop to 10px so every label stays on one line. `scripts/editorial-header.mjs` generates it; `404.html` carries a hand-kept copy.
-- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The editorial masthead uses locale-specific scope text and a slogan. On phones the scope text is hidden and the slogan sits below the brand row so it clears the utility controls.
-- Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high to match its reserved space.
+- The mobile bottom bar holds six tabs in this order: Home, Insights, Research, Basics, Daily, Market (KO 홈 · 인사이트 · 리서치 · 입문 · 데일리 · 마켓). Weekly stays in the 더보기 / More menu, which repeats nothing the bar already has. At 360px and below the tab labels drop to 10px so every label stays on one line. `scripts/editorial-header.mjs` generates it; `404.html` gets the same header.
+- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The site introduces itself with one line, `brandCopy` in `scripts/editorial-header.mjs` (KO `종목 추천 대신, 시장을 읽는 법`): in the masthead on desktop, at the top of the homepage on phones (`.home-intro`, it scrolls away) and on the 40 px line under the bar of every Korean report. The footer and About add the second sentence. Do not write another slogan elsewhere.
+- Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high; the Korean intro line under it is 40px. `REPORT_HEAD_HEIGHT` in `functions/_middleware.js` reserves the sum.
 
 Homepage public categories:
 
@@ -80,6 +80,10 @@ The homepage opens with the Snowshagal brand rather than a rotating post or a ge
 - the latest report cards must continue to render from localized post data and may use the existing optional `coverImage` or a restrained CSS fallback;
 - card and preview copy (HOME latest cards, Latest Research slide, category featured cards and archive rows, calendar preview, Related Reading) is the editorial blurb from `assets/locale.js` `editorialBlurb()`: `summary`, else `description`, else nothing. `subtitle` and the Daily `takeaway` never stand in for it, and without a blurb the element is left out rather than rendered empty or filled with a category sentence;
 - respect `prefers-reduced-motion` and keep hover movement subtle.
+
+## One name per page
+
+A page has one public name everywhere: 용어 사전 / Glossary, 캘린더 / Calendar, 공시 / Disclosures, 마켓 / Market, 저장한 글 / Saved, 환율 도구 / Currency Tools.
 
 ## Homepage archive
 
