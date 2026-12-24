@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title>
+<style>body{margin:0;background:#888}iframe{border:0;background:#fff;flex:none}</style>
+<p id="w">wait</p><div aria-hidden="true" id="r" style="display:flex;gap:8px;align-items:flex-start"></div>
+<script>
+const q=new URLSearchParams(location.search),h=+(q.get('h')||960),ys=(q.get('y')||'0').split(','),fs=q.get('fs'),ps=q.getAll('p'),ws=(q.get('w')||'360,390').split(',');
+if(q.get('t'))localStorage.setItem('site-theme',q.get('t'));
+setTimeout(()=>{w.remove();for(const p of ps)for(const w of ws)for(const t of ys){const f=document.createElement('iframe');f.width=w;f.height=h;f.src=p;r.append(f);
+f.onload=()=>{const d=f.contentDocument;
+if(fs){const L=[];for(const e of d.querySelectorAll('body *'))for(const n of e.childNodes)if(n.nodeType===3&&n.data.trim()){L.push([e,parseFloat(f.contentWindow.getComputedStyle(e).fontSize)]);break}
+for(const [e,z] of L)e.style.setProperty('font-size',z*fs+'px','important')}
+const s=q.get('js');if(s)f.contentWindow.eval(s);
+setTimeout(()=>{if(/^\d+$/.test(t))f.contentWindow.scrollTo(0,+t);else d.querySelector(t)?.scrollIntoView();const e=d.documentElement;document.title+=' | '+p+'@'+w+' over '+(e.scrollWidth-e.clientWidth)+' h '+e.scrollHeight},900)}}},4000);
+</script>
