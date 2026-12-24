@@ -264,10 +264,9 @@ test('9. a newly published close returns MARKET KO/EN to TODAY on the next load 
   }
 });
 
-test('homepage markup ships the tag and a hidden notice node in KO and EN', async () => {
+test('homepage markup ships the tag in a hidden status line in KO and EN', async () => {
   for (const page of await Promise.all([read('index.html'), read('en/index.html')])) {
-    assert.match(page, /<span class="today-strip-tag" id="today-strip-tag">TODAY<\/span>/);
-    assert.match(page, /<p class="today-strip-notice" id="today-strip-notice" role="status" hidden><\/p>/);
+    assert.match(page, /<p class="today-strip-status" id="today-strip-heading" hidden><span id="today-strip-tag">TODAY<\/span>/);
     assert.match(page, /<div class="today-strip-transparency" id="today-strip-transparency" role="region"/);
   }
 });

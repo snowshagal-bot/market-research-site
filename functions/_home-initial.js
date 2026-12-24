@@ -5,18 +5,17 @@ import { onRequestGet as globalLatestGet } from './api/market/global/latest.js';
 import { onRequestGet as announcementsGet } from './api/announcements.js';
 import { EXPECTED_MARKET_DATE_HEADER, KRX_SESSION_HEADER } from './api/market/_shared.js';
 import { escapeHtml } from './_initial-html.js';
-import { cleanReportHref } from './_seo.js';
-import { marketIndicatorPath } from './_market-indicators.js';
+import { postLanguage } from './_seo.js';
 
 /**
- * Initial HTML for the two homepages (/ and /en/): the four-report slide,
- * the active notice slide and the TODAY market strip, which the static shell
+ * Initial HTML for the two homepages (/ and /en/): the featured and latest
+ * reports, the active notice and the one market line, which the static shell
  * ships as "—" placeholders for assets/site.js to fill.
  *
  * Every value comes from what the browser already reads, from the same code:
- * - Latest Research: the locale's posts, sorted and filtered by assets/locale.js
- *   (the helpers site.js calls), first `research`.
- * - TODAY: the /api/market/latest handler itself, so the page and the API read
+ * - Reports: the locale's posts through assets/home-editorial.js, which the
+ *   browser runs too.
+ * - Market line: the /api/market/latest handler itself, so the page and the API read
  *   the same published row and the same x-market-expected-date; stale/notice
  *   copy comes from locale.js marketCloseAvailability. USD/KRW, US 10Y and GOLD
  *   may be overlaid with the /api/market/global/latest handler's items, judged
@@ -25,7 +24,7 @@ import { marketIndicatorPath } from './_market-indicators.js';
  * - Notice: the /api/announcements handler itself, items[0].
  *
  * The formatting below mirrors assets/site.js (publishedStripItems,
- * paintTodayStrip, paintTodayTakeaway, initHeroCarousel);
+ * paintTodayStrip);
  * tests/home-initial-ssr.test.mjs runs site.js on the same data and requires
  * the same visible output.
  *
@@ -147,16 +146,14 @@ export function publishedStripItems(payload, lang, overlay = null) {
     const quote = payload?.[spec.group]?.[spec.key];
     const snapshot = stripFigures(spec, quote, lang);
     if (!snapshot && !soft.has(spec.key)) return null;
-    // Each figure links to its daily history page (/market/kospi/ …).
-    const historyPath = marketIndicatorPath(spec.key, lang) || '';
     const item = overlaid(spec);
     if (item) {
       const figures = stripFigures(spec, { close: item.value, change: item.change, change_pct: item.change_pct }, lang);
-      if (figures) return { label: spec.label, historyPath, ...figures, basis: basis('latest', item) };
+      if (figures) return { label: spec.label, ...figures, basis: basis('latest', item) };
     }
-    if (!snapshot) return { label: spec.label, historyPath, value: '--', change: '', direction: 'flat', basis: '' };
+    if (!snapshot) return { label: spec.label, value: '--', change: '', direction: 'flat', basis: '' };
     const kind = api.isGlobalLatestCode(spec.key) ? 'snapshot' : 'krx';
-    return { label: spec.label, historyPath, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
+    return { label: spec.label, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
   }).filter(Boolean);
   return items.length === STRIP_ITEMS.length ? items : null;
 }
@@ -165,35 +162,30 @@ export function publishedStripItems(payload, lang, overlay = null) {
  * site.js todayStripSession for a live published session, or null.
  * `globalLatest` is { items, now } or null.
  */
-export function liveStripSession(payload, expectedDate, posts, lang, krxSession = null, globalLatest = null) {
+export function liveStripSession(payload, expectedDate, lang, krxSession = null, globalLatest = null) {
   const marketDate = ISO_DATE.test(String(payload?.meta?.market_date || '')) ? payload.meta.market_date : '';
   if (!marketDate) return null;
   const overlay = globalLatest ? localeApi().globalLatestOverlay(globalLatest.items, payload, globalLatest.now) : null;
   const items = publishedStripItems(payload, lang, overlay);
   if (!items) return null;
   const api = localeApi();
-  const localized = api.sortPosts(api.localePosts(posts, lang));
-  const daily = localized.find(post => post.type === 'daily' && (post.reportDate || post.date || '') === marketDate) || null;
-  const override = String(payload?.takeaway?.[lang] || '').trim();
-  const dailyLine = String(daily?.takeaway || '').replace(/\s+/g, ' ').trim();
   const availability = api.marketCloseAvailability(marketDate, expectedDate, lang) || { stale: false };
   // Today's KRX session, separate from freshness (site.js todayStripSession).
   const krx = api.krxSessionDisplay(krxSession, lang, { latestDate: marketDate }) || null;
-  return { marketDate, items, takeaway: override || dailyLine, daily, availability, krx };
+  return { marketDate, items, availability, krx };
 }
 
 function stripEdits(session, lang) {
   const { availability } = session;
   const dateLabel = availability.stale ? availability.dateLabel : stripDateLabel(session.marketDate);
-  const notice = availability.stale ? availability.notice : '';
   const transparency = availability.transparencyNotice;
-  const grid = session.items.map(item => (
-    `<div class="today-item" role="listitem"><a class="today-item-link" href="${escapeHtml(item.historyPath)}"><span class="today-label">${escapeHtml(item.label)}</span><span class="today-value">${escapeHtml(item.value)}</span><span class="today-change ${item.direction}">${escapeHtml(item.change)}</span>${item.basis ? `<span class="today-basis">${escapeHtml(item.basis)}</span>` : ''}</a></div>`
-  )).join('');
-  const edits = [
+  // The status line speaks only when the date needs explaining: the KRX is
+  // closed today, or the close on screen is older than the expected one.
+  const quiet = !session.krx && !availability.stale;
+  return [
+    { id: 'today-strip-heading', ...(quiet ? { attrs: { hidden: '' } } : { removeAttrs: ['hidden'] }) },
     ...(session.krx
       ? [
-        { id: 'today-strip-heading', attrs: { 'data-session': 'closed' } },
         { id: 'today-strip-tag', text: session.krx.label },
         {
           id: 'today-strip-date',
@@ -203,13 +195,9 @@ function stripEdits(session, lang) {
         }
       ]
       : [
-        { id: 'today-strip-heading', removeAttrs: ['data-session'] },
         { id: 'today-strip-tag', text: availability.stale ? availability.tag : 'TODAY' },
         dateLabel ? { id: 'today-strip-date', text: dateLabel } : null
       ]),
-    notice
-      ? { id: 'today-strip-notice', text: notice, removeAttrs: ['hidden'] }
-      : { id: 'today-strip-notice', text: '', attrs: { hidden: '' } },
     transparency
       ? {
         id: 'today-strip-transparency',
@@ -217,33 +205,21 @@ function stripEdits(session, lang) {
         removeAttrs: ['hidden']
       }
       : { id: 'today-strip-transparency', html: '', attrs: { hidden: '' } },
-    { id: 'today-market-grid', html: grid, removeAttrs: ['aria-busy'] },
-    { id: 'today-takeaway-link', attrs: { href: session.daily ? cleanReportHref(session.daily.href) : (lang === 'en' ? '/en/market/' : '/market/') } }
+    { id: 'today-market-grid', html: localeApi().todayStripMarkup(session.items, lang), removeAttrs: ['aria-busy'] }
   ].filter(Boolean);
-  if (session.takeaway) {
-    edits.push(
-      { id: 'today-takeaway-row', removeAttrs: ['hidden'] },
-      { id: 'today-takeaway-label', text: localeApi().copy[lang].takeawayLabel },
-      { id: 'today-takeaway-text', text: session.takeaway }
-    );
-  } else {
-    edits.push({ id: 'today-takeaway-row', attrs: { hidden: '' } }, { id: 'today-takeaway-text', text: '' });
-  }
-  return edits;
 }
 
 /* ------------------------------------------------------------- bootstrap */
 
 /** The published payload cut down to what site.js reads for the strip. */
-function bootstrapPayload(payload, lang) {
+function bootstrapPayload(payload) {
   // source_date, data_state and retrieved_at: the overlay's newer-than-snapshot
   // test and the snapshot basis line; basis: what USD/KRW is (contracts/fx_close/).
   const pick = ({ close, change, change_pct: changePct, source_date: sourceDate, data_state: dataState, retrieved_at: retrievedAt, basis }) => (
     { close, change, change_pct: changePct, source_date: sourceDate, data_state: dataState, retrieved_at: retrievedAt, ...(basis ? { basis } : {}) }
   );
   const out = {
-    meta: { market_date: payload.meta.market_date, schema_version: payload.meta.schema_version },
-    takeaway: { [lang]: String(payload?.takeaway?.[lang] || '') }
+    meta: { market_date: payload.meta.market_date, schema_version: payload.meta.schema_version }
   };
   const unavailable = payload?.section_status?.global_indicators?.unavailable;
   if (Array.isArray(unavailable)) out.section_status = { global_indicators: { unavailable: unavailable.slice() } };
@@ -349,7 +325,12 @@ export async function buildHomeInitial(url, env, posts, { now = new Date(), budg
     const bootstrap = {};
 
     const hasPosts = Array.isArray(posts);
-    if (hasPosts) edits.push({ id: 'home-edition', html: globalThis.HOME_EDITORIAL.renderEdition(posts, lang) });
+    if (hasPosts) {
+      edits.push(
+        { id: 'home-edition', html: globalThis.HOME_EDITORIAL.renderEdition(posts, lang) },
+        { id: 'archive-count', text: localeApi().archiveCount(posts.filter(post => postLanguage(post) === lang).length, lang) }
+      );
+    }
     if (notice) {
       const item = notice.notice;
       if (item) edits.push(...noticeEdits(item, lang));
@@ -361,10 +342,10 @@ export async function buildHomeInitial(url, env, posts, { now = new Date(), budg
     // Judged once, at this request's time; the bootstrap carries both the
     // items and that instant so site.js reaches the same figures.
     const globalLatest = { items: bootstrapGlobalItems(global?.items), now: new Date(now).toISOString() };
-    const session = market && hasPosts ? liveStripSession(market.payload, market.expectedDate, posts, lang, market.krxSession, globalLatest) : null;
+    const session = market ? liveStripSession(market.payload, market.expectedDate, lang, market.krxSession, globalLatest) : null;
     if (session) {
       edits.push(...stripEdits(session, lang));
-      bootstrap.market = { payload: bootstrapPayload(market.payload, lang), expectedDate: market.expectedDate, krxSession: market.krxSession || null };
+      bootstrap.market = { payload: bootstrapPayload(market.payload), expectedDate: market.expectedDate, krxSession: market.krxSession || null };
       bootstrap.globalLatest = { items: globalLatest.items, judgedAt: globalLatest.now };
     }
 

@@ -196,7 +196,7 @@ test('the editorial lead uses the stored summary or description, with server and
       const posts = [post(lang, 'research', 'research', '2026-09-08', extra)];
       const home = await buildHomeInitial(url, {}, posts, { readMarket: none, readNotice: none, readGlobal: none });
       const markup = home.edits.find(item => item.id === 'home-edition').html;
-      const snippet = /<p class="edition-lead-summary">([^<]+)<\/p>/.exec(markup)?.[1] || '';
+      const snippet = /<span class="feat-summary">([^<]+)<\/span>/.exec(markup)?.[1] || '';
       assert.equal(snippet, expected);
       assert.equal((await bootHome(posts, lang))('home-edition').innerHTML, markup);
     }

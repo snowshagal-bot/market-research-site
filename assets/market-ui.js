@@ -1,12 +1,12 @@
 (function (root) {
   const copy = {
     ko: {
-      navigation: '마켓', tabs: ['오늘', '데일리', '위클리'], tools: ['마감 요약', '날짜별 기록', '투자자별 수급', '업종·테마', '공시', '캘린더'],
+      navigation: '마켓', line: '오늘의 한 줄', tabs: ['오늘', '데일리', '위클리'], tools: ['마감 요약', '날짜별 기록', '투자자별 수급', '업종·테마', '공시', '캘린더'],
       quotes: '주요 해외 지표·환율', date: '관측일', recent: '최근 20개', all: '전체',
       net: '현물 순매수', flow: ['외국인', '기관', '개인']
     },
     en: {
-      navigation: 'Market', tabs: ['Today', 'Daily', 'Weekly'], tools: ['Close Summary', 'By Date', 'Investor Flows', 'Sectors & Themes', 'Disclosures', 'Calendar'],
+      navigation: 'Market', line: "Today's takeaway", tabs: ['Today', 'Daily', 'Weekly'], tools: ['Close Summary', 'By Date', 'Investor Flows', 'Sectors & Themes', 'Disclosures', 'Calendar'],
       quotes: 'Global Markets & FX', date: 'Observation date', recent: 'Last 20', all: 'All',
       net: 'Net stock flows', flow: ['Foreign', 'Institutional', 'Retail']
     }
@@ -116,6 +116,12 @@
       +'</div></nav>';
   }
 
+  /** The session's one-liner: the line an editor typed, else the same day's Daily's own. */
+  function oneLine(lang, typed, daily) {
+    const text = String(typed || daily || '').replace(/\s+/g, ' ').trim();
+    return text ? '<p class="mk-one-line"><b>'+escape(copy[lang].line)+'</b> '+escape(text)+'</p>' : '';
+  }
+
   function tape(lang, quotes) {
     if (!quotes.length) return '';
     return '<section class="market-tape" aria-label="'+escape(copy[lang].quotes)+'"><h2>'+escape(copy[lang].quotes)+'</h2><dl>'
@@ -189,7 +195,7 @@
     guide.hidden = false;
   }
 
-  root.MARKET_UI = { tabs, navigation, tape, flowSummary, chartControls, marketCompanyIdentity, marketCompanyLabel, marketCompanyName, marketCompanyCredit, marketConcentration };
+  root.MARKET_UI = { tabs, navigation, oneLine, tape, flowSummary, chartControls, marketCompanyIdentity, marketCompanyLabel, marketCompanyName, marketCompanyCredit, marketConcentration };
   if (typeof document !== 'undefined') {
     const ready = () => document.querySelectorAll('.indicator-chart').forEach(enhanceChart);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once:true });

@@ -1046,7 +1046,7 @@
         ${renderHistoryStrip()}
       </div>
       <div id="market-dashboard-view" class="market-wrap market-dashboard mk-dashboard" data-global-latest="${Object.keys(latestItems).length}">
-        <div class="mk-close-line"><p><b>${html(copy.closeOf(monthDayText(marketDate)))}</b> <span>${copy.regularBasis}</span></p>${reportCtaHtml}</div>
+        <div class="mk-close-line"><p><b>${html(copy.closeOf(monthDayText(marketDate)))}</b> <span>${copy.regularBasis}</span></p>${reportCtaHtml}</div>${isHistory ? '' : root.MARKET_UI?.oneLine(language, data.takeaway?.[language], exactDaily?.takeaway) || ''}
         <div class="market-opening"><div class="mk-top">
           ${indexCard('KOSPI', indices.KOSPI, viewOf('KOSPI'))}
           ${indexCard('KOSDAQ', indices.KOSDAQ, viewOf('KOSDAQ'))}

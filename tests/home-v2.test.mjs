@@ -91,10 +91,14 @@ test('basics is added without replacing notes across public and admin controls',
 
 test('editorial covers stay legible, and the homepage waits for no animation to display its lead', async () => {
   const [styles, renderer] = await Promise.all([read('assets/editorial-shell.css'), read('assets/home-editorial.js')]);
-  assert.match(styles, /\.edition-cover\s*\{[^}]*object-fit:\s*contain/);
-  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.edition-front\s*\{[^}]*grid-template-columns:\s*1fr/);
+  // Only the picture of a cover reads at this size, so the frame crops to it.
+  assert.match(styles, /\.feat-cover\s*\{[^}]*overflow:\s*hidden/);
+  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.edition-front\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(renderer, /fetchpriority="high"/);
   assert.doesNotMatch(renderer, /setInterval|setTimeout|autoplay|data-slide/);
+  // The featured row moves only when the reader moves it.
+  const site = await read('assets/site.js');
+  assert.doesNotMatch(site.slice(site.indexOf('function initEdition()'), site.indexOf('function initArchiveFold()')), /setInterval|setTimeout|requestAnimationFrame/);
 });
 
 test('homepage leaves a mount for the live edition and retains the archive', async () => {
@@ -178,50 +182,25 @@ test('the mobile bar leaves safe space and does not compete with dialogs', async
 });
 
 test('homepage presents TODAY market summary strip ahead of the editorial edition', async () => {
-  const [home, enHome, homeCss, siteJs, marketData] = await Promise.all([
+  const [home, enHome, siteJs, marketData] = await Promise.all([
     read('index.html'),
     read('en/index.html'),
-    read('assets/home-v2.css'),
     read('assets/site.js'),
     read('data/market-summary.js')
   ]);
 
-  // 1. Structure in both pages
-  for (const page of [home, enHome]) {
-    assert.match(page, /<section class="today-strip" aria-labelledby="today-strip-heading">/);
-    assert.match(page, /class="today-strip-head"/);
-    assert.match(page, /class="today-strip-eyebrow"/);
-    assert.match(page, /class="today-strip-tag" id="today-strip-tag">TODAY<\/span>/);
-    assert.match(page, /class="today-strip-market-link"/);
-    assert.match(page, /class="today-strip-scroll-wrap"/);
-    assert.match(page, /id="today-market-grid"/);
-    assert.match(page, /class="today-takeaway-row" id="today-takeaway-row" hidden>/);
-    assert.match(page, /id="today-takeaway-link"/);
-    assert.match(page, /id="today-takeaway-text"/);
+  // 1. One link to the market page in both pages, with two figures in it.
+  for (const [page, base, labels] of [[home, '', ['코스피', '원/달러']], [enHome, '/en', ['KOSPI', 'USD/KRW']]]) {
+    const strip = /<section class="today-strip"[\s\S]*?<\/section>/.exec(page)[0];
+    assert.deepEqual([...strip.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [`${base}/market/`]);
+    assert.match(strip, /id="today-strip-heading" hidden><span id="today-strip-tag">TODAY<\/span>/);
+    assert.deepEqual([...strip.matchAll(/today-label">([^<]+)</g)].map(match => match[1]), labels);
   }
 
-  // 2. Korean specifics
-  assert.match(home, /href="\/market\/"/);
-  assert.match(home, /class="today-takeaway-label" id="today-takeaway-label">오늘의 한 줄<\/span>/);
-  assert.match(home, /id="today-takeaway-link" href="\/market\/">/);
-
-  // 3. English specifics
-  assert.match(enHome, /href="\/en\/market\/"/);
-  assert.match(enHome, /class="today-takeaway-label" id="today-takeaway-label">Today's takeaway<\/span>/);
-  assert.match(enHome, /id="today-takeaway-link" href="\/en\/market\/">/);
-
-  // 4. 5 core indices in markup and data
+  // 2. The static fallback still holds the whole session.
   for (const sym of ['KOSPI', 'KOSDAQ', 'USD/KRW', 'US 10Y', 'GOLD']) {
-    assert.match(home, new RegExp(`<span class="today-label">${sym.replace('/', '\\/')}</span>`));
     assert.match(marketData, new RegExp(`label:\\s*"${sym.replace('/', '\\/')}"`));
   }
-
-  // 5. CSS Desktop & Mobile swipe
-  assert.match(homeCss, /\.today-strip\s*\{/);
-  assert.match(homeCss, /\.today-strip-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*1fr\)/);
-  assert.match(homeCss, /\.today-strip-grid\s*\{[\s\S]*?overflow-x:\s*auto/);
-  assert.match(homeCss, /\.today-strip-grid\s*\{[\s\S]*?scroll-snap-type:\s*x proximity/);
-  assert.match(homeCss, /\.today-strip-scroll-wrap\s*\{[\s\S]*?mask-image:\s*linear-gradient/);
 
   // 6. JS dynamic renderer
   assert.match(siteJs, /function renderTodayMarket\(\)/);
@@ -231,12 +210,10 @@ test('homepage presents TODAY market summary strip ahead of the editorial editio
   //    Values arrive only after /api/market/latest settles.
   for (const page of [home, enHome]) {
     assert.match(page, /id="today-strip-date">\u2014<\/span>/);
-    assert.match(page, /id="today-market-grid" role="list" aria-busy="true"/);
-    assert.equal((page.match(/<span class="today-value">\u2014<\/span>/g) || []).length, 5);
-    assert.equal((page.match(/<span class="today-change pending">\u2014<\/span>/g) || []).length, 5);
-    assert.match(page, /id="today-takeaway-text"><\/span>/);
+    assert.match(page, /id="today-market-grid" aria-busy="true"/);
+    assert.equal((page.match(/<span class="today-value">\u2014<\/span>/g) || []).length, 2);
+    assert.equal((page.match(/<span class="today-change pending">\u2014<\/span>/g) || []).length, 2);
     assert.doesNotMatch(page, /class="today-change (?:up|down)"/);
-    assert.doesNotMatch(page, /today-takeaway-link" href="\/reports\//);
   }
   // The values the fallback file holds must not be pre-rendered anywhere.
   const summary = JSON.parse(marketData.slice(marketData.indexOf('{'), marketData.lastIndexOf('}') + 1)

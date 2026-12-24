@@ -89,13 +89,12 @@ test('public pages include global search trigger in header and search dialog ove
   }
 });
 
-test('homepage presents modernized archive section with eyebrow, heading, filters, view toggle, and calendar', async () => {
+test('homepage presents folded archive with heading, filters, view toggle, and calendar', async () => {
   const [koHome, enHome] = await Promise.all([read('index.html'), read('en/index.html')]);
 
   // KO homepage
-  assert.match(koHome, /<p class="archive-eyebrow">ARCHIVE<\/p>/);
-  assert.match(koHome, /<h2 id="archive-heading">전체 리포트<\/h2>/);
-  assert.match(koHome, /<p class="archive-lead">분류·날짜·태그로 리포트를 찾아보세요\.<\/p>/);
+  assert.match(koHome, /<details[^>]*id="archive-fold">\s*<summary><h2 id="archive-heading">전체 글<span id="archive-count"><\/span>에서 찾기<\/h2><\/summary>/);
+  assert.match(koHome, /<p class="archive-lead">분류·날짜·태그로 찾아보세요\./);
   assert.match(koHome, /id="archive-view-toggle"/);
   assert.match(koHome, /data-view="list"/);
   assert.match(koHome, /data-view="calendar"/);
@@ -107,9 +106,8 @@ test('homepage presents modernized archive section with eyebrow, heading, filter
   assert.match(koHome, /id="calendar-container"/);
 
   // EN homepage
-  assert.match(enHome, /<p class="archive-eyebrow">ARCHIVE<\/p>/);
-  assert.match(enHome, /<h2 id="archive-heading">Report Archive<\/h2>/);
-  assert.match(enHome, /<p class="archive-lead">Browse reports by category, date, or tag\.<\/p>/);
+  assert.match(enHome, /<details[^>]*id="archive-fold">\s*<summary><h2 id="archive-heading">Find in all<span id="archive-count"><\/span> reports<\/h2><\/summary>/);
+  assert.match(enHome, /<p class="archive-lead">Filter by category, date or tag\./);
   assert.match(enHome, /id="archive-view-toggle"/);
   assert.match(enHome, /id="calendar-container"/);
 });

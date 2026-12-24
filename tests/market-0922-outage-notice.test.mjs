@@ -114,9 +114,8 @@ test('MARKET KO/EN render the Sep 22 card instead of the pending sentence, and n
   assert.doesNotMatch(sep14, /9월 22일 Market Close 안내/);
 });
 
-test('HOME hides the empty generic sentence when the card replaces it, and is otherwise unchanged', async () => {
+test('HOME shows the card and is otherwise unchanged', async () => {
   const site = await read('assets/site.js');
-  assert.match(site, /noticeEl\.hidden = !availability\.stale \|\| !availability\.notice;/);
   assert.match(site, /const tNotice = availability\.transparencyNotice;/);
   // Presentation only: no payload, schema, collector or API change rides along.
   for (const path of ['functions/api/market/latest.js', 'functions/api/market/publish.js', 'functions/_trading-calendar.js', 'contracts/market_close/market_close.schema.json']) {

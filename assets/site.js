@@ -1082,6 +1082,50 @@
     }
   }
 
+  // Featured reports: swipe on a phone, arrows on a wide screen, never by itself.
+  // Latest posts: every tab's list is already in the page; a tab only shows it.
+  function initEdition() {
+    const host = document.getElementById('home-edition');
+    const rail = document.getElementById('feat-rail');
+    if (!host) return;
+    const slides = () => Array.from(rail?.children || []);
+    const position = () => {
+      const [first, second] = slides();
+      if (!second) return 0;
+      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) return slides().length - 1;
+      return Math.round(rail.scrollLeft / (second.offsetLeft - first.offsetLeft));
+    };
+    const showPosition = () => {
+      const index = position();
+      const count = host.querySelector('[data-feat-count]');
+      if (count) count.textContent = `${index + 1} / ${slides().length}`;
+      host.querySelectorAll('[data-feat-step]').forEach(button => {
+        button.disabled = Number(button.dataset.featStep) < 0 ? index === 0 : index === slides().length - 1;
+      });
+    };
+    if (slides().length) rail.addEventListener('scroll', showPosition, { passive: true });
+    host.addEventListener('click', event => {
+      const step = event.target.closest?.('[data-feat-step]');
+      if (step) {
+        const target = slides()[position() + Number(step.dataset.featStep)];
+        if (target) rail.scrollTo({ left: target.offsetLeft - slides()[0].offsetLeft });
+        return;
+      }
+      const tab = event.target.closest?.('[data-latest]');
+      if (!tab) return;
+      host.querySelectorAll('[data-latest]').forEach(button => button.setAttribute('aria-pressed', String(button === tab)));
+      host.querySelectorAll('[data-latest-panel]').forEach(panel => { panel.hidden = panel.dataset.latestPanel !== tab.dataset.latest; });
+    });
+  }
+
+  // The archive is folded; a link to one category or to the archive opens it.
+  function initArchiveFold() {
+    const fold = document.getElementById('archive-fold');
+    const count = document.getElementById('archive-count');
+    if (count) count.textContent = localeApi?.archiveCount?.(posts.length, locale) || '';
+    if (fold && (activeCategory !== 'all' || location.hash === '#archive-heading')) fold.open = true;
+  }
+
   function renderNavigation(){
     body.dataset.category = activeCategory;
   }
@@ -1394,16 +1438,7 @@
      data/market-summary.js is used only when that request fails, and then its
      own `marketDate` is what gets displayed.
 
-     A render is atomic: date, numbers and the one-liner are always painted from
-     one session, so the strip can never show one date's numbers next to another
-     date's report. The one-liner link resolves strictly by
-     `reportDate === displayed marketDate`; with no such daily report it falls
-     back to Market Close instead of opening a different day's report.
-
-     With a live session the one-liner comes from D1 when an editor typed one
-     there, and otherwise from that same day's daily report in this same
-     locale. Neither a different date nor a different language can supply it,
-     and with the API down the static record answers alone.
+     A render is atomic: date and numbers are always painted from one session.
 
      Freshness is decided by the server, never by this browser's clock. The API
      sends the session that should already be published (x-market-expected-date,
@@ -1485,8 +1520,6 @@
     }
     return { value, change, direction: movement < 0 ? 'down' : 'up' };
   }
-  // Each strip figure links to its daily history page (functions/_market-indicators.js: the slug is the code in lower case).
-  function stripItemPath(key){ return `${locale === 'en' ? '/en' : ''}/market/${String(key).toLowerCase()}/`; }
   function publishedStripItems(payload, overlay){
     const soft = declaredUnavailable(payload);
     const latest = overlay?.items || {};
@@ -1498,15 +1531,14 @@
       const quote = payload?.[spec.group]?.[spec.key];
       const snapshot = stripFigures(spec, quote);
       if (!snapshot && !soft.has(spec.key)) return null;
-      const historyPath = stripItemPath(spec.key);
       const item = overlaid(spec);
       if (item) {
         const figures = stripFigures(spec, { close: item.value, change: item.change, change_pct: item.change_pct });
-        if (figures) return { label: spec.label, historyPath, ...figures, basis: basis('latest', item) };
+        if (figures) return { label: spec.label, ...figures, basis: basis('latest', item) };
       }
-      if (!snapshot) return { label: spec.label, historyPath, value: '--', change: '', direction: 'flat', basis: '' };
+      if (!snapshot) return { label: spec.label, value: '--', change: '', direction: 'flat', basis: '' };
       const kind = localeApi?.isGlobalLatestCode?.(spec.key) ? 'snapshot' : 'krx';
-      return { label: spec.label, historyPath, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
+      return { label: spec.label, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
     }).filter(Boolean);
     return items.length === TODAY_STRIP_ITEMS.length ? items : null;
   }
@@ -1524,27 +1556,6 @@
   }
 
   // One session in, one consistent strip out.
-  function localeTakeaway(source){
-    // Locales are independent: an empty Korean line is never filled with the
-    // English one, or the other way round.
-    return String(source?.[locale] || '').trim();
-  }
-
-  // One session in, one consistent strip out. The published record carries its
-  // own one-liner, so a live session never borrows the static file's — that is
-  // what would put an older sentence under today's numbers.
-  // Only this locale's daily for exactly this session's date. `posts` is
-  // already scoped to the locale, so a Korean home never reads an English
-  // daily; and the date must match, so yesterday's report never speaks for
-  // today's numbers.
-  function dailyForDate(marketDate){
-    if (!marketDate) return null;
-    return posts.find(post => post.type === 'daily' && reportDate(post) === marketDate) || null;
-  }
-  function postTakeaway(post){
-    return String(post?.takeaway || '').replace(/\s+/g, ' ').trim();
-  }
-
   // `globalLatest` is { items, now } — the Global Latest items and the instant
   // to judge them at — or null.
   function todayStripSession(payload, expectedDate, krxSession, globalLatest){
@@ -1556,31 +1567,21 @@
         : null;
       const items = publishedStripItems(payload, overlay);
       if (items) {
-        const daily = dailyForDate(publishedDate);
-        // What the editor typed into /admin/market/ wins, because it exists
-        // only when someone chose to override. Otherwise the same session's
-        // daily supplies the line by itself, which is the everyday path.
-        const override = localeTakeaway(payload?.takeaway);
         const availability = localeApi?.marketCloseAvailability?.(publishedDate, expectedDate, locale) || { stale: false };
         // Whether the KRX trades today is a separate fact from freshness: a
         // holiday after a published close is closed, not stale.
         const krx = localeApi?.krxSessionDisplay?.(krxSession, locale, { latestDate: publishedDate }) || null;
-        return { marketDate: publishedDate, items, takeaway: override || postTakeaway(daily), daily, live: true, availability, krx };
+        return { marketDate: publishedDate, items, live: true, availability, krx };
       }
     }
     // Emergency fallback only, and then the whole static record is used: its
-    // date, its numbers and its one-liner together, never mixed with the API.
+    // date and its numbers together, never mixed with the API.
     const staticItems = staticStripItems(summary);
     if (!staticItems) return null;
     const staticDate = isoDate(summary?.marketDate);
     return {
       marketDate: staticDate,
       items: staticItems,
-      // The static record's own line and nothing else. With the API down
-      // there is no live session to match a daily against, so pulling one
-      // in would be the mixing this fallback exists to avoid.
-      takeaway: localeTakeaway(summary?.takeaway),
-      daily: dailyForDate(staticDate),
       live: false,
       availability: { stale: false }
     };
@@ -1590,7 +1591,6 @@
     if (!session) return;
     const tagEl = document.getElementById('today-strip-tag');
     const dateEl = document.getElementById('today-strip-date');
-    const noticeEl = document.getElementById('today-strip-notice');
     const transparencyEl = document.getElementById('today-strip-transparency');
     const gridEl = document.getElementById('today-market-grid');
     const availability = session.availability || { stale: false };
@@ -1601,11 +1601,9 @@
     // screen: "KRX 휴장 · 추석 전날 | 최근 종가 · SEP 23", or the stale label
     // and date when that close is also behind the expected session.
     const krx = session.krx || null;
-    const eyebrowEl = document.getElementById('today-strip-heading');
-    if (eyebrowEl) {
-      if (krx) eyebrowEl.setAttribute('data-session', 'closed');
-      else eyebrowEl.removeAttribute('data-session');
-    }
+    // Otherwise the line stays hidden: each figure already carries its date.
+    const statusEl = document.getElementById('today-strip-heading');
+    if (statusEl) statusEl.hidden = !krx && !availability.stale;
     if (krx) {
       if (tagEl) tagEl.textContent = krx.label;
       if (dateEl) dateEl.textContent = availability.stale
@@ -1614,10 +1612,6 @@
     } else {
       if (tagEl) tagEl.textContent = availability.stale ? availability.tag : 'TODAY';
       if (dateEl && dateLabel) dateEl.textContent = dateLabel;
-    }
-    if (noticeEl) {
-      noticeEl.textContent = availability.stale ? availability.notice : '';
-      noticeEl.hidden = !availability.stale || !availability.notice;
     }
     if (transparencyEl) {
       const tNotice = availability.transparencyNotice;
@@ -1635,43 +1629,9 @@
       }
     }
     if (gridEl) {
-      gridEl.innerHTML = session.items.map(item => (
-        `<div class="today-item" role="listitem"><a class="today-item-link" href="${esc(item.historyPath)}"><span class="today-label">${esc(item.label)}</span><span class="today-value">${esc(item.value)}</span><span class="today-change ${item.direction}">${esc(item.change)}</span>${item.basis ? `<span class="today-basis">${esc(item.basis)}</span>` : ''}</a></div>`
-      )).join('');
+      gridEl.innerHTML = localeApi?.todayStripMarkup?.(session.items, locale) || '';
       gridEl.removeAttribute('aria-busy');
     }
-    paintTodayTakeaway(session);
-  }
-
-  // The one-liner belongs to the session on screen or it is not shown at all.
-  function paintTodayTakeaway(session){
-    const marketDate = session?.marketDate || '';
-    const rowEl = document.querySelector('.today-takeaway-row');
-    const labelEl = document.getElementById('today-takeaway-label');
-    const textEl = document.getElementById('today-takeaway-text');
-    const linkEl = document.getElementById('today-takeaway-link');
-    // The one-liner belongs to the session on screen, so it needs no date
-    // comparison: it either came with these numbers or there is none.
-    const text = session?.takeaway || '';
-    // The daily for this same session; with none, Market Close. A daily
-    // published later under this date is picked up on the next load, and it
-    // brings its one-liner with it.
-    const daily = session?.daily || null;
-    // Rewrite the href on every paint, the hidden one included. Leaving the
-    // previous session's href in place would keep a link to another day's
-    // report one CSS rule away from being clickable.
-    if (linkEl) linkEl.href = daily ? cleanReportUrl(daily.href) : (locale === 'en' ? '/en/market/' : '/market/');
-    if (!text) {
-      if (rowEl) rowEl.hidden = true;
-      // Clear it as well as hide it, for the same reason the href is always
-      // rewritten: a hidden row holding another session's sentence is one
-      // stylesheet away from showing it.
-      if (textEl) textEl.textContent = '';
-      return;
-    }
-    if (rowEl) rowEl.hidden = false;
-    if (labelEl) labelEl.textContent = messages.takeawayLabel;
-    if (textEl) textEl.textContent = text;
   }
 
   function fetchPublishedMarketClose(){
@@ -1890,5 +1850,7 @@
   initHomeNotice();
   renderTodayMarket();
   renderEdition();
+  initEdition();
   renderArchive();
+  initArchiveFold();
 })();

@@ -7,17 +7,38 @@ import '../assets/home-editorial.js';
 const { renderEdition, renderGuides } = globalThis.HOME_EDITORIAL;
 const posts = JSON.parse(await readFile(new URL('../data/posts.json', import.meta.url), 'utf8'));
 
-test('real publications appear only once across the editorial placements in each language', () => {
-  for (const lang of ['ko','en']) {
+const cards = html => [...html.matchAll(/<a class="feat-card" href="([^"]+)"/g)].map(match => match[1]);
+const panel = (html, key) => html.split(`data-latest-panel="${key}"`)[1]?.split('</div><div data-latest-panel')[0] || '';
+const listed = html => [...html.matchAll(/class="edition-list-link" href="([^"]+)"/g)].map(match => match[1]);
+const clean = post => '/'+post.href.replace(/\.html$/, '');
+
+test('five featured reports, newest four Insights then the newest Research, and none of them again under All', () => {
+  for (const lang of ['ko', 'en']) {
     const html = renderEdition(posts, lang);
-    for (const type of ['note','research','basics']) {
-      const block = html.split('aria-labelledby="edition-'+type+'"')[1].split('</section>')[0];
-      assert.equal((block.match(/class="edition-card"/g) || []).length, 3, lang+' '+type);
+    const byHref = new Map(posts.map(post => [clean(post), post]));
+    const front = cards(html);
+    assert.deepEqual(front.map(href => byHref.get(href).type), ['note', 'note', 'note', 'note', 'research']);
+    const all = listed(panel(html, 'all'));
+    assert.equal(all.length, 5);
+    assert.equal(new Set([...front, ...all]).size, 10);
+    for (const href of [...front, ...listed(html)]) assert.equal(byHref.get(href).lang === 'en' ? 'en' : 'ko', lang, href);
+  }
+});
+
+test('every tab is in the HTML with five posts of its own kind, and only the first is shown', () => {
+  const kinds = { research: ['research'], note: ['note'], basics: ['basics'], daily: ['daily', 'weekly'] };
+  const paths = { research: '/research/', note: '/notes/', basics: '/basics/', daily: '/daily/' };
+  for (const lang of ['ko', 'en']) {
+    const html = renderEdition(posts, lang);
+    const byHref = new Map(posts.map(post => [clean(post), post]));
+    assert.deepEqual([...html.matchAll(/data-latest="(\w+)" aria-pressed="(\w+)"/g)].map(match => match.slice(1).join()), ['all,true', 'research,false', 'note,false', 'basics,false', 'daily,false']);
+    assert.deepEqual([...html.matchAll(/data-latest-panel="(\w+)"( hidden)?/g)].map(match => match[1]+(match[2] || '')), ['all', 'research hidden', 'note hidden', 'basics hidden', 'daily hidden']);
+    for (const [key, types] of Object.entries(kinds)) {
+      const items = listed(panel(html, key));
+      assert.equal(items.length, 5, key);
+      assert.ok(items.every(href => types.includes(byHref.get(href).type)), key);
+      assert.ok(panel(html, key).includes(`href="${lang === 'en' ? '/en' : ''}${paths[key]}"`), key);
     }
-    const hrefs = [...html.matchAll(/(?:class="edition-list-link" href="|class="edition-card" href="|<h2><a href=")([^"]+)"/g)].map(match => match[1]);
-    assert.equal(hrefs.length, 17);
-    assert.equal(new Set(hrefs).size, hrefs.length);
-    assert.ok(hrefs.every(href => !href.endsWith('.html') && href.startsWith(lang === 'en' ? '/reports/en/' : '/reports/') && (lang === 'en' || !href.startsWith('/reports/en/'))));
   }
 });
 
@@ -26,20 +47,7 @@ test('no eligible local post creates no invented lead, numbers, summary or date'
   assert.equal(renderEdition([foreign], 'ko'), '');
   const html = renderEdition([{ type:'note', title:'Actual title', subtitle:'Not an editorial summary', href:'reports/local.html' }], 'ko');
   assert.match(html, /Actual title/);
-  assert.doesNotMatch(html, /Foreign|editorial summary|edition-lead-summary|<time|<img/);
-});
-
-test('Daily and Weekly have reader-facing headings and links in each language', () => {
-  for (const lang of ['ko', 'en']) {
-    const prefix = lang === 'en' ? '/en' : '';
-    const html = renderEdition(posts, lang);
-    const heading = lang === 'en' ? 'Daily &amp; Weekly' : '데일리 · 위클리';
-    assert.ok(html.includes('<h2 id="edition-briefing">'+heading+'</h2>'));
-    assert.doesNotMatch(html, /Market Commentary|정기 시장\s*해설/);
-    for (const path of ['/daily/', '/weekly/', '/notes/', '/research/', '/basics/#data-guides', '/basics/glossary/', '/market/investor-flows/', '/market/archive/', '/market/sectors/', '/disclosures/', '/calendar/']) {
-      assert.ok(html.includes('href="'+prefix+path+'"'), path);
-    }
-  }
+  assert.doesNotMatch(html, /Foreign|editorial summary|feat-summary|<time|<img/);
 });
 
 test('data guides come from localized published Basics metadata', () => {
@@ -52,27 +60,13 @@ test('data guides come from localized published Basics metadata', () => {
   }
 });
 
-test('lead and commentary use the newest local covers recorded in publication metadata', () => {
-  for (const lang of ['ko', 'en']) {
-    const prefix = lang === 'en' ? 'reports/en/' : 'reports/';
-    const fixtures = [
-      { type: 'note', title: 'Lead', href: prefix+'lead.html', coverImage: 'covers/lead.webp', coverThumbnail: 'covers/lead-450.webp', registeredAt: '2026-11-28T12:00:00Z', registeredDate: '2026-11-28', reportDate: '2026-11-29', readingMinutes: 9 },
-      { type: 'daily', title: 'Current daily', href: prefix+'daily.html', coverImage: 'covers/daily.webp', registeredAt: '2026-11-28T15:00:00Z' },
-      { type: 'weekly', title: 'Current weekly', href: prefix+'weekly.html', coverImage: 'covers/weekly.webp', coverThumbnail: 'covers/weekly-450.webp', registeredAt: '2026-11-28T16:00:00Z' },
-      { type: 'daily', title: 'Earlier daily', href: prefix+'earlier.html', registeredAt: '2026-11-27T15:00:00Z' }
-    ].map(post => ({ ...post, lang }));
-    const html = renderEdition(fixtures, lang);
-    const front = html.split('</article>')[0];
-    assert.ok(front.includes('<time datetime="2026-11-29">2026-11-29</time>'));
-    assert.match(front, /9분 읽기|9 min read/);
-    assert.match(front, /srcset="\/covers\/lead-450\.webp 450w, \/covers\/lead\.webp 900w"[^>]*fetchpriority="high"/);
-    const regular = html.split('id="edition-briefing"')[1].split('</section>')[0];
-    assert.ok(regular.includes('href="/'+prefix+'daily"'));
-    assert.ok(regular.includes('href="/'+prefix+'weekly"'));
-    assert.doesNotMatch(regular, /Earlier daily/);
-    assert.match(regular, /src="\/covers\/daily\.webp" alt=""[^>]*loading="lazy"/);
-    assert.match(regular, /srcset="\/covers\/weekly-450\.webp 450w, \/covers\/weekly\.webp 900w"[^>]*loading="lazy"/);
-  }
+test('featured covers use the stored image, load the first at once and the rest late', () => {
+  const fixtures = [1, 2].map(n => ({ type: 'note', title: 'N'+n, href: `reports/n${n}.html`, coverImage: `covers/n${n}.webp`, coverThumbnail: `covers/n${n}-450.webp`, registeredAt: `2026-11-2${n}T12:00:00Z`, reportDate: `2026-11-2${n}`, readingMinutes: 9 }));
+  const html = renderEdition(fixtures, 'ko');
+  assert.deepEqual(cards(html), ['/reports/n2', '/reports/n1']);
+  assert.match(html, /<time datetime="2026-11-22">2026-11-22<\/time><span>9분 읽기<\/span>/);
+  assert.match(html, /feat-cover-note"><img src="\/covers\/n2\.webp" srcset="\/covers\/n2-450\.webp 450w, \/covers\/n2\.webp 900w"[^>]*fetchpriority="high"/);
+  assert.match(html, /<img src="\/covers\/n1\.webp"[^>]*loading="lazy"/);
 });
 
 test('metadata markup remains literal in the visible lead title and summary', () => {

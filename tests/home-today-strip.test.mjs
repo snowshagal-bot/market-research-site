@@ -10,12 +10,11 @@ const ELEMENT_IDS = [
   'calendar-container', 'filter-month', 'filter-reset-btn', 'filter-tag', 'filter-year',
   'global-search-input', 'latest-category-cards', 'report-list', 'search-clear-btn', 'search-dialog',
   'search-empty-state', 'search-quick-tags', 'search-results-list', 'search-tag-cloud',
-  'today-market-grid', 'today-strip-date', 'today-strip-notice', 'today-strip-tag', 'today-strip-transparency', 'today-takeaway-label', 'today-takeaway-link',
-  'today-takeaway-text'
+  'today-market-grid', 'today-strip-date', 'today-strip-heading', 'today-strip-tag', 'today-strip-transparency'
 ];
 
 const SELECTOR_NODES = [
-  '.today-strip', '.today-takeaway-row', '.mobile-quick-nav', '[data-theme-toggle]',
+  '.today-strip', '.mobile-quick-nav', '[data-theme-toggle]',
   'meta[name="theme-color"]'
 ];
 
@@ -153,18 +152,11 @@ async function bootHomepage({ lang = 'ko', respond, summary = STATIC_SUMMARY, po
 
   // Seed the neutral initial state. tests/home-v2.test.mjs asserts the shipped
   // HTML matches exactly this.
-  const marketPath = lang === 'en' ? '/en/market/' : '/market/';
   elements.get('today-strip-tag').textContent = 'TODAY';
-  elements.get('today-strip-notice').hidden = true;
+  elements.get('today-strip-heading').hidden = true;
   elements.get('today-strip-date').textContent = DASH;
-  elements.get('today-market-grid').innerHTML = Array.from({ length: 5 }, () => (
-    `<div class="today-item" role="listitem"><a class="today-item-link" href="${marketPath}x/"><span class="today-label">X</span><span class="today-value">${DASH}</span><span class="today-change pending">${DASH}</span></a></div>`
-  )).join('');
+  elements.get('today-market-grid').innerHTML = `<span class="today-item"><span class="today-value">${DASH}</span></span>`;
   elements.get('today-market-grid').setAttribute('aria-busy', 'true');
-  elements.get('today-takeaway-label').textContent = lang === 'en' ? "Today's takeaway" : '오늘의 한 줄';
-  elements.get('today-takeaway-text').textContent = '';
-  elements.get('today-takeaway-link').href = marketPath;
-  selectors.get('.today-takeaway-row').hidden = true;
 
   const document = {
     documentElement: Object.assign(makeElement('html'), { lang, dataset: { siteLang: lang } }),
@@ -205,14 +197,10 @@ async function bootHomepage({ lang = 'ko', respond, summary = STATIC_SUMMARY, po
 
   const nodes = {
     tag: elements.get('today-strip-tag'),
-    notice: elements.get('today-strip-notice'),
+    status: elements.get('today-strip-heading'),
     transparency: elements.get('today-strip-transparency'),
     date: elements.get('today-strip-date'),
-    grid: elements.get('today-market-grid'),
-    label: elements.get('today-takeaway-label'),
-    text: elements.get('today-takeaway-text'),
-    link: elements.get('today-takeaway-link'),
-    row: selectors.get('.today-takeaway-row')
+    grid: elements.get('today-market-grid')
   };
 
   async function flush() {
@@ -234,7 +222,7 @@ async function runHomepage({ fetchResult = null, expectedDate = '', ...rest } = 
   return { ...boot.nodes, requestedUrls: boot.requestedUrls };
 }
 
-test('A. published Market Close wins over the static fallback and links its own daily report', async () => {
+test('A. published Market Close wins over the static fallback and shows its own session', async () => {
   const strip = await runHomepage({ fetchResult: marketPayload('2026-08-26', { ko: KO_LINE, en: EN_LINE }) });
 
   // Global Latest is requested alongside; this stub has no items for it.
@@ -246,50 +234,14 @@ test('A. published Market Close wins over the static fallback and links its own 
   assert.match(strip.grid.innerHTML, /▲ 0\.97%/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,742\.74/);
   assert.equal(strip.grid.getAttribute('aria-busy'), null);
-
-  // The one-liner points at the daily report for the displayed session.
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.link.href, '/reports/2026-08-26-ko');
-  // The line comes with the session, not from the static file.
-  assert.equal(strip.text.textContent, KO_LINE);
-  assert.equal(strip.label.textContent, '오늘의 한 줄');
 });
 
-test('A2. a live session with no line of its own never borrows the static one', async () => {
-  // 08-26 numbers, no takeaway published yet, 08-25 line still in the static file.
-  const strip = await runHomepage({ fetchResult: marketPayload('2026-08-26') });
-
-  assert.equal(strip.date.textContent, 'AUG 26');
-  assert.match(strip.grid.innerHTML, /6,808\.21/);
-  // Numbers stay; only the one-liner row goes.
-  assert.equal(strip.row.hidden, true);
-  assert.equal(strip.text.textContent, '');
-  assert.notEqual(strip.text.textContent, STATIC_SUMMARY.takeaway.ko);
-  // The link is still resolved for this session, never left on a stale value.
-  assert.equal(strip.link.href, '/reports/2026-08-26-ko');
-});
-
-test('A3. a published line replaces whatever the static file says', async () => {
-  const fresh = '오늘은 지수보다 수급이 먼저 움직였다.';
-  const strip = await runHomepage({ fetchResult: marketPayload('2026-08-26', { ko: fresh, en: EN_LINE }) });
-  assert.equal(strip.text.textContent, fresh);
-  assert.notEqual(strip.text.textContent, STATIC_SUMMARY.takeaway.ko);
-});
-
-test('B. a failed market request falls back to the static file and links that same date', async () => {
+test('B. a failed market request falls back to the static file and its own date', async () => {
   const strip = await runHomepage({ fetchResult: null });
 
   assert.equal(strip.date.textContent, 'AUG 25');
   assert.match(strip.grid.innerHTML, /6,742\.74/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,808\.21/);
-
-  // Emergency fallback: the whole static record is used together — its date,
-  // its numbers and its line — and must not open the 08-26 report.
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.text.textContent, STATIC_SUMMARY.takeaway.ko);
-  assert.equal(strip.label.textContent, '오늘의 한 줄');
-  assert.equal(strip.link.href, '/reports/2026-08-25-ko');
-  assert.doesNotMatch(strip.link.href, /2026-08-26/);
 });
 
 test('C. a weekend market date is current data, not stale data', async () => {
@@ -298,86 +250,59 @@ test('C. a weekend market date is current data, not stale data', async () => {
 
   assert.equal(strip.date.textContent, 'AUG 28');
   assert.match(strip.grid.innerHTML, /6,808\.21/);
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.link.href, '/reports/2026-08-28-ko');
 
   // The weekend expectation is Friday, so the tag stays TODAY.
   const weekend = await runHomepage({ fetchResult: marketPayload('2026-08-28'), expectedDate: '2026-08-28' });
   assert.equal(weekend.tag.textContent, 'TODAY');
-  assert.equal(weekend.notice.hidden, true);
+  assert.equal(weekend.status.hidden, true);
 
   // Freshness comes from the server's expectation, never from this browser's clock.
   const siteJs = await read('assets/site.js');
   assert.doesNotMatch(siteJs, /Asia\/Seoul/);
 });
 
-test('C2. a close older than the expected session reads LAST VERIFIED CLOSE with a dated notice', async () => {
+test('C2. a close older than the expected session reads LAST VERIFIED CLOSE and says so', async () => {
   const current = await runHomepage({ fetchResult: marketPayload('2026-09-17', { ko: KO_LINE, en: EN_LINE }), expectedDate: '2026-09-17' });
   assert.equal(current.tag.textContent, 'TODAY');
   assert.equal(current.date.textContent, 'SEP 17');
-  assert.equal(current.notice.hidden, true);
-  assert.equal(current.notice.textContent, '');
+  assert.equal(current.status.hidden, true);
 
   const ko = await runHomepage({ fetchResult: marketPayload('2026-09-15', { ko: KO_LINE, en: EN_LINE }), expectedDate: '2026-09-16' });
   assert.equal(`${ko.tag.textContent} · ${ko.date.textContent}`, '마지막 검증 완료 · 9월 15일');
-  assert.equal(ko.notice.hidden, false);
-  assert.equal(ko.notice.textContent, '9월 16일 Market Close 데이터셋은 검증 미완료로 제공하지 않습니다.');
-  // The numbers and the line still belong to the session on screen.
+  assert.equal(ko.status.hidden, false);
+  // The numbers still belong to the session on screen.
   assert.match(ko.grid.innerHTML, /6,808\.21/);
-  assert.equal(ko.text.textContent, KO_LINE);
 
   const en = await runHomepage({ lang: 'en', fetchResult: marketPayload('2026-09-15', { ko: KO_LINE, en: EN_LINE }), expectedDate: '2026-09-18' });
   assert.equal(`${en.tag.textContent} · ${en.date.textContent}`, 'LAST VERIFIED CLOSE · SEP 15');
-  assert.equal(en.notice.hidden, false);
-  assert.equal(en.notice.textContent, 'The Sep 18 Market Close dataset is unavailable pending validation.');
+  assert.equal(en.status.hidden, false);
 });
 
 test('C3. without an expectation, or on the static fallback, the strip keeps TODAY', async () => {
   const noHeader = await runHomepage({ fetchResult: marketPayload('2026-09-15') });
   assert.equal(noHeader.tag.textContent, 'TODAY');
   assert.equal(noHeader.date.textContent, 'SEP 15');
-  assert.equal(noHeader.notice.hidden, true);
+  assert.equal(noHeader.status.hidden, true);
 
   const fallback = await runHomepage({ fetchResult: null, expectedDate: '2026-09-16' });
   assert.equal(fallback.tag.textContent, 'TODAY');
   assert.equal(fallback.date.textContent, 'AUG 25');
-  assert.equal(fallback.notice.hidden, true);
+  assert.equal(fallback.status.hidden, true);
 });
 
 test('C4. a newly published close returns the strip to TODAY on the next load with no manual step', async () => {
   // 16:05 on 09-16 with 09-15 still the latest: LAST VERIFIED CLOSE.
   const stale = await runHomepage({ fetchResult: marketPayload('2026-09-15', { ko: KO_LINE, en: EN_LINE }), expectedDate: '2026-09-16' });
   assert.equal(`${stale.tag.textContent} · ${stale.date.textContent}`, '마지막 검증 완료 · 9월 15일');
-  assert.equal(stale.notice.hidden, false);
+  assert.equal(stale.status.hidden, false);
 
   // The 09-16 close is published; the same page code on the next load reads TODAY again.
   for (const lang of ['ko', 'en']) {
     const fresh = await runHomepage({ lang, fetchResult: marketPayload('2026-09-16', { ko: KO_LINE, en: EN_LINE }), expectedDate: '2026-09-16' });
     assert.equal(fresh.tag.textContent, 'TODAY');
     assert.equal(fresh.date.textContent, 'SEP 16');
-    assert.equal(fresh.notice.hidden, true);
-    assert.equal(fresh.notice.textContent, '');
+    assert.equal(fresh.status.hidden, true);
   }
-});
-
-test('D. a market date with no matching daily report links Market Close, not another day', async () => {
-  const strip = await runHomepage({ fetchResult: marketPayload('2026-08-27') });
-
-  assert.equal(strip.date.textContent, 'AUG 27');
-  // No 08-27 daily and no 08-27 editorial line: the row carries nothing.
-  assert.equal(strip.row.hidden, true);
-  assert.doesNotMatch(strip.link.href, /reports\//);
-});
-
-test('D2. a session with a line but no daily report links Market Close', async () => {
-  const strip = await runHomepage({ fetchResult: marketPayload('2026-08-27', { ko: KO_LINE, en: EN_LINE }) });
-
-  // The line belongs to the displayed session so it shows, but there is still
-  // no 08-27 report to open.
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.text.textContent, KO_LINE);
-  assert.equal(strip.link.href, '/market/');
-  assert.doesNotMatch(strip.link.href, /2026-08-26|2026-08-28/);
 });
 
 test('E. Korean and English render the same session and the same date', async () => {
@@ -389,63 +314,6 @@ test('E. Korean and English render the same session and the same date', async ()
 
   assert.equal(ko.date.textContent, en.date.textContent);
   assert.equal(en.date.textContent, 'AUG 26');
-  assert.equal(en.link.href, '/reports/en/2026-08-26-en');
-  assert.equal(en.text.textContent, EN_LINE);
-  assert.equal(ko.text.textContent, KO_LINE);
-  assert.equal(en.label.textContent, "Today's takeaway");
-});
-
-test('E2. English falls back to the English Market Close page', async () => {
-  const strip = await runHomepage({ lang: 'en', fetchResult: marketPayload('2026-08-27', { ko: KO_LINE, en: EN_LINE }) });
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.link.href, '/en/market/');
-  assert.doesNotMatch(strip.link.href, /reports\//);
-});
-
-/* ------------------------------------------- locales are independent */
-
-test('H. a Korean-only line shows in Korean and hides in English', async () => {
-  const payload = marketPayload('2026-08-26', { ko: KO_LINE, en: '' });
-  const ko = await runHomepage({ lang: 'ko', fetchResult: payload });
-  const en = await runHomepage({ lang: 'en', fetchResult: payload });
-
-  assert.equal(ko.row.hidden, false);
-  assert.equal(ko.text.textContent, KO_LINE);
-  // The Korean sentence must never stand in for the missing English one.
-  assert.equal(en.row.hidden, true);
-  assert.equal(en.text.textContent, '');
-  // Numbers and the link are unaffected on both sides.
-  assert.equal(en.date.textContent, 'AUG 26');
-  assert.match(en.grid.innerHTML, /6,808\.21/);
-  assert.equal(en.link.href, '/reports/en/2026-08-26-en');
-});
-
-test('H2. an English-only line shows in English and hides in Korean', async () => {
-  const payload = marketPayload('2026-08-26', { ko: '', en: EN_LINE });
-  const ko = await runHomepage({ lang: 'ko', fetchResult: payload });
-  const en = await runHomepage({ lang: 'en', fetchResult: payload });
-
-  assert.equal(en.row.hidden, false);
-  assert.equal(en.text.textContent, EN_LINE);
-  assert.equal(ko.row.hidden, true);
-  assert.equal(ko.text.textContent, '');
-  assert.equal(ko.date.textContent, 'AUG 26');
-  assert.equal(ko.link.href, '/reports/2026-08-26-ko');
-});
-
-test('H3. a daily published later is picked up without touching the line', async () => {
-  // 08-27 has a line but no report yet.
-  const payload = marketPayload('2026-08-27', { ko: KO_LINE, en: EN_LINE });
-  const before = await runHomepage({ fetchResult: payload });
-  assert.equal(before.link.href, '/market/');
-
-  // The same session once an 08-27 daily exists.
-  const after = await runHomepage({
-    fetchResult: payload,
-    posts: [...POSTS, { id: 'ko-0827', type: 'daily', lang: 'ko', date: '2026-08-27', reportDate: '2026-08-27', registeredAt: '2026-08-27T04:00:00.000Z', title: '새 데일리', description: '', tags: [], href: 'reports/2026-08-27-ko.html' }]
-  });
-  assert.equal(after.link.href, '/reports/2026-08-27-ko');
-  assert.equal(after.text.textContent, KO_LINE);
 });
 
 test('the strip never mixes API numbers with static numbers', async () => {
@@ -457,9 +325,6 @@ test('the strip never mixes API numbers with static numbers', async () => {
   assert.equal(strip.date.textContent, 'AUG 25');
   assert.match(strip.grid.innerHTML, /6,742\.74/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,808\.21/);
-  // Falling back means the whole static record, so the rejected payload's line
-  // must not come along with it either.
-  assert.equal(strip.text.textContent, STATIC_SUMMARY.takeaway.ko);
 });
 
 test('F. while the request is in flight nothing from the static fallback is painted', async () => {
@@ -475,11 +340,6 @@ test('F. while the request is in flight nothing from the static fallback is pain
   assert.notEqual(nodes.date.textContent, 'AUG 25');
   assert.doesNotMatch(nodes.grid.innerHTML, /6,742\.74|827\.15|1,386\.10|4\.70%|4,694\.60/);
   assert.equal(nodes.grid.getAttribute('aria-busy'), 'true');
-  assert.equal(nodes.row.hidden, true);
-  assert.equal(nodes.text.textContent, '');
-  assert.notEqual(nodes.text.textContent, STATIC_SUMMARY.takeaway.ko);
-  assert.equal(nodes.link.href, '/market/');
-  assert.doesNotMatch(nodes.link.href, /reports\//);
 
   // Only once the published session arrives does anything render.
   pending.resolve(marketPayload('2026-08-26', { ko: KO_LINE, en: EN_LINE }));
@@ -488,9 +348,6 @@ test('F. while the request is in flight nothing from the static fallback is pain
   assert.equal(nodes.date.textContent, 'AUG 26');
   assert.match(nodes.grid.innerHTML, /6,808\.21/);
   assert.equal(nodes.grid.getAttribute('aria-busy'), null);
-  assert.equal(nodes.row.hidden, false);
-  assert.equal(nodes.text.textContent, KO_LINE);
-  assert.equal(nodes.link.href, '/reports/2026-08-26-ko');
   assert.doesNotMatch(nodes.grid.innerHTML, /6,742\.74/);
 });
 
@@ -503,15 +360,12 @@ test('F2. the English homepage holds the same neutral state while in flight', as
   await flush();
 
   assert.equal(nodes.date.textContent, DASH);
-  assert.equal(nodes.row.hidden, true);
-  assert.equal(nodes.link.href, '/en/market/');
   assert.doesNotMatch(nodes.grid.innerHTML, /6,742\.74/);
 
   pending.resolve(marketPayload('2026-08-26', { ko: KO_LINE, en: EN_LINE }));
   await flush();
 
   assert.equal(nodes.date.textContent, 'AUG 26');
-  assert.equal(nodes.link.href, '/reports/en/2026-08-26-en');
 });
 
 test('G. the fallback is painted only after the request actually fails', async () => {
@@ -523,7 +377,6 @@ test('G. the fallback is painted only after the request actually fails', async (
 
   // Still neutral: a slow failure is not an excuse to show the fallback early.
   assert.equal(nodes.date.textContent, DASH);
-  assert.equal(nodes.row.hidden, true);
   assert.doesNotMatch(nodes.grid.innerHTML, /6,742\.74/);
 
   pending.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error('no body')) });
@@ -531,15 +384,8 @@ test('G. the fallback is painted only after the request actually fails', async (
 
   assert.equal(nodes.date.textContent, 'AUG 25');
   assert.match(nodes.grid.innerHTML, /6,742\.74/);
-  assert.match(nodes.grid.innerHTML, /827\.15/);
   assert.match(nodes.grid.innerHTML, /1,386\.10/);
-  assert.match(nodes.grid.innerHTML, /4\.70%/);
-  assert.match(nodes.grid.innerHTML, /4,694\.60/);
   assert.equal(nodes.grid.getAttribute('aria-busy'), null);
-  assert.equal(nodes.row.hidden, false);
-  assert.equal(nodes.label.textContent, '오늘의 한 줄');
-  assert.equal(nodes.text.textContent, STATIC_SUMMARY.takeaway.ko);
-  assert.equal(nodes.link.href, '/reports/2026-08-25-ko');
 });
 
 test('G2. a rejected request also keeps the neutral state until it settles', async () => {
@@ -553,7 +399,6 @@ test('G2. a rejected request also keeps the neutral state until it settles', asy
   pending.resolve(null);
   await flush();
   assert.equal(nodes.date.textContent, 'AUG 25');
-  assert.equal(nodes.link.href, '/reports/2026-08-25-ko');
 });
 
 test('site.js paints the strip exactly once, after the request settles', async () => {
@@ -574,172 +419,15 @@ test('homepage markup exposes the nodes the strip renders into', async () => {
   for (const page of [home, enHome]) {
     assert.match(page, /id="today-strip-date"/);
     assert.match(page, /id="today-market-grid"/);
-    assert.match(page, /id="today-takeaway-label"/);
-    assert.match(page, /id="today-takeaway-link"/);
-    assert.match(page, /id="today-takeaway-text"/);
+    assert.match(page, /id="today-strip-heading" hidden/);
+    assert.match(page, /id="today-strip-tag"/);
   }
-});
-
-/* ==========================================================================
-   P4.1 — the same day's Daily supplies the one-liner by itself.
-   ======================================================================== */
-
-const DAILY_KO_LINE = '지수는 되돌렸지만 거래대금은 따라오지 않았다.';
-const DAILY_EN_LINE = 'The index recovered; turnover did not follow.';
-const OVERRIDE_KO = '편집자가 직접 고쳐 쓴 한 줄.';
-
-/** Dailies that carry their own takeaway, the way P4.1 publishes them. */
-const LINKED_POSTS = [
-  {
-    id: 'ko-0827', type: 'daily', typeLabel: '주식 리포트', lang: 'ko',
-    date: '2026-08-27', reportDate: '2026-08-27', registeredAt: '2026-08-27T04:00:00.000Z',
-    title: '두 개의 와이어', description: '', tags: [], href: 'reports/2026-08-27-ko.html',
-    takeaway: DAILY_KO_LINE
-  },
-  {
-    id: 'en-0827', type: 'daily', typeLabel: 'Daily', lang: 'en',
-    date: '2026-08-27', reportDate: '2026-08-27', registeredAt: '2026-08-27T05:00:00.000Z',
-    title: 'Two Wires', description: '', tags: [], href: 'reports/en/2026-08-27-en.html',
-    takeaway: DAILY_EN_LINE
-  },
-  {
-    // The day before: close enough to be tempting, and still the wrong session.
-    id: 'ko-0826', type: 'daily', typeLabel: '주식 리포트', lang: 'ko',
-    date: '2026-08-26', reportDate: '2026-08-26', registeredAt: '2026-08-26T04:00:00.000Z',
-    title: '먼저 열리는 밤', description: '', tags: [], href: 'reports/2026-08-26-ko.html',
-    takeaway: '어제의 한 줄이다.'
-  }
-];
-
-test('I. a Daily supplies the one-liner when nobody typed an override', async () => {
-  const strip = await runHomepage({
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-27')
-  });
-  assert.equal(strip.row.hidden, false);
-  assert.equal(strip.text.textContent, DAILY_KO_LINE);
-  assert.equal(strip.link.href, '/reports/2026-08-27-ko');
-});
-
-test('I2. English reads its own Daily, not the Korean one', async () => {
-  const strip = await runHomepage({
-    lang: 'en',
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-27')
-  });
-  assert.equal(strip.text.textContent, DAILY_EN_LINE);
-  assert.equal(strip.link.href, '/reports/en/2026-08-27-en');
-});
-
-test('J. a typed override outranks the Daily, and still links the Daily', async () => {
-  const strip = await runHomepage({
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-27', { ko: OVERRIDE_KO, en: '' })
-  });
-  assert.equal(strip.text.textContent, OVERRIDE_KO);
-  assert.equal(strip.link.href, '/reports/2026-08-27-ko');
-
-  // The override is per language: English had none, so its Daily still speaks.
-  const english = await runHomepage({
-    lang: 'en',
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-27', { ko: OVERRIDE_KO, en: '' })
-  });
-  assert.equal(english.text.textContent, DAILY_EN_LINE);
-});
-
-test('K. yesterday’s Daily never speaks for today’s numbers', async () => {
-  // Only the 26th and 27th exist; the session is the 29th.
-  const strip = await runHomepage({
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-29')
-  });
-  assert.equal(strip.row.hidden, true, 'a different date must not supply the line');
-  assert.equal(strip.link.href, '/market/');
-});
-
-test('L. a Daily in the other language is not borrowed', async () => {
-  // The English daily for the 27th exists; the Korean one does not.
-  const englishOnly = LINKED_POSTS.filter(post => post.lang === 'en');
-  const strip = await runHomepage({
-    posts: englishOnly,
-    fetchResult: marketPayload('2026-08-27')
-  });
-  assert.equal(strip.row.hidden, true, 'Korean must not read the English daily');
-  assert.equal(strip.link.href, '/market/');
-});
-
-test('M. a same-date Daily with no line hides the row but keeps the link', async () => {
-  const withoutLine = LINKED_POSTS.map(post => (
-    post.id === 'ko-0827' ? { ...post, takeaway: '' } : post
-  ));
-  const strip = await runHomepage({
-    posts: withoutLine,
-    fetchResult: marketPayload('2026-08-27')
-  });
-  assert.equal(strip.row.hidden, true);
-  assert.equal(strip.link.href, '/reports/2026-08-27-ko', 'the report is still worth linking');
-});
-
-test('N. with the API down the static record answers alone', async () => {
-  const posts = LINKED_POSTS.map(post => (
-    // A daily for the static record's own date, carrying a different line.
-    post.id === 'ko-0827'
-      ? { ...post, id: 'ko-0825', date: '2026-08-25', reportDate: '2026-08-25', href: 'reports/2026-08-25-ko.html', takeaway: '데일리가 들고 있는 다른 문장.' }
-      : post
-  ));
-  const strip = await runHomepage({ posts, fetchResult: null });
-
-  assert.equal(strip.date.textContent, 'AUG 25');
-  // The static record's own line, not the daily's, even though one matches.
-  assert.equal(strip.text.textContent, STATIC_SUMMARY.takeaway.ko);
-  assert.notEqual(strip.text.textContent, '데일리가 들고 있는 다른 문장.');
-});
-
-test('O. before the Daily is published the strip points at Market Close', async () => {
-  const strip = await runHomepage({
-    posts: LINKED_POSTS.filter(post => post.reportDate !== '2026-08-27'),
-    fetchResult: marketPayload('2026-08-27')
-  });
-  assert.equal(strip.row.hidden, true);
-  assert.equal(strip.link.href, '/market/');
-});
-
-test('P. publishing the Daily later fills the row on the next load', async () => {
-  const payload = marketPayload('2026-08-27');
-  const before = await runHomepage({
-    posts: LINKED_POSTS.filter(post => post.reportDate !== '2026-08-27'),
-    fetchResult: payload
-  });
-  assert.equal(before.row.hidden, true);
-
-  const after = await runHomepage({ posts: LINKED_POSTS, fetchResult: payload });
-  assert.equal(after.row.hidden, false);
-  assert.equal(after.text.textContent, DAILY_KO_LINE);
-  assert.equal(after.link.href, '/reports/2026-08-27-ko');
-});
-
-test('Q. a Daily line is normalized before it reaches the strip', async () => {
-  const messy = LINKED_POSTS.map(post => (
-    post.id === 'ko-0827' ? { ...post, takeaway: '  줄바꿈과\n  여백이   섞인 문장.  ' } : post
-  ));
-  const strip = await runHomepage({ posts: messy, fetchResult: marketPayload('2026-08-27') });
-  assert.equal(strip.text.textContent, '줄바꿈과 여백이 섞인 문장.');
-});
-
-test('R. a hidden row keeps no text from the session before it', async () => {
-  const strip = await runHomepage({
-    posts: LINKED_POSTS,
-    fetchResult: marketPayload('2026-08-29')
-  });
-  assert.equal(strip.row.hidden, true);
-  assert.equal(strip.text.textContent, '', 'the sentence must go when the row does');
 });
 
 test('S. temporary transparency notice appears on 2026-09-18 when stale (KO and EN)', async () => {
   const koStrip = await runHomepage({
     lang: 'ko',
-    posts: LINKED_POSTS,
+
     fetchResult: marketPayload('2026-09-17'),
     expectedDate: '2026-09-18'
   });
@@ -751,7 +439,7 @@ test('S. temporary transparency notice appears on 2026-09-18 when stale (KO and 
 
   const enStrip = await runHomepage({
     lang: 'en',
-    posts: LINKED_POSTS,
+
     fetchResult: marketPayload('2026-09-17'),
     expectedDate: '2026-09-18'
   });
@@ -764,7 +452,7 @@ test('S. temporary transparency notice appears on 2026-09-18 when stale (KO and 
 
 test('T. temporary transparency notice is hidden when expected date is not 2026-09-18', async () => {
   const strip = await runHomepage({
-    posts: LINKED_POSTS,
+
     fetchResult: marketPayload('2026-09-17'),
     expectedDate: '2026-09-21'
   });
@@ -774,7 +462,7 @@ test('T. temporary transparency notice is hidden when expected date is not 2026-
 
 test('U. temporary transparency notice is hidden when 2026-09-18 is fresh (not stale)', async () => {
   const strip = await runHomepage({
-    posts: LINKED_POSTS,
+
     fetchResult: marketPayload('2026-09-18'),
     expectedDate: '2026-09-18'
   });
@@ -799,7 +487,7 @@ test('P. 1.2.0 declared-unavailable USD/KRW keeps the live session and reads "--
   const strip = await runHomepage({ fetchResult: soft12('2026-08-26', ['USDKRW']) });
   assert.equal(strip.date.textContent, 'AUG 26');
   assert.match(strip.grid.innerHTML, /6,808\.21/);
-  assert.match(strip.grid.innerHTML, /USD\/KRW<\/span><span class="today-value">--<\/span>/);
+  assert.match(strip.grid.innerHTML, /원\/달러<\/span><span class="today-figure"><span class="today-value">--<\/span>/);
   assert.doesNotMatch(strip.grid.innerHTML, /1,386\.10/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,742\.74/);
 });

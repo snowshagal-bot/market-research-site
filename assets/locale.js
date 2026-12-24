@@ -21,8 +21,7 @@
       basicsEmpty: '시장 입문 글이 아직 없습니다.',
       empty: '조건에 맞는 글이 없습니다.',
       read: '읽기',
-      archiveMore: '더 보기',
-      takeawayLabel: '오늘의 한 줄'
+      archiveMore: '더 보기'
     },
     en: {
       categories: {
@@ -43,8 +42,7 @@
       basicsEmpty: 'No Market Basics posts yet.',
       empty: 'No English reports match these filters yet.',
       read: 'Read',
-      archiveMore: 'Show more',
-      takeawayLabel: "Today's takeaway"
+      archiveMore: 'Show more'
     }
   };
 
@@ -724,6 +722,23 @@
     return state ? `${date} · ${state}` : '';
   }
 
+  function archiveCount(count, language) {
+    return language === 'en' ? ` ${count}` : ` ${count}편`;
+  }
+
+  // The homepage's one market line shows these two figures of the strip session,
+  // each with the date it belongs to. Drawn by the server and by site.js alike.
+  const HOME_FIGURES = Object.freeze({ KOSPI: { ko: '코스피', en: 'KOSPI' }, 'USD/KRW': { ko: '원/달러', en: 'USD/KRW' } });
+  function todayStripMarkup(items, language) {
+    const lang = language === 'en' ? 'en' : 'ko';
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    return items.filter(item => HOME_FIGURES[item.label]).map(item => {
+      const date = String(item.basis || '').split(' · ')[0];
+      return `<span class="today-item"><span class="today-label">${HOME_FIGURES[item.label][lang]}${date ? ` <span class="today-basis">${esc(date)}</span>` : ''}</span>`
+        + `<span class="today-figure"><span class="today-value">${esc(item.value)}</span><span class="today-change ${item.direction}">${esc(item.change)}</span></span></span>`;
+    }).join('');
+  }
+
   /* --------------------------------------------------------------------------
      KRX sector and theme index names in English, keyed by KRX's own index code
      (the Korean name is the second column, for an item that carries no code).
@@ -956,6 +971,8 @@
     globalLatestOverlay,
     globalLatestNow,
     todayStripBasis,
+    todayStripMarkup,
+    archiveCount,
     usdkrwGuide,
     KRX_GROUP_NAMES,
     krxGroupName,

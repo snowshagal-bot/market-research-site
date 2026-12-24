@@ -929,7 +929,7 @@ export function renderMarketDateMain(payload, lang, context = {}) {
   });
   const tape = globalThis.MARKET_UI.tape(key, quotes);
   const net = globalThis.MARKET_UI.flowSummary(key, dayRows.slice(0, 2), f.flow, f.signClass);
-  const dashboard = `<div class="mk-close-line"><p><b>${html(pc.closeOf(monthDayText(date, lang)))}</b> <span>${html(pc.regularBasis)}</span></p>${report}</div>
+  const dashboard = `<div class="mk-close-line"><p><b>${html(pc.closeOf(monthDayText(date, lang)))}</b> <span>${html(pc.regularBasis)}</span></p>${report}</div>${context.dashboardOnly ? globalThis.MARKET_UI.oneLine(key, payload.takeaway?.[key], context.report?.takeaway) : ''}
     <div class="market-opening"><div class="mk-top">
       ${k ? indexCard('KOSPI', k, f, copy, pc, lang, date, trend) : ''}
       ${q ? indexCard('KOSDAQ', q, f, copy, pc, lang, date, trend) : ''}
@@ -1260,7 +1260,7 @@ export function dailyReportFor(posts, date, lang) {
   ));
   if (!post) return null;
   const path = post.href.replace(/^\/+/, '').replace(/\.html?$/i, '');
-  return { url: `/${path.split('/').map(encodeURIComponent).join('/')}` };
+  return { url: `/${path.split('/').map(encodeURIComponent).join('/')}`, takeaway: String(post.takeaway || '') };
 }
 
 /* ------------------------------------------------------------- the route */

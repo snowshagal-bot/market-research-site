@@ -1,27 +1,28 @@
 (function (root) {
-  const core = ['note', 'research', 'basics'];
-  const cadence = ['daily', 'weekly'];
-  const paths = { note: 'notes', research: 'research', basics: 'basics', daily: 'daily', weekly: 'weekly' };
+  const paths = { note: 'notes', research: 'research', basics: 'basics', daily: 'daily' };
+  // The front carries the newest four Insights and the newest Research.
+  const FEATURED = [['note', 4], ['research', 1]];
+  // Latest posts by tab. Weekly has no tab of its own; it is listed with Daily.
+  const TABS = [
+    ['all', null], ['research', ['research']], ['note', ['note']], ['basics', ['basics']], ['daily', ['daily', 'weekly']]
+  ];
+  const TAB_SIZE = 5;
   const copy = {
     en: {
       note: 'Investment Insights', research: 'Research', basics: 'Market Basics', daily: 'Daily', weekly: 'Weekly',
-      featured: 'Featured', latest: 'Latest Reports', market: 'Market Data & Tools', more: 'View all',
-      briefing: 'Daily & Weekly', read: 'Read the report', guides: 'Data Guides', glossary: 'Glossary',
-      tools: ['Market overview', 'Investor flows', 'Market close archive', 'Sectors and themes', 'Disclosures', 'Calendar']
+      featured: 'Featured', previous: 'Previous report', next: 'Next report', latest: 'Latest', choose: 'Choose a list',
+      tabs: { all: 'All', research: 'Research', note: 'Insights', basics: 'Basics', daily: 'Daily' }, more: label => 'All '+label
     },
     ko: {
       note: '투자 인사이트', research: '리서치', basics: '시장 입문', daily: '데일리', weekly: '위클리',
-      featured: '대표 리포트', latest: '최신 리포트', market: '마켓 데이터·도구', more: '전체 보기',
-      briefing: '데일리 · 위클리', read: '리포트 읽기', guides: '데이터 길라잡이', glossary: '용어 사전',
-      tools: ['오늘 마감', '투자자별 수급', '날짜별 기록', '업종·테마', '공시', '캘린더']
+      featured: '대표 리포트', previous: '이전 리포트', next: '다음 리포트', latest: '최신 글', choose: '최신 글 고르기',
+      tabs: { all: '전체', research: '리서치', note: '인사이트', basics: '입문', daily: '데일리' }, more: label => label+' 전체 보기'
     }
   };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
   const base = lang => lang === 'en' ? '/en' : '';
   const href = post => '/' + root.MARKET_LOCALE.normalizeReportPath(post.href).replace(/\.html?$/i, '');
   const publication = post => post.registeredAt || post.registeredDate || post.date || post.reportDate || '';
-  const heading = (label, url, action, id) => '<div class="edition-heading"><h2 id="'+id+'">'+esc(label)+'</h2>'
-    +(url ? '<a href="'+url+'">'+action+' <span aria-hidden="true">→</span></a>' : '')+'</div>';
 
   function editionPosts(input, lang) {
     const api = root.MARKET_LOCALE;
@@ -46,22 +47,49 @@
     return '<div class="edition-meta">'+(withType && text[post.type] ? '<b>'+text[post.type]+'</b>' : '')+time+reading+'</div>';
   }
 
-  function cover(post, lead) {
+  // A report cover is a page of small text; at this size only its picture reads,
+  // so the frame shows the chart part (.feat-cover in assets/editorial-shell.css).
+  function cover(post, first) {
     if (!post.coverImage) return '';
     const original = '/'+String(post.coverImage).replace(/^\/+/, '');
     const thumb = /-450\.webp$/i.test(post.coverThumbnail || '') ? '/'+String(post.coverThumbnail).replace(/^\/+/, '') : '';
-    const srcset = thumb ? ' srcset="'+esc(thumb)+' 450w, '+esc(original)+' 900w" sizes="'+(lead ? '(max-width: 550px) 110px, (max-width: 760px) 165px, 230px' : '(max-width: 550px) 58px, 72px')+'"' : '';
-    return '<img class="edition-cover" src="'+esc(original)+'"'+srcset+' alt="" width="900" height="1350"'
-      +(lead ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"')+'>';
+    const srcset = thumb ? ' srcset="'+esc(thumb)+' 450w, '+esc(original)+' 900w" sizes="(max-width: 760px) 150px, 450px"' : '';
+    return '<span class="feat-cover feat-cover-'+esc(post.type)+'"><img src="'+esc(original)+'"'+srcset+' alt="" width="900" height="1350"'
+      +(first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"')+'></span>';
   }
 
-  function listItem(post, lang, text) {
-    return '<li><a class="edition-list-link" href="'+esc(href(post))+'">'+metadata(post, lang, text, true)+'<strong>'+esc(post.title)+'</strong></a></li>';
+  function listItem(post, lang, text, withType = true) {
+    return '<li><a class="edition-list-link" href="'+esc(href(post))+'">'+metadata(post, lang, text, withType)+'<strong>'+esc(post.title)+'</strong></a></li>';
   }
 
-  function card(post, lang, text) {
-    return '<article><a class="edition-card" href="'+esc(href(post))+'">'+cover(post, false)
-      +'<div>'+metadata(post, lang, text, false)+'<h3>'+esc(post.title)+'</h3></div></a></article>';
+  const arrow = path => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+
+  function featured(posts, lang, text) {
+    if (!posts.length) return '';
+    const cards = posts.map((post, i) => {
+      const blurb = root.MARKET_LOCALE.editorialBlurb(post);
+      return '<li><a class="feat-card" href="'+esc(href(post))+'"><span class="feat-copy">'+metadata(post, lang, text, true)
+        +'<strong>'+esc(post.title)+'</strong>'+(blurb ? '<span class="feat-summary">'+esc(blurb)+'</span>' : '')+'</span>'+cover(post, i === 0)+'</a></li>';
+    }).join('');
+    const steps = posts.length > 1 ? '<span class="feat-steps"><button type="button" data-feat-step="-1" aria-label="'+text.previous+'" disabled>'+arrow('m15 5-7 7 7 7')
+      +'</button><b data-feat-count>1 / '+posts.length+'</b><button type="button" data-feat-step="1" aria-label="'+text.next+'">'+arrow('m9 5 7 7-7 7')+'</button></span>' : '';
+    return '<section class="edition-featured" aria-labelledby="edition-featured"><div class="edition-heading"><h2 id="edition-featured">'+text.featured+'</h2>'+steps+'</div>'
+      +'<ul class="feat-rail" id="feat-rail" tabindex="0" aria-labelledby="edition-featured">'+cards+'</ul></section>';
+  }
+
+  function latest(posts, shown, lang, text) {
+    const lists = TABS.map(([key, types]) => [key, types
+      ? posts.filter(post => types.includes(post.type)).slice(0, TAB_SIZE)
+      : posts.filter(post => !shown.has(post)).slice(0, TAB_SIZE)]).filter(([, items]) => items.length);
+    if (!lists.length) return '';
+    const first = lists[0][0];
+    return '<section class="edition-latest" aria-labelledby="edition-latest"><div class="edition-heading"><h2 id="edition-latest">'+text.latest+'</h2></div>'
+      +'<div class="latest-tabs" role="group" aria-label="'+text.choose+'">'
+      +lists.map(([key]) => '<button type="button" data-latest="'+key+'" aria-pressed="'+(key === first)+'">'+text.tabs[key]+'</button>').join('')+'</div>'
+      +lists.map(([key, items]) => '<div data-latest-panel="'+key+'"'+(key === first ? '' : ' hidden')+'><ul class="edition-list">'
+        +items.map(post => listItem(post, lang, text, key === 'all' || key === 'daily')).join('')+'</ul>'
+        +(paths[key] ? '<a class="edition-read" href="'+base(lang)+'/'+paths[key]+'/">'+text.more(text.tabs[key])+' <span aria-hidden="true">›</span></a>' : '')+'</div>').join('')
+      +'</section>';
   }
 
   function renderGuides(posts, lang) {
@@ -72,48 +100,10 @@
 
   function renderEdition(input, lang) {
     const text = copy[lang];
-    const prefix = base(lang);
     const posts = editionPosts(input, lang);
     if (!posts.length) return '';
-    const category = type => prefix+'/'+paths[type]+'/';
-    const lead = posts.find(post => post.type === 'note' || post.type === 'research');
-    const regular = cadence.map(type => posts.find(post => post.type === type)).filter(Boolean);
-    const reserved = new Set([lead, ...regular]);
-    const latest = posts.filter(post => !reserved.has(post)).slice(0, 5);
-    latest.forEach(post => reserved.add(post));
-    const features = core.map(type => {
-      const items = posts.filter(post => post.type === type && !reserved.has(post)).slice(0, 3);
-      items.forEach(post => reserved.add(post));
-      return [type, items];
-    });
-    const snippet = lead && root.MARKET_LOCALE.editorialBlurb(lead);
-    const leadMarkup = lead ? '<article class="edition-lead"><div class="edition-lead-copy"><p class="edition-kicker">'+text.featured+'</p>'
-      +metadata(lead, lang, text, true)+'<h2><a href="'+esc(href(lead))+'">'+esc(lead.title)+'</a></h2>'
-      +(snippet ? '<p class="edition-lead-summary">'+esc(snippet)+'</p>' : '')
-      +'<a class="edition-read" href="'+esc(href(lead))+'">'+text.read+' <span aria-hidden="true">→</span></a></div>'
-      +(lead.coverImage ? '<a class="edition-lead-visual" href="'+esc(href(lead))+'" tabindex="-1" aria-hidden="true">'+cover(lead, true)+'</a>' : '')
-      +'</article>' : '';
-    const latestMarkup = latest.length ? '<aside class="edition-latest" aria-labelledby="edition-latest">'
-      +heading(text.latest, '#archive-heading', text.more, 'edition-latest')+'<ul class="edition-list">'
-      +latest.map(post => listItem(post, lang, text)).join('')+'</ul></aside>' : '';
-    const featuredSections = features.map(([type, items]) => '<section class="edition-section" aria-labelledby="edition-'+type+'">'
-      +heading(text[type], category(type), text.more, 'edition-'+type)
-      +'<div class="edition-cards">'+items.map(post => card(post, lang, text)).join('')+'</div>'
-      +(type === 'basics' ? '<div class="edition-resources"><a href="'+category(type)+'#data-guides">'+text.guides+' →</a><a href="'+prefix+'/basics/glossary/">'+text.glossary+' →</a></div>' : '')
-      +'</section>').join('');
-    const briefings = '<section class="edition-section edition-briefing" aria-labelledby="edition-briefing">'
-      +heading(text.briefing, '', '', 'edition-briefing')+'<div class="edition-cards">'
-      +cadence.map(type => {
-        const post = regular.find(item => item.type === type);
-        return '<div class="edition-briefing-item"><a class="edition-read" href="'+category(type)+'">'+text[type]+' →</a>'
-          +(post ? card(post, lang, text) : '')+'</div>';
-      }).join('')+'</div></section>';
-    const tools = ['/market/', '/market/investor-flows/', '/market/archive/', '/market/sectors/', '/disclosures/', '/calendar/'];
-    const market = '<section class="edition-section" aria-labelledby="edition-market">'
-      +heading(text.market, prefix+'/market/', text.more, 'edition-market')+'<div class="edition-resources">'
-      +tools.map((path, i) => '<a href="'+prefix+path+'">'+text.tools[i]+' <span aria-hidden="true">→</span></a>').join('')
-      +'</div></section>';
-    return '<div class="edition-front">'+leadMarkup+latestMarkup+'</div>'+featuredSections+briefings+market;
+    const lead = FEATURED.flatMap(([type, count]) => posts.filter(post => post.type === type).slice(0, count));
+    return '<div class="edition-front">'+featured(lead, lang, text)+latest(posts, new Set(lead), lang, text)+'</div>';
   }
 
   root.HOME_EDITORIAL = { renderEdition, renderGuides };

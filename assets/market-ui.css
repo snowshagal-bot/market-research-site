@@ -51,6 +51,9 @@ html[data-theme="dark"] .market-close-page {
 .market-tools svg { flex: none; color: var(--ed-gold); }
 .market-tools a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .market-tools a[aria-current] { color: var(--ed-gold); }
+.mk-one-line { margin: 0 0 12px; color: var(--ed-ink); font-size: 14px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.mk-one-line b { margin-right: 6px; color: var(--ed-gold); font-size: 12px; }
+:lang(en) .mk-one-line { word-break: normal; }
 .market-period-links {
   display: flex;
   flex-wrap: wrap;

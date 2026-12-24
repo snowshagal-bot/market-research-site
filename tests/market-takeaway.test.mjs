@@ -199,6 +199,16 @@ test('the Market Close admin submits the line with the same market_date', async 
 
 /* ------------------------------------------------- the static file's role */
 
+test('/market/ shows the typed line, else the same day\'s Daily line, and nothing when there is neither', async () => {
+  await import('../assets/market-ui.js');
+  const { oneLine } = globalThis.MARKET_UI;
+  assert.equal(oneLine('ko', '직접 쓴 <줄>', '데일리 줄'), '<p class="mk-one-line"><b>오늘의 한 줄</b> 직접 쓴 &lt;줄&gt;</p>');
+  assert.match(oneLine('en', '', ' Daily\n line '), /Today&#39;s takeaway<\/b> Daily line<\/p>/);
+  assert.equal(oneLine('ko', '', undefined), '');
+  assert.match(await read('assets/market-close.js'), /oneLine\(language, data\.takeaway\?\.\[language\], exactDaily\?\.takeaway\)/);
+  assert.match(await read('functions/_market-date-page.js'), /oneLine\(key, payload\.takeaway\?\.\[key\], context\.report\?\.takeaway\)/);
+});
+
 test('the static file survives only as the emergency fallback', async () => {
   const [site, summary] = await Promise.all([read('assets/site.js'), read('data/market-summary.js')]);
 
@@ -207,13 +217,9 @@ test('the static file survives only as the emergency fallback', async () => {
   assert.match(summary, /marketDate:/);
   assert.match(summary, /takeaway:/);
 
-  // A live session takes its line from the payload, never from the static file.
-  assert.match(site, /takeaway: override \|\| postTakeaway\(daily\), daily, live: true/);
-  // The fallback record is used whole: its date, numbers and line together.
-  assert.match(site, /takeaway: localeTakeaway\(summary\?\.takeaway\)/);
-  // Locales never substitute for one another.
-  assert.match(site, /return String\(source\?\.\[locale\] \|\| ''\)\.trim\(\);/);
-  assert.doesNotMatch(site, /summary\?\.takeaway\?\.ko \|\| summary\?\.takeaway\?\.en/);
+  // The homepage shows figures only; the day's line stands on /market/, where the
+  // server and the browser draw it with the same function.
+  assert.doesNotMatch(site, /takeaway/i);
 });
 
 /* ------------------------------------- every surface asks for the same file */

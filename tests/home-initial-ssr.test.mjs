@@ -15,7 +15,6 @@ import { SqliteD1 } from './helpers/initial-html-fixtures.mjs';
 import { onRequest as middleware } from '../functions/_middleware.js';
 import { buildHomeInitial, homeInitialLang, serializeHomeBootstrap } from '../functions/_home-initial.js';
 import { applyInitialHtmlToString } from '../functions/_initial-html.js';
-import { marketIndicatorPath } from '../functions/_market-indicators.js';
 import { onRequestGet as marketLatestGet } from '../functions/api/market/latest.js';
 import { onRequestGet as announcementsGet } from '../functions/api/announcements.js';
 import { onRequestGet as globalLatestGet } from '../functions/api/market/global/latest.js';
@@ -140,16 +139,12 @@ const VIEW = {
   'notice-dialog-date': ['text'],
   'notice-dialog-title': ['text'],
   'notice-dialog-content': ['text'],
-  'today-strip-heading': ['data-session'],
+  'today-strip-heading': ['hidden'],
   'today-strip-tag': ['text'],
   'today-strip-date': ['text'],
-  'today-strip-notice': ['text', 'hidden'],
   'today-strip-transparency': ['html', 'hidden'],
   'today-market-grid': ['html', 'aria-busy'],
-  'today-takeaway-row': ['hidden'],
-  'today-takeaway-label': ['text'],
-  'today-takeaway-text': ['text'],
-  'today-takeaway-link': ['href']
+  'archive-count': ['text']
 };
 const PROPERTIES = new Set(['href', 'src', 'srcset', 'sizes', 'alt']);
 
@@ -287,7 +282,6 @@ async function runBrowser({ html, lang = 'ko', db, posts = REAL_POSTS, now }) {
       createElement: () => element('created'),
       getElementById: id => nodes[id] || (id === 'home-initial-data' ? null : element(id)),
       querySelector: selector => {
-        if (selector === '.today-takeaway-row') return nodes['today-takeaway-row'];
         if (selector === '.today-strip') return element('today-strip');
         return element();
       },
@@ -352,7 +346,8 @@ test('the lead uses the newest published eligible report in its own locale', asy
     const posts = [post, researchPost(lang), researchPost(lang === 'en' ? 'ko' : 'en', { title:'OTHER', registeredAt:'2026-09-23T00:00:00.000Z' })];
     const { rendered } = await assertParity({ lang, db, now:NORMAL_NOW, posts });
     const edition = rendered['home-edition'].html;
-    assert.ok(edition.includes('<h2><a href="/'+path+'lead">Lead &lt;A&gt;</a></h2>'));
+    assert.ok(edition.includes('<a class="feat-card" href="/'+path+'lead">'));
+    assert.ok(edition.includes('<strong>Lead &lt;A&gt;</strong>'));
     assert.ok(edition.includes('<time datetime="2026-09-21">2026-09-21</time>'));
     assert.match(edition, /12 min read|12분 읽기/);
     assert.match(edition, /Fallback description/);
@@ -364,7 +359,7 @@ test('a homepage with only a Daily still exposes the valid report and keeps noti
   const posts = [dailyPost('ko', NORMAL_DATE)];
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   const { rendered } = await assertParity({ lang:'ko', db, now:NORMAL_NOW, posts });
-  assert.doesNotMatch(rendered['home-edition'].html, /class="edition-lead"/);
+  assert.doesNotMatch(rendered['home-edition'].html, /class="feat-card"/);
   assert.match(rendered['home-edition'].html, /href="\/reports\/daily-2026-09-23"/);
   assert.equal(rendered['home-notice'].hidden, true);
 });
@@ -373,7 +368,7 @@ test('an active announcement renders and hydrates when the only published report
   const notice = { title: '공지', content: '안내 본문', start: '2026-09-20T00:00:00.000Z' };
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }], notices: [notice] });
   const { rendered } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW, posts: [dailyPost('ko', NORMAL_DATE)] });
-  assert.doesNotMatch(rendered['home-edition'].html, /class="edition-lead"/);
+  assert.doesNotMatch(rendered['home-edition'].html, /class="feat-card"/);
   assert.equal(rendered['home-notice'].hidden, false);
   assert.equal(rendered['notice-dialog-content'].text, notice.content);
 });
@@ -428,22 +423,7 @@ test('8. notice ordering is the API\'s: major first, then newest exposure start,
   assert.equal(rendered['hero-notice-title'].text, api.items[0].title);
 });
 
-test('9a. each strip figure links to its daily history page: first HTML, reader script and shipped placeholder', async () => {
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const codes = ['KOSPI', 'KOSDAQ', 'USDKRW', 'US10Y', 'GOLD'];
-  for (const lang of ['ko', 'en']) {
-    const expected = codes.map(code => marketIndicatorPath(code, lang));
-    assert.ok(expected.every(Boolean), lang);
-    // assertParity: the server's first HTML and site.js paint the same grid.
-    const { rendered } = await assertParity({ lang, db, now: NORMAL_NOW });
-    assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => cell.href), expected, lang);
-    // The neutral placeholder the static page ships with carries the same links.
-    const page = await readFile(new URL(`../${lang === 'en' ? 'en/' : ''}index.html`, import.meta.url), 'utf8');
-    assert.deepEqual([...page.matchAll(/<a class="today-item-link" href="([^"]+)">/g)].map(match => match[1]), expected, `${lang} placeholder`);
-  }
-});
-
-test('9. normal Market Close: TODAY, the session date and five real values in the first HTML', async () => {
+test('9. normal Market Close: TODAY, the session date and both real values in the first HTML', async () => {
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   assert.equal(expectedPublishedKrxTradingDate(NORMAL_NOW), NORMAL_DATE);
   for (const lang of ['ko', 'en']) {
@@ -454,7 +434,7 @@ test('9. normal Market Close: TODAY, the session date and five real values in th
     assert.doesNotMatch(rendered['today-market-grid'].html, /—|pending/);
     assert.match(rendered['today-market-grid'].html, /6,788\.88/);
     assert.match(rendered['today-market-grid'].html, lang === 'en' ? /₩/ : /원/);
-    assert.equal(rendered['today-strip-notice'].hidden, true);
+    assert.equal(rendered['today-strip-heading'].hidden, true);
     assert.equal(rendered['today-strip-transparency'].hidden, true);
     const boot = JSON.parse(nodeById(server.html, 'home-initial-data').inner);
     assert.equal(boot.market.expectedDate, NORMAL_DATE);
@@ -462,14 +442,13 @@ test('9. normal Market Close: TODAY, the session date and five real values in th
   }
 });
 
-test('10. stale Market Close is LAST VERIFIED CLOSE with its notice from the first byte (KO/EN)', async () => {
+test('10. stale Market Close is LAST VERIFIED CLOSE from the first byte (KO/EN)', async () => {
   const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
   assert.ok(expectedPublishedKrxTradingDate(STALE_NOW) > NORMAL_DATE);
   for (const lang of ['ko', 'en']) {
     const { rendered } = await assertParity({ lang, db, now: STALE_NOW });
     assert.notEqual(rendered['today-strip-tag'].text, 'TODAY');
-    assert.equal(rendered['today-strip-notice'].hidden, false);
-    assert.ok(rendered['today-strip-notice'].text.length > 0);
+    assert.equal(rendered['today-strip-heading'].hidden, false);
   }
 });
 
@@ -498,7 +477,8 @@ test('11. SOFT indicators the 1.2.0 payload declares unavailable read "--"; KOSP
   const db = await database({ market: [{ payload: soft }] });
   const { rendered } = await assertParity({ lang: 'ko', db, now: NORMAL_NOW });
   const values = [...rendered['today-market-grid'].html.matchAll(/today-value">([^<]*)</g)].map(match => match[1]);
-  assert.deepEqual(values.slice(2), ['--', '--', '--']);
+  assert.equal(values.length, 2);
+  assert.equal(values[1], '--');
   assert.match(values[0], /\d/);
 
   const hardMissing = payloadFor(NORMAL_DATE, payload => {
@@ -508,41 +488,6 @@ test('11. SOFT indicators the 1.2.0 payload declares unavailable read "--"; KOSP
   const server = await serverHome({ lang: 'ko', db: await database({ market: [{ payload: hardMissing }] }), now: NORMAL_NOW });
   assert.match(nodeById(server.html, 'today-strip-date').inner, /—/, 'a missing HARD item is never rendered as "--"');
   assert.equal(JSON.parse(nodeById(server.html, 'home-initial-data').inner).market, undefined);
-});
-
-test('12. D1 takeaway wins; otherwise the same-date, same-locale Daily supplies it and the link', async () => {
-  const posts = [researchPost('ko'), dailyPost('ko', NORMAL_DATE, '같은 날 데일리 한 줄'), dailyPost('en', NORMAL_DATE, 'Same-day EN line')];
-  const overridden = await database({ market: [{ payload: payloadFor(NORMAL_DATE), ko: 'D1 한 줄' }] });
-  const first = await assertParity({ lang: 'ko', db: overridden, posts, now: NORMAL_NOW });
-  assert.equal(first.rendered['today-takeaway-text'].text, 'D1 한 줄');
-  assert.equal(first.rendered['today-takeaway-link'].href, `/reports/daily-${NORMAL_DATE}`);
-
-  const plain = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const second = await assertParity({ lang: 'ko', db: plain, posts, now: NORMAL_NOW });
-  assert.equal(second.rendered['today-takeaway-row'].hidden, false);
-  assert.equal(second.rendered['today-takeaway-text'].text, '같은 날 데일리 한 줄');
-});
-
-test('13. a Daily from another date never supplies the line; the link goes to Market Close', async () => {
-  const posts = [researchPost('en'), dailyPost('en', '2026-09-22', 'Yesterday line')];
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE) }] });
-  const { rendered } = await assertParity({ lang: 'en', db, posts, now: NORMAL_NOW });
-  assert.equal(rendered['today-takeaway-row'].hidden, true);
-  assert.equal(rendered['today-takeaway-text'].text, '');
-  assert.equal(rendered['today-takeaway-link'].href, '/en/market/');
-});
-
-test('14. no cross-language takeaway: KO never shows EN text and EN never shows KO text', async () => {
-  const posts = [researchPost('ko'), researchPost('en'), dailyPost('ko', NORMAL_DATE, 'KO 데일리 한 줄')];
-  const db = await database({ market: [{ payload: payloadFor(NORMAL_DATE), ko: '' , en: '' }] });
-  const en = await assertParity({ lang: 'en', db, posts, now: NORMAL_NOW });
-  assert.equal(en.rendered['today-takeaway-row'].hidden, true);
-  assert.equal(en.rendered['today-takeaway-link'].href, '/en/market/');
-  const koOnly = await database({ market: [{ payload: payloadFor(NORMAL_DATE), en: 'EN only D1 line' }] });
-  const ko = await assertParity({ lang: 'ko', db: koOnly, posts, now: NORMAL_NOW });
-  assert.equal(ko.rendered['today-takeaway-text'].text, 'KO 데일리 한 줄');
-  const boot = JSON.parse(nodeById((await serverHome({ lang: 'ko', db: koOnly, posts, now: NORMAL_NOW })).html, 'home-initial-data').inner);
-  assert.deepEqual(boot.market.payload.takeaway, { ko: '' }, 'only this locale\'s line travels');
 });
 
 /* ---------------------------------------------------------------- failure */
@@ -573,7 +518,7 @@ test('15. Market failure: homepage 200, strip left to the script, notice still r
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /id="home-edition"[^>]*><div class="edition-front"/, 'the existing card SSR is kept');
-  assert.match(html, /class="edition-lead"[\s\S]*?<h2><a href="\/reports\//, 'research needs no database');
+  assert.match(html, /class="feat-card" href="\/reports\//, 'research needs no database');
   assert.doesNotMatch(html, /id="home-initial-data"/);
 });
 
@@ -624,7 +569,7 @@ test('bootstrap carries only public fields the page uses', async () => {
   const boot = JSON.parse(nodeById(html, 'home-initial-data').inner);
   assert.deepEqual(Object.keys(boot).sort(), ['announcement', 'globalLatest', 'market']);
   assert.deepEqual(Object.keys(boot.announcement).sort(), ['content', 'createdAt', 'exposureStartAt', 'title']);
-  assert.deepEqual(Object.keys(boot.market.payload).sort(), ['commodities_crypto', 'indices', 'meta', 'rates_fx_volatility', 'section_status', 'takeaway']);
+  assert.deepEqual(Object.keys(boot.market.payload).sort(), ['commodities_crypto', 'indices', 'meta', 'rates_fx_volatility', 'section_status']);
   assert.deepEqual(Object.keys(boot.market.payload.indices.KOSPI).sort(), ['change', 'change_pct', 'close', 'data_state', 'retrieved_at', 'source_date']);
   assert.deepEqual(Object.keys(boot.globalLatest).sort(), ['items', 'judgedAt']);
   assert.ok(JSON.stringify(boot).length < 2000);
@@ -670,7 +615,7 @@ test('the middleware renders / and /en/ from the live handlers and keeps the exi
     assert.ok(html.indexOf('id="home-initial-data"') < html.indexOf('</head>'));
     assert.notEqual(decode(nodeById(html, 'today-strip-date').inner), '—');
     assert.equal(nodeById(html, 'today-market-grid').attrs['aria-busy'], undefined);
-    assert.match(nodeById(html, 'home-edition').inner, /class="edition-lead"/);
+    assert.match(nodeById(html, 'home-edition').inner, /class="feat-card"/);
     assert.match(nodeById(html, 'home-edition').inner, /<a /);
     assert.match(nodeById(html, 'report-list').inner, /<a /);
   }
@@ -765,11 +710,10 @@ test('KRX closed days read as closed from the first HTML, separate from freshnes
     assert.equal(expectedPublishedKrxTradingDate(now), NORMAL_DATE, `${day}: 09-23 is still the expected close`);
     for (const lang of ['ko', 'en']) {
       const { rendered, server } = await assertParity({ lang, db, now });
-      assert.equal(rendered['today-strip-heading']['data-session'], 'closed', `${day} ${lang}`);
+      assert.equal(rendered['today-strip-heading'].hidden, false, `${day} ${lang}`);
       assert.equal(rendered['today-strip-tag'].text, labels[lang]);
       assert.equal(rendered['today-strip-date'].text, lang === 'en' ? 'LAST CLOSE · SEP 23' : '최근 종가 · SEP 23');
-      // Closed is not stale: no stale notice, the numbers are the 09-23 close.
-      assert.equal(rendered['today-strip-notice'].hidden, true);
+      // Closed is not stale: the label says closed, the numbers are the 09-23 close.
       assert.match(rendered['today-market-grid'].html, /6,788\.88/);
       const boot = JSON.parse(nodeById(server.html, 'home-initial-data').inner);
       assert.deepEqual(Object.keys(boot.market.krxSession).sort(), ['calendarDate', 'holidayName', 'lastTradingDate', 'state']);
@@ -784,7 +728,7 @@ test('trading days keep TODAY: 09-23 and the next trading day after Chuseok', as
   for (const now of [kst('2026-09-23', '18:00'), kst('2026-09-28', '10:00')]) {
     for (const lang of ['ko', 'en']) {
       const { rendered, server } = await assertParity({ lang, db, now });
-      assert.equal(rendered['today-strip-heading']['data-session'], null);
+      assert.equal(rendered['today-strip-heading'].hidden, true);
       assert.equal(rendered['today-strip-tag'].text, 'TODAY');
       assert.equal(rendered['today-strip-date'].text, 'SEP 23');
       assert.equal(JSON.parse(nodeById(server.html, 'home-initial-data').inner).market.krxSession.state, 'trading');
@@ -792,16 +736,14 @@ test('trading days keep TODAY: 09-23 and the next trading day after Chuseok', as
   }
 });
 
-test('a closed day whose close is also behind shows both: closed, and the stale label with its notice', async () => {
+test('a closed day whose close is also behind shows both: closed, and the stale label', async () => {
   const db = await database({ market: [{ payload: payloadFor('2026-09-21') }] });
   const now = kst('2026-09-24', '12:00');
   for (const lang of ['ko', 'en']) {
     const { rendered } = await assertParity({ lang, db, now });
-    assert.equal(rendered['today-strip-heading']['data-session'], 'closed');
+    assert.equal(rendered['today-strip-heading'].hidden, false);
     assert.equal(rendered['today-strip-tag'].text, lang === 'en' ? 'KRX CLOSED · CHUSEOK EVE' : 'KRX 휴장 · 추석 전날');
     assert.equal(rendered['today-strip-date'].text, lang === 'en' ? 'LAST VERIFIED CLOSE · SEP 21' : '마지막 검증 완료 · 9월 21일');
-    assert.equal(rendered['today-strip-notice'].hidden, false);
-    assert.match(rendered['today-strip-notice'].text, lang === 'en' ? /Sep 23/ : /9월 23일/);
   }
 });
 
@@ -809,41 +751,25 @@ test('a closed day whose close is also behind shows both: closed, and the stale 
 
 // Market Close 09-23 on screen, Global Latest 09-24/25 in mixed states, at
 // Friday 19:30Z (tests/helpers/global-latest-fixtures.mjs).
-const stripCells = html => [...String(html).matchAll(/<div class="today-item" role="listitem"><a class="today-item-link" href="([^"]*)"><span class="today-label">([^<]*)<\/span><span class="today-value">([^<]*)<\/span><span class="today-change (\w+)">([^<]*)<\/span>(?:<span class="today-basis">([^<]*)<\/span>)?<\/a><\/div>/g)]
-  .map(([, href, label, value, direction, change, basis]) => ({ href, label: decode(label), value: decode(value), change: decode(change), direction, basis: basis === undefined ? null : decode(basis) }));
+const stripCells = html => [...String(html).matchAll(/<span class="today-item"><span class="today-label">([^<]*?)(?: <span class="today-basis">([^<]*)<\/span>)?<\/span><span class="today-figure"><span class="today-value">([^<]*)<\/span><span class="today-change (\w+)">([^<]*)<\/span><\/span><\/span>/g)]
+  .map(([, label, basis, value, direction, change]) => ({ label: decode(label), value: decode(value), change: decode(change), direction, basis: basis === undefined ? null : decode(basis) }));
 const cellOf = (rendered, label) => stripCells(rendered['today-market-grid'].html).find(cell => cell.label === label);
 
 async function b3Database(global = globalLatest0925()) {
   return database({ market: [{ payload: snapshot0923() }], global });
 }
 
-test('B3 1-5. HOME: KOSPI/KOSDAQ stay Market Close; USD/KRW and US 10Y show fresh Global Latest; stale GOLD falls back — each with its own date (KO/EN)', async () => {
+test('B3 1-5. HOME: KOSPI stays Market Close and USD/KRW shows fresh Global Latest, each with its own date (KO/EN)', async () => {
   const db = await b3Database();
   const expected = {
-    ko: {
-      KOSPI: ['7,080.92', '▲ 0.86%', '9/23 · 종가'],
-      KOSDAQ: ['844.48', '▼ 0.19%', '9/23 · 종가'],
-      'USD/KRW': ['1,354.40', '▼ 13.0원', '9/25 · 실시간(야후)'],
-      'US 10Y': ['5.18%', '▲ 2bp', '9/25 · 종가'],
-      GOLD: ['$4,356.40', '▲ 0.61%', '9/23 · 마감 시점']
-    },
-    en: {
-      KOSPI: ['7,080.92', '▲ 0.86%', 'SEP 23 · CLOSE'],
-      KOSDAQ: ['844.48', '▼ 0.19%', 'SEP 23 · CLOSE'],
-      'USD/KRW': ['1,354.40', '▼ ₩13.0', 'SEP 25 · LIVE (YAHOO)'],
-      'US 10Y': ['5.18%', '▲ 2bp', 'SEP 25 · CLOSE'],
-      GOLD: ['$4,356.40', '▲ 0.61%', 'SEP 23 · KRX CLOSE']
-    }
+    ko: { 코스피: ['7,080.92', '▲ 0.86%', '9/23'], '원/달러': ['1,354.40', '▼ 13.0원', '9/25'] },
+    en: { KOSPI: ['7,080.92', '▲ 0.86%', 'SEP 23'], 'USD/KRW': ['1,354.40', '▼ ₩13.0', 'SEP 25'] }
   };
   for (const lang of ['ko', 'en']) {
     const { rendered } = await assertParity({ lang, db, now: NOW });
     const cells = stripCells(rendered['today-market-grid'].html);
-    assert.deepEqual(cells.map(cell => cell.label), ['KOSPI', 'KOSDAQ', 'USD/KRW', 'US 10Y', 'GOLD']);
-    for (const [label, [value, change, basis]] of Object.entries(expected[lang])) {
-      const cell = cellOf(rendered, label);
-      assert.deepEqual([cell.value, cell.change, cell.basis], [value, change, basis], `${lang} ${label}`);
-    }
-    // The strip's own heading still names the KRX close; Global Latest never moves it.
+    assert.deepEqual(Object.fromEntries(cells.map(cell => [cell.label, [cell.value, cell.change, cell.basis]])), expected[lang]);
+    // The strip's own status still names the KRX close; Global Latest never moves it.
     assert.match(rendered['today-strip-date'].text, /SEP 23/);
   }
 });
@@ -861,12 +787,10 @@ test('B3 6-8. HOME: stale, future and malformed Global Latest items fall back on
   assert.ok(stripCells(stale.rendered['today-market-grid'].html).every(cell => cell.basis));
 
   const future = await assertParity({ lang: 'ko', db: await b3Database(futureUsd), now: NOW });
-  assert.deepEqual([cellOf(future.rendered, 'USD/KRW').value, cellOf(future.rendered, 'USD/KRW').basis], ['1,358.70', '9/23 · 하나은행 고시']);
-  assert.equal(cellOf(future.rendered, 'US 10Y').basis, '9/25 · 종가');
+  assert.deepEqual([cellOf(future.rendered, '원/달러').value, cellOf(future.rendered, '원/달러').basis], ['1,358.70', '9/23']);
 
   const malformed = await assertParity({ lang: 'ko', db: await b3Database(malformedRate), now: NOW });
-  assert.deepEqual([cellOf(malformed.rendered, 'US 10Y').value, cellOf(malformed.rendered, 'US 10Y').basis], ['4.97%', '9/22 · 종가']);
-  assert.equal(cellOf(malformed.rendered, 'USD/KRW').basis, '9/25 · 실시간(야후)');
+  assert.equal(cellOf(malformed.rendered, '원/달러').basis, '9/25');
 });
 
 test('B3 9. HOME: Global Latest failure (handler error, missing table, timeout) leaves the Market Close strip, with no request after load', async () => {
@@ -886,13 +810,10 @@ test('B3 9. HOME: Global Latest failure (handler error, missing table, timeout) 
   }
 });
 
-test('B3 10. HOME: a single usable item is a partial overlay of that card only', async () => {
+test('B3 10. HOME: an item the line does not show leaves both figures at the Market Close', async () => {
   const onlyGold = [latestItem('GOLD', 4327.8, 4298, { source_date: '2026-09-25', as_of: '2026-09-25T19:20:00Z', retrieved_at: '2026-09-25T19:20:03Z', data_state: 'intraday' })];
   const { rendered } = await assertParity({ lang: 'en', db: await b3Database(onlyGold), now: NOW });
-  assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => [cell.label, cell.basis]), [
-    ['KOSPI', 'SEP 23 · CLOSE'], ['KOSDAQ', 'SEP 23 · CLOSE'], ['USD/KRW', 'SEP 23 · HANA BANK RATE'], ['US 10Y', 'SEP 22 · CLOSE'], ['GOLD', 'SEP 25 · INTRADAY']
-  ]);
-  assert.equal(cellOf(rendered, 'GOLD').value, '$4,327.80');
+  assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => [cell.label, cell.basis]), [['KOSPI', 'SEP 23'], ['USD/KRW', 'SEP 23']]);
 });
 
 test('B3 18-20. HOME: SSR equals hydration, and the first load requests neither Market Close nor Global Latest again', async () => {

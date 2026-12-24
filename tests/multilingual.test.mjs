@@ -123,7 +123,7 @@ test('English and Korean page shells expose restrained desktop and mobile langua
   assert.match(pages[2], /data-language-choice="en"/);
   assert.match(pages[3], /data-language-choice="ko"/);
   assert.match(pages[1], />Daily</);
-  assert.match(pages[1], />Report Archive</);
+  assert.match(pages[1], /id="archive-heading">Find in all</);
   assert.match(pages[1], />All</);
   assert.match(pages[1], /No English reports match these filters yet|assets\/site\.js/);
   assert.match(pages[0], /data-nav-section="analysis"[^>]*>[\s\S]*?<span>분석<\/span><\/a>/);

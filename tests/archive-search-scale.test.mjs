@@ -200,8 +200,8 @@ test('the load-more control is styled and localised in both languages', async ()
 
   assert.match(css, /\.archive-more \{[\s\S]*?width: 100%;/);
   assert.match(css, /\.archive-more:focus-visible \{[\s\S]*?outline:/);
-  assert.match(locale, /archiveMore: '더 보기',/);
-  assert.match(locale, /archiveMore: 'Show more',/);
+  assert.match(locale, /archiveMore: '더 보기'/);
+  assert.match(locale, /archiveMore: 'Show more'/);
 });
 
 /* ---------------- publish and manage stay in step ---------------- */

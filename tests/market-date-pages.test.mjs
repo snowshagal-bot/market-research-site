@@ -159,11 +159,11 @@ test('every sector and theme is listed in the page, not only the top and bottom 
 test('the Daily report link is the same-language Daily for that date', () => {
   const posts = [
     { type: 'daily', lang: 'ko', reportDate: DATE, href: 'reports/8월 28일 주식리포트.html' },
-    { type: 'daily', lang: 'en', reportDate: DATE, href: 'reports/en/daily-0828.html' },
+    { type: 'daily', lang: 'en', reportDate: DATE, href: 'reports/en/daily-0828.html', takeaway: 'EN line' },
     { type: 'weekly', lang: 'ko', reportDate: DATE, href: 'reports/weekly.html' }
   ];
-  assert.deepEqual(dailyReportFor(posts, DATE, 'ko'), { url: '/reports/8%EC%9B%94%2028%EC%9D%BC%20%EC%A3%BC%EC%8B%9D%EB%A6%AC%ED%8F%AC%ED%8A%B8' });
-  assert.deepEqual(dailyReportFor(posts, DATE, 'en'), { url: '/reports/en/daily-0828' });
+  assert.deepEqual(dailyReportFor(posts, DATE, 'ko'), { url: '/reports/8%EC%9B%94%2028%EC%9D%BC%20%EC%A3%BC%EC%8B%9D%EB%A6%AC%ED%8F%AC%ED%8A%B8', takeaway: '' });
+  assert.deepEqual(dailyReportFor(posts, DATE, 'en'), { url: '/reports/en/daily-0828', takeaway: 'EN line' });
   assert.equal(dailyReportFor(posts, '2026-08-27', 'ko'), null);
 });
 
