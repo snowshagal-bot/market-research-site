@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-24-basics-v3kkzg",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T14:39:13.839Z",
+    "legacyImport": false,
+    "title": "What does a “low PBR” label on a Korean stock mean?",
+    "seoTitle": "Korea’s Low-PBR Label: What It Means for a Stock",
+    "subtitle": "",
+    "description": "What Korea’s low-PBR label means: how the Korea Exchange picks companies, where to find the list, and why a low P/B does not always mean a cheap stock.",
+    "summary": "Korea’s low-PBR label does not restrict trading. The Korea Exchange first published 151 names on Nov. 2, 2026, choosing companies in the bottom 25% of their sector by price-to-book ratio on KOSPI, or the bottom 10% on KOSDAQ, for a total of three years. Weak earnings or growth in book value can keep P/B low, so check ROE and what makes up book value. The next list is due May 4, 2027.",
+    "tags": [
+      "market-basic",
+      "korea",
+      "kospi",
+      "valuation",
+      "policy"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-39-low-pbr-label_EN.html",
+    "translationGroup": "2026-12-24-basics-1v1ylk0",
+    "coverImage": "covers/2026-12-24-basics-v3kkzg.webp",
+    "shareCardImage": "covers/share/2026-12-24-basics-v3kkzg.jpg",
+    "coverThumbnail": "covers/2026-12-24-basics-v3kkzg-450.webp"
+  },
+  {
     "id": "2026-12-24-basics-1v1ylk0",
     "type": "basics",
     "typeLabel": "시장 입문",
