@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-24-daily-9dq5x0",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-24",
+    "reportDate": "2026-12-24",
+    "registeredDate": "2026-12-24",
+    "registeredAt": "2026-12-24T10:44:19.398Z",
+    "legacyImport": false,
+    "title": "코스피 0.44% 상승, 삼성전자 1.6%, 현대차 3.2% 강세, 기관 1조5,442억 순매수",
+    "subtitle": "",
+    "description": "미국 반도체주 반등과 미중 무역휴전 연장에 삼성전자가 오르며 12월 24일 코스피 5,246.43(+0.44%) 마감 · 외국인 4,067억 순매도(잠정), 희토류주 급락 · 상승 이유와 28일 확인할 것",
+    "summary": "코스피가 24일 5,246.43(+0.44%)으로 이틀째 상승 · 트럼프 대통령이 대중 반도체 수출통제 법안을 비판하자 미국 반도체주가 반등하고(필라델피아 반도체지수 +1.75%) 미중 무역휴전도 2027년 7월 10일까지 연장, 삼성전자 +1.60%, SK하이닉스 +0.08% · CES 2027을 앞둔 현대차그룹과 LG전자도 강세, 전날 급등한 희토류 관련주는 급락 · 5,293.32로 출발했지만 개장 때 오른 폭의 3분의 2를 내줬고, 내린 종목 490개가 오른 종목 368개보다 많음 · 지수 상승분은 대부분 삼성전자에서 나온 것으로 추정 · 정규장 마감 직후 잠정 집계로 기관 1조5,442억 순매수, 개인 1조1,824억 순매도, 외국인 4,067억 순매도 · 다음 거래일은 12월 28일, 삼성전자 결산배당 대상이 되기 위한 마지막 매수일",
+    "takeaway": "미국 반도체주 반등과 미중 휴전 연장에 삼성전자 상승, 희토류주 급락",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "autos"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-24_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-24-daily-9dq5x0.webp",
+    "shareCardImage": "covers/share/2026-12-24-daily-9dq5x0.jpg",
+    "coverThumbnail": "covers/2026-12-24-daily-9dq5x0-450.webp"
+  },
+  {
     "id": "2026-12-23-note-iycwb4",
     "type": "note",
     "typeLabel": "Investment Insights",
