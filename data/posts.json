@@ -112,6 +112,31 @@
     "coverThumbnail": "covers/2026-12-26-weekly-xajwr-450.webp"
   },
   {
+    "id": "2026-12-25-basics-1e8xi5y",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-25",
+    "reportDate": "2026-12-25",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T17:15:24.634Z",
+    "legacyImport": false,
+    "title": "판 돈은 왜 이틀 뒤에 들어오나",
+    "seoTitle": "예수금 D+2·결제일 뜻: 판 돈은 왜 이틀 뒤에 들어오나",
+    "subtitle": "",
+    "description": "주식을 판 돈은 영업일로 이틀 뒤(D+2)에 은행으로 옮길 수 있다. 12월 29일에 팔면 1월 4일, 30일에 팔면 1월 5일이다. 예수금과 출금가능금액의 차이, 증권사별 매도대금담보대출 금리, 미수, 2028년 하반기가 목표인 T+1 결제를 정리했다.",
+    "summary": "주식을 판 돈은 영업일로 이틀 뒤(D+2)에 은행으로 옮길 수 있다. 월요일에 팔면 수요일, 금요일에 팔면 다음 주 화요일이다. 다른 주식을 사는 데는 판 날 바로 쓸 수 있다. 2026년 연말에는 12월 31일과 1월 1일이 쉬는 날이라, 12월 29일에 판 돈은 1월 4일, 30일에 판 돈은 1월 5일에 들어온다. 결제일 전에 돈이 필요하면 매도대금담보대출을 쓸 수 있지만 증권사마다 금리가 다르다. 한국거래소 등은 2028년 하반기를 목표로 결제를 하루로 줄이는 작업을 하고 있다.",
+    "tags": [
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-22-settlement.html",
+    "coverImage": "covers/2026-12-25-basics-1e8xi5y.webp",
+    "shareCardImage": "covers/share/2026-12-25-basics-1e8xi5y.jpg",
+    "coverThumbnail": "covers/2026-12-25-basics-1e8xi5y-450.webp"
+  },
+  {
     "id": "2026-12-25-basics-s5g28h",
     "type": "basics",
     "typeLabel": "Market Basics",
