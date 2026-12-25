@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-25-basics-s5g28h",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-25",
+    "reportDate": "2026-12-25",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T15:26:58.092Z",
+    "legacyImport": false,
+    "title": "Where to Find Foreign Ownership of a Korean Stock And why it can rise when foreign investors sell",
+    "seoTitle": "Foreign Ownership of Korean Stocks: Where to Find It",
+    "subtitle": "",
+    "description": "Find foreign ownership of Korean stocks on your phone without a login. See why the ratio can rise as foreign investors sell and how ownership limits work.",
+    "summary": "You can look up foreign ownership of a Korean stock on Daum Finance. Open the stock’s page and tap 현재가 (current price); no login is needed, and the figure normally reflects the previous close. At SK hynix, foreign holdings fell by 194,000 shares while the ratio rose from 47.87% to 49.45%, because canceled treasury shares left the listed total on Nov. 17. The market-wide share is based on value: it rose from 30.8% to 36.4% in the first half of 2026 despite ₩163.6 trillion of net selling.",
+    "tags": [
+      "foreign-investors",
+      "market-basic",
+      "korea"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/en/basics-data-guide-10-foreign-ownership_EN.html",
+    "translationGroup": "2026-12-25-basics-1wqou2p",
+    "coverImage": "covers/2026-12-25-basics-s5g28h.webp",
+    "shareCardImage": "covers/share/2026-12-25-basics-s5g28h.jpg",
+    "coverThumbnail": "covers/2026-12-25-basics-s5g28h-450.webp"
+  },
+  {
     "id": "2026-12-25-basics-1wqou2p",
     "type": "basics",
     "typeLabel": "시장 입문",
