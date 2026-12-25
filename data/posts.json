@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-26-weekly-miu6ms",
+    "type": "weekly",
+    "typeLabel": "Weekly",
+    "lang": "en",
+    "date": "2026-12-26",
+    "reportDate": "2026-12-26",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T16:33:57.867Z",
+    "legacyImport": false,
+    "title": "KOSPI gains 1.86% for the week as 22 of 24 sectors rise",
+    "subtitle": "",
+    "description": "The KOSPI rose 1.86% in the week to Dec. 24. Next: the U.S. chip bill, the Dec. 29 ex-dividend date and the last session of 2026.",
+    "summary": "The KOSPI rose 1.86% to 5,246.43 for the week of Dec. 21–24, and 22 of 24 sectors gained. The KOSDAQ fell 1.30%. Hyundai Motor Group stocks led on robotics optimism; SK hynix fell 3.84% after Congress passed a chip export control bill that President Trump says he will sign. Institutions bought a net ₩3.806tn; foreign investors sold a net ₩1.963tn. Next week: whether the KOSPI holds its Dec. 24 close after the year-end ex-dividend date, SK hynix’s Dec. 18 close, and foreign flows.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/2026-12-26_Snowshagal_Weekly_EN.html",
+    "translationGroup": "2026-12-26-weekly-xajwr",
+    "coverImage": "covers/2026-12-26-weekly-miu6ms.webp",
+    "shareCardImage": "covers/share/2026-12-26-weekly-miu6ms.jpg",
+    "coverThumbnail": "covers/2026-12-26-weekly-miu6ms-450.webp"
+  },
+  {
     "id": "2026-12-26-weekly-xajwr",
     "type": "weekly",
     "typeLabel": "위클리 리포트",
