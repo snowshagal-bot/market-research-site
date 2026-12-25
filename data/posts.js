@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-25-basics-1wqou2p",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-25",
+    "reportDate": "2026-12-25",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T15:23:55.494Z",
+    "legacyImport": false,
+    "title": "외국인 지분율은 어디서 보나 팔았다는데 왜 그대로거나 오르나",
+    "seoTitle": "외국인 지분율 어디서 보나: 팔았는데 왜 오르나, 한도소진율 차이",
+    "subtitle": "",
+    "description": "종목별 외국인 지분율(보유율)은 다음 금융 「현재가」에서 폰으로 로그인 없이 본다. 보통 전 거래일 장 마감 기준이라 토스증권과 날짜가 한 거래일 다른 까닭, 외국인이 팔아도 지분율이 오르는 이유, 한도소진율과의 차이를 SK하이닉스·삼성전자·KT 숫자로 정리했다.",
+    "summary": "외국인 지분율은 다음 금융에서 종목을 찾아 「현재가」를 누르면 나온다. 폰에서 로그인 없이 볼 수 있고, 숫자는 보통 전 거래일 장 마감 기준이다. 외국인 보유주식 수를 상장주식 수로 나눈 값이라 전체 주식 수가 바뀌어도 움직인다. 토스증권 웹은 그날 값을 그날 칸에 적어 날짜가 한 거래일 다르다. SK하이닉스는 자사주 2,369만 주 소각이 11월 17일 상장주식 수에 반영되면서, 외국인 보유주식이 19만 주 줄었는데도 지분율이 47.87%에서 49.45%로 올랐다. 한도가 있는 종목은 한도소진율을 따로 본다. KT는 지분율 48.01%, 한도소진율 98.0%다. 시장 전체 비중은 금액으로 셈한다. 외국인은 2026년 상반기 163.6조 원어치를 순매도했지만 비중은 30.8%에서 36.4%로 올랐다.",
+    "tags": [
+      "foreign-investors",
+      "market-basic",
+      "korea"
+    ],
+    "readingMinutes": 5,
+    "href": "reports/basics-data-guide-10-foreign-ownership.html",
+    "coverImage": "covers/2026-12-25-basics-1wqou2p.webp",
+    "shareCardImage": "covers/share/2026-12-25-basics-1wqou2p.jpg",
+    "coverThumbnail": "covers/2026-12-25-basics-1wqou2p-450.webp"
+  },
+  {
     "id": "2026-12-24-basics-v3kkzg",
     "type": "basics",
     "typeLabel": "Market Basics",
