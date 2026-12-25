@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-26-note-b03kme",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-26",
+    "reportDate": "2026-12-26",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T16:51:08.695Z",
+    "legacyImport": false,
+    "title": "European EVs are selling well. Korean batteries have yet to recover.",
+    "seoTitle": "European EVs Sell Well, Korean Batteries Yet to Recover",
+    "subtitle": "",
+    "description": "EV battery usage in Europe rose 34.6% in January–October 2026, but Korean makers gained only 7.0%. Why their share is falling and what changes in January.",
+    "summary": "Europe is the largest market for EV batteries from LG Energy Solution, SK On and Samsung SDI. Of the 64 GWh added there in January–October 2026, they accounted for 4.5 GWh, and their share fell from 35.1% to 27.8%. Nearly half of the increase was LFP, which they are only starting to supply. Their usage in North America fell 28.5 GWh. China’s rebate cut and an EU bill could help, but a recovery requires a rising share in Europe and an end to the North American decline.",
+    "tags": [
+      "u-s-a",
+      "china",
+      "korea",
+      "autos",
+      "batteries"
+    ],
+    "readingMinutes": 17,
+    "href": "reports/en/20261226_Investment_Insight_Europe_EV_Battery_EN.html",
+    "translationGroup": "2026-12-26-note-1dxaey4",
+    "coverImage": "covers/2026-12-26-note-b03kme.webp",
+    "shareCardImage": "covers/share/2026-12-26-note-b03kme.jpg",
+    "coverThumbnail": "covers/2026-12-26-note-b03kme-450.webp"
+  },
+  {
     "id": "2026-12-26-note-1dxaey4",
     "type": "note",
     "typeLabel": "투자 인사이트",
