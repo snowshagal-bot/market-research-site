@@ -13,6 +13,7 @@ export const DEFAULT_LLM_DAILY_BUDGET = 12;
 export const DEFAULT_LLM_AUTO_DAILY_BUDGET = 4;
 export const DEFAULT_LLM_AUTO_SCORE_FLOOR = 10;
 export const DEFAULT_LLM_PER_RUN = 2;
+export const DEFAULT_ANTHROPIC_MODEL = 'claude-haiku-5-5';
 export const DEFAULT_MAX_PAGES_PER_CLASS = 10;
 export const DEFAULT_LOOKBACK_DAYS = 1;
 export const DEFAULT_LATEST_LIMIT = 100;
@@ -131,7 +132,8 @@ function boundedInteger(value, fallback, minimum, maximum) {
 
 function normalizedProvider(value) {
   const provider = String(value || '').trim().toLowerCase();
-  if (provider === 'gemini' || provider === 'openai-compatible' || provider === 'none') return provider;
+  if (provider === 'gemini' || provider === 'openai-compatible' || provider === 'anthropic' || provider === 'none') return provider;
+  if (provider === 'claude') return 'anthropic';
   return 'none';
 }
 
@@ -149,8 +151,13 @@ export function disclosureConfig(env = {}) {
     ? normalizedProvider(env.DISCLOSURE_LLM_PROVIDER)
     : env.GEMINI_API_KEY ? 'gemini' : 'none';
   const primaryProvider = inferredPrimary;
-  const fallbackProvider = normalizedProvider(env.DISCLOSURE_LLM_FALLBACK_PROVIDER || 'none');
-  const defaultModel = primaryProvider === 'gemini' ? 'gemini-3.5-flash-lite' : '';
+  // With no fallback named, a Claude API key alone turns on Claude as the fallback.
+  const fallbackProvider = env.DISCLOSURE_LLM_FALLBACK_PROVIDER
+    ? normalizedProvider(env.DISCLOSURE_LLM_FALLBACK_PROVIDER)
+    : env.ANTHROPIC_API_KEY ? 'anthropic' : 'none';
+  const defaultModel = primaryProvider === 'gemini' ? 'gemini-3.5-flash-lite'
+    : primaryProvider === 'anthropic' ? DEFAULT_ANTHROPIC_MODEL : '';
+  const defaultFallbackModel = fallbackProvider === 'anthropic' ? DEFAULT_ANTHROPIC_MODEL : '';
   return {
     corpClasses: parseCorpClasses(env.DISCLOSURE_CORP_CLASSES),
     dartDailyBudget: boundedInteger(env.DISCLOSURE_DART_DAILY_BUDGET, DEFAULT_DART_DAILY_BUDGET, 50, 19000),
@@ -163,10 +170,11 @@ export function disclosureConfig(env = {}) {
     primaryProvider,
     primaryModel: String(env.DISCLOSURE_LLM_MODEL || defaultModel).trim(),
     fallbackProvider,
-    fallbackModel: String(env.DISCLOSURE_LLM_FALLBACK_MODEL || '').trim(),
+    fallbackModel: String(env.DISCLOSURE_LLM_FALLBACK_MODEL || defaultFallbackModel).trim(),
     openAiBaseUrl: String(env.DISCLOSURE_LLM_BASE_URL || '').trim(),
     opendartConfigured: Boolean(env.OPENDART_API_KEY),
     geminiConfigured: Boolean(env.GEMINI_API_KEY),
+    anthropicConfigured: Boolean(env.ANTHROPIC_API_KEY),
     openAiCompatibleConfigured: Boolean(env.DISCLOSURE_LLM_API_KEY && env.DISCLOSURE_LLM_BASE_URL)
   };
 }
