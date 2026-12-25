@@ -112,6 +112,32 @@
     "coverThumbnail": "covers/2026-12-26-weekly-xajwr-450.webp"
   },
   {
+    "id": "2026-12-25-basics-1s756xt",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-25",
+    "reportDate": "2026-12-25",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T17:51:26.591Z",
+    "legacyImport": false,
+    "title": "Sold your shares? Why the two-day wait?",
+    "seoTitle": "Stock Settlement in Korea (T+2): When Sale Proceeds Reach Your Bank",
+    "subtitle": "",
+    "description": "Sell a Korean stock on Monday and you can withdraw the cash on Wednesday. See 2026 year-end dates, D+2 cash balances, broker loan rates, and the planned move to T+1.",
+    "summary": "When you sell a Korean stock, you can move the cash to your bank two business days later (D+2): Wednesday for a Monday sale, Tuesday for a Friday sale. You can use the money to buy other shares the same day. At the end of 2026, proceeds from a Dec 29 sale arrive on Jan 4, and from a Dec 30 sale on Jan 5. Loans against sale proceeds are available, at rates that vary by broker. The Korea Exchange and other institutions aim to cut settlement to one business day in the second half of 2028.",
+    "tags": [
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/Snowshagal_Market_Basics_22_Stock_Settlement_EN.html",
+    "translationGroup": "2026-12-25-basics-1e8xi5y",
+    "coverImage": "covers/2026-12-25-basics-1s756xt.webp",
+    "shareCardImage": "covers/share/2026-12-25-basics-1s756xt.jpg",
+    "coverThumbnail": "covers/2026-12-25-basics-1s756xt-450.webp"
+  },
+  {
     "id": "2026-12-25-basics-1e8xi5y",
     "type": "basics",
     "typeLabel": "시장 입문",
