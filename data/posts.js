@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-26-weekly-xajwr",
+    "type": "weekly",
+    "typeLabel": "위클리 리포트",
+    "lang": "ko",
+    "date": "2026-12-26",
+    "reportDate": "2026-12-26",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T16:20:51.435Z",
+    "legacyImport": false,
+    "title": "코스피 한 주 1.86% 상승, 업종 24개 중 22개 오름",
+    "subtitle": "",
+    "description": "코스피는 12월 넷째 주 1.86% 올라 5,246.43으로 마감했고 업종 24개 중 22개가 상승했습니다. 다음 주는 미국 반도체 수출통제법 서명 여부, 29일 연말 배당락, 30일 올해 마지막 거래일을 봅니다.",
+    "summary": "코스피는 21일 현대차그룹 로봇 기대와 반도체 수출 호조에 2.72% 오르고 미국 하원이 대중 반도체 수출통제법을 가결한 뒤인 22일 2.21% 내렸다가 이틀 연속 올라 한 주 +1.86%(5,246.43), 코스닥은 -1.30%. 업종 24개 중 22개가 올랐고 운송장비·부품이 +11.72%로 1위. 삼성전자와 SK하이닉스가 지수에 준 영향은 서로 상쇄된 것으로 추정. 기관 3조8,060억 순매수, 외국인 1조9,630억 순매도. 24일(현지) 트럼프 대통령은 법안에 서명하겠다고 밝힘. 다음 주 세 질문은 29일 연말 배당락 뒤 코스피 24일 종가 유지, SK하이닉스 18일 종가 회복, 외국인 사흘 합 순매수 전환. 30일이 올해 마지막 거래일.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 7,
+    "href": "reports/2026-12-26_Snowshagal_Weekly.html",
+    "coverImage": "covers/2026-12-26-weekly-xajwr.webp",
+    "shareCardImage": "covers/share/2026-12-26-weekly-xajwr.jpg",
+    "coverThumbnail": "covers/2026-12-26-weekly-xajwr-450.webp"
+  },
+  {
     "id": "2026-12-25-basics-s5g28h",
     "type": "basics",
     "typeLabel": "Market Basics",
