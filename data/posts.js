@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-26-note-1dxaey4",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-26",
+    "reportDate": "2026-12-26",
+    "registeredDate": "2026-12-26",
+    "registeredAt": "2026-12-25T16:47:02.981Z",
+    "legacyImport": false,
+    "title": "유럽 전기차는 잘 팔린다. 한국 배터리 회복은 아직.",
+    "seoTitle": "유럽 전기차는 잘 팔린다, 한국 배터리 회복은 아직",
+    "subtitle": "",
+    "description": "올해 1~10월 유럽 전기차 배터리 사용량은 34.6% 늘었지만 LG에너지솔루션·SK온·삼성SDI는 7.0% 느는 데 그쳤다. 유럽 점유율 하락과 북미 감소, 현대차·기아의 CATL 비중, 1월 EU 법안이 미칠 영향을 정리했다.",
+    "summary": "유럽은 한국 3사(LG에너지솔루션·SK온·삼성SDI)의 전기차 배터리가 가장 많이 쓰이는 시장이다. 하지만 2026년 1~10월 유럽에서 늘어난 배터리 64GWh 가운데 한국 3사 몫은 4.5GWh에 그쳤고, 점유율은 35.1%에서 27.8%로 내려갔다. 증가분의 절반 가까이는 한국 3사가 이제 공급을 시작하는 LFP 배터리였고, 테슬라와 현대차·기아, 벤츠에서는 CATL 비중이 올랐다. 같은 기간 북미 사용량은 28.5GWh 줄었다. 1월 1일 중국의 수출 환급 폐지와 EU 산업가속화법은 한국 3사에 유리할 수 있지만 법안은 아직 협상 중이다. 유럽 점유율이 다시 오르고 북미 감소가 멈춰야 한국 전기차 배터리가 회복됐다고 볼 수 있다.",
+    "tags": [
+      "u-s-a",
+      "china",
+      "korea",
+      "autos",
+      "batteries"
+    ],
+    "readingMinutes": 17,
+    "href": "reports/20261226_Investment_Insight_Europe_EV_Battery.html",
+    "coverImage": "covers/2026-12-26-note-1dxaey4.webp",
+    "shareCardImage": "covers/share/2026-12-26-note-1dxaey4.jpg",
+    "coverThumbnail": "covers/2026-12-26-note-1dxaey4-450.webp"
+  },
+  {
     "id": "2026-12-26-weekly-miu6ms",
     "type": "weekly",
     "typeLabel": "Weekly",
