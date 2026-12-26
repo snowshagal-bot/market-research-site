@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-27-note-1miuzxa",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-27",
+    "reportDate": "2026-12-27",
+    "registeredDate": "2026-12-27",
+    "registeredAt": "2026-12-26T17:00:20.835Z",
+    "legacyImport": false,
+    "title": "Asian spot LNG is down 32%. Korea’s import price lags.",
+    "seoTitle": "Why Korea’s LNG Import Price Is Slow to Fall",
+    "subtitle": "",
+    "description": "Asian spot LNG has fallen 32%, but Korea paid $917 a tonne in November, the highest since March 2023. Contract lags, the Russian LNG ban and gas rates.",
+    "summary": "About half of Korea’s LNG imports are typically linked to oil prices from four to five months earlier. Spot LNG fell from $31.4 to $21.3 per million BTU, yet November’s import price was up 84% on the year. A large drop before spring looks unlikely. Futures point lower, but the EU’s Russian LNG ban and storage refills are risks. KOGAS’s industrial rate is up 62% since January. Unrecovered residential and general-use fuel costs stood at ₩13.8tn at the end of September.",
+    "tags": [
+      "korea",
+      "energy",
+      "pce",
+      "price"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/en/20261227_Investment_Insight_LNG_Import_Price_EN.html",
+    "translationGroup": "2026-12-27-note-1o11ih9",
+    "coverImage": "covers/2026-12-27-note-1miuzxa.webp",
+    "shareCardImage": "covers/share/2026-12-27-note-1miuzxa.jpg",
+    "coverThumbnail": "covers/2026-12-27-note-1miuzxa-450.webp"
+  },
+  {
     "id": "2026-12-27-note-1o11ih9",
     "type": "note",
     "typeLabel": "투자 인사이트",
