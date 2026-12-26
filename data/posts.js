@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-27-note-1o11ih9",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-27",
+    "reportDate": "2026-12-27",
+    "registeredDate": "2026-12-27",
+    "registeredAt": "2026-12-26T16:58:22.835Z",
+    "legacyImport": false,
+    "title": "아시아 LNG 현물값 32% 하락. 한국 수입값은 늦게 내린다.",
+    "seoTitle": "한국 LNG 수입값이 늦게 내리는 이유",
+    "subtitle": "",
+    "description": "아시아 LNG 현물값은 두 달 새 32% 내렸지만 한국의 11월 수입 단가는 톤당 917달러로 2023년 3월 이후 가장 높다. 유가 연동 계약의 시차, 1월 러시아 LNG 금지, 도시가스 요금과 가스공사 미수금을 정리했다.",
+    "summary": "아시아 LNG 현물값은 10월 하순 100만BTU당 31.4달러에서 12월 22일 21.3달러로 내렸다. 한국의 11월 수입 단가는 톤당 917달러로 1년 전보다 84% 높다. 통상 수입 물량의 절반쯤은 네다섯 달 전 국제유가에 맞춰 값이 정해진다. 가을에 다시 오른 유가가 내년 초 반영되면 봄까지 수입값이 크게 내려오기는 어려워 보인다. 유럽 선물시장은 봄값을 더 낮게 보지만 1월 러시아 LNG 금지와 저장고 채우기가 변수다. 가스공사의 산업용 도매요금은 1월보다 62% 올랐고, 동결된 주택용과 일반용에서 받지 못한 원료비는 9월 말 13조 8,277억원이다.",
+    "tags": [
+      "korea",
+      "energy",
+      "pce",
+      "price"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/20261227_Investment_Insight_LNG_Import_Price.html",
+    "coverImage": "covers/2026-12-27-note-1o11ih9.webp",
+    "shareCardImage": "covers/share/2026-12-27-note-1o11ih9.jpg",
+    "coverThumbnail": "covers/2026-12-27-note-1o11ih9-450.webp"
+  },
+  {
     "id": "2026-12-26-note-b03kme",
     "type": "note",
     "typeLabel": "Investment Insights",
