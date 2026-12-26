@@ -90,6 +90,11 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
 }
 .home-front :is(.today-strip-tag, .today-strip-date) { color: inherit; font-weight: inherit; }
 .home-front .today-strip-dot { color: var(--ed-rule); }
+@media (min-width: 1100px) {
+  /* On a KRX holiday the two labels are long and take a line each in the narrow column;
+     the divider between them would be left hanging at the end of the first line. */
+  .home-front .today-strip-eyebrow[data-session="closed"] .today-strip-dot { display: none; }
+}
 .home-front .today-strip-notice { margin: 0 0 8px; color: var(--ed-body); }
 .home-front .today-strip-transparency { margin: 0 0 10px; }
 .home-front .today-strip-scroll-wrap { margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
