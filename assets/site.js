@@ -1490,24 +1490,26 @@
     if (!quote || !finiteNumber(quote.close)) return null;
     const movement = spec.format === 'index' || spec.format === 'usd' ? quote.change_pct : quote.change;
     if (!finiteNumber(movement)) return null;
-    const arrow = movement < 0 ? '▼' : '▲';
     const size = Math.abs(movement);
     let value = '';
-    let change = '';
+    let moved = '';
     if (spec.format === 'index') {
       value = decimal(quote.close, 2);
-      change = `${arrow} ${decimal(size, 2)}%`;
+      moved = `${decimal(size, 2)}%`;
     } else if (spec.format === 'usd') {
       value = `$${decimal(quote.close, 2)}`;
-      change = `${arrow} ${decimal(size, 2)}%`;
+      moved = `${decimal(size, 2)}%`;
     } else if (spec.format === 'won') {
       value = decimal(quote.close, 2);
-      change = locale === 'en' ? `${arrow} ₩${decimal(size, 1)}` : `${arrow} ${decimal(size, 1)}원`;
+      moved = locale === 'en' ? `₩${decimal(size, 1)}` : `${decimal(size, 1)}원`;
     } else {
       value = `${decimal(quote.close, 2)}%`;
-      change = `${arrow} ${Math.round(size * 100)}bp`;
+      moved = `${Math.round(size * 100)}bp`;
     }
-    return { value, change, direction: movement < 0 ? 'down' : 'up' };
+    // A move that rounds to zero at the shown precision is flat: no arrow and
+    // no colour, so "▲ 0bp" never appears.
+    if (!/[1-9]/.test(moved)) return { value, change: moved, direction: 'flat' };
+    return { value, change: `${movement < 0 ? '▼' : '▲'} ${moved}`, direction: movement < 0 ? 'down' : 'up' };
   }
   // Each strip figure links to its daily history page (functions/_market-indicators.js: the slug is the code in lower case).
   function stripItemPath(key){ return `${locale === 'en' ? '/en' : ''}/market/${String(key).toLowerCase()}/`; }
