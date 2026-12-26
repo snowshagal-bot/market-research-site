@@ -123,7 +123,9 @@ html[data-theme="dark"] .nav-panel-inner { box-shadow: 0 14px 30px #0007; }
 .nav-group-wide .nav-panel a svg { flex: none; margin-top: 2px; color: var(--ed-gold); }
 .nav-group-wide .nav-panel a span { display: block; }
 .nav-group-wide .nav-panel a em { display: block; margin-top: 1px; color: var(--ed-muted); font-size: 12.5px; font-style: normal; font-weight: 500; }
-.editorial-actions { flex: none; gap: 2px; padding-left: 12px; border-left: 1px solid var(--ed-rule); }
+/* The older page styles give .header-actions its own margin and gap on some pages only;
+   the header must sit the same on every page, so both are set here. */
+.editorial-header .editorial-actions { flex: none; gap: 2px; margin-left: 0; padding-left: 12px; border-left: 1px solid var(--ed-rule); }
 .editorial-header .editorial-actions :is(button, a) {
   display: inline-flex;
   align-items: center;
@@ -149,6 +151,12 @@ html[data-theme="dark"] .nav-panel-inner { box-shadow: 0 14px 30px #0007; }
   .editorial-bar { flex-wrap: wrap; row-gap: 0; }
   .editorial-header .main-nav { order: 3; flex: 0 0 100%; margin: 0 -13px; padding-bottom: 6px; }
   .editorial-header .editorial-actions { margin-left: auto; }
+}
+@media (max-width: 1100px) {
+  /* The English menu names are longer, so the English header folds earlier. */
+  :lang(en) .editorial-bar { flex-wrap: wrap; row-gap: 0; }
+  :lang(en) .editorial-header .main-nav { order: 3; flex: 0 0 100%; margin: 0 -13px; padding-bottom: 6px; }
+  :lang(en) .editorial-header .editorial-actions { margin-left: auto; }
 }
 
 .fx-header .fx-brandline {
@@ -246,7 +254,7 @@ html[data-theme="dark"] .nav-panel-inner { box-shadow: 0 14px 30px #0007; }
   .editorial-wordmark strong { font-size: 20px; }
   .editorial-wordmark small { margin-top: 3px; font-size: 11px; line-height: 1.2; white-space: normal; }
   .editorial-header .main-nav, .editorial-header .editorial-actions > a.editorial-library-link { display: none; }
-  .editorial-actions { gap: 0; margin-left: auto; padding-left: 0; border-left: 0; }
+  .editorial-header .editorial-actions { gap: 0; margin-left: auto; padding-left: 0; border-left: 0; }
   .editorial-header .editorial-actions :is(button, a) { min-width: 40px; min-height: 44px; padding-inline: 4px; }
   .editorial-header .mobile-quick-nav {
     display: grid;
