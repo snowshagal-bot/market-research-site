@@ -16,6 +16,7 @@ export const TRACKED_ASSETS = [
   'assets/home-v2.css',
   'assets/home-editorial.css',
   'assets/editorial-shell.css',
+  'assets/home-front.css',
   'assets/category-landing.css',
   'assets/market-close.css',
   'assets/market-ui.css',

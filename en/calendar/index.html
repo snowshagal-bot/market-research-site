@@ -36,56 +36,39 @@
 <link rel="stylesheet" href="/assets/home-v2.css?v=ecba2f1fd5">
 <link rel="stylesheet" href="/assets/calendar.css?v=e3251fbf9f">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="/assets/editorial-shell.css?v=4847f4d9e4">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=c5e5cd728c">
 <link rel="stylesheet" href="/assets/market-ui.css?v=a5252fb64c">
 </head>
 <body class="home-page calendar-page editorial-shell-page">
 <header class="site-header editorial-header">
-  <div class="editorial-utility"><div class="site-wrap editorial-utility-inner">
-    <p>KOREAN STOCKS, COMPANIES AND MACRO</p>
+  <div class="site-wrap editorial-bar">
+    <a class="editorial-wordmark" href="/en/" aria-label="Snowshagal home">
+      <img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256">
+      <span class="editorial-brand-text"><strong>Snowshagal</strong><small><span>Not stock picks.</span> <span>How to read the market.</span></small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main menu">
+      <div class="nav-group nav-group-wide"><a class="active" href="/en/market/" aria-current="page"><span>Market</span></a><div class="nav-panel"><div class="nav-panel-inner"><a href="/en/market/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 2 5-6"/></svg><span>Market overview<em>Indices, FX, rates</em></span></a><a href="/en/market/investor-flows/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m-3-3 3 3-3 3M20 16H7m3-3-3 3 3 3"/></svg><span>Investor flows<em>Foreign, institutions, retail</em></span></a><a href="/en/market/archive/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><span>Close archive<em>Market close by date</em></span></a><a href="/en/market/sectors/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9v9H4zM15 4h5v5h-5zM15 11h5v9h-5zM4 15h9v5H4z"/></svg><span>Sectors &amp; themes<em>What rose, what fell</em></span></a><a href="/en/disclosures/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg><span>Disclosures<em>Key company filings</em></span></a><a href="/en/calendar/" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4m8-4v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>Economic calendar<em>Data, earnings, expiries</em></span></a></div></div></div>
+      <a data-nav-category="note" href="/en/notes/"><span>Insights</span></a>
+      <a data-nav-category="research" href="/en/research/"><span>Research</span></a>
+      <div class="nav-group"><a data-nav-category="basics" href="/en/basics/"><span>Basics</span></a><div class="nav-panel"><div class="nav-panel-inner"><a href="/en/basics/">Market Basics</a><a href="/en/basics/glossary/">Glossary</a><a href="/en/basics/#data-guides">Data guides</a></div></div></div>
+      <div class="nav-group"><a data-nav-category="daily" href="/en/daily/"><span>Daily &amp; Weekly</span></a><div class="nav-panel"><div class="nav-panel-inner"><a data-nav-category="daily" href="/en/daily/">Daily</a><a data-nav-category="weekly" href="/en/weekly/">Weekly</a></div></div></div>
+    </nav>
     <div class="header-actions editorial-actions">
-      <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
+      <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM16 16l5 5"/></svg></button>
+      <a class="editorial-library-link" data-library-open href="/en/#my-library" aria-haspopup="dialog" aria-label="My Library"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg></a>
       <a class="language-pill" data-language-choice="ko" href="/calendar/" aria-label="한국어로 보기">KO</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
-      <details class="editorial-more">
-        <summary aria-label="More options"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></summary>
-        <div class="editorial-more-menu"><nav aria-label="More links">
-          <a href="/en/daily/">Daily</a><a href="/en/weekly/">Weekly</a>
-          <a href="/en/market/">Market overview</a>
-          <a href="/en/disclosures/">Disclosures</a>
-          <a href="/en/calendar/" aria-current="page">Economic calendar</a>
-          <a href="/en/basics/glossary/">Glossary</a>
-          <a href="/en/basics/#data-guides">Data guides</a>
-          <a href="/en/market/investor-flows/">Investor flows</a>
-          <a href="/en/market/sectors/">Sectors and themes</a>
-          <a href="/en/about/">About</a>
-          <a href="/en/tools/">Research Tools</a>
-        </nav><a class="editorial-library-link" data-library-open href="/en/#my-library" aria-haspopup="dialog">My Library</a></div>
-      </details>
     </div>
-  </div></div>
-  <div class="site-wrap editorial-masthead">
-    <a class="editorial-wordmark" href="/en/" aria-label="Snowshagal Market Research">
-      <span class="editorial-brand-lockup"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256"><strong>Snowshagal</strong></span>
-      <small><span class="editorial-tagline-desktop">MARKET DATA · ECONOMIC ANALYSIS</span><span class="editorial-tagline-mobile">KOREAN MARKET DATA · ECONOMIC ANALYSIS</span></small>
-    </a>
   </div>
-  <nav class="main-nav" aria-label="Main menu"><div class="site-wrap editorial-nav-inner">
-      <a data-nav-category="all" href="/en/"><span>Home</span></a>
-      <a data-nav-category="note" href="/en/notes/"><span>Investment Insights</span></a>
-      <a data-nav-category="research" href="/en/research/"><span>Research</span></a>
-      <a data-nav-category="basics" href="/en/basics/"><span>Market Basics</span></a>
-      <a data-nav-category="daily" href="/en/daily/"><span>Daily</span></a>
-      <a data-nav-category="weekly" href="/en/weekly/"><span>Weekly</span></a>
-      <a href="/en/market/"><span>Market</span></a>
-  </div></nav>
   <nav class="mobile-quick-nav" aria-label="Mobile navigation">
       <a data-nav-category="all" href="/en/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-6h6v6"/></svg><span>Home</span></a>
+      <a class="active" href="/en/market/" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 2 5-6"/></svg><span>Market</span></a>
       <a data-nav-category="note" href="/en/notes/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg><span>Insights</span></a>
-      <a data-nav-category="research" href="/en/research/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 11l2-2 2 1 2-3"/></svg><span>Research</span></a>
       <a data-nav-category="basics" href="/en/basics/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a9 9 0 0 0-9-3V5a9 9 0 0 1 9 3 9 9 0 0 1 9-3v12a9 9 0 0 0-9 3zm0 0V8"/></svg><span>Basics</span></a>
-      <a data-nav-category="daily" href="/en/daily/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5m-5 3h3"/></svg><span>Daily</span></a>
-      <a href="/en/market/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 16l5-5 4 2 6-7m-5 0h5v5"/></svg><span>Market</span></a>
+      <details class="editorial-more">
+        <summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></summary>
+        <div class="editorial-more-menu" role="group" aria-label="More links"><div class="editorial-more-group"><p>Reports</p><div><a data-nav-category="research" href="/en/research/">Research</a><a data-nav-category="daily" href="/en/daily/">Daily</a><a data-nav-category="weekly" href="/en/weekly/">Weekly</a><a href="/en/#archive-heading">Find a report</a></div></div><div class="editorial-more-group"><p>Basics resources</p><div><a href="/en/basics/glossary/">Glossary</a><a href="/en/basics/#data-guides">Data guides</a></div></div><div class="editorial-more-group"><p>Mine · Site</p><div><a class="editorial-library-link" data-library-open aria-haspopup="dialog" href="/en/#my-library">My Library</a><a href="/en/tools/">Research Tools</a><a href="/en/about/">About</a><a data-language-choice="ko" lang="ko" href="/calendar/">한국어</a></div></div></div>
+      </details>
   </nav>
 </header>
 <main id="calendar-root">
@@ -229,8 +212,8 @@
   </div>
 </dialog>
 
-<script src="/assets/locale.js?v=5b9dc370e0"></script>
-<script src="/assets/site.js?v=e170f8fc5c"></script>
+<script src="/assets/locale.js?v=a86f4abeb3"></script>
+<script src="/assets/site.js?v=64e95a55b2"></script>
 <script src="/assets/calendar-view.js?v=ebf9017a92"></script>
 <script src="/assets/calendar.js?v=6d83f114c0"></script>
 </body>

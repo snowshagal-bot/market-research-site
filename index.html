@@ -37,106 +37,94 @@
 <link rel="stylesheet" href="assets/ui-polish.css?v=6ec39e1026">
 <link rel="stylesheet" href="/assets/home-v2.css?v=ecba2f1fd5">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="/assets/editorial-shell.css?v=4847f4d9e4">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=c5e5cd728c">
+<link rel="stylesheet" href="/assets/home-front.css?v=7be6df17ac">
 </head>
 <body class="home-page editorial-home-page editorial-shell-page">
 <header class="site-header editorial-header">
-  <div class="editorial-utility"><div class="site-wrap editorial-utility-inner">
-    <p>한국 증시 · 기업 · 거시경제</p>
+  <div class="site-wrap editorial-bar">
+    <a class="editorial-wordmark" href="/" aria-label="Snowshagal 홈">
+      <img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256">
+      <span class="editorial-brand-text"><strong>Snowshagal</strong><small><span>종목 추천 대신,</span> <span>시장을 읽는 법</span></small></span>
+    </a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <div class="nav-group nav-group-wide"><a href="/market/"><span>마켓</span></a><div class="nav-panel"><div class="nav-panel-inner"><a href="/market/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 2 5-6"/></svg><span>마켓 요약<em>지수·환율·금리</em></span></a><a href="/market/investor-flows/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m-3-3 3 3-3 3M20 16H7m3-3-3 3 3 3"/></svg><span>투자자별 수급<em>외국인·기관·개인</em></span></a><a href="/market/archive/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><span>마감 기록<em>날짜별 장 마감</em></span></a><a href="/market/sectors/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9v9H4zM15 4h5v5h-5zM15 11h5v9h-5zM4 15h9v5H4z"/></svg><span>업종·테마<em>오른 업종, 내린 업종</em></span></a><a href="/disclosures/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg><span>공시<em>주요 공시 모음</em></span></a><a href="/calendar/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4m8-4v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>경제 캘린더<em>지표·실적·만기 일정</em></span></a></div></div></div>
+      <a data-nav-category="note" href="/notes/"><span>인사이트</span></a>
+      <a data-nav-category="research" href="/research/"><span>리서치</span></a>
+      <div class="nav-group"><a data-nav-category="basics" href="/basics/"><span>입문</span></a><div class="nav-panel"><div class="nav-panel-inner"><a href="/basics/">시장 입문</a><a href="/basics/glossary/">용어집</a><a href="/basics/#data-guides">데이터 길라잡이</a></div></div></div>
+      <div class="nav-group"><a data-nav-category="daily" href="/daily/"><span>데일리·위클리</span></a><div class="nav-panel"><div class="nav-panel-inner"><a data-nav-category="daily" href="/daily/">데일리</a><a data-nav-category="weekly" href="/weekly/">위클리</a></div></div></div>
+    </nav>
     <div class="header-actions editorial-actions">
-      <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="검색"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>검색</span></button>
+      <button class="icon-btn search-trigger" type="button" data-search-trigger aria-label="검색"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM16 16l5 5"/></svg></button>
+      <a class="editorial-library-link" data-library-open href="/#my-library" aria-haspopup="dialog" aria-label="나의 서가"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg></a>
       <a class="language-pill" data-language-choice="en" href="/en/" aria-label="Read in English">EN</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="라이트·다크모드 전환">◐</button>
-      <details class="editorial-more">
-        <summary aria-label="더보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>더보기</span></summary>
-        <div class="editorial-more-menu"><nav aria-label="더보기 링크">
-          <a href="/daily/">데일리</a><a href="/weekly/">위클리</a>
-          <a href="/market/">마켓 요약</a>
-          <a href="/disclosures/">공시</a>
-          <a href="/calendar/">경제 캘린더</a>
-          <a href="/basics/glossary/">용어집</a>
-          <a href="/basics/#data-guides">데이터 길라잡이</a>
-          <a href="/market/investor-flows/">투자자별 수급</a>
-          <a href="/market/sectors/">업종·테마</a>
-          <a href="/about/">소개</a>
-          <a href="/tools/">리서치 도구</a>
-        </nav><a class="editorial-library-link" data-library-open href="/#my-library" aria-haspopup="dialog">나의 서가</a></div>
-      </details>
     </div>
-  </div></div>
-  <div class="site-wrap editorial-masthead">
-    <a class="editorial-wordmark" href="/" aria-label="Snowshagal Market Research">
-      <span class="editorial-brand-lockup"><img src="/assets/brand/snowshagal-owl.webp" alt="" width="232" height="256"><strong>Snowshagal</strong></span>
-      <small><span class="editorial-tagline-desktop">데이터로 읽는 시장, 분석으로 보는 경제</span><span class="editorial-tagline-mobile">한국 증시 데이터 · 경제 분석</span></small>
-    </a>
   </div>
-  <nav class="main-nav" aria-label="주 메뉴"><div class="site-wrap editorial-nav-inner">
-      <a data-nav-category="all" class="active" href="/" aria-current="page"><span>홈</span></a>
-      <a data-nav-category="note" href="/notes/"><span>투자 인사이트</span></a>
-      <a data-nav-category="research" href="/research/"><span>리서치</span></a>
-      <a data-nav-category="basics" href="/basics/"><span>시장 입문</span></a>
-      <a data-nav-category="daily" href="/daily/"><span>데일리</span></a>
-      <a data-nav-category="weekly" href="/weekly/"><span>위클리</span></a>
-      <a href="/market/"><span>마켓</span></a>
-  </div></nav>
   <nav class="mobile-quick-nav" aria-label="모바일 주 메뉴">
       <a data-nav-category="all" class="active" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-6h6v6"/></svg><span>홈</span></a>
+      <a href="/market/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 2 5-6"/></svg><span>마켓</span></a>
       <a data-nav-category="note" href="/notes/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg><span>인사이트</span></a>
-      <a data-nav-category="research" href="/research/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 11l2-2 2 1 2-3"/></svg><span>리서치</span></a>
       <a data-nav-category="basics" href="/basics/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a9 9 0 0 0-9-3V5a9 9 0 0 1 9 3 9 9 0 0 1 9-3v12a9 9 0 0 0-9 3zm0 0V8"/></svg><span>입문</span></a>
-      <a data-nav-category="daily" href="/daily/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5m-5 3h3"/></svg><span>데일리</span></a>
-      <a href="/market/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 16l5-5 4 2 6-7m-5 0h5v5"/></svg><span>마켓</span></a>
+      <details class="editorial-more">
+        <summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>더보기</span></summary>
+        <div class="editorial-more-menu" role="group" aria-label="더보기 링크"><div class="editorial-more-group"><p>글</p><div><a data-nav-category="research" href="/research/">리서치</a><a data-nav-category="daily" href="/daily/">데일리</a><a data-nav-category="weekly" href="/weekly/">위클리</a><a href="/#archive-heading">전체 글 찾기</a></div></div><div class="editorial-more-group"><p>입문 자료</p><div><a href="/basics/glossary/">용어집</a><a href="/basics/#data-guides">데이터 길라잡이</a></div></div><div class="editorial-more-group"><p>내 것 · 사이트</p><div><a class="editorial-library-link" data-library-open aria-haspopup="dialog" href="/#my-library">나의 서가</a><a href="/tools/">리서치 도구</a><a href="/about/">소개</a><a data-language-choice="en" lang="en" href="/en/">English</a></div></div></div>
+      </details>
   </nav>
 </header>
 <main>
   <h1 class="sr-only">Snowshagal · 한국 시장 독립 리서치</h1>
+  <aside class="home-notice site-wrap" id="home-notice" hidden>
+    <span>공지</span><span id="hero-notice-date"></span>
+    <button type="button" id="hero-notice-action-btn"><span id="hero-notice-title"></span> <span aria-hidden="true">→</span></button>
+  </aside>
+  <div class="home-front">
   <section class="today-strip" aria-labelledby="today-strip-heading">
-    <div class="site-wrap">
-      <p class="market-section-label">시장 현황 <span>한국 증시 종가와 글로벌 참고 지표</span></p>
+    <div class="today-strip-inner">
       <div class="today-strip-head">
+        <h2 class="today-strip-title">오늘의 시장</h2>
         <div class="today-strip-eyebrow" id="today-strip-heading">
           <span class="today-strip-tag" id="today-strip-tag">TODAY</span>
           <span class="today-strip-dot" aria-hidden="true">·</span>
           <span class="today-strip-date" id="today-strip-date">—</span>
         </div>
-        <a class="today-strip-market-link" href="/market/">
-          <span>MARKET CLOSE</span>
-          <span class="today-strip-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
       <p class="today-strip-notice" id="today-strip-notice" role="status" hidden></p>
       <div class="today-strip-transparency" id="today-strip-transparency" role="region" aria-label="Market Close 안내" hidden></div>
       <div class="today-strip-scroll-wrap">
-        <div class="market-group-labels" aria-hidden="true"><span>한국 증시 마감</span><span>글로벌 지표</span></div>
         <div class="today-strip-grid" id="today-market-grid" role="list" aria-busy="true">
           <div class="today-item" role="listitem"><a class="today-item-link" href="/market/kospi/">
-            <span class="today-label">KOSPI</span>
+            <span class="today-label">코스피</span>
             <span class="today-value">—</span>
             <span class="today-change pending">—</span>
           </a></div>
           <div class="today-item" role="listitem"><a class="today-item-link" href="/market/kosdaq/">
-            <span class="today-label">KOSDAQ</span>
+            <span class="today-label">코스닥</span>
             <span class="today-value">—</span>
             <span class="today-change pending">—</span>
           </a></div>
           <div class="today-item" role="listitem"><a class="today-item-link" href="/market/usdkrw/">
-            <span class="today-label">USD/KRW</span>
+            <span class="today-label">원/달러</span>
             <span class="today-value">—</span>
             <span class="today-change pending">—</span>
           </a></div>
           <div class="today-item" role="listitem"><a class="today-item-link" href="/market/us10y/">
-            <span class="today-label">US 10Y</span>
+            <span class="today-label">미국 10년물</span>
             <span class="today-value">—</span>
             <span class="today-change pending">—</span>
           </a></div>
           <div class="today-item" role="listitem"><a class="today-item-link" href="/market/gold/">
-            <span class="today-label">GOLD</span>
+            <span class="today-label">금</span>
             <span class="today-value">—</span>
             <span class="today-change pending">—</span>
           </a></div>
         </div>
       </div>
       <p class="market-source-link"><a href="/market/">데이터 출처·기준 시점 <span aria-hidden="true">↗</span></a></p>
+      <a class="today-strip-market-link" href="/market/">
+        <span>마켓<i> 열기</i></span>
+        <span class="today-strip-arrow" aria-hidden="true">→</span>
+      </a>
       <div class="today-takeaway-row" id="today-takeaway-row" hidden>
         <span class="today-takeaway-label" id="today-takeaway-label">오늘의 한 줄</span>
         <a class="today-takeaway-link" id="today-takeaway-link" href="/market/">
@@ -145,13 +133,8 @@
       </div>
     </div>
   </section>
-
-
-  <aside class="home-notice site-wrap" id="home-notice" hidden>
-    <span>공지</span><span id="hero-notice-date"></span>
-    <button type="button" id="hero-notice-action-btn"><span id="hero-notice-title"></span> <span aria-hidden="true">→</span></button>
-  </aside>
-  <div class="site-wrap" id="home-edition"></div>
+  <div id="home-edition"></div>
+  </div>
 
   <section class="section archive-section" aria-labelledby="archive-heading">
     <div class="site-wrap">
@@ -312,8 +295,8 @@
 <script src="/data/tags.js"></script>
 <script src="/data/posts.js"></script>
 <script src="/data/market-summary.js"></script>
-<script src="/assets/locale.js?v=5b9dc370e0"></script>
-<script src="/assets/home-editorial.js?v=20aa5d0c45"></script>
-<script src="/assets/site.js?v=e170f8fc5c"></script>
+<script src="/assets/locale.js?v=a86f4abeb3"></script>
+<script src="/assets/home-editorial.js?v=13e22f4be5"></script>
+<script src="/assets/site.js?v=64e95a55b2"></script>
 </body>
 </html>

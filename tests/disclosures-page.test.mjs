@@ -24,8 +24,8 @@ test('Disclosures pages expose canonical SEO, alternates, and secondary navigati
   assert.match(en, /hreflang="en" href="https:\/\/snowshagal\.com\/en\/disclosures\/"/);
 
   // Active navigation
-  assert.match(ko, /<a href="\/disclosures\/" aria-current="page">공시<\/a>/);
-  assert.match(en, /<a href="\/en\/disclosures\/" aria-current="page">Disclosures<\/a>/);
+  assert.match(ko, /<a href="\/disclosures\/" aria-current="page">[^]*?<span>공시</);
+  assert.match(en, /<a href="\/en\/disclosures\/" aria-current="page">[^]*?<span>Disclosures</);
 
   // Script tags
   assert.match(ko, /<script src="\/assets\/disclosures\.js(\?v=[a-f0-9]+)?"><\/script>/);

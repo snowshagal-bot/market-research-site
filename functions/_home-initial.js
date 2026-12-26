@@ -43,11 +43,11 @@ export const HOME_BOOTSTRAP_ID = 'home-initial-data';
 
 const HOME_PATH = /^\/(en\/?)?$/;
 const STRIP_ITEMS = [
-  { label: 'KOSPI', group: 'indices', key: 'KOSPI', format: 'index' },
-  { label: 'KOSDAQ', group: 'indices', key: 'KOSDAQ', format: 'index' },
-  { label: 'USD/KRW', group: 'rates_fx_volatility', key: 'USDKRW', format: 'won' },
-  { label: 'US 10Y', group: 'rates_fx_volatility', key: 'US10Y', format: 'rate' },
-  { label: 'GOLD', group: 'commodities_crypto', key: 'GOLD', format: 'usd' }
+  { label: { ko: '코스피', en: 'KOSPI' }, group: 'indices', key: 'KOSPI', format: 'index' },
+  { label: { ko: '코스닥', en: 'KOSDAQ' }, group: 'indices', key: 'KOSDAQ', format: 'index' },
+  { label: { ko: '원/달러', en: 'USD/KRW' }, group: 'rates_fx_volatility', key: 'USDKRW', format: 'won' },
+  { label: { ko: '미국 10년물', en: 'US 10Y' }, group: 'rates_fx_volatility', key: 'US10Y', format: 'rate' },
+  { label: { ko: '금', en: 'Gold' }, group: 'commodities_crypto', key: 'GOLD', format: 'usd' }
 ];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EN_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -152,11 +152,11 @@ export function publishedStripItems(payload, lang, overlay = null) {
     const item = overlaid(spec);
     if (item) {
       const figures = stripFigures(spec, { close: item.value, change: item.change, change_pct: item.change_pct }, lang);
-      if (figures) return { label: spec.label, historyPath, ...figures, basis: basis('latest', item) };
+      if (figures) return { label: spec.label[lang], historyPath, ...figures, basis: basis('latest', item) };
     }
-    if (!snapshot) return { label: spec.label, historyPath, value: '--', change: '', direction: 'flat', basis: '' };
+    if (!snapshot) return { label: spec.label[lang], historyPath, value: '--', change: '', direction: 'flat', basis: '' };
     const kind = api.isGlobalLatestCode(spec.key) ? 'snapshot' : 'krx';
-    return { label: spec.label, historyPath, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
+    return { label: spec.label[lang], historyPath, ...snapshot, basis: basis(kind, kind === 'krx' ? { source_date: marketDate } : quote, spec.key) };
   }).filter(Boolean);
   return items.length === STRIP_ITEMS.length ? items : null;
 }

@@ -72,14 +72,16 @@ test('common site script exits before homepage-only initialization on static pag
   assert.ok(script.indexOf('if(!isHomepage) return;', guard) < script.indexOf('renderEdition();'));
 });
 
-test('Home, About and Market expose the six mobile destinations and a secondary menu', async () => {
+test('Home, About and Market expose the four mobile tabs and a More sheet', async () => {
   for (const prefix of ['', 'en/']) {
     for (const path of ['index.html', 'market/index.html', 'about/index.html']) {
       const html = await read(prefix+path);
       const mobile = /<nav class="mobile-quick-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
-      assert.deepEqual([...mobile.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['', 'notes/', 'research/', 'basics/', 'daily/', 'market/'].map(slug => '/'+prefix+slug));
-      const more = /<details class="editorial-more">[\s\S]*?<\/details>/.exec(html)[0];
-      for (const path of ['daily/', 'weekly/', 'about/']) assert.ok(more.includes('href="/'+prefix+path+'"'));
+      // Home, Market, Insights, Basics; everything else is in the More sheet, the fifth tab.
+      const tabs = mobile.slice(0, mobile.indexOf('<details'));
+      assert.deepEqual([...tabs.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['', 'market/', 'notes/', 'basics/'].map(slug => '/'+prefix+slug));
+      const more = /<details class="editorial-more">[\s\S]*?<\/details>/.exec(mobile)[0];
+      for (const path of ['research/', 'daily/', 'weekly/', 'basics/glossary/', 'tools/', 'about/']) assert.ok(more.includes('href="/'+prefix+path+'"'), path);
     }
   }
 });
