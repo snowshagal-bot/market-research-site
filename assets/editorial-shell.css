@@ -146,13 +146,15 @@ html[data-theme="dark"] .nav-panel-inner { box-shadow: 0 14px 30px #0007; }
 .editorial-header .editorial-actions :is(button, a):hover { background: var(--ed-tint); }
 .editorial-actions .search-trigger svg { color: inherit; }
 .editorial-header .mobile-quick-nav { display: none; }
-@media (max-width: 1000px) {
+/* Both folds stop at 761px. Phones hide the menus, so a wrapping bar there
+   would only push the buttons under the brand instead of folding the tagline. */
+@media (min-width: 761px) and (max-width: 1000px) {
   /* Tablets: the menus take a second row instead of squeezing the brand. */
   .editorial-bar { flex-wrap: wrap; row-gap: 0; }
   .editorial-header .main-nav { order: 3; flex: 0 0 100%; margin: 0 -13px; padding-bottom: 6px; }
   .editorial-header .editorial-actions { margin-left: auto; }
 }
-@media (max-width: 1100px) {
+@media (min-width: 761px) and (max-width: 1100px) {
   /* The English menu names are longer, so the English header folds earlier. */
   :lang(en) .editorial-bar { flex-wrap: wrap; row-gap: 0; }
   :lang(en) .editorial-header .main-nav { order: 3; flex: 0 0 100%; margin: 0 -13px; padding-bottom: 6px; }

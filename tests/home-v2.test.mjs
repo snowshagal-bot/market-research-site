@@ -93,6 +93,9 @@ test('editorial covers stay legible, and the homepage waits for no animation to 
   assert.match(styles, /\.edition-cover\s*\{[^}]*object-fit:\s*contain/);
   // Three columns become one below 1100px.
   assert.match(front, /@media \(max-width: 1099px\)\s*\{\s*\.home-front\s*\{[^}]*display:\s*block/);
+  // Just above that, the longer English data-band names size their own columns
+  // instead of spilling past six equal ones.
+  assert.match(front, /@media \(max-width: 1240px\) and \(min-width: 1100px\) \{[^@]*:lang\(en\) \.front-data-inner \{ grid-template-columns: auto repeat\(6, auto\);/);
   assert.match(renderer, /fetchpriority="high"/);
   // The featured carousel moves only when the reader moves it: no timer of any kind.
   assert.doesNotMatch(renderer, /setInterval|setTimeout|autoplay|data-slide/);
@@ -173,6 +176,11 @@ test('the mobile bar leaves safe space and does not compete with dialogs', async
   assert.match(css, /\.editorial-header \.mobile-quick-nav :is\(a, summary\)\s*\{[^}]*min-height:\s*58px/);
   assert.match(css, /\.editorial-header \.mobile-quick-nav\s*\{[^}]*grid-template-columns:\s*repeat\(5,/);
   assert.match(css, /\.editorial-header \.mobile-quick-nav :is\(a, summary\)\s*\{[^}]*white-space:\s*nowrap/);
+  // The second header row is for tablets. On a phone the bar never wraps, in
+  // either language, so the buttons stay beside the brand.
+  const folds = [...css.matchAll(/@media ([^{]+)\{[^{}]*\.editorial-bar \{ flex-wrap: wrap;/g)].map(m => m[1].trim());
+  assert.deepEqual(folds, ['(min-width: 761px) and (max-width: 1000px)', '(min-width: 761px) and (max-width: 1100px)']);
+  assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\n  \.editorial-bar \{ flex-wrap: nowrap;/);
   const notFound = await read('404.html');
   const bar = /<nav class="mobile-quick-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(notFound)[1];
   assert.deepEqual([...bar.slice(0, bar.indexOf('<details')).matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/', '/market/', '/notes/', '/basics/']);
