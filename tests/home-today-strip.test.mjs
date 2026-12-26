@@ -97,11 +97,11 @@ const STATIC_SUMMARY = {
     en: 'The market retraced the selloff, but its center of gravity has yet to return.'
   },
   items: [
-    { id: 'kospi', label: 'KOSPI', value: '6,742.74', change: '▲ 0.68%', direction: 'up' },
-    { id: 'kosdaq', label: 'KOSDAQ', value: '827.15', change: '▲ 1.70%', direction: 'up' },
-    { id: 'usdkrw', label: 'USD/KRW', value: '1,386.10', change: { ko: '▲ 3.7원', en: '▲ ₩3.7' }, direction: 'up' },
-    { id: 'us10y', label: 'US 10Y', value: '4.70%', change: '▼ 4bp', direction: 'down' },
-    { id: 'gold', label: 'GOLD', value: '$4,694.60', change: '▲ 1.16%', direction: 'up' }
+    { id: 'kospi', label: { ko: '코스피', en: 'KOSPI' }, value: '6,742.74', change: '▲ 0.68%', direction: 'up' },
+    { id: 'kosdaq', label: { ko: '코스닥', en: 'KOSDAQ' }, value: '827.15', change: '▲ 1.70%', direction: 'up' },
+    { id: 'usdkrw', label: { ko: '원/달러', en: 'USD/KRW' }, value: '1,386.10', change: { ko: '▲ 3.7원', en: '▲ ₩3.7' }, direction: 'up' },
+    { id: 'us10y', label: { ko: '미국 10년물', en: 'US 10Y' }, value: '4.70%', change: '▼ 4bp', direction: 'down' },
+    { id: 'gold', label: { ko: '금', en: 'Gold' }, value: '$4,694.60', change: '▲ 1.16%', direction: 'up' }
   ]
 };
 
@@ -799,7 +799,7 @@ test('P. 1.2.0 declared-unavailable USD/KRW keeps the live session and reads "--
   const strip = await runHomepage({ fetchResult: soft12('2026-08-26', ['USDKRW']) });
   assert.equal(strip.date.textContent, 'AUG 26');
   assert.match(strip.grid.innerHTML, /6,808\.21/);
-  assert.match(strip.grid.innerHTML, /USD\/KRW<\/span><span class="today-value">--<\/span>/);
+  assert.match(strip.grid.innerHTML, /원\/달러<\/span><span class="today-value">--<\/span>/);
   assert.doesNotMatch(strip.grid.innerHTML, /1,386\.10/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,742\.74/);
 });

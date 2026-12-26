@@ -31,19 +31,31 @@ If a change is made specifically to mobile, test desktop before marking it compl
 Language navigation:
 
 - Korean remains the first-visit default at `/`; English uses `/en/` without browser-language redirects. After an explicit English choice, only a later `/` visit may restore `/en/` (preserving `?category=`); explicit About and report URLs never redirect from saved preference.
-- desktop uses a restrained text `KO | EN` control beside the theme toggle;
-- mobile puts a `Language` section at the bottom of the hamburger menu instead of adding another header button;
+- the header shows one small text link to the other language (`EN` on the Korean pages, `KO` on the English pages) beside the theme toggle, on PC and on phones;
+- the phone More sheet repeats it as its last item (`English` / `한국어`);
 - no flag icons;
 - explicit homepage language switches preserve the current `?category=` value, and About switches between `/about/` and `/en/about/`;
 - the active locale is clear but visually secondary to report navigation.
 
 Header labels:
 
-- The seven links in the editorial header stay on one line. At 1024px and above, distribute them across the same content width as the TODAY strip. Keep the existing thin active rule and mobile navigation.
-- Header category links use the `assets/locale.js` category labels word for word (KO `시장 입문`, not `시장 입문서`), the same names as the category page heading, footer, admin and report titles. Only the mobile quick nav shortens two of them: KO `인사이트` / `입문`, EN `Insights` / `Basics`. `tests/category-naming.test.mjs` enforces this.
-- The mobile bottom bar holds six tabs in this order: Home, Insights, Research, Basics, Daily, Market (KO 홈 · 인사이트 · 리서치 · 입문 · 데일리 · 마켓). Weekly stays in the 더보기 / More menu. At 360px and below the tab labels drop to 10px so every label stays on one line. `scripts/editorial-header.mjs` generates it; `404.html` carries a hand-kept copy.
-- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The editorial masthead uses locale-specific scope text and a slogan. On phones the scope text is hidden and the slogan sits below the brand row so it clears the utility controls.
+- The header has five menus on one line: Market, Insights, Research, Basics, Daily & Weekly (KO 마켓 · 인사이트 · 리서치 · 입문 · 데일리·위클리). The owl and wordmark link home; there is no separate Home link on PC. Market, Basics and Daily & Weekly open a panel on hover or keyboard focus. The Market panel lists the six data screens with an icon, a name and a short description: Market overview, Investor flows, Close archive, Sectors & themes, Disclosures, Economic calendar. No emoji.
+- The menus use the short names on PC and on phones. Category page headings, the footer, the archive filter, admin and report titles keep the `assets/locale.js` category labels word for word (KO `시장 입문`, not `시장 입문서`). `tests/category-naming.test.mjs` enforces both.
+- Items that left the PC header: About and Research Tools are in the footer and the phone More sheet; Home is the logo. No address was removed.
+- The phone bottom bar holds five tabs in this order: Home, Market, Insights, Basics, More (KO 홈 · 마켓 · 인사이트 · 입문 · 더보기), each with an icon and a label on one line. More opens a sheet above the bar with three groups: reports (Research, Daily, Weekly, Find a report), Basics resources (Glossary, Data guides) and My Library, Research Tools, About and the language switch. The sheet closes on a tap outside it. The bar is hidden while a dialog is open.
+- From 761px to 1000px the menus take a second header row (English: up to 1100px, because its menu names are longer). The header must look the same on every page: page stylesheets such as `assets/market-close.css` carry no header rules of their own. `scripts/editorial-header.mjs` generates the header for every public page; `404.html` carries a hand-kept copy made with the same function. The home data band reads the same six Market screens from `assets/home-editorial.js` (`tests/home-editorial.test.mjs` checks the two lists agree).
+- Keep the owl asset's original colors in both themes. The Georgia wordmark uses the existing light and dark ink colors. The only tagline is `종목 추천 대신, 시장을 읽는 법` (EN `Not stock picks. How to read the market.`), small, under the wordmark. On a narrow phone the English tagline folds onto two lines between its two sentences; it never pushes the header buttons off screen.
 - Check KO and EN in both themes from 320px through 1920px. Research Tools and reports retain their compact headers. The report bar stays 52px high to match its reserved space.
+
+Home front page (2026-12-27):
+
+- PC (1100px and wider) shows three columns in the first screen, inside the same 1180px content width as the rest of the site: today's market (five figures, the Market button, today's takeaway), the featured reports, and the latest reports by category. Below 1100px the three stack in that order; the market figures sit five across on tablets and as two large plus three small on phones. PC is its own layout, not a widened phone layout.
+- Today's market keeps KOSPI, KOSDAQ, USD/KRW, US 10Y and Gold, each linking to its own history page, and one button to Market. Up is red and down is blue in both themes. The Korean page labels the figures in Korean (코스피, 코스닥, 원/달러, 미국 10년물, 금).
+- Featured reports are five: the newest four Investment Insights and the newest one Research report, newest first (the other kind fills in when one is short). They move only by the arrows, the numbered index, a swipe or a drag. Nothing advances on a timer; `tests/home-v2.test.mjs` forbids timers in the renderer.
+- A featured title always occupies the same box: two lines on PC, three on phones. A two-sentence title puts one sentence on each line. A long title steps down in size (to 79% at most) before it is cut with an ellipsis. Do not let title length change the height of a slide.
+- Latest reports are tabs in the order Research, Insights, Basics, Daily, five reports each, with Basics open first. A featured report is not repeated in its tab. The latest Weekly and the category index sit below the Market data band.
+- Headline type on the home is MaruBuri Bold (Korean) and Source Serif 4 (English), self-hosted in `assets/fonts/` under the SIL Open Font License and used only for the featured titles, today's takeaway and the Weekly title. Body text, menus and figures keep the site font. The English page never requests the Korean file.
+- The home must read as a research publication with its own view, not a brokerage app or a quote board: one ruled ledger of five figures, no tickers, no colored tiles, no badges.
 
 Homepage public categories:
 

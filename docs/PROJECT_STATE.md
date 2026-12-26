@@ -235,6 +235,18 @@ The Korean MARKET page adds a compact operational-notice section before the exis
 
 ## Public information architecture
 
+### Home front page (2026-12-27)
+
+The home first screen and the public header were rebuilt from the owner-approved mockup A. This section replaces the layout described in the two older sections below; their notes on data selection, SSR parity and basis dates still hold.
+
+- **Header** (`scripts/editorial-header.mjs`, `assets/editorial-shell.css`): five menus (Market, Insights, Research, Basics, Daily & Weekly) with panels, the tagline `종목 추천 대신, 시장을 읽는 법`, and a five-tab phone bar (Home, Market, Insights, Basics, More) whose More tab opens a sheet. `node scripts/stamp-asset-versions.mjs` writes the header into every static and category page. The Research Tools pages take the tagline from the same file: after a header or CSS change run the stamp, then `node scripts/build-asian-currency-pages.mjs`, then the stamp again.
+- **Home markup** (`index.html`, `en/index.html`): `div.home-front` holds the `today-strip` section (same element ids as before, so `site.js` and `functions/_home-initial.js` fill it unchanged) and `#home-edition`. The archive list, filters and calendar below are unchanged, and `#archive-heading` is the target of "Find a report".
+- **Renderer** (`assets/home-editorial.js`): `renderEdition(posts, lang)` returns the featured carousel, the latest tabs, the Market data band, the latest Weekly and the category index. The middleware and the browser call the same function, so the first HTML already holds all of it. `init(host)` wires the tabs, the carousel and the title fitting; it starts no timer.
+- **Styles** (`assets/home-front.css`, tracked in `scripts/asset-versions.mjs`): the three-column grid, the ledger restyle of the strip, the carousel and the two `@font-face` rules. It is loaded last, after `assets/home-v2.css` (which still styles the archive list and the base of the strip) and `assets/editorial-shell.css`, and every rule in it is scoped to `.home-front`.
+- **Fonts** (`assets/fonts/`): `MaruBuri-Bold.woff2` (452 KB) and `SourceSerif4-latin.woff2` (122 KB), unmodified, `font-display: swap`, cached for a year by `_headers`. A replacement font must use a new file name.
+- **Strip labels**: `TODAY_STRIP_ITEMS` (`assets/site.js`) and `STRIP_ITEMS` (`functions/_home-initial.js`) carry a label per language.
+- **My Library**: the save button now follows the "Read the report" link of each featured slide (`assets/locale.js`).
+
 ### Homepage editorial refresh (2026-10-12; four-report follow-up 2026-10-13)
 
 The follow-up four-report homepage layout (2026-10-13) keeps the approved watercolor first slide, adds Investment Insights to its shortcuts, and uses the second slide for the newest same-locale Daily, Weekly, Investment Insights and occasional Research. Each compact card uses the post's actual cover thumbnail and canonical report URL. The latest-reports grid also has four categories, while the separate Daily/reading-guide block was removed as redundant. Both initial HTML and browser hydration select from current `posts.json` metadata; newly published KO/EN reports require no homepage title or image edit.

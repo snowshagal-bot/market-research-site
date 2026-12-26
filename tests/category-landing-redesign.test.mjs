@@ -120,19 +120,21 @@ test('9. data/posts.json maintains physical .html hrefs for all entries', async 
   }
 });
 
-test('10 & 11. Navigation contains Home / 홈 as first item on all public pages', async () => {
+test('10 & 11. The brand links home and Home / 홈 is the first mobile tab on all public pages', async () => {
   const koPages = ['index.html', 'market/index.html', 'about/index.html', 'daily/index.html'];
   for (const p of koPages) {
     const html = await read(p);
-    const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>[\s\S]*?<span>홈<\/span><\/a>/);
+    assert.match(html, /<a class="editorial-wordmark" href="\/"/);
+    const mobileNav = html.match(/<nav class="mobile-quick-nav"[^>]*>\s*(<a[\s\S]*?<\/a>)/)?.[1] || '';
+    assert.match(mobileNav, /^<a[^>]*data-nav-category="all"[^>]*href="\/"[^>]*>[\s\S]*?<span>홈<\/span><\/a>$/);
   }
 
   const enPages = ['en/index.html', 'en/market/index.html', 'en/about/index.html', 'en/daily/index.html'];
   for (const p of enPages) {
     const html = await read(p);
-    const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-    assert.match(mainNav, /<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>/);
+    assert.match(html, /<a class="editorial-wordmark" href="\/en\/"/);
+    const mobileNav = html.match(/<nav class="mobile-quick-nav"[^>]*>\s*(<a[\s\S]*?<\/a>)/)?.[1] || '';
+    assert.match(mobileNav, /^<a[^>]*data-nav-category="all"[^>]*href="\/en\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>$/);
   }
 });
 

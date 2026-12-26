@@ -1364,7 +1364,7 @@
     if (!Array.isArray(posts) || !posts.length || !document.querySelector('.editorial-header')) return;
     loadCatalog(posts);
     document.addEventListener('click', entryClick);
-    watch(document.getElementById('home-edition'), '.edition-lead .edition-read', 'inline');
+    watch(document.getElementById('home-edition'), '.front-slide .edition-read', 'inline');
     watch(document.getElementById('category-featured-cards'), '.category-featured-card', 'card');
     watch(document.getElementById('category-report-list'), '.report-item');
     watch(document.getElementById('category-data-guide-list'), '.edition-list-link', 'inline');
