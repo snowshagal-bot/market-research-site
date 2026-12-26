@@ -115,24 +115,25 @@ function stripFigures(spec, quote, lang) {
   if (!quote || !finiteNumber(quote.close)) return null;
   const movement = spec.format === 'index' || spec.format === 'usd' ? quote.change_pct : quote.change;
   if (!finiteNumber(movement)) return null;
-  const arrow = movement < 0 ? '▼' : '▲';
   const size = Math.abs(movement);
   let value;
-  let change;
+  let moved;
   if (spec.format === 'index') {
     value = decimal(quote.close, 2, lang);
-    change = `${arrow} ${decimal(size, 2, lang)}%`;
+    moved = `${decimal(size, 2, lang)}%`;
   } else if (spec.format === 'usd') {
     value = `$${decimal(quote.close, 2, lang)}`;
-    change = `${arrow} ${decimal(size, 2, lang)}%`;
+    moved = `${decimal(size, 2, lang)}%`;
   } else if (spec.format === 'won') {
     value = decimal(quote.close, 2, lang);
-    change = lang === 'en' ? `${arrow} ₩${decimal(size, 1, lang)}` : `${arrow} ${decimal(size, 1, lang)}원`;
+    moved = lang === 'en' ? `₩${decimal(size, 1, lang)}` : `${decimal(size, 1, lang)}원`;
   } else {
     value = `${decimal(quote.close, 2, lang)}%`;
-    change = `${arrow} ${Math.round(size * 100)}bp`;
+    moved = `${Math.round(size * 100)}bp`;
   }
-  return { value, change, direction: movement < 0 ? 'down' : 'up' };
+  // A move that rounds to zero at the shown precision is flat (see site.js).
+  if (!/[1-9]/.test(moved)) return { value, change: moved, direction: 'flat' };
+  return { value, change: `${movement < 0 ? '▼' : '▲'} ${moved}`, direction: movement < 0 ? 'down' : 'up' };
 }
 
 /** site.js publishedStripItems: all five items or null. */

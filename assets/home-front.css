@@ -153,6 +153,7 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
 }
 .home-front .today-change.up { color: var(--front-up); }
 .home-front .today-change.down { color: var(--front-down); }
+.home-front .today-change.flat { color: var(--ed-muted); }
 .home-front .market-source-link { margin: 8px 0 0; color: var(--ed-muted); font-size: 11.5px; line-height: 1.4; }
 .home-front .market-source-link a { display: inline; min-height: 0; }
 .home-front .market-source-link a:hover { text-decoration: underline; }

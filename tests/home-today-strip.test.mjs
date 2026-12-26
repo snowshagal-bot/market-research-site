@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
+import { publishedStripItems } from '../functions/_home-initial.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -794,6 +795,27 @@ function soft12(marketDate, unavailable) {
   payload.section_status = { global_indicators: { status: 'partial', reason: 'source_unavailable', unavailable } };
   return payload;
 }
+
+test('A4. a move that rounds to zero is flat: no arrow, no direction colour, in both renderers', async () => {
+  const payload = marketPayload('2026-08-26');
+  // +0.4bp, -0.004%, +0.04 won and -0.001% all show as zero at the strip's precision.
+  payload.rates_fx_volatility.US10Y = quote(5.03, 0.004, 0.08);
+  payload.indices.KOSDAQ = quote(826.87, -0.03, -0.004);
+  payload.rates_fx_volatility.USDKRW = quote(1384.7, 0.04, 0.003);
+  payload.commodities_crypto.GOLD = quote(4689.7, -0.05, -0.001);
+  const expected = { 코스피: ['▲ 0.97%', 'up'], 코스닥: ['0.00%', 'flat'], '원/달러': ['0.0원', 'flat'], '미국 10년물': ['0bp', 'flat'], 금: ['0.00%', 'flat'] };
+
+  const strip = await runHomepage({ fetchResult: payload });
+  const painted = Object.fromEntries([...strip.grid.innerHTML.matchAll(/today-label">([^<]*)<\/span><span class="today-value">[^<]*<\/span><span class="today-change (\w+)">([^<]*)</g)]
+    .map(([, label, direction, change]) => [label, [change, direction]]));
+  assert.deepEqual(painted, expected);
+  assert.doesNotMatch(strip.grid.innerHTML, /[▲▼] 0(?:\.0+)?(?:bp|%|원)/);
+
+  const served = Object.fromEntries(publishedStripItems(payload, 'ko').map(item => [item.label, [item.change, item.direction]]));
+  assert.deepEqual(served, expected);
+  const english = publishedStripItems(payload, 'en').find(item => item.label === 'USD/KRW');
+  assert.deepEqual([english.change, english.direction], ['₩0.0', 'flat']);
+});
 
 test('P. 1.2.0 declared-unavailable USD/KRW keeps the live session and reads "--"', async () => {
   const strip = await runHomepage({ fetchResult: soft12('2026-08-26', ['USDKRW']) });
