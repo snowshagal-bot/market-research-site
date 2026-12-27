@@ -110,28 +110,29 @@ test('homepage leaves a mount for the live edition and retains the archive', asy
   }
 });
 
-test('homepage archive uses a responsive two-column index with dynamic category counts', async () => {
-  const [html, script, styles, posts] = await Promise.all([
+test('homepage archive is one full-width list in report-date order, with no side index', async () => {
+  const [html, enHtml, script, styles, shell, posts] = await Promise.all([
     read('index.html'),
+    read('en/index.html'),
     read('assets/site.js'),
     read('assets/home-v2.css'),
+    read('assets/editorial-shell.css'),
     read('data/posts.json').then(JSON.parse)
   ]);
-  assert.match(html, /class="archive-layout"/);
-  assert.match(html, /class="archive-index"/);
-  assert.match(html, /id="archive-index"/);
-  assert.match(html, /class="archive-about" href="\/about\/"/);
-  assert.match(script, /categoryCounts\(allPosts, locale/);
-  assert.match(script, /archiveIndex\.innerHTML=listedTypes\.map/);
-  assert.match(script, /href="\?category=\$\{encodeURIComponent\(type\)\}"/);
-  assert.match(script, /counts\[type\]\|\|0/);
+  // The category index beside the list repeated the front page's own
+  // category index, so the list has the width to itself.
+  for (const page of [html, enHtml]) {
+    assert.match(page, /class="archive-layout"/);
+    assert.doesNotMatch(page, /archive-index|archive-about|editorial-mission/);
+  }
+  assert.doesNotMatch(script, /archiveIndex|archive-index/);
+  assert.doesNotMatch(styles + shell, /archive-index|archive-about|editorial-mission/);
   assert.match(script, /const subtitle=post\.subtitle\?/);
   assert.match(script, /const filtered=localeApi\?\.sortPosts\(matched\)/);
   assert.doesNotMatch(script, /sortPostsByRegistration\(matched\)/);
   assert.match(script, /archiveOrderLabel\.textContent=messages\.reportOrder/);
   assert.match(html, /id="archive-order-label">리포트 기준일 최신순/);
-  assert.match(styles, /\.archive-layout\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) minmax\(270px, 300px\)/);
-  assert.match(styles, /@media \(max-width: 960px\)[\s\S]*?\.archive-layout\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(styles, /\.archive-layout\s*\{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\);/);
 
   const allowedTypes = new Set(['daily', 'weekly', 'research', 'basics', 'note']);
   assert.ok(Array.isArray(posts));
@@ -205,6 +206,11 @@ test('homepage presents TODAY market summary strip ahead of the editorial editio
     assert.match(page, /class="today-strip-scroll-wrap"/);
     assert.match(page, /id="today-market-grid"/);
     assert.match(page, /class="today-takeaway-row" id="today-takeaway-row" hidden>/);
+    // Reading order: heading, today's takeaway, the figures, the way into Market, the source note.
+    const order = ['class="today-strip-head"', 'class="today-takeaway-row"', 'id="today-market-grid"', 'class="today-strip-market-link"', 'class="market-source-link"'].map(part => page.indexOf(part));
+    assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), order.join(' '));
+    // The heading has a place for the basis its date speaks for; empty until a session is painted.
+    assert.match(page, /id="today-strip-date">—<\/span>\s*<span class="today-strip-basis" id="today-strip-basis" hidden><\/span>/);
     assert.match(page, /id="today-takeaway-link"/);
     assert.match(page, /id="today-takeaway-text"/);
   }

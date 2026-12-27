@@ -990,7 +990,6 @@
   const viewToggle = document.getElementById('archive-view-toggle');
   const viewToggleBtns = Array.from(document.querySelectorAll('.view-toggle-btn'));
   const filters = Array.from(document.querySelectorAll('[data-filter]'));
-  const archiveIndex = document.getElementById('archive-index');
   const archiveOrderLabel = document.getElementById('archive-order-label');
   const filterYear = document.getElementById('filter-year');
   const filterMonth = document.getElementById('filter-month');
@@ -1108,19 +1107,6 @@
       else link.removeAttribute('aria-current');
     });
     scrollActiveMobileNavIntoView();
-  }
-
-  function renderArchiveIndex(){
-    if(!archiveIndex) return;
-    const counts=localeApi?.categoryCounts(allPosts, locale, listedTypes) || posts.reduce((result,post)=>{
-      if(coreTypes.includes(post.type)||post.type==='note') result[post.type]=(result[post.type]||0)+1;
-      return result;
-    },{});
-    archiveIndex.innerHTML=listedTypes.map(type=>{
-      const info=categoryInfo(type);
-      const current=type===activeCategory;
-      return `<a class="archive-index-item" href="?category=${encodeURIComponent(type)}"${current?' aria-current="page"':''}><span class="archive-index-row"><strong>${esc(info.label)}</strong><b>${counts[type]||0}</b></span><span class="archive-index-description">${esc(info.description)}</span></a>`;
-    }).join('');
   }
 
   function filterPosts(){
@@ -1294,7 +1280,6 @@
     });
 
     renderNavigation();
-    renderArchiveIndex();
 
     if (activeView === 'calendar' && isCalendarEligible) {
       renderCalendarView(filtered);
@@ -1591,7 +1576,11 @@
         // Whether the KRX trades today is a separate fact from freshness: a
         // holiday after a published close is closed, not stale.
         const krx = localeApi?.krxSessionDisplay?.(krxSession, locale, { latestDate: publishedDate }) || null;
-        return { marketDate: publishedDate, items, takeaway: override || postTakeaway(daily), daily, live: true, availability, krx };
+        // A row at the session's own close leaves its basis to the heading
+        // ("TODAY · DEC 24 · 종가"). A closed or stale heading is worded
+        // differently, so there every row keeps its own line.
+        const basis = (!krx && !availability.stale && localeApi?.shareStripBasis?.(items, publishedDate, locale)) || { items, shared: '' };
+        return { marketDate: publishedDate, items: basis.items, sharedBasis: basis.shared, takeaway: override || postTakeaway(daily), daily, live: true, availability, krx };
       }
     }
     // Emergency fallback only, and then the whole static record is used: its
@@ -1640,6 +1629,13 @@
     } else {
       if (tagEl) tagEl.textContent = availability.stale ? availability.tag : 'TODAY';
       if (dateEl && dateLabel) dateEl.textContent = dateLabel;
+    }
+    // The basis the heading speaks for follows the date ("TODAY · DEC 24 · 종가").
+    const basisEl = document.getElementById('today-strip-basis');
+    if (basisEl) {
+      const shared = session.sharedBasis || '';
+      basisEl.textContent = shared;
+      basisEl.hidden = !shared;
     }
     if (noticeEl) {
       noticeEl.textContent = availability.stale ? availability.notice : '';

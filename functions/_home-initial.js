@@ -180,7 +180,10 @@ export function liveStripSession(payload, expectedDate, posts, lang, krxSession 
   const availability = api.marketCloseAvailability(marketDate, expectedDate, lang) || { stale: false };
   // Today's KRX session, separate from freshness (site.js todayStripSession).
   const krx = api.krxSessionDisplay(krxSession, lang, { latestDate: marketDate }) || null;
-  return { marketDate, items, takeaway: override || dailyLine, daily, availability, krx };
+  // A row at the session's own close leaves its basis to the heading; a closed
+  // or stale heading keeps every row's own line (site.js todayStripSession).
+  const basis = !krx && !availability.stale ? api.shareStripBasis(items, marketDate, lang) : { items, shared: '' };
+  return { marketDate, items: basis.items, sharedBasis: basis.shared, takeaway: override || dailyLine, daily, availability, krx };
 }
 
 function stripEdits(session, lang) {
@@ -188,6 +191,7 @@ function stripEdits(session, lang) {
   const dateLabel = availability.stale ? availability.dateLabel : stripDateLabel(session.marketDate);
   const notice = availability.stale ? availability.notice : '';
   const transparency = availability.transparencyNotice;
+  const sharedBasis = session.sharedBasis || '';
   const grid = session.items.map(item => (
     `<div class="today-item" role="listitem"><a class="today-item-link" href="${escapeHtml(item.historyPath)}"><span class="today-label">${escapeHtml(item.label)}</span><span class="today-value">${escapeHtml(item.value)}</span><span class="today-change ${item.direction}">${escapeHtml(item.change)}</span>${item.basis ? `<span class="today-basis">${escapeHtml(item.basis)}</span>` : ''}</a></div>`
   )).join('');
@@ -208,6 +212,9 @@ function stripEdits(session, lang) {
         { id: 'today-strip-tag', text: availability.stale ? availability.tag : 'TODAY' },
         dateLabel ? { id: 'today-strip-date', text: dateLabel } : null
       ]),
+    sharedBasis
+      ? { id: 'today-strip-basis', text: sharedBasis, removeAttrs: ['hidden'] }
+      : { id: 'today-strip-basis', text: '', attrs: { hidden: '' } },
     notice
       ? { id: 'today-strip-notice', text: notice, removeAttrs: ['hidden'] }
       : { id: 'today-strip-notice', text: '', attrs: { hidden: '' } },

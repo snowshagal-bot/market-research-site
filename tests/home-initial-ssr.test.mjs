@@ -143,6 +143,7 @@ const VIEW = {
   'today-strip-heading': ['data-session'],
   'today-strip-tag': ['text'],
   'today-strip-date': ['text'],
+  'today-strip-basis': ['text', 'hidden'],
   'today-strip-notice': ['text', 'hidden'],
   'today-strip-transparency': ['html', 'hidden'],
   'today-market-grid': ['html', 'aria-busy'],
@@ -927,6 +928,27 @@ test('B3 HOME: a KRX trading evening with no fresh Global Latest keeps the strip
   // from later sessions and would be "future" at this instant, so nothing is overlaid.
   const db = await b3Database();
   const { rendered } = await assertParity({ lang: 'ko', db, now: kst('2026-09-23', '18:00') });
-  assert.ok(stripCells(rendered['today-market-grid'].html).every(cell => cell.basis));
+  // The heading speaks for the two KRX rows; the other three keep their own line.
+  assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => cell.basis || ''), ['', '', '9/23 · 하나은행 고시', '9/22 · 종가', '9/23 · 마감 시점']);
   assert.equal(rendered['today-strip-tag'].text, 'TODAY');
+  assert.deepEqual([rendered['today-strip-basis'].text, rendered['today-strip-basis'].hidden], ['종가', false]);
+});
+
+test('HOME: the heading names the KRX close once; a closed or stale heading leaves every row its own basis (KO/EN)', async () => {
+  const db = await b3Database();
+  for (const lang of ['ko', 'en']) {
+    const close = lang === 'en' ? 'SEP 23 · CLOSE' : '9/23 · 종가';
+    // A trading evening: "TODAY · SEP 23 · 종가", and the KRX rows say nothing more.
+    const today = await assertParity({ lang, db, now: kst('2026-09-23', '18:00') });
+    assert.equal(today.rendered['today-strip-date'].text, 'SEP 23');
+    assert.deepEqual([today.rendered['today-strip-basis'].text, today.rendered['today-strip-basis'].hidden], [lang === 'en' ? 'CLOSE' : '종가', false]);
+    const cells = stripCells(today.rendered['today-market-grid'].html);
+    assert.deepEqual(cells.slice(0, 2).map(cell => cell.basis || ''), ['', ''], lang);
+    assert.ok(cells.slice(2).every(cell => cell.basis && cell.basis !== close), lang);
+    // Chuseok: the heading reads "최근 종가 · SEP 23", so each row keeps its line.
+    const closed = await assertParity({ lang, db, now: NOW });
+    assert.equal(closed.rendered['today-strip-heading']['data-session'], 'closed');
+    assert.deepEqual([closed.rendered['today-strip-basis'].text, closed.rendered['today-strip-basis'].hidden], ['', true]);
+    assert.deepEqual(stripCells(closed.rendered['today-market-grid'].html).slice(0, 2).map(cell => cell.basis), [close, close], lang);
+  }
 });

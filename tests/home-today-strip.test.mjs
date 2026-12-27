@@ -7,11 +7,11 @@ import { publishedStripItems } from '../functions/_home-initial.js';
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
 const ELEMENT_IDS = [
-  'archive-index', 'archive-order-label', 'archive-view-toggle', 'cal-next-btn', 'cal-prev-btn',
+  'archive-order-label', 'archive-view-toggle', 'cal-next-btn', 'cal-prev-btn',
   'calendar-container', 'filter-month', 'filter-reset-btn', 'filter-tag', 'filter-year',
   'global-search-input', 'latest-category-cards', 'report-list', 'search-clear-btn', 'search-dialog',
   'search-empty-state', 'search-quick-tags', 'search-results-list', 'search-tag-cloud',
-  'today-market-grid', 'today-strip-date', 'today-strip-notice', 'today-strip-tag', 'today-strip-transparency', 'today-takeaway-label', 'today-takeaway-link',
+  'today-market-grid', 'today-strip-basis', 'today-strip-date', 'today-strip-notice', 'today-strip-tag', 'today-strip-transparency', 'today-takeaway-label', 'today-takeaway-link',
   'today-takeaway-text'
 ];
 
@@ -158,6 +158,7 @@ async function bootHomepage({ lang = 'ko', respond, summary = STATIC_SUMMARY, po
   elements.get('today-strip-tag').textContent = 'TODAY';
   elements.get('today-strip-notice').hidden = true;
   elements.get('today-strip-date').textContent = DASH;
+  elements.get('today-strip-basis').hidden = true;
   elements.get('today-market-grid').innerHTML = Array.from({ length: 5 }, () => (
     `<div class="today-item" role="listitem"><a class="today-item-link" href="${marketPath}x/"><span class="today-label">X</span><span class="today-value">${DASH}</span><span class="today-change pending">${DASH}</span></a></div>`
   )).join('');

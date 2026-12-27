@@ -89,11 +89,12 @@ test('public pages include global search trigger in header and search dialog ove
   }
 });
 
-test('homepage presents modernized archive section with eyebrow, heading, filters, view toggle, and calendar', async () => {
+test('homepage presents the archive section with heading, filters, view toggle, and calendar', async () => {
   const [koHome, enHome] = await Promise.all([read('index.html'), read('en/index.html')]);
 
   // KO homepage
-  assert.match(koHome, /<p class="archive-eyebrow">ARCHIVE<\/p>/);
+  // The heading names the section; no English eyebrow above it.
+  assert.doesNotMatch(koHome, /archive-eyebrow/);
   assert.match(koHome, /<h2 id="archive-heading">전체 리포트<\/h2>/);
   assert.match(koHome, /<p class="archive-lead">분류·날짜·태그로 리포트를 찾아보세요\.<\/p>/);
   assert.match(koHome, /id="archive-view-toggle"/);
@@ -107,7 +108,7 @@ test('homepage presents modernized archive section with eyebrow, heading, filter
   assert.match(koHome, /id="calendar-container"/);
 
   // EN homepage
-  assert.match(enHome, /<p class="archive-eyebrow">ARCHIVE<\/p>/);
+  assert.doesNotMatch(enHome, /archive-eyebrow/);
   assert.match(enHome, /<h2 id="archive-heading">Report Archive<\/h2>/);
   assert.match(enHome, /<p class="archive-lead">Browse reports by category, date, or tag\.<\/p>/);
   assert.match(enHome, /id="archive-view-toggle"/);

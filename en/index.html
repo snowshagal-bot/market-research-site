@@ -34,10 +34,10 @@
 <link rel="stylesheet" href="/assets/language.css?v=0c4ca7f4fc">
 <link rel="stylesheet" href="/assets/category-state.css?v=4328e4b8c2">
 <link rel="stylesheet" href="/assets/ui-polish.css?v=6ec39e1026">
-<link rel="stylesheet" href="/assets/home-v2.css?v=ecba2f1fd5">
+<link rel="stylesheet" href="/assets/home-v2.css?v=d68cc93726">
 <script>try{const t=localStorage.getItem('site-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="/assets/editorial-shell.css?v=2f2a0ff769">
-<link rel="stylesheet" href="/assets/home-front.css?v=f36bbe58a0">
+<link rel="stylesheet" href="/assets/editorial-shell.css?v=d800ca753c">
+<link rel="stylesheet" href="/assets/home-front.css?v=fafbe9881e">
 </head>
 <body class="home-page editorial-home-page editorial-shell-page">
 <header class="site-header editorial-header">
@@ -86,7 +86,14 @@
           <span class="today-strip-tag" id="today-strip-tag">TODAY</span>
           <span class="today-strip-dot" aria-hidden="true">·</span>
           <span class="today-strip-date" id="today-strip-date">—</span>
+          <span class="today-strip-basis" id="today-strip-basis" hidden></span>
         </div>
+      </div>
+      <div class="today-takeaway-row" id="today-takeaway-row" hidden>
+        <span class="today-takeaway-label" id="today-takeaway-label">Today's takeaway</span>
+        <a class="today-takeaway-link" id="today-takeaway-link" href="/en/market/">
+          <span class="today-takeaway-text" id="today-takeaway-text"></span>
+        </a>
       </div>
       <p class="today-strip-notice" id="today-strip-notice" role="status" hidden></p>
       <div class="today-strip-transparency" id="today-strip-transparency" role="region" aria-label="Market Close Notice" hidden></div>
@@ -119,17 +126,11 @@
           </a></div>
         </div>
       </div>
-      <p class="market-source-link"><a href="/en/market/">Data sources &amp; timestamps <span aria-hidden="true">↗</span></a></p>
       <a class="today-strip-market-link" href="/en/market/">
         <span><i>Open </i>Market</span>
         <span class="today-strip-arrow" aria-hidden="true">→</span>
       </a>
-      <div class="today-takeaway-row" id="today-takeaway-row" hidden>
-        <span class="today-takeaway-label" id="today-takeaway-label">Today's takeaway</span>
-        <a class="today-takeaway-link" id="today-takeaway-link" href="/en/market/">
-          <span class="today-takeaway-text" id="today-takeaway-text"></span>
-        </a>
-      </div>
+      <p class="market-source-link"><a href="/en/market/">Data sources &amp; timestamps <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
   <div id="home-edition"></div>
@@ -138,7 +139,6 @@
   <section class="section archive-section" aria-labelledby="archive-heading">
     <div class="site-wrap">
       <div class="archive-header-wrap">
-        <p class="archive-eyebrow">ARCHIVE</p>
         <div class="section-head"><h2 id="archive-heading">Report Archive</h2><span id="archive-order-label">Newest report date first</span></div>
         <p class="archive-lead">Browse reports by category, date, or tag.</p>
       </div>
@@ -178,12 +178,6 @@
           <div id="report-list" class="report-list"></div>
           <div id="calendar-container" class="calendar-container" hidden></div>
         </div>
-        <aside class="archive-index" aria-labelledby="archive-index-heading">
-          <h3 id="archive-index-heading">Archive</h3>
-          <div id="archive-index" class="archive-index-list"></div>
-          <p class="editorial-mission">Independent research on macroeconomics, markets, industry and policy, with a focus on South Korea.</p>
-          <a class="archive-about" href="/en/about/">About this site <span aria-hidden="true">→</span></a>
-        </aside>
       </div>
     </div>
   </section>
@@ -294,8 +288,8 @@
 <script src="/data/tags.js"></script>
 <script src="/data/posts.js"></script>
 <script src="/data/market-summary.js"></script>
-<script src="/assets/locale.js?v=a86f4abeb3"></script>
-<script src="/assets/home-editorial.js?v=13e22f4be5"></script>
-<script src="/assets/site.js?v=2712131505"></script>
+<script src="/assets/locale.js?v=fbaf4c9ae3"></script>
+<script src="/assets/home-editorial.js?v=b02de58867"></script>
+<script src="/assets/site.js?v=197aee7bfe"></script>
 </body>
 </html>

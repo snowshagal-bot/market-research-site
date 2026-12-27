@@ -1431,8 +1431,7 @@ html[data-theme="dark"] .archive-eyebrow {
 
 .archive-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 300px);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
@@ -1682,68 +1681,6 @@ html[data-theme="dark"] .calendar-preview-link {
 .calendar-preview-link:hover {
   text-decoration: underline;
 }
-
-.archive-index {
-  min-width: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.archive-index h3 {
-  margin: 0 0 9px;
-  font-size: 16px;
-  letter-spacing: -.03em;
-}
-
-.archive-index-item {
-  display: block;
-  min-width: 0;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-
-.archive-index-item:first-child { border-top: 0; }
-
-.archive-index-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.archive-index-row strong { font-size: 13px; }
-
-.archive-index-row b {
-  color: var(--muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.archive-index-description {
-  display: block;
-  overflow: hidden;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.archive-index-item:hover strong,
-.archive-index-item[aria-current="page"] strong { color: var(--green); }
-
-.archive-about {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: 12px 0 16px;
-  color: var(--text-2);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.archive-about:hover { color: var(--text); }
 .report-type.basics { color: #667047; }
 
 @media (max-width: 1040px) {
@@ -1764,18 +1701,6 @@ html[data-theme="dark"] .calendar-preview-link {
   .latest-card { padding: 21px; }
   .latest-card > strong { font-size: 19px; }
 
-  .archive-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-  }
-
-  .archive-index { order: 2; }
-  .archive-index-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 22px;
-  }
-  .archive-index-item:nth-child(2) { border-top: 0; }
 }
 
 @media (max-width: 760px) {
@@ -2046,31 +1971,6 @@ html[data-theme="dark"] .calendar-preview-link {
   }
   .archive-layout .report-title { font-size: 16px; }
   .report-read-label { display: none; }
-  .archive-index {
-    padding-top: 12px;
-  }
-  .archive-index-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 14px;
-    padding: 6px 0;
-  }
-  .archive-index-item {
-    padding: 8px 0;
-    border-top: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-  }
-  .archive-index-item:first-child,
-  .archive-index-item:nth-child(2) {
-    border-top: 0;
-  }
-  .archive-index-description {
-    display: none;
-  }
-  .archive-about {
-    margin: 10px 0 12px;
-    font-size: 11px;
-  }
 }
 
 @media (max-width: 380px) {

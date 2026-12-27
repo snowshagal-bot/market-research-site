@@ -128,7 +128,6 @@ test('public navigation markup no longer emits legacy category query links', asy
 
 test('homepage category query deep links remain supported for backward compatibility', async () => {
   const [site, locale] = await Promise.all([read('assets/site.js'), read('assets/locale.js')]);
-  assert.match(site, /href="\?category=\$\{encodeURIComponent\(type\)\}"/);
   assert.match(site, /params\.get\('category'\)/);
   assert.match(locale, /\?category=\$\{encodeURIComponent\(category\)\}/);
 });

@@ -32,7 +32,7 @@
   --front-gutter: 24px;
   display: grid;
   grid-template-columns: minmax(24px, 1fr) 250px minmax(0, 630px) 300px minmax(24px, 1fr);
-  padding-top: 22px;
+  padding-top: 34px;
   color: var(--ed-ink);
   /* Korean breaks between words, not inside them. */
   word-break: keep-all;
@@ -72,7 +72,7 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
 .home-front .today-strip {
   grid-column: 2;
   min-width: 0;
-  padding: 0 26px 0 0;
+  padding: 0 34px 0 0;
   border: 0;
   border-right: 1px solid var(--ed-rule);
   background: none;
@@ -88,7 +88,9 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
   letter-spacing: 0;
   text-transform: none;
 }
-.home-front :is(.today-strip-tag, .today-strip-date) { color: inherit; font-weight: inherit; }
+.home-front :is(.today-strip-tag, .today-strip-date, .today-strip-basis) { color: inherit; font-weight: inherit; }
+/* The basis most rows share, said once after the date. */
+.home-front .today-strip-basis::before { content: '·'; margin-right: 4px; color: var(--ed-rule); }
 .home-front .today-strip-dot { color: var(--ed-rule); }
 @media (min-width: 1100px) {
   /* On a KRX holiday the two labels are long and take a line each in the narrow column;
@@ -105,37 +107,38 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
   min-width: 0;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--ed-rule);
 }
+/* One row per figure: name, value, move. A basis of its own goes underneath. */
 .home-front .today-item-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto 62px;
+  column-gap: 6px;
   align-items: baseline;
   min-height: 0;
-  padding: 9px 0 8px;
+  padding: 7px 0;
 }
 .home-front .today-label {
   grid-area: 1 / 1;
   color: var(--ed-ink);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0;
   text-transform: none;
+  white-space: nowrap;
 }
 .home-front .today-value {
   grid-area: 1 / 2;
   margin: 0;
   color: var(--ed-ink);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 600;
   line-height: 1.2;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .home-front .today-basis {
-  grid-area: 2 / 1;
+  grid-area: 2 / 1 / auto / span 3;
   margin: 0;
   color: var(--ed-muted);
   font-size: 11.5px;
@@ -144,7 +147,7 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
   letter-spacing: 0;
 }
 .home-front .today-change {
-  grid-area: 2 / 2;
+  grid-area: 1 / 3;
   justify-self: end;
   font-size: 12.5px;
   font-weight: 600;
@@ -154,27 +157,27 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
 .home-front .today-change.up { color: var(--front-up); }
 .home-front .today-change.down { color: var(--front-down); }
 .home-front .today-change.flat { color: var(--ed-muted); }
-.home-front .market-source-link { margin: 8px 0 0; color: var(--ed-muted); font-size: 11.5px; line-height: 1.4; }
+.home-front .market-source-link { margin: 6px 0 0; color: var(--ed-muted); font-size: 11.5px; line-height: 1.4; }
 .home-front .market-source-link a { display: inline; min-height: 0; }
 .home-front .market-source-link a:hover { text-decoration: underline; }
-/* The way into Market sits right under the numbers. */
+/* The way into Market sits right under the numbers, as a text link. */
 .home-front .today-strip-market-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 12px;
-  padding: 11px 14px;
-  border-radius: 4px;
-  background: var(--ed-ink);
-  color: var(--ed-paper);
-  font-size: 14px;
+  gap: 6px;
+  width: max-content;
+  margin-top: 16px;
+  padding: 0;
+  color: var(--ed-gold);
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0;
   white-space: nowrap;
 }
 .home-front .today-strip-market-link i { font-style: normal; }
-.home-front .today-strip-market-link:hover { opacity: .88; color: var(--ed-paper); }
-.home-front .today-takeaway-row { display: block; margin-top: 18px; padding: 0; border: 0; }
+.home-front .today-strip-market-link:hover { color: var(--ed-gold); text-decoration: underline; text-underline-offset: 3px; }
+/* Today's takeaway comes first, above the figures. */
+.home-front .today-takeaway-row { display: block; margin: 0 0 18px; padding: 2px 0 20px; border: 0; border-bottom: 1px solid var(--ed-rule); }
 .home-front .today-takeaway-label {
   display: block;
   color: var(--ed-gold);
@@ -199,7 +202,7 @@ html[data-theme="dark"] .home-front { --front-up: #ff868c; --front-down: #7fb0ea
 html[lang="en"] .home-front .today-takeaway-link::after { content: 'Read on →'; }
 
 /* ---- Centre: featured reports ---- */
-.front-lead { grid-column: 3; min-width: 0; padding: 0 28px; }
+.front-lead { grid-column: 3; min-width: 0; padding: 0 42px; }
 .front-count { margin-left: auto; color: var(--ed-muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .front-arrows { display: flex; gap: 6px; }
 .front-arrows button {
@@ -253,14 +256,14 @@ html[lang="en"] .front-slide h3 { --t0: 27px; --tlh: 34px; }
 .front-slide h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .front-slide h3.by-line span { display: block; width: max-content; white-space: nowrap; }
 .front-slide h3.clamp a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.front-slide-body { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
+.front-slide-body { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 14px; }
 .front-slide-body:not(:has(.front-figure)) { grid-template-columns: minmax(0, 1fr); }
 .front-figure { display: block; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--ed-rule); background: var(--ed-tint); }
 /* Covers are 2:3 with the title on top; the title is already set in type, so the frame shows the lower part. */
 .front-figure img { display: block; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; box-shadow: none; object-fit: cover; object-position: 50% 78%; -webkit-user-drag: none; }
 .front-slide .edition-lead-summary {
   display: -webkit-box;
-  -webkit-line-clamp: 8;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   max-width: none;
@@ -283,17 +286,16 @@ html[lang="en"] .front-slide h3 { --t0: 27px; --tlh: 34px; }
   font-weight: 700;
 }
 .front-slide-text > button { margin-left: 10px; vertical-align: middle; }
-.front-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-.front-index button { display: block; padding: 8px 0 0; border: 0; border-top: 2px solid var(--ed-rule); background: none; color: inherit; text-align: left; cursor: pointer; }
+/* Numbers only: the title is the button's accessible name. */
+.front-index { display: flex; gap: 8px; margin-top: 26px; }
+.front-index button { display: block; flex: 0 0 34px; padding: 7px 0 0; border: 0; border-top: 2px solid var(--ed-rule); background: none; color: inherit; text-align: left; cursor: pointer; }
 .front-index button i { display: block; color: var(--ed-muted); font-size: 11px; font-style: normal; font-weight: 700; line-height: 1; letter-spacing: .06em; }
-.front-index button span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; color: var(--ed-muted); font-size: 12.5px; font-weight: 500; line-height: 1.4; }
 .front-index button[aria-current="true"] { border-top-color: var(--ed-gold); }
 .front-index button[aria-current="true"] i { color: var(--ed-gold); }
-.front-index button[aria-current="true"] span { color: var(--ed-ink); font-weight: 600; }
 .front-dots { display: none; }
 
 /* ---- Right: latest by category ---- */
-.front-latest { grid-column: 4; min-width: 0; padding-left: 26px; border-left: 1px solid var(--ed-rule); }
+.front-latest { grid-column: 4; min-width: 0; padding-left: 34px; border-left: 1px solid var(--ed-rule); }
 .front-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--ed-rule); }
 .front-tabs button {
   flex: 1;
@@ -309,14 +311,15 @@ html[lang="en"] .front-slide h3 { --t0: 27px; --tlh: 34px; }
   cursor: pointer;
 }
 .front-tabs button[aria-selected="true"] { color: var(--ed-ink); border-bottom-color: var(--ed-ink); }
-.front-panel li a { display: block; padding: 11px 0 10px; border-bottom: 1px solid var(--ed-rule); }
+/* No rule between reports: the spacing separates them. */
+.front-panel li a { display: block; padding: 10px 0; border-bottom: 0; }
 .front-panel li b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ed-ink); font-size: 14.5px; font-weight: 600; line-height: 1.45; letter-spacing: -.015em; }
 .front-panel li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .front-panel li small { display: block; margin-top: 4px; color: var(--ed-muted); font-size: 12px; font-weight: 500; line-height: 1.3; }
 .front-panel .front-more { display: inline-block; margin: 11px 0 0; }
 
 /* ---- Market data band ---- */
-.front-data { grid-column: 1 / -1; margin-top: 26px; border-block: 1px solid var(--ed-rule); background: var(--ed-tint); }
+.front-data { grid-column: 1 / -1; margin-top: 48px; border-block: 1px solid var(--ed-rule); background: var(--ed-tint); }
 .front-data-inner {
   display: grid;
   grid-template-columns: 150px repeat(6, minmax(0, 1fr));
@@ -336,7 +339,7 @@ html[lang="en"] .front-slide h3 { --t0: 27px; --tlh: 34px; }
 .front-data a em { display: block; margin-top: 1px; color: var(--ed-muted); font-size: 12px; font-style: normal; font-weight: 500; line-height: 1.3; }
 
 /* ---- Below: latest Weekly, category index ---- */
-.front-below { grid-column: 2 / 5; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; padding: 30px 0 40px; }
+.front-below { grid-column: 2 / 5; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; padding: 46px 0; }
 .front-below > :only-child { grid-column: 1 / -1; }
 .front-weekly h3 { margin-top: 12px; color: var(--ed-ink); font-family: var(--front-head); font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: var(--front-head-ls); }
 html[lang="en"] .front-weekly h3 { line-height: 1.3; }
@@ -351,12 +354,17 @@ html[lang="en"] .front-weekly h3 { line-height: 1.3; }
 
 @media (max-width: 1240px) and (min-width: 1100px) {
   .front-lead { padding: 0 22px; }
-  .front-slide-body { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+  .front-slide-body { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; }
   .front-data a em { display: none; }
   /* The English names are longer than six equal columns allow at this width,
      so each column takes the width of its own name. */
   :lang(en) .front-data-inner { grid-template-columns: auto repeat(6, auto); justify-content: space-between; gap: 4px; }
   :lang(en) .front-data a { gap: 8px; padding: 10px 6px; }
+}
+
+@media (min-width: 1100px) {
+  /* The right column lists four; one column below this width lists all five. */
+  .front-panel li:nth-child(n+5) { display: none; }
 }
 
 /* ---- One column: tablets and phones ---- */
@@ -377,39 +385,37 @@ html[lang="en"] .front-weekly h3 { line-height: 1.3; }
     margin: 0;
     padding: 0 0 8px 12px;
     border-bottom: 1px solid var(--ed-ink);
-    border-radius: 0;
-    background: none;
-    color: var(--ed-gold);
+    width: auto;
     font-size: 13px;
     gap: 4px;
   }
   .home-front .today-strip-inner > .today-strip-market-link:hover { opacity: 1; color: var(--ed-gold); text-decoration: underline; }
   .home-front .today-strip-market-link i { display: none; }
   .home-front :is(.today-strip-notice, .today-strip-transparency) { margin-top: 8px; }
-  .home-front .today-strip-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--ed-rule); }
+  .home-front .today-strip-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-front .today-item { padding: 9px 10px; border-bottom: 0; }
   .home-front .today-item:first-child { padding-left: 0; }
   .home-front .today-item + .today-item { border-left: 1px solid var(--ed-rule); }
   .home-front .today-item-link { display: block; padding: 0; }
-  .home-front .today-label { display: block; color: var(--ed-muted); font-size: 12px; }
-  .home-front .today-value { display: block; margin-top: 2px; font-size: 17px; text-align: left; }
+  .home-front .today-label { display: block; color: var(--ed-muted); font-size: 12px; font-weight: 600; }
+  .home-front .today-value { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; text-align: left; }
   .home-front .today-change { display: block; justify-self: auto; margin-top: 1px; font-size: 12px; }
   .home-front .today-basis { display: block; margin-top: 1px; font-size: 10.5px; }
   .home-front .market-source-link { margin-top: 7px; font-size: 11px; }
-  .home-front .today-takeaway-row { margin-top: 12px; padding: 13px 14px 12px; border: 1px solid var(--ed-rule); border-left: 3px solid var(--ed-gold); background: var(--ed-surface); }
+  .home-front .today-takeaway-row { margin: 12px 0 0; padding: 0 0 14px; }
   .home-front .today-takeaway-link { margin-top: 7px; }
   .home-front .today-takeaway-text { font-size: 16.5px; }
   .home-front .today-takeaway-link::after { margin-top: 6px; }
 
-  .front-lead { margin-top: 26px; padding: 0; }
-  .front-latest { margin-top: 28px; padding-left: 0; border-left: 0; }
+  .front-lead { margin-top: 30px; padding: 0; }
+  .front-latest { margin-top: 36px; padding-left: 0; border-left: 0; }
   .front-tabs button { padding: 11px 2px 12px; font-size: 14.5px; }
   .front-panel ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  .front-data { margin-top: 24px; }
+  .front-data { margin-top: 36px; }
   .front-data-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 14px 0 12px; }
   .front-data h2 { grid-column: 1 / -1; margin-bottom: 4px; }
   .front-data h2 small { display: inline; margin-left: 6px; }
-  .front-below { gap: 36px; padding: 26px 0 30px; }
+  .front-below { gap: 36px; padding: 32px 0 30px; }
 }
 
 @media (max-width: 760px) {
@@ -417,8 +423,8 @@ html[lang="en"] .front-weekly h3 { line-height: 1.3; }
   .front-head h2, .today-strip-title, .front-data h2 { font-size: 15.5px; }
   /* Two large figures, then three small ones. */
   .home-front .today-strip-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .home-front .today-item { grid-column: span 2; padding: 9px 8px 9px 0; }
-  .home-front .today-item:nth-child(-n+2) { grid-column: span 3; border-bottom: 1px solid var(--ed-rule); }
+  .home-front .today-item { grid-column: span 2; padding: 10px 8px 8px 0; }
+  .home-front .today-item:nth-child(-n+2) { grid-column: span 3; padding-bottom: 6px; }
   .home-front .today-item + .today-item { padding-left: 10px; }
   .home-front .today-item:nth-child(3) { padding-left: 0; border-left: 0; }
   .home-front .today-value { font-size: 15.5px; }
@@ -431,13 +437,14 @@ html[lang="en"] .front-weekly h3 { line-height: 1.3; }
   .front-slide { display: flex; flex-direction: column; flex-basis: calc(100% - 34px); padding-top: 12px; }
   .front-slide:only-child { flex-basis: 100%; }
   .front-slide-body { display: contents; }
-  .front-figure { order: 1; aspect-ratio: 16 / 10; }
-  .front-slide .edition-meta { order: 2; margin-top: 11px; font-size: 12px; }
-  .front-slide h3 { --t0: 20.5px; --tlh: 28px; order: 3; height: auto; max-height: calc(var(--tlh) * 3); margin-top: 6px; }
+  /* The headline first, then the cover. */
+  .front-slide .edition-meta { order: 1; margin-top: 0; font-size: 12px; }
+  .front-slide h3 { --t0: 20.5px; --tlh: 28px; order: 2; height: auto; max-height: calc(var(--tlh) * 3); margin-top: 6px; }
   html[lang="en"] .front-slide h3 { --t0: 19.5px; --tlh: 25.5px; }
   .front-slide h3.clamp a { -webkit-line-clamp: 3; }
+  .front-figure { order: 3; margin-top: 12px; aspect-ratio: 16 / 9; }
   .front-slide-text { order: 4; }
-  .front-slide .edition-lead-summary { -webkit-line-clamp: var(--sl, 3); margin-top: 7px; font-size: 14px; line-height: 1.65; }
+  .front-slide .edition-lead-summary { -webkit-line-clamp: var(--sl, 3); margin-top: 10px; font-size: 14px; line-height: 1.65; }
   .front-slide .edition-read { margin-top: 10px; font-size: 13.5px; }
   .front-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
   .front-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ed-rule); }
@@ -459,4 +466,15 @@ html[lang="en"] .front-weekly h3 { line-height: 1.3; }
 
 @media (prefers-reduced-motion: reduce) {
   .front-track { scroll-behavior: auto; }
+}
+
+/* ---- The full list under the front page ---- */
+/* The list takes the full width: the category index that used to sit beside
+   it repeated "Find a report" just above. */
+.editorial-home-page .archive-section { padding-top: 72px; }
+@media (min-width: 1100px) {
+  .editorial-home-page .archive-layout .report-item { padding-block: 20px; }
+}
+@media (max-width: 1099px) {
+  .editorial-home-page .archive-section { padding-top: 48px; }
 }
