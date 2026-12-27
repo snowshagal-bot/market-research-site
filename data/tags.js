@@ -388,5 +388,11 @@ window.TAG_REGISTRY = {
     "en": "Real estate",
     "group": "market",
     "custom": true
+  },
+  "spin-offs": {
+    "ko": "기업분할",
+    "en": "Spin-Offs",
+    "group": "company-policy",
+    "custom": true
   }
 };

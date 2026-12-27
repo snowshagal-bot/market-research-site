@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-27-basics-80uuvi",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-27",
+    "reportDate": "2026-12-27",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-27T17:53:01.929Z",
+    "legacyImport": false,
+    "title": "인적분할하면 내 주식은 어떻게 되나",
+    "seoTitle": "인적분할 뜻·물적분할 차이·재상장 첫날 주가: 인적분할하면 내 주식은 어떻게 되나",
+    "subtitle": "",
+    "description": "인적분할하면 원래 회사 주식은 분할비율에 맞춰 줄고 새 회사 주식을 함께 받는다. 한화 100주는 한화 75주와 새 회사 121주가 됐다. 물적분할과의 차이, 받는 주식 수 계산, 거래정지 기간, 재상장 첫날 시초가, 카카오 인적분할 예정 일정을 정리했다.",
+    "summary": "인적분할하면 원래 회사 주식은 분할비율에 맞춰 줄고, 새 회사 주식을 함께 받는다. 새 회사 주식을 원래 회사가 모두 갖는 물적분할과 다르다. 2026년 8월 한화가 나뉠 때 한화 100주는 한화 75주와 한화머시너리앤서비스홀딩스 121주가 됐다. 새 회사 액면가가 5분의 1이라 주식 수가 분할비율 24%보다 많다. 거래는 7월 30일부터 8월 24일까지 멈췄다. 재개 첫날에는 평가가격의 50~200% 안에서 첫 가격이 정해진다. 손익은 두 회사 주식의 값과 단주로 받은 현금을 더해 분할 전과 비교해야 한다. 카카오는 2027년 3월 1일 분할이 목표지만 확정되지 않았다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "spin-offs"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/basics-40-spin-off.html",
+    "coverImage": "covers/2026-12-27-basics-80uuvi.webp",
+    "shareCardImage": "covers/share/2026-12-27-basics-80uuvi.jpg",
+    "coverThumbnail": "covers/2026-12-27-basics-80uuvi-450.webp"
+  },
+  {
     "id": "2026-12-27-note-1miuzxa",
     "type": "note",
     "typeLabel": "Investment Insights",
