@@ -57,6 +57,10 @@ test('the carousel renders its hand controls and never a timer', () => {
   assert.match(lead, /data-front-prev aria-label="이전 리포트" disabled/);
   assert.match(lead, /data-front-next aria-label="다음 리포트"/);
   assert.equal((lead.match(/data-front-go="\d"/g) || []).length, 5);
+  // The index shows numbers only; each button is named by its report's title.
+  const go = [...lead.matchAll(/<button type="button" data-front-go="\d"[^>]*>(.*?)<\/button>/g)];
+  assert.deepEqual(go.map(match => match[1]), ['01', '02', '03', '04', '05'].map(n => '<i>'+n+'</i>'));
+  assert.ok(go.every(match => / aria-label="[^"]+" title="[^"]+"/.test(match[0])));
   assert.match(lead, /<span class="front-count" data-front-count>1 \/ 5<\/span>/);
   // One report needs no controls.
   const single = renderEdition([fixture('ko', 'note', 1)], 'ko');

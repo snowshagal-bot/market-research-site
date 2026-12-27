@@ -115,24 +115,25 @@ function stripFigures(spec, quote, lang) {
   if (!quote || !finiteNumber(quote.close)) return null;
   const movement = spec.format === 'index' || spec.format === 'usd' ? quote.change_pct : quote.change;
   if (!finiteNumber(movement)) return null;
-  const arrow = movement < 0 ? '▼' : '▲';
   const size = Math.abs(movement);
   let value;
-  let change;
+  let moved;
   if (spec.format === 'index') {
     value = decimal(quote.close, 2, lang);
-    change = `${arrow} ${decimal(size, 2, lang)}%`;
+    moved = `${decimal(size, 2, lang)}%`;
   } else if (spec.format === 'usd') {
     value = `$${decimal(quote.close, 2, lang)}`;
-    change = `${arrow} ${decimal(size, 2, lang)}%`;
+    moved = `${decimal(size, 2, lang)}%`;
   } else if (spec.format === 'won') {
     value = decimal(quote.close, 2, lang);
-    change = lang === 'en' ? `${arrow} ₩${decimal(size, 1, lang)}` : `${arrow} ${decimal(size, 1, lang)}원`;
+    moved = lang === 'en' ? `₩${decimal(size, 1, lang)}` : `${decimal(size, 1, lang)}원`;
   } else {
     value = `${decimal(quote.close, 2, lang)}%`;
-    change = `${arrow} ${Math.round(size * 100)}bp`;
+    moved = `${Math.round(size * 100)}bp`;
   }
-  return { value, change, direction: movement < 0 ? 'down' : 'up' };
+  // A move that rounds to zero at the shown precision is flat (see site.js).
+  if (!/[1-9]/.test(moved)) return { value, change: moved, direction: 'flat' };
+  return { value, change: `${movement < 0 ? '▼' : '▲'} ${moved}`, direction: movement < 0 ? 'down' : 'up' };
 }
 
 /** site.js publishedStripItems: all five items or null. */
@@ -179,7 +180,10 @@ export function liveStripSession(payload, expectedDate, posts, lang, krxSession 
   const availability = api.marketCloseAvailability(marketDate, expectedDate, lang) || { stale: false };
   // Today's KRX session, separate from freshness (site.js todayStripSession).
   const krx = api.krxSessionDisplay(krxSession, lang, { latestDate: marketDate }) || null;
-  return { marketDate, items, takeaway: override || dailyLine, daily, availability, krx };
+  // A row at the session's own close leaves its basis to the heading; a closed
+  // or stale heading keeps every row's own line (site.js todayStripSession).
+  const basis = !krx && !availability.stale ? api.shareStripBasis(items, marketDate, lang) : { items, shared: '' };
+  return { marketDate, items: basis.items, sharedBasis: basis.shared, takeaway: override || dailyLine, daily, availability, krx };
 }
 
 function stripEdits(session, lang) {
@@ -187,6 +191,7 @@ function stripEdits(session, lang) {
   const dateLabel = availability.stale ? availability.dateLabel : stripDateLabel(session.marketDate);
   const notice = availability.stale ? availability.notice : '';
   const transparency = availability.transparencyNotice;
+  const sharedBasis = session.sharedBasis || '';
   const grid = session.items.map(item => (
     `<div class="today-item" role="listitem"><a class="today-item-link" href="${escapeHtml(item.historyPath)}"><span class="today-label">${escapeHtml(item.label)}</span><span class="today-value">${escapeHtml(item.value)}</span><span class="today-change ${item.direction}">${escapeHtml(item.change)}</span>${item.basis ? `<span class="today-basis">${escapeHtml(item.basis)}</span>` : ''}</a></div>`
   )).join('');
@@ -207,6 +212,9 @@ function stripEdits(session, lang) {
         { id: 'today-strip-tag', text: availability.stale ? availability.tag : 'TODAY' },
         dateLabel ? { id: 'today-strip-date', text: dateLabel } : null
       ]),
+    sharedBasis
+      ? { id: 'today-strip-basis', text: sharedBasis, removeAttrs: ['hidden'] }
+      : { id: 'today-strip-basis', text: '', attrs: { hidden: '' } },
     notice
       ? { id: 'today-strip-notice', text: notice, removeAttrs: ['hidden'] }
       : { id: 'today-strip-notice', text: '', attrs: { hidden: '' } },

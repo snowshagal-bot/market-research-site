@@ -143,7 +143,7 @@
     const controls = many ? '<span class="front-count" data-front-count>1 / '+featured.length+'</span><div class="front-arrows">'
       +'<button type="button" data-front-prev aria-label="'+text.previous+'" disabled>'+svg('M15 5l-7 7 7 7', 16)+'</button>'
       +'<button type="button" data-front-next aria-label="'+text.next+'">'+svg('M9 5l7 7-7 7', 16)+'</button></div>' : '';
-    const index = many ? '<div class="front-index">'+featured.map((post, i) => '<button type="button" data-front-go="'+i+'"'+(i === 0 ? ' aria-current="true"' : '')+'><i>'+String(i + 1).padStart(2, '0')+'</i><span>'+esc(post.title)+'</span></button>').join('')+'</div>'
+    const index = many ? '<div class="front-index">'+featured.map((post, i) => '<button type="button" data-front-go="'+i+'"'+(i === 0 ? ' aria-current="true"' : '')+' aria-label="'+esc(post.title)+'" title="'+esc(post.title)+'"><i>'+String(i + 1).padStart(2, '0')+'</i></button>').join('')+'</div>'
       +'<div class="front-dots" aria-hidden="true">'+featured.map((_, i) => '<i'+(i === 0 ? ' class="on"' : '')+'></i>').join('')+'</div>' : '';
     return '<section class="front-lead" aria-labelledby="front-lead-title">'+head('front-lead-title', text.featured, controls)
       +'<div class="front-track" data-front-track>'+featured.map((post, i) => slide(post, i, featured.length, text)).join('')+'</div>'+index+'</section>';
@@ -317,8 +317,8 @@
         }
       }
       title.style.height = ''; title.style.maxHeight = '';
-      // Phones: a shorter title leaves the summary one more line.
-      title.closest('.front-slide').style.setProperty('--sl', String(6 - used));
+      // Phones: title and summary share five lines, so every card is the same height.
+      title.closest('.front-slide').style.setProperty('--sl', String(Math.max(2, 5 - used)));
     });
   }
 

@@ -367,12 +367,3 @@ html[data-theme="dark"] .nav-panel-inner { box-shadow: 0 14px 30px #0007; }
   .editorial-category-page .category-featured-meta { font-size: 10px; }
   .editorial-category-page .category-featured-summary { font-size: 13px; }
 }
-
-.editorial-home-page .editorial-mission {
-  margin: 12px 0 0;
-  padding-block: 10px 3px;
-  border-top: 1px solid var(--ed-rule);
-  color: var(--ed-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}

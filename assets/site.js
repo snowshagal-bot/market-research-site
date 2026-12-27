@@ -990,7 +990,6 @@
   const viewToggle = document.getElementById('archive-view-toggle');
   const viewToggleBtns = Array.from(document.querySelectorAll('.view-toggle-btn'));
   const filters = Array.from(document.querySelectorAll('[data-filter]'));
-  const archiveIndex = document.getElementById('archive-index');
   const archiveOrderLabel = document.getElementById('archive-order-label');
   const filterYear = document.getElementById('filter-year');
   const filterMonth = document.getElementById('filter-month');
@@ -1108,19 +1107,6 @@
       else link.removeAttribute('aria-current');
     });
     scrollActiveMobileNavIntoView();
-  }
-
-  function renderArchiveIndex(){
-    if(!archiveIndex) return;
-    const counts=localeApi?.categoryCounts(allPosts, locale, listedTypes) || posts.reduce((result,post)=>{
-      if(coreTypes.includes(post.type)||post.type==='note') result[post.type]=(result[post.type]||0)+1;
-      return result;
-    },{});
-    archiveIndex.innerHTML=listedTypes.map(type=>{
-      const info=categoryInfo(type);
-      const current=type===activeCategory;
-      return `<a class="archive-index-item" href="?category=${encodeURIComponent(type)}"${current?' aria-current="page"':''}><span class="archive-index-row"><strong>${esc(info.label)}</strong><b>${counts[type]||0}</b></span><span class="archive-index-description">${esc(info.description)}</span></a>`;
-    }).join('');
   }
 
   function filterPosts(){
@@ -1294,7 +1280,6 @@
     });
 
     renderNavigation();
-    renderArchiveIndex();
 
     if (activeView === 'calendar' && isCalendarEligible) {
       renderCalendarView(filtered);
@@ -1490,24 +1475,26 @@
     if (!quote || !finiteNumber(quote.close)) return null;
     const movement = spec.format === 'index' || spec.format === 'usd' ? quote.change_pct : quote.change;
     if (!finiteNumber(movement)) return null;
-    const arrow = movement < 0 ? '▼' : '▲';
     const size = Math.abs(movement);
     let value = '';
-    let change = '';
+    let moved = '';
     if (spec.format === 'index') {
       value = decimal(quote.close, 2);
-      change = `${arrow} ${decimal(size, 2)}%`;
+      moved = `${decimal(size, 2)}%`;
     } else if (spec.format === 'usd') {
       value = `$${decimal(quote.close, 2)}`;
-      change = `${arrow} ${decimal(size, 2)}%`;
+      moved = `${decimal(size, 2)}%`;
     } else if (spec.format === 'won') {
       value = decimal(quote.close, 2);
-      change = locale === 'en' ? `${arrow} ₩${decimal(size, 1)}` : `${arrow} ${decimal(size, 1)}원`;
+      moved = locale === 'en' ? `₩${decimal(size, 1)}` : `${decimal(size, 1)}원`;
     } else {
       value = `${decimal(quote.close, 2)}%`;
-      change = `${arrow} ${Math.round(size * 100)}bp`;
+      moved = `${Math.round(size * 100)}bp`;
     }
-    return { value, change, direction: movement < 0 ? 'down' : 'up' };
+    // A move that rounds to zero at the shown precision is flat: no arrow and
+    // no colour, so "▲ 0bp" never appears.
+    if (!/[1-9]/.test(moved)) return { value, change: moved, direction: 'flat' };
+    return { value, change: `${movement < 0 ? '▼' : '▲'} ${moved}`, direction: movement < 0 ? 'down' : 'up' };
   }
   // Each strip figure links to its daily history page (functions/_market-indicators.js: the slug is the code in lower case).
   function stripItemPath(key){ return `${locale === 'en' ? '/en' : ''}/market/${String(key).toLowerCase()}/`; }
@@ -1589,7 +1576,11 @@
         // Whether the KRX trades today is a separate fact from freshness: a
         // holiday after a published close is closed, not stale.
         const krx = localeApi?.krxSessionDisplay?.(krxSession, locale, { latestDate: publishedDate }) || null;
-        return { marketDate: publishedDate, items, takeaway: override || postTakeaway(daily), daily, live: true, availability, krx };
+        // A row at the session's own close leaves its basis to the heading
+        // ("TODAY · DEC 24 · 종가"). A closed or stale heading is worded
+        // differently, so there every row keeps its own line.
+        const basis = (!krx && !availability.stale && localeApi?.shareStripBasis?.(items, publishedDate, locale)) || { items, shared: '' };
+        return { marketDate: publishedDate, items: basis.items, sharedBasis: basis.shared, takeaway: override || postTakeaway(daily), daily, live: true, availability, krx };
       }
     }
     // Emergency fallback only, and then the whole static record is used: its
@@ -1638,6 +1629,13 @@
     } else {
       if (tagEl) tagEl.textContent = availability.stale ? availability.tag : 'TODAY';
       if (dateEl && dateLabel) dateEl.textContent = dateLabel;
+    }
+    // The basis the heading speaks for follows the date ("TODAY · DEC 24 · 종가").
+    const basisEl = document.getElementById('today-strip-basis');
+    if (basisEl) {
+      const shared = session.sharedBasis || '';
+      basisEl.textContent = shared;
+      basisEl.hidden = !shared;
     }
     if (noticeEl) {
       noticeEl.textContent = availability.stale ? availability.notice : '';
