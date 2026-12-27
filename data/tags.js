@@ -394,5 +394,11 @@ window.TAG_REGISTRY = {
     "en": "Spin-Offs",
     "group": "company-policy",
     "custom": true
+  },
+  "airlines-transportation": {
+    "ko": "항공·운송",
+    "en": "Airlines & Transportation",
+    "group": "sector",
+    "custom": true
   }
 };

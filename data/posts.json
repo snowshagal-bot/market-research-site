@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-28-note-f8vg9z",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-28",
+    "reportDate": "2026-12-28",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-27T18:55:55.981Z",
+    "legacyImport": false,
+    "title": "대한항공 뉴욕행 일반석 왕복 운임 최대 35만원 인상. 1월 유류할증료는 24만원 인하.",
+    "seoTitle": "대한항공 미국행 왕복 운임, 최대 35만원 인상",
+    "subtitle": "",
+    "description": "대한항공 뉴욕행 일반석 S등급의 왕복 운임이 35만원 올랐다. 1월에 유류할증료가 24만원 내려도 11만원이 남는다. 운임 제한이 없던 워싱턴 노선의 인상, 새 최저가, 경쟁 항공사의 운항 계획을 정리했다.",
+    "summary": "인천~뉴욕 일반석 S등급의 왕복 공시 운임은 270만원에서 305만원으로 올랐다. 1월 유류할증료가 왕복 24만 1,800원 내려도 인상분 가운데 10만 8,200원이 남는다. 공정위의 운임 제한을 받은 적이 없는 워싱턴 노선도 같은 폭으로 올라, 제한이 끝난 것만으로는 인상을 설명하기 어렵다. 새로 나온 최저가 Q등급은 뉴욕 왕복 총액이 173만원부터로 종전 최저가보다 60만원 싸지만, 좌석 수는 공개되지 않았다. 에어프레미아는 2월 말 이후 인천~호놀룰루 운항을 쉰다. iM증권은 통합 첫해 운임 효과를 5,818억원으로 추정했다.",
+    "tags": [
+      "korea",
+      "earnings",
+      "airlines-transportation",
+      "policy",
+      "oil"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/20261228_Investment_Insight_Korean_Air_Fares.html",
+    "coverImage": "covers/2026-12-28-note-f8vg9z.webp",
+    "shareCardImage": "covers/share/2026-12-28-note-f8vg9z.jpg",
+    "coverThumbnail": "covers/2026-12-28-note-f8vg9z-450.webp"
+  },
+  {
     "id": "2026-12-27-basics-1llk72q",
     "type": "basics",
     "typeLabel": "Market Basics",
