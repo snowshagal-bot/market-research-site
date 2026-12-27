@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-27-basics-1llk72q",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-27",
+    "reportDate": "2026-12-27",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-27T17:55:00.167Z",
+    "legacyImport": false,
+    "title": "What happens to your shares in a Korean spin-off ?",
+    "seoTitle": "Spin-Offs in Korea: What Happens to Your Shares",
+    "subtitle": "",
+    "description": "How a Korean spin-off changes your shares: the split ratio, cash for fractions, the trading halt and first-day prices, using Hanwha’s 2026 split as an example.",
+    "summary": "In a Korean spin-off, your share count in the original company falls in line with the split ratio and you receive shares in the new company. When Hanwha split in August 2026, 100 shares became 75 in Hanwha and 121 in Hanwha Machinery & Service Holdings. Trading stopped from July 30 through Aug. 24. To measure your result, compare the value of both companies’ shares plus the cash for fractions with what you held before. Kakao is aiming for a March 1, 2027 split, but the date is not final.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "spin-offs"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/basics-40-spin-off_EN.html",
+    "translationGroup": "2026-12-27-basics-80uuvi",
+    "coverImage": "covers/2026-12-27-basics-1llk72q.webp",
+    "shareCardImage": "covers/share/2026-12-27-basics-1llk72q.jpg",
+    "coverThumbnail": "covers/2026-12-27-basics-1llk72q-450.webp"
+  },
+  {
     "id": "2026-12-27-basics-80uuvi",
     "type": "basics",
     "typeLabel": "시장 입문",
