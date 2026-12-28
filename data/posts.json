@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-29-note-un998p",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-28T14:19:16.048Z",
+    "legacyImport": false,
+    "title": "Korea plans to cut insurers’ surrender value reserves by ₩39 trillion. Taxes and capital rules still stand in the way of dividends.",
+    "seoTitle": "Korea’s ₩39tn Insurer Reserve Cut and Dividends",
+    "subtitle": "",
+    "description": "A new formula would cut Korean insurers’ surrender value reserves from ₩67.6tn to ₩28.8tn. Taxes and capital rules still stand in the way of dividends.",
+    "summary": "Under a new formula, Korean insurers’ surrender value reserves of ₩67.6tn at end-September 2026 would fall to ₩28.8tn. None of the cut has to be released in the 2026 accounts; the minimum share rises 20 points a year to 100% in 2031. Releasing reserves that were deducted for tax brings back deferred tax, ₩4.9982tn at five large non-life insurers. A 50% core capital ratio floor applies from Jan. 1, 2027. Three insurers that stopped dividends must first fill negative distributable profit.",
+    "tags": [
+      "korea",
+      "insurance",
+      "policy",
+      "allocation"
+    ],
+    "readingMinutes": 15,
+    "href": "reports/en/20261229_Investment_Insight_Insurer_Reserve_Release_EN.html",
+    "translationGroup": "2026-12-29-note-s7cdu8",
+    "coverImage": "covers/2026-12-29-note-un998p.webp",
+    "shareCardImage": "covers/share/2026-12-29-note-un998p.jpg",
+    "coverThumbnail": "covers/2026-12-29-note-un998p-450.webp"
+  },
+  {
     "id": "2026-12-29-note-s7cdu8",
     "type": "note",
     "typeLabel": "투자 인사이트",
