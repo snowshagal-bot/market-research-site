@@ -724,6 +724,19 @@
     return state ? `${date} · ${state}` : '';
   }
 
+  /**
+   * The strip heading names the KRX close of the session date, so a row whose
+   * basis is exactly that ("12/24 · 종가") leaves it to the heading. A row with
+   * any other date or basis keeps its own line. `shared` is the word the
+   * heading adds after its date; it is empty when no row has that basis.
+   */
+  function shareStripBasis(items, marketDate, language) {
+    const lang = language === 'en' ? 'en' : 'ko';
+    const close = todayStripBasis('krx', { source_date: marketDate }, lang);
+    if (!close || !items.some(item => item.basis === close)) return { items, shared: '' };
+    return { items: items.map(item => (item.basis === close ? { ...item, basis: '' } : item)), shared: GLOBAL_BASIS_COPY[lang].krx };
+  }
+
   /* --------------------------------------------------------------------------
      KRX sector and theme index names in English, keyed by KRX's own index code
      (the Korean name is the second column, for an item that carries no code).
@@ -956,6 +969,7 @@
     globalLatestOverlay,
     globalLatestNow,
     todayStripBasis,
+    shareStripBasis,
     usdkrwGuide,
     KRX_GROUP_NAMES,
     krxGroupName,
@@ -1364,7 +1378,7 @@
     if (!Array.isArray(posts) || !posts.length || !document.querySelector('.editorial-header')) return;
     loadCatalog(posts);
     document.addEventListener('click', entryClick);
-    watch(document.getElementById('home-edition'), '.edition-lead .edition-read', 'inline');
+    watch(document.getElementById('home-edition'), '.front-slide .edition-read', 'inline');
     watch(document.getElementById('category-featured-cards'), '.category-featured-card', 'card');
     watch(document.getElementById('category-report-list'), '.report-item');
     watch(document.getElementById('category-data-guide-list'), '.edition-list-link', 'inline');

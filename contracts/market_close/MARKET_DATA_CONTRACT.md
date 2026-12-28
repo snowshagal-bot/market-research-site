@@ -261,8 +261,9 @@ Snowshagal의 Market Close 화면은 다음 우선순위를 고정 규칙으로 
 - 거래대금·프로그램·공매도·시가총액·집중도 금액: 원(`*_won`)
 - `change_pct`: 퍼센트 숫자(예: `1.25`는 `+1.25%`)
 - `rise_ratio`, `fall_ratio`, 공매도 비중, 집중도: 0~1 비율(예: `0.25`는 `25%`)
-- 상승 종목 수: 기존 UI와 같이 상한가를 상승에 한 번만 포함한 `rise_count`
-- 하락 종목 수: 하한가를 하락에 한 번만 포함한 `fall_count`
+- 상승 종목 수 `rise_count`: KRX 상승 종목 수 `rise` 그대로. KRX 상승에는 상한가가 이미 들어 있어 `upper_limit`을 더하지 않는다
+- 하락 종목 수 `fall_count`: KRX 하락 종목 수 `fall` 그대로. 하한가가 이미 들어 있어 `lower_limit`을 더하지 않는다
+- 상승·하락 비율의 분모는 `rise + flat + fall`이다. 이 수정 전(2026-12-23 이전) 게시본은 상한가·하한가를 한 번 더 더한 값이다. 사이트는 저장된 기록을 읽을 때 `rise`·`flat`·`fall`로 다시 계산한다(`normalizeBreadth`)
 - 공매도 TOP5 정렬은 기존 UI와 동일하다.
   - 거래대금: `short_value_won` 내림차순, ticker 오름차순
   - 비중: `short_value_ratio` 내림차순, `total_value_won` 내림차순, ticker 오름차순

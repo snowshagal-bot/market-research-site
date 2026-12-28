@@ -108,13 +108,13 @@ test('with the chunked index, final results match the body-file search for the w
     for (const [label, query] of QUERY_CORPUS[lang]) {
       const legacy = await bootSearch({ lang, files: legacyFiles });
       await legacy.open();
-      await legacy.settle(metaSrc(lang));
+      await legacy.settleMeta(lang);
       await legacy.type(query);
       await legacy.settle(bodySrc(lang));
 
       const chunked = await bootSearch({ lang, files: withShards, windowProps: { SEARCH_SNIPPET_BATCH: 10000 } });
       await chunked.open();
-      await chunked.settle(metaSrc(lang));
+      await chunked.settleMeta(lang);
       await chunked.type(query);
       await settleShards(chunked);
       assert.deepEqual(chunked.snapshot(), legacy.snapshot(), `${lang} ${label}: ${query}`);
@@ -127,7 +127,7 @@ test('a first query downloads the manifest, one slice per word and at most eight
   for (const [lang, query] of [['ko', '외국인 순매도'], ['en', 'foreign investors'], ['ko', '잔존만기']]) {
     const search = await bootSearch({ lang, files: withShards });
     await search.open();
-    await search.settle(metaSrc(lang));
+    await search.settleMeta(lang);
     await search.type(query);
     await settleShards(search);
     const shardRequests = search.requests.filter(src => src.startsWith('/data/search-shards/'));
@@ -148,7 +148,7 @@ test('a first query downloads the manifest, one slice per word and at most eight
 test('a body-only match shows its snippet once its body arrives', async () => {
   const search = await bootSearch({ lang: 'ko', files: withShards });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('잔존만기');
   assert.deepEqual(search.resultIds(), []);
   assert.equal(search.empty.hidden, true, 'no definitive empty state while the slice loads');
@@ -161,7 +161,7 @@ test('a manifest from another edition falls back to the body file', async () => 
   const stale = { ...withShards, [manifestSrc('ko')]: shardFiles[manifestSrc('ko')].replace(/"revision":"[^"]+"/, '"revision":"00000000-1"') };
   const search = await bootSearch({ lang: 'ko', files: stale });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('잔존만기');
   await search.settle(manifestSrc('ko'));
   assert.ok(search.requests.includes(bodySrc('ko')));
@@ -172,7 +172,7 @@ test('a manifest from another edition falls back to the body file', async () => 
 test('a failed slice leaves metadata search working and offers a retry', async () => {
   const search = await bootSearch({ lang: 'en', files: withShards });
   await search.open();
-  await search.settle(metaSrc('en'));
+  await search.settleMeta('en');
   await search.type('semiconductor');
   await search.settle(manifestSrc('en'));
   const slice = search.pending.find(script => script.src.includes('/s/'));

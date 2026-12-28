@@ -143,6 +143,7 @@ const VIEW = {
   'today-strip-heading': ['data-session'],
   'today-strip-tag': ['text'],
   'today-strip-date': ['text'],
+  'today-strip-basis': ['text', 'hidden'],
   'today-strip-notice': ['text', 'hidden'],
   'today-strip-transparency': ['html', 'hidden'],
   'today-market-grid': ['html', 'aria-busy'],
@@ -352,7 +353,7 @@ test('the lead uses the newest published eligible report in its own locale', asy
     const posts = [post, researchPost(lang), researchPost(lang === 'en' ? 'ko' : 'en', { title:'OTHER', registeredAt:'2026-09-23T00:00:00.000Z' })];
     const { rendered } = await assertParity({ lang, db, now:NORMAL_NOW, posts });
     const edition = rendered['home-edition'].html;
-    assert.ok(edition.includes('<h2><a href="/'+path+'lead">Lead &lt;A&gt;</a></h2>'));
+    assert.ok(edition.includes('<h3><a href="/'+path+'lead"><span>Lead &lt;A&gt; </span></a></h3>'));
     assert.ok(edition.includes('<time datetime="2026-09-21">2026-09-21</time>'));
     assert.match(edition, /12 min read|12분 읽기/);
     assert.match(edition, /Fallback description/);
@@ -572,8 +573,8 @@ test('15. Market failure: homepage 200, strip left to the script, notice still r
   const response = await middlewareHome('ko', { COMMENTS_DB: broken });
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /id="home-edition"[^>]*><div class="edition-front"/, 'the existing card SSR is kept');
-  assert.match(html, /class="edition-lead"[\s\S]*?<h2><a href="\/reports\//, 'research needs no database');
+  assert.match(html, /id="home-edition"[^>]*><section class="front-lead"/, 'the existing card SSR is kept');
+  assert.match(html, /class="front-slide"[\s\S]*?<h3><a href="\/reports\//, 'research needs no database');
   assert.doesNotMatch(html, /id="home-initial-data"/);
 });
 
@@ -670,7 +671,7 @@ test('the middleware renders / and /en/ from the live handlers and keeps the exi
     assert.ok(html.indexOf('id="home-initial-data"') < html.indexOf('</head>'));
     assert.notEqual(decode(nodeById(html, 'today-strip-date').inner), '—');
     assert.equal(nodeById(html, 'today-market-grid').attrs['aria-busy'], undefined);
-    assert.match(nodeById(html, 'home-edition').inner, /class="edition-lead"/);
+    assert.match(nodeById(html, 'home-edition').inner, /class="front-lead"/);
     assert.match(nodeById(html, 'home-edition').inner, /<a /);
     assert.match(nodeById(html, 'report-list').inner, /<a /);
   }
@@ -811,7 +812,8 @@ test('a closed day whose close is also behind shows both: closed, and the stale 
 // Friday 19:30Z (tests/helpers/global-latest-fixtures.mjs).
 const stripCells = html => [...String(html).matchAll(/<div class="today-item" role="listitem"><a class="today-item-link" href="([^"]*)"><span class="today-label">([^<]*)<\/span><span class="today-value">([^<]*)<\/span><span class="today-change (\w+)">([^<]*)<\/span>(?:<span class="today-basis">([^<]*)<\/span>)?<\/a><\/div>/g)]
   .map(([, href, label, value, direction, change, basis]) => ({ href, label: decode(label), value: decode(value), change: decode(change), direction, basis: basis === undefined ? null : decode(basis) }));
-const cellOf = (rendered, label) => stripCells(rendered['today-market-grid'].html).find(cell => cell.label === label);
+// Cells are looked up by instrument (the history link), since the label is per language.
+const cellOf = (rendered, code) => stripCells(rendered['today-market-grid'].html).find(cell => cell.href.endsWith('/market/'+code.replace(/[^A-Za-z0-9]/g, '').toLowerCase()+'/'));
 
 async function b3Database(global = globalLatest0925()) {
   return database({ market: [{ payload: snapshot0923() }], global });
@@ -838,7 +840,7 @@ test('B3 1-5. HOME: KOSPI/KOSDAQ stay Market Close; USD/KRW and US 10Y show fres
   for (const lang of ['ko', 'en']) {
     const { rendered } = await assertParity({ lang, db, now: NOW });
     const cells = stripCells(rendered['today-market-grid'].html);
-    assert.deepEqual(cells.map(cell => cell.label), ['KOSPI', 'KOSDAQ', 'USD/KRW', 'US 10Y', 'GOLD']);
+    assert.deepEqual(cells.map(cell => cell.label), lang === 'en' ? ['KOSPI', 'KOSDAQ', 'USD/KRW', 'US 10Y', 'Gold'] : ['코스피', '코스닥', '원/달러', '미국 10년물', '금']);
     for (const [label, [value, change, basis]] of Object.entries(expected[lang])) {
       const cell = cellOf(rendered, label);
       assert.deepEqual([cell.value, cell.change, cell.basis], [value, change, basis], `${lang} ${label}`);
@@ -890,7 +892,7 @@ test('B3 10. HOME: a single usable item is a partial overlay of that card only',
   const onlyGold = [latestItem('GOLD', 4327.8, 4298, { source_date: '2026-09-25', as_of: '2026-09-25T19:20:00Z', retrieved_at: '2026-09-25T19:20:03Z', data_state: 'intraday' })];
   const { rendered } = await assertParity({ lang: 'en', db: await b3Database(onlyGold), now: NOW });
   assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => [cell.label, cell.basis]), [
-    ['KOSPI', 'SEP 23 · CLOSE'], ['KOSDAQ', 'SEP 23 · CLOSE'], ['USD/KRW', 'SEP 23 · HANA BANK RATE'], ['US 10Y', 'SEP 22 · CLOSE'], ['GOLD', 'SEP 25 · INTRADAY']
+    ['KOSPI', 'SEP 23 · CLOSE'], ['KOSDAQ', 'SEP 23 · CLOSE'], ['USD/KRW', 'SEP 23 · HANA BANK RATE'], ['US 10Y', 'SEP 22 · CLOSE'], ['Gold', 'SEP 25 · INTRADAY']
   ]);
   assert.equal(cellOf(rendered, 'GOLD').value, '$4,327.80');
 });
@@ -926,6 +928,27 @@ test('B3 HOME: a KRX trading evening with no fresh Global Latest keeps the strip
   // from later sessions and would be "future" at this instant, so nothing is overlaid.
   const db = await b3Database();
   const { rendered } = await assertParity({ lang: 'ko', db, now: kst('2026-09-23', '18:00') });
-  assert.ok(stripCells(rendered['today-market-grid'].html).every(cell => cell.basis));
+  // The heading speaks for the two KRX rows; the other three keep their own line.
+  assert.deepEqual(stripCells(rendered['today-market-grid'].html).map(cell => cell.basis || ''), ['', '', '9/23 · 하나은행 고시', '9/22 · 종가', '9/23 · 마감 시점']);
   assert.equal(rendered['today-strip-tag'].text, 'TODAY');
+  assert.deepEqual([rendered['today-strip-basis'].text, rendered['today-strip-basis'].hidden], ['종가', false]);
+});
+
+test('HOME: the heading names the KRX close once; a closed or stale heading leaves every row its own basis (KO/EN)', async () => {
+  const db = await b3Database();
+  for (const lang of ['ko', 'en']) {
+    const close = lang === 'en' ? 'SEP 23 · CLOSE' : '9/23 · 종가';
+    // A trading evening: "TODAY · SEP 23 · 종가", and the KRX rows say nothing more.
+    const today = await assertParity({ lang, db, now: kst('2026-09-23', '18:00') });
+    assert.equal(today.rendered['today-strip-date'].text, 'SEP 23');
+    assert.deepEqual([today.rendered['today-strip-basis'].text, today.rendered['today-strip-basis'].hidden], [lang === 'en' ? 'CLOSE' : '종가', false]);
+    const cells = stripCells(today.rendered['today-market-grid'].html);
+    assert.deepEqual(cells.slice(0, 2).map(cell => cell.basis || ''), ['', ''], lang);
+    assert.ok(cells.slice(2).every(cell => cell.basis && cell.basis !== close), lang);
+    // Chuseok: the heading reads "최근 종가 · SEP 23", so each row keeps its line.
+    const closed = await assertParity({ lang, db, now: NOW });
+    assert.equal(closed.rendered['today-strip-heading']['data-session'], 'closed');
+    assert.deepEqual([closed.rendered['today-strip-basis'].text, closed.rendered['today-strip-basis'].hidden], ['', true]);
+    assert.deepEqual(stripCells(closed.rendered['today-market-grid'].html).slice(0, 2).map(cell => cell.basis), [close, close], lang);
+  }
 });

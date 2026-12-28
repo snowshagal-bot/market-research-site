@@ -414,7 +414,7 @@ test('findExactDaily strictly matches post.reportDate and locale with zero fallb
   assert.doesNotMatch(targetWithoutDaily.innerHTML, /reports\/daily-0828\.html/);
 });
 
-test('public pages keep mobile navigation elements outside the masthead', async () => {
+test('public pages keep mobile navigation elements outside the header bar', async () => {
   function extractDivContent(html, pattern) {
     const match = html.match(pattern);
     if (!match) return null;
@@ -448,17 +448,17 @@ test('public pages keep mobile navigation elements outside the masthead', async 
 
   for (const pagePath of pages) {
     const html = await read(pagePath);
-    const headerRow = extractDivContent(html, /<div[^>]*class="[^"]*editorial-masthead[^"]*"[^>]*>/);
-    assert.ok(headerRow, `editorial-masthead not found in ${pagePath}`);
+    const headerRow = extractDivContent(html, /<div[^>]*class="[^"]*editorial-bar[^"]*"[^>]*>/);
+    assert.ok(headerRow, `editorial-bar not found in ${pagePath}`);
     assert.doesNotMatch(
       headerRow,
       /class="[^"]*mobile-quick-nav[^"]*"/,
-      `mobile-quick-nav is improperly nested inside editorial-masthead in ${pagePath}`
+      `mobile-quick-nav is improperly nested inside editorial-bar in ${pagePath}`
     );
     assert.doesNotMatch(
       headerRow,
       /class="[^"]*mobile-nav[^"]*"/,
-      `mobile-nav is improperly nested inside editorial-masthead in ${pagePath}`
+      `mobile-nav is improperly nested inside editorial-bar in ${pagePath}`
     );
   }
 });

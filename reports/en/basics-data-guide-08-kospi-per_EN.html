@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="color-scheme" content="only light"/>
+<title>KOSPI P/E: Where to Find It and How to Compare It | Snowshagal</title>
+<meta name="report-seo-title" content="KOSPI P/E: Where to Find It and How to Compare It | Snowshagal"/>
+<meta name="report-seo-description" content="Find the KOSPI&#x27;s reported and 12-month forward P/E, then check the date, stock coverage and method before comparing the figures. Korea Exchange screens, KOSIS, KIND and broker reports, with a December 2026 case."/>
+<meta name="description" content="Find the KOSPI&#x27;s reported and 12-month forward P/E, then check the date, stock coverage and method before comparing the figures. Korea Exchange screens, KOSIS, KIND and broker reports, with a December 2026 case."/>
+<meta name="report-date" content="2026-12-22"/>
+<meta name="report-summary" content="The exchange&#x27;s P/E divides price by earnings already reported; the forward P/E divides by forecasts for the next 12 months. At end-September the exchange&#x27;s KOSPI P/E was 11.40x, and FnGuide&#x27;s forward P/E around then was 5.38x; the two may not share stocks or method. From May to June the KOSPI barely moved, yet the exchange P/E fell from 32.28x to 23.06x. On Nov. 5, Mirae Asset put the KOSPI forward P/E at 3.8x, or 6.2x without Samsung Electronics and SK hynix."/>
+<meta name="report-cover-selector" content=".cover"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Snowshagal"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="Where to Find the KOSPI&#x27;s P/E, and How to Compare Reported and Forward P/Es"/>
+<meta property="og:description" content="Find the KOSPI&#x27;s reported and 12-month forward P/E, then match the date, stock coverage and method before comparing them. Data Guide, Part 8."/>
+<meta property="og:image" content="https://snowshagal.com/assets/social/basics-data-guide-08-kospi-per_EN.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Two KOSPI P/Es around end-September 2026: the Korea Exchange figure on reported earnings, 11.40x, and FnGuide&#x27;s forward P/E on 12-month forecasts, 5.38x"/>
+<meta property="article:section" content="Market Basics"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Where to Find the KOSPI&#x27;s P/E, and How to Compare Reported and Forward P/Es"/>
+<meta name="twitter:description" content="Find the KOSPI&#x27;s reported and 12-month forward P/E, then match the date, stock coverage and method before comparing them. Data Guide, Part 8."/>
+<meta name="twitter:image" content="https://snowshagal.com/assets/social/basics-data-guide-08-kospi-per_EN.jpg"/>
+<meta name="twitter:image:alt" content="Two KOSPI P/Es around end-September 2026: the Korea Exchange figure on reported earnings, 11.40x, and FnGuide&#x27;s forward P/E on 12-month forecasts, 5.38x"/>
+<meta name="theme-color" content="#2A362E"/>
+<style>
+
+:root{
+  --surface-page:#ECEAE5;
+  --surface-band:#E3E0D9;
+  --surface-inner:#F1EFEA;
+  --surface-detail:#E8E5DF;
+  --surface-muted:#DAD6CE;
+  --ink:#2E2E2C;
+  --ink2:#43423E;
+  --body:#53514C;
+  --sub:#5A5751;
+  --muted:#65625B;
+  --line:#CEC9BF;
+  --line2:#DCD7CE;
+  --green:#46584D;
+  --green-dark:#2F3C34;
+  --green-soft:#DCE3DD;
+  --green-line:#AAB6AC;
+  --green-pale:#A8C6B4;
+  --stk:#3A3632;
+  --l2:#A9784A;
+  --l2-dark:#7A5A34;
+  --l2-soft:#EFE2CF;
+  --l2-line:#D2B48C;
+  --i2:#7A3F44;
+  --i2-soft:#EBDCDD;
+  --rec:#7A3F44;
+  --rec-soft:#F1E3E4;
+  --rec-line:#C29A9E;
+  --up:#B23A47;
+  --down:#3D6595;
+  --board:#2F3C34;
+  --chalk:#ECEAE3;
+  --chalk2:#B9C9BE;
+  --chalk-mark:#E6C98F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:58px;overflow-x:hidden}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--surface-page);color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  line-height:1.58;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;line-break:strict;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(38px + env(safe-area-inset-bottom,0px));width:100%;position:relative}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.up{color:var(--up)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+
+/* ── 상단바 ── */
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:rgba(236,234,229,.92);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(90,84,74,.13)}
+.tbin{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0)) 18px 9px}
+.tbin .brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tbin .brand i{font-style:normal;color:var(--green)}
+.tbin .ep{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:2px;background:rgba(90,84,74,.10)}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .1s linear}
+
+/* ── 표지 ── */
+.cover{margin:0 -16px;padding:18px 22px 15px;
+  background:linear-gradient(158deg,#36443B 0%,#2A362E 52%,#1F2721 100%);color:#EFEDE7}
+.cvkick{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#BFD2C6;border:1px solid rgba(168,198,180,.34);border-radius:999px;padding:5px 12px}
+.cvkick b{color:#EFEDE7;font-weight:800}
+.cvdate{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#9FB2A6;letter-spacing:.02em;vertical-align:middle}
+.cvtitle{margin:11px 0 0;font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#F4F2ED}
+.cvtitle span{display:block;color:var(--green-pale)}
+.cvsub{margin:11px 0 0;font-size:14px;line-height:1.58;font-weight:600;color:#C6D2CA}
+.cvmotif{margin:12px 0 0}
+.cvmotif svg{display:block;width:100%;height:auto;max-width:460px}
+.cvidx{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.cvidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:11.5px;font-weight:800;color:#D3DED7;background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,198,180,.22);border-radius:999px}
+.cvidx a b{color:var(--green-pale);font-weight:800;margin-right:5px}
+.cvstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.cvstat div{border:1px dashed rgba(236,234,227,.32);border-radius:10px;padding:8px 9px 9px;background:rgba(255,255,255,.04);min-width:0}
+.cvstat span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#9FB2A6;word-break:keep-all}
+.cvstat b{display:block;margin-top:3px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#F4F2ED;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cvstat .hot b{color:#E6C98F}
+.cvstat em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#E6C98F;word-break:keep-all}
+.cvtime{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#9FB2A6}
+
+/* ── 요약 ── */
+.tldr{margin:18px 0 0;background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(46,46,44,.85);padding:13px 16px 15px}
+.tlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tlh b{font-size:21px;color:#B23A47;letter-spacing:0}
+.tlh span{font-size:12px;font-weight:800;color:var(--sub)}
+.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.pts li::before{content:"";position:absolute;left:4px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pts li b{color:var(--ink);font-weight:800}
+.pts.sm{gap:6px;margin-top:10px}
+.pts.sm li{font-size:14px;line-height:1.6;padding-left:15px}
+.pts.sm li::before{left:3px;width:5px;height:5px}
+.tiphint{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}
+.tiphint::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:3px;border-bottom:1.5px dashed #8B867E}
+
+/* ── 챕터 ── */
+.ch{margin:22px 0 8px}
+.chtop{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.chn{font-size:12px;font-weight:800;color:#EFEDE7;background:var(--ink);border-radius:4px;padding:3px 8px;letter-spacing:.04em}
+.chk{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--sub)}
+.cht{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.chrule{display:flex;height:3px;margin-top:11px;gap:2px}
+.chrule i{display:block;height:100%;flex:1}
+.chrule .r1{background:var(--stk)}
+.chrule .r2{background:var(--l2)}
+.chrule .r3{background:var(--i2)}
+.chrule .r4{background:var(--green)}
+
+/* ── 본문 ── */
+.p{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--body);font-weight:500;text-wrap:pretty}
+.p b{color:var(--ink);font-weight:800}
+.p.lead{font-size:16px;color:var(--ink2);font-weight:600}
+.hd{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.44;text-wrap:balance}
+.hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.q{margin:14px 0 0;font-size:19px;line-height:1.45;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.mk{background:linear-gradient(transparent 58%,rgba(230,201,143,.72) 58%);padding:0 1px}
+.ilink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#A9784A;padding:4px 0}
+.ul{font-weight:800;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4.6 Q15 2.6 30 4.4 T60 4.2' fill='none' stroke='%23B23A47' stroke-opacity='.72' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:60px 8px;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{position:relative;margin:8px 2px 0;padding-left:16px;font-size:13px;line-height:1.6;font-weight:600;color:var(--sub);text-wrap:pretty}
+.note::before{content:"※";position:absolute;left:0;top:0;color:var(--muted)}
+
+/* ── 배지 ── */
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;
+  color:#4A4438;background:var(--l2-soft);border:1px solid var(--l2-line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ── 문제 카드 ── */
+.pop{margin:14px 0 0;background:var(--surface-inner);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.poph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:var(--ink);color:#EDEAE4}
+.poph b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.poph .vb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D9D4CA}
+.popb{padding:13px 14px 14px}
+.popq{margin:0;font-size:15.5px;line-height:1.52;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.opts{display:grid;gap:6px;margin:12px 0 0;grid-template-columns:1fr}
+.opt{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#F7F6F2;border-radius:10px;
+  font-weight:800;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  white-space:normal;text-align:left;padding:10px 13px;font-size:14.5px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.opt:hover{border-color:var(--sub)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#F4F2ED}
+.opt.no{background:#E3E0D9;border-color:#E3E0D9;color:var(--muted);text-decoration:line-through}
+.opt.ok::before{content:"✓ "}
+.opt.no::before{content:"✗ "}
+.opt[aria-disabled="true"]{cursor:default}
+.popans{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line)}
+.popans[hidden]{display:none}
+.verdict{display:inline-block;font-size:12px;font-weight:800;color:#F4F2ED;background:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:8px;white-space:pre-line}
+.verdict:focus{outline:none}
+.verdict:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.popnote{margin:9px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.popnote b{color:var(--ink);font-weight:800}
+
+/* ── 타임라인 ── */
+.tline{list-style:none;margin:12px 0 0;padding:0}
+.tline li{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.tline time{padding-top:2px;font-size:14px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tline p{position:relative;margin:0;padding:0 0 13px 16px;border-left:2px solid #CFC9BE;font-size:15px;line-height:1.6;font-weight:600;color:var(--body)}
+.tline li:last-child p{border-left-color:transparent;padding-bottom:0}
+.tline p::before{content:"";position:absolute;left:-7px;top:.42em;width:12px;height:12px;border-radius:50%;background:#FBF8F1;border:2px solid var(--green);box-sizing:border-box}
+.tline li.hot time{color:#B23A47}
+.tline li.hot p{font-weight:800;color:var(--ink)}
+.tline li.hot p::before{background:#B23A47;border-color:#B23A47}
+
+/* ── 판서 ── */
+.board{margin:14px -16px 0;padding:15px 22px 16px;background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.04),transparent 50%)}
+.bdk{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--chalk2);margin-bottom:9px}
+.bdk:before{content:"";width:18px;height:2px;background:var(--chalk-mark);border-radius:2px}
+.bdt{position:relative;margin:0;font-size:20px;line-height:1.42;font-weight:800;letter-spacing:-.04em;color:#F6F4EE;text-wrap:balance}
+.board .bdt.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-size:26px;line-height:1.34;letter-spacing:0;font-weight:700}
+.btab{position:relative;display:grid;margin:12px 0 0;border:1px solid rgba(236,234,227,.22);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.btab span{padding:8px 8px;font-size:12.5px;font-weight:800;text-align:left;border-bottom:1px solid rgba(236,234,227,.12);color:#EDEBE4;word-break:keep-all;line-height:1.45}
+.btab span.h{font-size:10.5px;color:var(--chalk2);background:rgba(255,255,255,.05);letter-spacing:.02em}
+.btab span.l{font-size:12.3px}
+.btab span.e{border-bottom:0}
+.btab .hi{color:var(--chalk-mark)}
+.btab .term{padding:6px 3px;border-bottom:0;font-size:inherit;font-weight:inherit;color:inherit}
+.btab .term .tip{padding:9px 11px;border-bottom:0;font-size:12px;font-weight:600;line-height:1.52;color:#F2F0EB;text-align:left}
+.figh{display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;margin-bottom:9px}
+.figh b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.figh span{font-size:12px;font-weight:700;color:var(--sub)}
+.calc{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.calc span{padding:7px 9px;font-size:13px;font-weight:700;color:var(--body);background:#F7F6F2;border-bottom:1px solid var(--line2);text-align:right;word-break:keep-all;line-height:1.4}
+.calc span.h{font-size:12px;font-weight:800;color:var(--muted);background:var(--surface-detail)}
+.calc span.l{text-align:left;font-weight:800;color:var(--ink);font-size:12.5px}
+.calc span.e{border-bottom:0}
+.calc span.hot{color:#B23A47;font-weight:800}
+.calc span small{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--sub);white-space:normal}
+
+/* ── 시뮬레이터 ── */
+.sim{margin:14px -16px 0;padding:14px 16px 15px;background:var(--surface-band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.simhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+.simhd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.simhd span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.simp{margin:5px 4px 0;font-size:13.5px;line-height:1.6;font-weight:600;color:var(--body);text-wrap:pretty}
+.simp b{color:var(--ink);font-weight:800}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface-inner);border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.ddlb{margin:12px 4px 0;font-size:12px;font-weight:800;color:var(--sub)}
+.iflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.df{background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;padding:7px 4px 8px;text-align:center;transition:background .15s,border-color .15s;min-width:0}
+.df i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;line-height:1.25}
+.df b small{display:block;margin-top:2px;font-size:11px;font-weight:800;color:var(--sub);word-break:keep-all}
+.df.ok{background:var(--green-soft);border-color:var(--green-line)}
+.df.ok b{color:var(--green-dark)}
+.df.no{background:var(--rec-soft);border-color:var(--rec-line)}
+.df.no b{color:var(--rec)}
+.df.ok b small,.df.no b small{color:inherit;opacity:.9}
+.simmsg{margin:0;padding:10px 12px;background:var(--surface-inner);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink);min-height:6.4em;text-wrap:pretty}
+.simfoot{margin:8px 4px 0;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted)}
+
+/* ── 접힘 ── */
+.foldwrap{margin:14px 0 0}
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface-detail);margin:0 0 8px;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+  padding:11px 15px;font-size:13px;font-weight:800;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";font-size:18px;font-weight:800;color:var(--green);line-height:.9}
+details.fold[open]>summary:after{content:"−"}
+details.fold .fb{padding:0 15px 14px}
+.foldwrap.more{margin-top:16px}
+.foldwrap.more summary em{font-style:normal;display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--green);border:1px solid var(--green-line);border-radius:999px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fb p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--body);font-weight:600}
+.fb p:last-child{margin-bottom:0}
+.fb p b{color:var(--ink);font-weight:800}
+.gloss{display:grid;grid-template-columns:100px 1fr;gap:7px 11px;margin:2px 0 0;font-size:12.5px}
+.gloss dt{font-weight:800;color:#4B4740}
+.gloss dd{margin:0;color:var(--body);line-height:1.52}
+.src{margin:0;padding-left:26px;display:grid;gap:5px}
+.src li{font-size:12px;line-height:1.52;color:var(--body);font-weight:600}
+.src li b{color:var(--ink)}
+.src a{color:var(--ink2);font-weight:700;text-decoration:underline;text-decoration-color:#A9A49B;text-underline-offset:3px;padding:2px 0;word-break:keep-all}
+.disc{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:12px 8px 0;font-weight:500}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:9px 0 4px;font-weight:800;letter-spacing:-.01em}
+
+/* ── 툴팁 ── */
+.term{display:inline;padding:6px 3px;margin:0 -3px;border-bottom:0;line-height:inherit;white-space:nowrap;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;font-weight:800;color:var(--ink);
+  text-decoration:underline dashed #8B867E;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:text;user-select:text;
+  touch-action:manipulation;-webkit-touch-callout:none}
+.term .tip{position:fixed;left:12px;top:0;min-width:160px;max-width:min(248px,calc(100vw - 28px));
+  background:#33322F;color:#F2F0EB;font-size:12px;font-weight:600;line-height:1.52;padding:9px 11px;border-radius:9px;
+  box-shadow:0 8px 22px rgba(0,0,0,.24);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;white-space:normal;text-align:left;text-decoration:none}
+.term .tip:after{content:"";position:absolute;top:100%;left:var(--ax,50%);transform:translateX(-50%);border:6px solid transparent;border-top-color:#33322F}
+.term .tip.below:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#33322F}
+.term.open .tip{opacity:1;visibility:visible;pointer-events:auto}
+.board .term{color:inherit;text-decoration-color:rgba(236,234,227,.55)}
+@media(hover:hover) and (pointer:fine){
+.term{cursor:help}
+.term:hover{text-decoration-color:var(--ink)}
+.board .term:hover{text-decoration-color:#F4F2ED}}
+
+/* ── 손그림 ── */
+.sdefs{position:absolute;width:0;height:0;overflow:hidden}
+.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-weight:700;letter-spacing:-.02em}
+.doodle{margin:14px 0 0;padding:8px 6px 4px;background:var(--surface-inner);border:1px solid var(--line);border-radius:14px}
+.doodle svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.doodle figcaption{margin:2px 8px 6px;font-size:12px;line-height:1.5;font-weight:700;color:var(--muted);text-align:center}
+
+/* ── 오답노트 ── */
+.trapwrap{margin:16px 0 0;border:1.5px solid var(--i2);border-radius:12px;overflow:hidden}
+.traphd{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:var(--i2);color:#F6EEEF}
+.traphd b{font-size:12px;font-weight:800;letter-spacing:.06em}
+.traphd i{font-style:normal;font-size:11px;font-weight:700;color:#E5C9CC}
+.trap{display:grid;gap:1.5px;background:var(--line)}
+.trap .ti{padding:10px 13px;background:var(--surface-inner)}
+.trap .tk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.trap .tx{margin-top:3px;font-size:14px;font-weight:800;color:var(--i2);line-height:1.48;letter-spacing:-.02em}
+.trap .tx span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 5.2 Q6 2.4 12 4.8 T24 4.6 T36 5.4 T48 4.6' fill='none' stroke='%23B23A47' stroke-opacity='.6' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 60%;background-size:48px 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trap .to{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--body);line-height:1.56;text-wrap:pretty}
+.trap .to b{color:var(--ink);font-weight:800}
+
+/* ── 엔딩 ── */
+.final{margin:16px -16px 0;padding:18px 22px;background:linear-gradient(155deg,#36443B 0%,#232C26 100%);color:#EFEDE7;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-46px;bottom:-58px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,198,180,.18)}
+.final .fk{position:relative;font-size:12px;font-weight:800;letter-spacing:.13em;color:#A0B4A6;margin-bottom:10px}
+.final p{position:relative;margin:0;font-weight:800;letter-spacing:-.04em;color:#F4F2ED}
+.final .f1{font-size:19px;line-height:1.5;text-wrap:balance}
+.final .f1 b{color:var(--green-pale);background:linear-gradient(transparent 58%,rgba(230,201,143,.36) 58%,rgba(230,201,143,.36) 94%,transparent 94%);padding:0 2px}
+.final .f2{margin-top:11px;padding-top:10px;border-top:1px solid rgba(168,198,180,.22);font-size:15px;line-height:1.58;color:#DCE6DE;text-wrap:pretty}
+:focus-visible{outline:2px solid #2E2E2C;outline-offset:2px}
+.cover :focus-visible{outline-color:#F4F2ED}
+@media(max-width:360px){
+.cvtitle{font-size:27px}
+.cvstat b{font-size:17px}
+.cvstat div{padding:7px 6px 8px}
+.q{font-size:17px}
+.final .f1{font-size:17px}
+.cht{font-size:21px}
+.btab span{padding:7px 6px;font-size:11.8px}
+.gloss{grid-template-columns:86px 1fr}
+}
+
+/* ── 데스크톱 ── */
+@media(min-width:768px){
+.app{max-width:770px;padding-left:28px;padding-right:28px}
+.topbar{margin:0 -28px}
+.cover{margin:0 -28px;padding:44px 40px 34px}
+.cvtitle{font-size:44px}
+.cvsub{font-size:15px;max-width:30em}
+.cvstat b{font-size:30px}
+.cvstat span{font-size:12px}
+.ch{margin-top:48px}
+.cht{font-size:29px}
+.q{font-size:24px}
+.p{font-size:16px}
+.pts li{font-size:16px}
+.tline p{font-size:16px}
+.board,.sim,.final{margin-left:-28px;margin-right:-28px}
+.board{padding:26px 40px}
+.bdt{font-size:24px}
+.board .bdt.hand{font-size:30px}
+.sim{padding:24px 34px}
+.final{padding:32px 40px}
+.final .f1{font-size:25px}
+.final .f2{font-size:18px}
+.trap{grid-template-columns:1fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important;animation:none!important}}
+
+/* 18편 읽기 개선: 줄 카드 */
+.rows{margin:12px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.rows .rw{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.rows .rw:first-child{border-top:0}
+.rows .rk{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+.rows .rk small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:var(--sub)}
+.rows .rk .term{white-space:normal}
+.rows .rv{font-size:14.5px;line-height:1.62;font-weight:600;color:var(--body);text-wrap:pretty}
+.rows .rv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.rows .rw.hot .rk{color:#B23A47}
+.rows .rw.hot .rk .term{color:#B23A47}
+.rows.sm{margin:9px 0 2px;padding:0 12px}
+.rows.sm .rw{padding:7px 0;grid-template-columns:96px 1fr}
+.rows.sm .rk,.rows.sm .rv{font-size:13.5px}
+@media(min-width:768px){
+.rows{padding:4px 18px}
+.rows .rw{grid-template-columns:118px 1fr;gap:16px}
+.rows .rv{font-size:15.5px}
+.rows .rk{font-size:15px}}
+@media(max-width:360px){
+.rows{padding:2px 11px}
+.rows .rw{grid-template-columns:80px 1fr;gap:9px}
+.rows .rv{font-size:14px}
+.rows.sm .rw{grid-template-columns:88px 1fr}}
+
+/* ═════ 20편 추가 ═════ */
+/* 표지 글씨 */
+.cvstat span{font-size:11.5px}
+.cvstat em{font-size:12px}
+/* 심화 접기 안 타임라인 */
+.fb .tline{margin:4px 0 4px}
+.fb .tline p{margin:0;font-size:13.5px;line-height:1.58}
+.fb .tline li:last-child p{padding-bottom:0}
+.fb .tline time{font-size:13px}
+/* 계산기 */
+.seg{display:grid;gap:6px;margin:6px 0 0}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:5px 3px;
+  font-size:13.5px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;text-align:center}
+.seg .chip small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--sub)}
+.seg .chip.on{color:#F4F2ED}
+.seg .chip.on small{color:#CFCAC0}
+@media(max-width:360px){
+.seg .chip{font-size:12.5px;padding:5px 2px}
+.seg .chip small{font-size:10.5px}
+}
+.rows .rv b.up{color:var(--up)}
+@media(min-width:768px){
+.trap{grid-template-columns:1fr 1fr}}
+.hand{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive}
+
+/* 내 증권사 카드 */
+.pick{margin:12px 0 0}
+.pchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pchips .chip{min-height:40px;border-radius:10px;padding:5px 2px;font-size:13px;line-height:1.2;word-break:keep-all;text-align:center}
+.pchips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F4F2ED}
+.pick:not(.js) .pchips{display:none}
+.pick.js:not(.all) .bcard{display:none}
+.pick.js:not(.all) .bcard.on{display:block}
+.bcards{display:grid;gap:12px;margin-top:10px}
+.bcard{background:var(--surface-inner);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--green);color:#F4F2ED}
+.bhd b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.bhd span{flex:none;padding:2px 8px;border-radius:999px;border:1px solid rgba(236,234,227,.45);font-size:11px;font-weight:800;color:#DCE6DF;white-space:nowrap}
+.bdl{margin:0;padding:2px 13px}
+.bdl > div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line);align-items:baseline}
+.bdl > div:first-child{border-top:0}
+.bdl dt{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all}
+.bdl dd{margin:0;font-size:14px;line-height:1.58;font-weight:600;color:var(--body);text-wrap:pretty}
+.bdl dd b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.bsrc{margin:0;padding:9px 13px 11px;font-size:12px;line-height:1.6;font-weight:700;color:var(--muted)}
+.bsrc a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+@media(min-width:768px){
+.pchips{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pick.all .bcards,.pick:not(.js) .bcards{grid-template-columns:1fr 1fr;align-items:start}
+.bdl > div{grid-template-columns:104px 1fr}
+.bdl dd{font-size:14.5px}
+}
+
+/* 체크리스트 */
+.cklist{margin:24px 4px 0;background:#FBF3D5;border-radius:6px;padding:13px 12px 10px;box-shadow:0 9px 14px -11px rgba(46,46,44,.45),0 1px 0 rgba(46,46,44,.05);position:relative}
+.cklist::before{content:"";position:absolute;top:-8px;left:50%;width:72px;height:16px;background:rgba(201,186,150,.5);transform:translateX(-50%) rotate(-2deg);border-radius:2px}
+.ckh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.ckh b{font-family:'SnowHand','Gaegu','Nanum Pen Script',cursive;font-size:20px;font-weight:700;color:var(--ink);line-height:1.2}
+.ckh span{font-size:13px;font-weight:800;color:#B23A47;font-variant-numeric:tabular-nums}
+.ckb{appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:start;width:100%;margin:0;padding:8px 4px;border:0;border-top:1px dashed rgba(122,90,52,.35);background:none;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ckb::before{content:"";width:18px;height:18px;margin-top:2px;border:2px solid var(--ink2);border-radius:4px;background:#FFFDF4;box-sizing:border-box}
+.ckb[aria-pressed="true"]::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.4-6.6' fill='none' stroke='%23F4F2ED' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--green)}
+.ckb span{font-size:14px;line-height:1.5;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.ckb span b{color:var(--ink);font-weight:800}
+.ckb[aria-pressed="true"] span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(70,88,77,.5)}
+.ckdone{margin:4px 2px 0;min-height:1.5em;font-size:12.5px;font-weight:800;color:var(--green)}
+.rows .rk b.hand{display:inline-block;min-width:16px;margin-right:3px;font-size:18px;font-weight:700;color:#B23A47;line-height:1;vertical-align:-1px}
+.cvjump{display:block;margin:10px 0 0;padding:10px 12px;border:1px dashed rgba(236,234,227,.55);border-radius:10px;color:#F2E3C4;font-size:13.5px;font-weight:800;text-align:center;text-decoration:none;letter-spacing:-.01em}
+.cvjump:hover{background:rgba(236,234,227,.08)}
+
+/* 3편 · 카드 칩 여섯 개 */
+.pchips{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:768px){
+.pchips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* 5편: 기사 한 줄 읽기 */
+#tsim .seg .chip{min-height:50px}
+#tsim .seg .chip small{white-space:nowrap}
+#tsim .df b{font-size:14px}
+#tsim .df.ok i,#tsim .df.no i{color:inherit;opacity:.85}
+@media(max-width:360px){
+#tsim .df b{font-size:12.5px}
+#tsim .seg .chip small{font-size:10.5px}}
+.nfx{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6;font-weight:700;color:var(--ink2);text-wrap:pretty}
+.nfx b{color:var(--ink);font-weight:800}
+.tline.w2 li{grid-template-columns:74px 1fr}
+#tsim .seg .chip small{white-space:nowrap}
+.bdline{position:relative;margin:12px 0 0;padding:10px 12px;border:1.5px dashed rgba(230,201,143,.55);border-radius:10px;font-size:14.5px;line-height:1.52;font-weight:800;color:#F6F4EE;letter-spacing:-.03em}
+.bdline b{color:var(--chalk-mark)}
+.cmp2 span{text-align:left}
+.rcase{margin:14px 0 0;background:var(--surface-inner);border:1px solid var(--line);border-left:4px solid #B23A47;border-radius:12px;padding:11px 12px 12px}
+.rcase .calc span{text-align:left}
+.btab span small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--chalk2);line-height:1.3}
+#pick .pchips .chip[data-b="all"]{grid-column:1/-1}
+/* 교과서식 표기: 큰 숫자 · 큰 문장 (형광펜 .mk, 빨간 밑줄 .ul은 base.css) */
+.p .num,.note .num{font-size:1.14em;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.pull{margin:22px 0 4px;padding:3px 0 3px 14px;border-left:4px solid #B23A47;font-size:18.5px;line-height:1.5;font-weight:800;color:var(--ink);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.cvtitle span{text-wrap:balance}
+/* 8편 리뷰 반영 */
+#pick .pchips .chip[data-b="all"]{grid-column:auto}
+@media(min-width:768px){
+.trap .ti:last-child:nth-child(odd){grid-column:span 2}}
+.bdl dd,.iflow .df b{min-width:0;overflow-wrap:anywhere}
+.golinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.golinks a{display:block;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-inner);color:var(--ink);text-decoration:none}
+.golinks a:hover,.golinks a:focus-visible{border-color:var(--ink)}
+.golinks b{display:block;font-size:14px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.golinks b::after{content:" ↗";font-weight:600;color:var(--muted)}
+.golinks span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--muted);word-break:keep-all}
+/* 화면 확대(130%)·아주 좁은 폭 */
+.calc span{overflow-wrap:anywhere}
+@media(max-width:300px){
+.cvstat div{padding:7px 5px 8px}
+.calc span{padding:6px 5px;font-size:12px}
+.calc span.l{font-size:11.5px}
+.golinks{grid-template-columns:1fr}
+}
+/* 글자 확대(CSS zoom·OS 글자 크기)에도 칸 안에: 미디어쿼리에 기대지 않음 */
+.cvstat div{container-type:inline-size}
+.cvstat b{font-size:min(22px,26cqi)}
+@media(max-width:360px){
+.cvstat b{font-size:min(17px,26cqi)}}
+@media(min-width:768px){
+.cvstat b{font-size:min(30px,26cqi)}}
+.cvstat span,.cvstat em{overflow-wrap:anywhere}
+.bhd{flex-wrap:wrap;gap:4px 8px}
+.bdl dd .term{white-space:normal}
+.nb{white-space:nowrap}
+.cvstat .nb,html[lang] .cvstat .nb{display:inline;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;overflow-wrap:normal}
+
+/* English-only typographic adjustments; original illustrations, panels, and geometry preserved. */
+html[lang="en"] body{font-family:Inter,"Segoe UI",Arial,"Liberation Sans",sans-serif;letter-spacing:0;word-break:normal;line-break:auto}
+html[lang="en"] .hand,html[lang="en"] .board .bdt.hand{font-family:"Comic Sans MS","Comic Neue","Segoe Print","Liberation Sans",cursive;letter-spacing:0}
+html[lang="en"] .cvtitle,html[lang="en"] .cht,html[lang="en"] .q{letter-spacing:-.028em}
+html[lang="en"] .cvstat b{font-size:clamp(15px,4vw,22px);letter-spacing:-.028em;white-space:normal;overflow-wrap:normal}
+html[lang="en"] .cvstat span{font-size:10.5px}
+html[lang="en"] .cvstat em{font-size:10.5px}
+html[lang="en"] .rows .rk,html[lang="en"] .rows .rv{overflow-wrap:break-word}
+html[lang="en"] .tline time{font-size:12.5px}
+html[lang="en"] .tline li{grid-template-columns:58px 1fr}
+html[lang="en"] .opt{overflow-wrap:break-word}
+@media(max-width:360px){
+html[lang="en"] .cvstat div{padding:7px 5px}
+html[lang="en"] .cvstat b{font-size:15px}
+html[lang="en"] .cvstat span{font-size:9.5px}
+html[lang="en"] .cvstat em{font-size:9.5px}}
+@media(min-width:768px){
+html[lang="en"] .cvstat b{font-size:28px}
+html[lang="en"] .cvstat span{font-size:12px}}
+html[lang="en"] [lang="ko"]{word-break:keep-all}
+html[lang="en"] .rows .rv b.up{white-space:nowrap}
+.rows .rv b.up{color:var(--up)}
+html[lang="en"] .rows .rw{grid-template-columns:96px 1fr}
+@media(min-width:768px){
+html[lang="en"] .rows .rw{grid-template-columns:128px 1fr}}
+@media(max-width:360px){
+html[lang="en"] .rows .rw{grid-template-columns:84px 1fr}}
+html[lang="en"] .ckh b{font-family:"Comic Sans MS","Comic Neue","Segoe Print","Liberation Sans",cursive;font-size:16px}
+html[lang="en"] .pchips .chip{font-size:12px}
+html[lang="en"] .bhd{flex-wrap:wrap;gap:4px 8px}
+html[lang="en"] .bhd b{font-size:15px}
+html[lang="en"] .bdl > div{grid-template-columns:82px 1fr}
+html[lang="en"] .bdl dt,html[lang="en"] .bdl dd{word-break:normal;overflow-wrap:break-word}
+html[lang="en"] .board .bdt.hand{font-size:21px}
+html[lang="en"] .seg .chip{font-size:12px}
+html[lang="en"] .seg .chip small{font-size:10px}
+html[lang="en"] .rows .rk b.hand{font-size:15px}
+@media(min-width:768px){
+html[lang="en"] .bdl > div{grid-template-columns:110px 1fr}
+html[lang="en"] .board .bdt.hand{font-size:26px}}
+html[lang="en"] .tline.w2 li{grid-template-columns:76px 1fr}
+html[lang="en"] .tline.w2 time{font-size:12px}
+html[lang="en"] .gloss dd,html[lang="en"] .bdl dd{overflow-wrap:anywhere}
+/* 확대에도 칸 안에(국문과 같은 컨테이너 기준) */
+html[lang="en"] .cvstat b{font-size:min(clamp(15px,4vw,22px),26cqi)}
+@media(max-width:360px){
+html[lang="en"] .cvstat b{font-size:min(15px,26cqi)}}
+@media(min-width:768px){
+html[lang="en"] .cvstat b{font-size:min(28px,26cqi)}}
+html[lang="en"] .bhd span{white-space:normal;flex:0 1 auto;min-width:0}
+</style>
+</head>
+<body>
+<div class="app">
+<span id="top"></span>
+<svg class="sdefs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="chalk" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#B23A47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <div class="tbin">
+    <span class="brand"><i>Data Guide</i> · Part 8</span>
+    <span class="ep" aria-hidden="true">08</span>
+  </div>
+  <div class="prog"><i id="pg"></i></div>
+</header>
+
+<main>
+<!-- ══════ Cover ══════ -->
+<div class="cover">
+  <span class="cvkick">Finding Market Data <b>08</b></span>
+  <time class="cvdate" datetime="2026-12-22">Dec.&nbsp;22, 2026 · Market Basics</time>
+  <h1 class="cvtitle">Where to Find the KOSPI's P/E <span>and How to Compare Reported and Forward P/Es</span></h1>
+  <p class="cvsub">Mid-December stories: "KOSPI forward P/E <span class="nb">3.47x</span>."<br/>Korea Exchange statistics: <span class="nb">9.54x</span> at the end of October.<br/>Both are the KOSPI's P/E.</p>
+  <div class="cvstat">
+    <div><span>Exchange data · <span class="nb">end-Sept.</span></span><b>11.40x</b><em>divided by reported earnings</em></div>
+    <div class="hot"><span>FnGuide forward · around <span class="nb">end-Sept.</span></span><b>5.38x</b><em>divided by 12-month forecasts</em></div>
+    <div><span>Forward in the news · <span class="nb">Dec. 14</span></span><b>3.47x</b><em>KOSIS month-end example: Oct. <span class="nb">9.54x</span></em></div>
+  </div>
+  <div class="cvmotif">
+    <svg viewBox="0 0 320 150" role="img" aria-label="Chalkboard drawing. The P/E splits in two depending on which earnings divide the price. Left: price over past earnings, the exchange's P/E. Right: price over the 12-month forecast, the forward P/E. Below, it says both are the KOSPI's P/E, and a character asks which one is right">
+      <text class="hand" x="6" y="16" font-size="12.5" fill="rgba(236,234,227,.78)">Which earnings go into the P/E?</text>
+      <g filter="url(#chalk)" stroke-linejoin="round">
+        <rect x="6" y="26" width="148" height="82" rx="6" fill="rgba(168,198,180,.20)" stroke="rgba(236,234,227,.85)" stroke-width="1.4"/>
+        <rect x="166" y="26" width="148" height="82" rx="6" fill="rgba(233,169,174,.14)" stroke="rgba(236,234,227,.85)" stroke-width="1.4"/>
+        <path d="M36 56 H124 M196 56 H284" stroke="rgba(236,234,227,.85)" stroke-width="1.4"/>
+      </g>
+      <g class="hand" text-anchor="middle">
+        <text x="80" y="49" font-size="13.5" fill="rgba(236,234,227,.9)">Price</text>
+        <text x="80" y="75" font-size="12.5" fill="rgba(236,234,227,.9)">Past earnings</text>
+        <text x="80" y="99" font-size="13.5" fill="#CFE0D5">Exchange P/E</text>
+        <text x="240" y="49" font-size="13.5" fill="rgba(236,234,227,.9)">Price</text>
+        <text x="240" y="75" font-size="12" fill="rgba(236,234,227,.9)">12-month forecast</text>
+        <text x="240" y="99" font-size="13.5" fill="#F4D5D8">Forward P/E</text>
+      </g>
+      <text class="hand" x="8" y="128" font-size="11.5" fill="#F2E3C4">Both are</text>
+      <text class="hand" x="8" y="144" font-size="11.5" fill="#F2E3C4">the KOSPI's P/E</text>
+      <g filter="url(#chalk)"><path d="M144 116 H236 Q242 116 242 122 V138 Q242 144 236 144 H144 Q138 144 138 138 V122 Q138 116 144 116 Z M242 128 L252 131 L242 134" fill="rgba(236,234,227,.10)" stroke="rgba(236,234,227,.85)" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <text class="hand" x="190" y="135" font-size="11" fill="rgba(236,234,227,.95)" text-anchor="middle">Which is right?</text>
+      <g transform="translate(262 108) scale(0.62)"><g filter="url(#rough)"><path d="M8 30 Q20 24 32 30 L35 54 Q20 60 5 54 Z" fill="#CFE0D5" stroke="#2E2E2C" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="16" r="12.5" fill="#FBF8F1" stroke="#2E2E2C" stroke-width="1.8"/></g><ellipse cx="12.5" cy="19.5" rx="2.6" ry="1.6" fill="#E9A9AE" opacity=".75"/><ellipse cx="27.5" cy="19.5" rx="2.6" ry="1.6" fill="#E9A9AE" opacity=".75"/><circle cx="16" cy="14.5" r="1.7" fill="#2E2E2C"/><circle cx="24" cy="14.5" r="1.7" fill="#2E2E2C"/><path d="M17 22 Q20 24 23 22" fill="none" stroke="#2E2E2C" stroke-width="1.4" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <div class="cvidx">
+    <a href="#p1"><b>01</b>Two P/Es</a>
+    <a href="#p2"><b>02</b>Where to look</a>
+    <a href="#p3"><b>03</b>Reading the news</a>
+  </div>
+  <a class="cvjump" href="#tsim">Jump to reading a headline <span aria-hidden="true">→</span></a>
+  <p class="cvtime">All times KST · About 10 minutes · 1 quiz · 1 thing to try</p>
+</div>
+
+<div class="tldr">
+  <div class="tlh"><b class="hand">Short on time?</b><span>Three-line summary</span></div>
+  <ul class="pts">
+    <li>The price-to-earnings ratio (P/E, often written PER in Korean sources) is the share price divided by earnings per share. <span class="mk">The exchange's P/E divides by earnings already reported; the forward P/E divides by forecasts for the next 12 months.</span> To compare real numbers, the dates, the stocks included and the method also have to match.</li>
+    <li>Exchange P/Es are on the KRX Data Marketplace (sign-in through Dec. 24; KRX says none from Dec. 25) and in <b>KOSIS month-end statistics</b> (no sign-in); P/Es for single stocks are on <b>KIND</b>. Forward P/Es are analyst estimates gathered by data providers, each in its own way, and they appear in broker reports and news stories.</li>
+    <li>At the same price, higher earnings forecasts mean a lower forward P/E. In the second half of 2026, forecasts rose while the KOSPI fell, and in one tally the forward P/E dropped into the 3s.</li>
+  </ul>
+  <p class="tiphint">Tap a dotted-underlined term to see what it means. <span class="mk">Highlighter</span> marks a rule to remember; a <span class="ul">red underline</span> marks a common misreading.</p>
+</div>
+
+<!-- ══════ Chapter 1 ══════ -->
+<div class="ch" id="p1">
+  <div class="chtop"><span class="chn">01</span><span class="chk">The case</span></div>
+  <h2 class="cht">3.47x and 9.54x,<br/>both the KOSPI's P/E</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">On Dec. 16, the Korean outlet Etoday put the 12-month forward P/E of the KOSPI, South Korea's main stock index, at 3.47x as of Dec. 14. The same story put the average since 2001 at 9.41x. Yet Korea Exchange statistics on KOSIS, Korea's national statistics portal, show a KOSPI P/E of 9.54x at the end of October.</p>
+<p class="q">So is the KOSPI a 3x market or a 9x market?</p>
+<p class="p">The dates differ first. 3.47x is from Dec. 14, 9.54x from the end of October. So put the figures from around the end of September side by side.</p>
+
+<figure class="doodle">
+  <svg viewBox="0 0 320 112" role="img" aria-label="Two bars for KOSPI P/Es around end-September. The Korea Exchange figure on reported earnings is 11.40x; FnGuide's forward P/E on 12-month forecasts is 5.38x">
+    <text class="hand" x="12" y="16" font-size="12.5" fill="#2E2E2C">Around end-September, two KOSPI P/Es</text>
+    <g class="hand" font-size="12" fill="#2E2E2C"><text x="12" y="44">Exchange</text><text x="12" y="88">Forward</text></g>
+    <g class="hand" font-size="10.5" fill="#8A867E"><text x="12" y="58">reported earnings</text><text x="12" y="102">12-month forecasts</text></g>
+    <g filter="url(#rough)" stroke="#2E2E2C" stroke-width="1.2" stroke-linejoin="round">
+      <rect x="124" y="32" width="176" height="16" rx="3" fill="#2F3C34"/>
+      <rect x="124" y="76" width="83" height="16" rx="3" fill="#E9A9AE"/>
+    </g>
+    <g class="hand" font-size="12">
+      <text x="292" y="45" text-anchor="end" fill="#FBF8F1">11.40x</text>
+      <text x="215" y="89" fill="#B23A47">5.38x</text>
+    </g>
+  </svg>
+  <figcaption>Exchange figure: KOSIS table "Price Earning Ratio(PER) of KOSPI," end of September. Forward figure: FnGuide tally (Korea Economic Daily, Oct. 2; the exact calculation date isn't in the story). Whether the two use the same stocks and method hasn't been confirmed either.</figcaption>
+</figure>
+
+<p class="note">That the two values differ doesn't, by itself, make either one wrong. One uses reported earnings; the other uses forecasts. The date, coverage and method can differ too.</p>
+
+<h3 class="hd">Which period's earnings?</h3>
+<p class="p">P/E shows how many times a year's earnings per share (EPS) the share price is. That the denominator is net income is covered in <a class="ilink" href="https://snowshagal.com/reports/en/basics-15-net-income_EN">The Language of Markets, Part&nbsp;15</a>. The exchange's P/E and the forward P/E differ first in <span class="mk">the period of the earnings</span>.</p>
+<div class="calc cmp2" style="grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);margin-top:10px">
+  <span class="h"></span><span class="h">Exchange P/E</span><span class="h">Forward P/E</span>
+  <span class="l">Earnings used</span><span>Already reported<small>past earnings</small></span><span>Next 12 months' forecast<small>analyst consensus</small></span>
+  <span class="l">Calculated by</span><span>Korea Exchange</span><span>Data firms such as FnGuide, brokers</span>
+  <span class="l">Changes when</span><span>New results are added</span><span>Forecasts are revised, and months pass</span>
+  <span class="l e">Published</span><span class="e">KRX screens, KOSIS</span><span class="e hot">Broker reports, news</span>
+</div>
+
+<div class="board">
+  <div class="bdk">Whiteboard · a stock priced at ₩100</div>
+  <p class="bdt hand">Same share price, different earnings</p>
+  <div class="btab" style="grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr))">
+    <span class="h l">Hypothetical</span><span class="h">EPS</span><span class="h">P/E</span>
+    <span class="l">Past 12 months, reported</span><span>₩10</span><span class="hi">10x</span>
+    <span class="l">Forecast: up 20%</span><span>₩12</span><span class="hi">8.3x</span>
+    <span class="l">Forecast: doubles</span><span>₩20</span><span class="hi">5x</span>
+    <span class="l e">Forecast: triples</span><span class="e">₩30</span><span class="e hi">3.3x</span>
+  </div>
+  <div class="bdline">The bigger the expected growth, the further the forward P/E falls below the P/E on reported earnings. Whether the forecast comes true isn't part of this arithmetic.</div>
+</div>
+
+<p class="p">The exchange's denominator moves too. Guess first.</p>
+
+<div class="pop" id="quiz1">
+  <div class="poph"><b>Quiz · Guess first</b><span class="vb">Real numbers</span></div>
+  <div class="popb">
+    <p class="popq">At the end of May and the end of June, the KOSPI stood at 8,476.15 and 8,476.48, almost unchanged. Yet the exchange's KOSPI P/E fell from 32.28x to 23.06x. If you treat the index's move as the numerator's move, June's denominator works out to how many times May's?</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0">① About the same</button>
+      <button class="opt" type="button" data-ok="1">② About 1.40 times</button>
+      <button class="opt" type="button" data-ok="0">③ About 0.71 times</button>
+    </div>
+    <div class="popans" hidden>
+      <span class="verdict" tabindex="-1">The answer is ②</span>
+      <p class="popnote">(8,476.48 ÷ 8,476.15) × (32.28 ÷ 23.06) ≈ <b>1.40</b> (calculated). With the index standing in for the numerator, the implied denominator is about 1.40 times May's. <span class="ul">In the month the P/E fell, the KOSPI itself barely moved.</span></p>
+      <p class="popnote">This is an approximation: nothing guarantees that the market value of the stocks in the P/E moved exactly with the index. Don't read it as company net income rising 40%.</p>
+    </div>
+  </div>
+</div>
+
+<h3 class="hd">When prices and forecasts move in opposite directions</h3>
+<p class="p">If the price and the stocks stay the same, a larger earnings forecast pushes the forward P/E down. From June 22, the KOSPI's peak, to Dec. 11, the KOSPI fell 44.4%, while the KOSPI's 12-month forward <span class="term">net income forecast<span class="tip">Net income expected over the next 12 months, gathered from analysts' forecasts.</span></span> in FnGuide data rose 37.9% to ₩1,197 trillion (Shinyoung Securities tally).</p>
+
+<figure class="doodle">
+  <svg viewBox="0 0 320 150" role="img" aria-label="Two pairs of bars with June 22 set to 100. On Dec. 11 the KOSPI is 55.6 and the 12-month forward net income forecast 137.9. Used as proxies for numerator and denominator, the illustrative ratio is about 0.40">
+    <text class="hand" x="12" y="16" font-size="12.5" fill="#2E2E2C">June 22 = 100, as of Dec. 11</text>
+    <g class="hand" font-size="11.5" fill="#53514C">
+      <text x="12" y="40">KOSPI</text><text x="12" y="54" font-size="10.5" fill="#8A867E">numerator side</text>
+      <text x="12" y="98">Fwd. earnings</text><text x="12" y="112" font-size="10.5" fill="#8A867E">denominator side</text>
+    </g>
+    <g filter="url(#rough)" stroke="#2E2E2C" stroke-width="1.2" stroke-linejoin="round">
+      <rect x="124" y="28" width="128" height="12" rx="3" fill="#DCE3DD"/>
+      <rect x="124" y="46" width="71" height="12" rx="3" fill="#2F3C34"/>
+      <rect x="124" y="86" width="128" height="12" rx="3" fill="#F4D5D8"/>
+      <rect x="124" y="104" width="176" height="12" rx="3" fill="#B23A47"/>
+    </g>
+    <g class="hand" font-size="11" fill="#2E2E2C">
+      <text x="258" y="38">100</text>
+      <text x="201" y="56">55.6</text>
+      <text x="258" y="96">100</text>
+      <text x="294" y="114" text-anchor="end" fill="#FBF8F1">137.9</text>
+    </g>
+    <text class="hand" x="160" y="140" font-size="11.5" fill="#2F3C34" text-anchor="middle">Illustrative ratio: about 0.40</text>
+  </svg>
+  <figcaption>Source: Shinyoung Securities, FnGuide (as of Dec. 11; the same figures appear in an Etoday story on Dec. 16). June 22 set to 100; KOSPI close 55.6, 12-month forward net income forecast 137.9 (calculated).</figcaption>
+</figure>
+
+<p class="p">If the two figures are used as proxies for the numerator and denominator, the implied multiple is about 40% of its June 22 level (calculated). This is an illustration, not a measured change in the KOSPI's forward P/E; the index and the forecast may not cover the same stocks.</p>
+<p class="p">A separate Daishin Securities analysis used annual operating profit rather than 12-month forward net income. Across the 204 KOSPI companies with FnGuide forecasts that it covered, semiconductors accounted for <span class="num">94.85%</span> of the projected increase from 2026 to 2027.</p>
+<p class="p">Change only the stocks covered, on the same day in the same report, and the forward P/E changes. These are Nov. 5 figures from Mirae Asset Securities' 2027 outlook, built on FnGuide data.</p>
+<div class="calc" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
+  <span class="h">KOSPI, headline figure</span><span class="h">KOSPI without Samsung Electronics, SK&nbsp;hynix</span>
+  <span class="e">3.8x<small>Nov. 5 · 12-month forward</small></span><span class="e hot">6.2x<small>same day · same report</small></span>
+</div>
+<p class="note">In this report, taking out the two stocks lifted 3.8x to 6.2x. Don't read the whole index's 3.8x as the level of the other stocks.</p>
+
+<p class="pull">3.47x and 9.54x differ in both date and earnings basis. Don't read the gap as how cheap or expensive the market is.</p>
+
+<!-- ══════ Chapter 2 ══════ -->
+<div class="ch" id="p2">
+  <div class="chtop"><span class="chn">02</span><span class="chk">Where</span></div>
+  <h2 class="cht">Exchange P/Es sit in statistics screens,<br/>forward P/Es in reports</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">P/Es based on reported earnings are in Korea Exchange statistics, and single-stock P/Es on KIND. The forward P/E isn't an official statistic published the same way every day. Data providers and brokers compute it from the analyst forecasts they collect, each in its own way, and it appears in reports and news stories. Tap a chip, or tap "All."</p>
+<div class="golinks">
+  <a href="https://kosis.kr/statHtml/statHtml.do?orgId=343&amp;tblId=DT_343_2010_S0033&amp;language=en" target="_blank" rel="noopener"><b>KOSIS KOSPI P/E table</b><span>Exchange data · no sign-in</span></a>
+  <a href="https://img.securities.miraeasset.com/ezrlink/report/156/20261109173913877_ko.pdf#page=13" target="_blank" rel="noopener"><b>A report with a forward P/E</b><span>Mirae Asset · p.&nbsp;13 (Korean)</span></a>
+</div>
+
+<div class="pick" id="pick">
+  <div class="pchips" role="group" aria-label="Choose where to look">
+    <button class="chip" type="button" data-b="ckrx" aria-pressed="true">KRX screen</button>
+    <button class="chip" type="button" data-b="ckos" aria-pressed="false">KOSIS</button>
+    <button class="chip" type="button" data-b="ckind" aria-pressed="false">KIND stocks</button>
+    <button class="chip" type="button" data-b="cfwd" aria-pressed="false">Forward P/E</button>
+    <button class="chip" type="button" data-b="cglb" aria-pressed="false">Other countries</button>
+    <button class="chip" type="button" data-b="all" aria-pressed="false">All</button>
+  </div>
+  <div class="bcards">
+
+    <section class="bcard on" data-b="ckrx" aria-label="KRX Data Marketplace">
+      <div class="bhd"><b>KRX Data Marketplace</b><span>Index P/E · no sign-in from Dec. 25</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>Korea Exchange's <a class="ilink" href="https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=en" target="_blank" rel="noopener">Data Marketplace</a> › Basic Data › Index › Stock index › PER/PBR/Dividend yield. For single stocks: Basic Data › Stock › Details › PER/PBR/Dividend yield</dd></div>
+        <div><dt>Read</dt><dd>P/E, P/B and dividend yield by index, such as the KOSPI and KOSPI 200</dd></div>
+        <div><dt>Basis</dt><dd>KIND's note says the Data Marketplace's <b>stock indicators</b> reflect the latest annual report once a year and use real-time prices. We could not verify the index P/E methodology or update schedule for this guide</dd></div>
+        <div><dt>Watch</dt><dd>KRX requires sign-in to view statistics through Dec. 24. KRX says that from Dec. 25, statistics pages will no longer require sign-up or login; buying data products still will. Check the as-of date shown on the screen</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://engkind.krx.co.kr/valueup/invstindicsectors.do?method=valueupInvstIndicRankIndMain" target="_blank" rel="noopener">KIND investment indicator notes</a> · Data Marketplace menus and <a href="https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=en" target="_blank" rel="noopener">membership notice</a>, checked Dec.&nbsp;21</p>
+    </section>
+
+    <section class="bcard" data-b="ckos" aria-label="KOSIS month-end statistics">
+      <div class="bhd"><b>KOSIS month-end</b><span>Exchange data · no sign-in</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>The KOSIS table <a class="ilink" href="https://kosis.kr/statHtml/statHtml.do?orgId=343&amp;tblId=DT_343_2010_S0033&amp;language=en" target="_blank" rel="noopener">"Price Earning Ratio(PER) of KOSPI"</a>. In the Korean menu: Finance › Securities and derivatives market statistics › Index › KOSPI series (<span lang="ko">금융 › 증권·파생상품시장통계 › 지수 › KOSPI시리즈</span>). The data come from the Korea Exchange</dd></div>
+        <div><dt>Read</dt><dd>Month-end P/Es for the KOSPI, KOSPI 200, 100 and 50, manufacturing, and large, mid and small caps, from January 2004</dd></div>
+        <div><dt>When</dt><dd>On Dec. 21 it ran <b>through October</b> (updated Nov. 23). When November's figure will appear isn't in public data</dd></div>
+        <div><dt>Watch</dt><dd>The footnotes say losses (negative values) are included, and stocks with a disclaimer or adverse audit opinion, an unfiled annual report, or administrative designation are left out. Month-end only, so moves within a month don't show</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://kosis.kr/statHtml/statHtml.do?orgId=343&amp;tblId=DT_343_2010_S0033&amp;language=en" target="_blank" rel="noopener">KOSIS table</a> and footnotes, checked Dec.&nbsp;21</p>
+    </section>
+
+    <section class="bcard" data-b="ckind" aria-label="KIND stock P/Es">
+      <div class="bhd"><b>KIND stock P/Es</b><span>FnGuide data · 4 times a year</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>Korea Exchange's disclosure site <a class="ilink" href="https://engkind.krx.co.kr/valueup/invstindicsectors.do?method=valueupInvstIndicRankIndMain" target="_blank" rel="noopener">KIND</a> › Corporate Value-up › Investment Indicators › Investment Indicators Display by Sectors, Investment Indicators Status by Stocks</dd></div>
+        <div><dt>Read</dt><dd>Ranks single stocks' P/Es within each GICS sector, with five-year averages and fiscal-year-end values</dd></div>
+        <div><dt>Basis</dt><dd>EPS is the last four quarters' <span class="term">net income attributable to owners<span class="tip">Consolidated net income minus the part attributable to minority shareholders of subsidiaries.</span></span> divided by the weighted-average number of shares outstanding over that time. The price is the <span class="mk">quarter-end close</span>. For companies with a December year-end, values usually change in May (annual report), June (Q1), September (half-year) and December (Q3)</dd></div>
+        <div><dt>Watch</dt><dd>It uses quarter-end prices, so today's price isn't in it. Negative values show as "unable to calculate." KIND itself notes that its basis differs from the Data Marketplace indicators</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://engkind.krx.co.kr/valueup/invstindicsectors.do?method=valueupInvstIndicRankIndMain" target="_blank" rel="noopener">KIND notes</a> · <a href="https://kind.krx.co.kr/external/dst/guidebook/Investment_Indicators_KOR.pdf" target="_blank" rel="noopener">calculation guide</a> (Korean PDF), checked Dec.&nbsp;21</p>
+    </section>
+
+    <section class="bcard" data-b="cfwd" aria-label="Forward P/E">
+      <div class="bhd"><b>Forward P/E</b><span>Analyst estimates · varies by provider</span></div>
+      <dl class="bdl">
+        <div><dt>Where</dt><dd>Market and strategy reports from brokers' research teams, and news stories. Charts in reports carry a source line such as "Source: FnGuide"</dd></div>
+        <div><dt>Also called</dt><dd>"12-month forward P/E," "12MF PER," "PER (Fwd. 12M)"</dd></div>
+        <div><dt>Basis</dt><dd>Which stocks go into the <span class="term">consensus<span class="tip">The average of earnings forecasts from several brokers' analysts.</span></span> differs by data provider and screen. Kiwoom Securities' [1702] screen covers stocks with views from three or more brokers in the last three months</dd></div>
+        <div><dt>Watch</dt><dd>Coverage and calculation methods vary by provider and aren't always disclosed. <span class="ul">Don't compare figures unless you can match their basis</span></dd></div>
+      </dl>
+      <p class="bsrc">Source · Kiwoom help <a href="https://download.kiwoom.com/hero4_help_new/1702.htm" target="_blank" rel="noopener">[1702] consensus</a> (Korean) · <a href="https://bbn.kiwoom.com/rfQE238.pdf" target="_blank" rel="noopener">Kiwoom report</a> Nov.&nbsp;6, 2025</p>
+    </section>
+
+    <section class="bcard" data-b="cglb" aria-label="Comparing countries">
+      <div class="bhd"><b>Comparing countries</b><span>within one tally</span></div>
+      <dl class="bdl">
+        <div><dt>Forward</dt><dd>Mirae Asset Securities' 12-month forward P/Es on MSCI country indexes: Korea 3.2x, U.S. 17.7x, Japan 13.9x, China 9.3x (reported Dec.&nbsp;16)</dd></div>
+        <div><dt>Reported</dt><dd>In the Korea Exchange's May 2025 comparison of its main board with overseas markets, on 2024 results, the KOSPI 200's P/E was 11.0x, developed markets' 21.3x and emerging markets' 15.2x</dd></div>
+        <div><dt>Watch</dt><dd>The MSCI Korea index, the KOSPI and the KOSPI 200 hold different stocks. A 2026 version of the exchange's comparison isn't in public data</dd></div>
+      </dl>
+      <p class="bsrc">Source · <a href="https://www.etoday.co.kr/news/view/2661047" target="_blank" rel="noopener">Etoday</a> Dec.&nbsp;16 · <a href="https://biz.newdaily.co.kr/site/data/html/2025/05/07/2025050700374.amp.html" target="_blank" rel="noopener">NewDaily</a> May&nbsp;7, 2025 (Korean)</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="rcase">
+  <div class="figh"><b>Reading KOSIS line by line</b><span>KOSPI · 2026 month-ends</span></div>
+  <div class="calc" style="grid-template-columns:auto repeat(3,minmax(0,1fr))">
+    <span class="h"></span><span class="h">KOSPI</span><span class="h">Exchange P/E</span><span class="h">Implied denominator vs. prior month</span>
+    <span class="l">May</span><span>8,476.15</span><span>32.28x</span><span>—</span>
+    <span class="l">June</span><span>8,476.48</span><span>23.06x</span><span class="hot">×1.400</span>
+    <span class="l">July</span><span>6,595.45</span><span>18.03x</span><span>×0.995</span>
+    <span class="l">Aug.</span><span>6,820.02</span><span>18.64x</span><span>×1.000</span>
+    <span class="l">Sept.</span><span>6,838.04</span><span>11.40x</span><span class="hot">×1.639</span>
+    <span class="l e">Oct.</span><span class="e">5,730.74</span><span class="e">9.54x</span><span class="e">×1.001</span>
+  </div>
+  <p class="nfx">The last column is an approximation: the change in the denominator from the month before, using the index in place of the numerator. In July, August and October it came out near 1; in <b>June and September</b> it jumped (calculated). Don't read these as company earnings growth.</p>
+</div>
+
+<!-- ══════ Chapter 3 ══════ -->
+<div class="ch" id="p3">
+  <div class="chtop"><span class="chn">03</span><span class="chk">Practice</span></div>
+  <h2 class="cht">Forward or reported, who calculated it,<br/>as of when</h2>
+  <div class="chrule"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+</div>
+
+<p class="p lead">Back to the two opening numbers. 3.47x is a Dec. 14 forward P/E credited to "the financial investment industry"; 9.54x is the Korea Exchange's end-of-October P/E on reported earnings. The dates, the denominators and the <span class="term">data providers<span class="tip">Firms that gather the numbers and publish the result: data firms, brokers, or wire services such as Bloomberg.</span></span> all differ.</p>
+
+<h3 class="hd">Forward P/Es in different stories</h3>
+<ol class="tline w2">
+  <li><time>End-2025</time><p>10.72x · FnGuide</p></li>
+  <li><time>Apr. 14</time><p>7.63x · FnGuide</p></li>
+  <li><time>June 19</time><p>8.5x · "financial investment industry." The KOSPI peaked three days later, on the 22nd.</p></li>
+  <li><time>July 9</time><p>6.35x · Bloomberg</p></li>
+  <li><time>Around<br/>end-Sept.</time><p>5.38x · FnGuide. Reported Oct. 2; the calculation date isn't in the story</p></li>
+  <li><time>Nov. 4</time><p>3.99x · Meritz Securities, at the close</p></li>
+  <li class="hot"><time>Dec. 14</time><p>3.47x · "financial investment industry"</p></li>
+</ol>
+<p class="p">The figures in the stories mostly fell, but they don't form a single, consistently calculated time series. Don't measure the exact decline from this list. <span class="mk">Even figures from the same period split by index and by data provider.</span> The same Dec. 16 article cited 3.47x for the KOSPI and 3.2x for the MSCI Korea Index, the latter from Mirae Asset Securities.</p>
+
+<div class="sim" id="tsim">
+  <div class="simhd"><b>Reading a headline</b><span>practice with real story summaries</span></div>
+  <p class="simp">Pick a story summary to see what to check first.</p>
+  <p class="ddlb">Story to check</p>
+  <div class="seg s2" role="group" aria-label="Choose a story">
+    <button class="chip on" type="button" data-d="c1" aria-pressed="true">KOSPI forward P/E 3.47x<small>Dec. 16 story</small></button>
+    <button class="chip" type="button" data-d="c2" aria-pressed="false">Forward P/E 3.99x, Nov. 4 close<small>Nov. 6 story</small></button>
+    <button class="chip" type="button" data-d="c3" aria-pressed="false">Without Samsung, SK&nbsp;hynix: 21.71x<small>June story</small></button>
+    <button class="chip" type="button" data-d="c4" aria-pressed="false">MSCI Korea 3.2x, U.S. 17.7x<small>Dec. 16 story</small></button>
+  </div>
+  <div class="iflow">
+    <div class="df ok" id="ts1"><i>As of</i><b>Dec. 14 (Mon.)</b></div>
+    <div class="df" id="ts2"><i>Measure · scope</i><b>Forward P/E · KOSPI</b></div>
+    <div class="df no" id="ts3"><i>Provider</i><b>"The industry"</b></div>
+  </div>
+  <p class="simmsg" id="tmsg" aria-live="polite">The data provider is named only as "the financial investment industry." The story also gives an average of 9.41x since 2001 but doesn't say it was tallied the same way as 3.47x. To compare with an average, find a series from the same provider on the same basis.</p>
+  <p class="simfoot">Stories: Etoday (Dec.&nbsp;16, Nov.&nbsp;6), NewDaily (June). Button text summarizes each story and may differ from the actual headline.</p>
+</div>
+
+<div class="trapwrap">
+  <div class="traphd"><b>Common misreadings</b><i>five lines that sound right but aren't</i></div>
+  <div class="trap">
+    <div class="ti">
+      <div class="tk">Misreading 01</div>
+      <div class="tx"><span>"The exchange's P/E uses today's price every day"</span></div>
+      <div class="to">KOSIS uses <b>month-end</b> prices and KIND <b>quarter-end</b> prices. In KIND's notes, the indicators on real-time prices are the Data Marketplace's stock indicators.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 02</div>
+      <div class="tx"><span>"The lower the forward P/E, the cheaper"</span></div>
+      <div class="to">A forward P/E assumes <b>the forecast comes true</b>. A Shinhan Securities analyst noted in October that a low P/E is hard to read straight away as undervaluation.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 03</div>
+      <div class="tx"><span>"A forward P/E is a fixed number"</span></div>
+      <div class="to">Its denominator is a forecast, so it changes at the same price <b>whenever analysts revise</b> their estimates.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 04</div>
+      <div class="tx"><span>"Historical averages are the same everywhere"</span></div>
+      <div class="to">Etoday used 9.41x since 2001, the Korea Economic Daily a 10-year average of 10.25x, and Mirae Asset drew a 10-year average line at 10.2x on its whole-KOSPI chart. Check <b>the period and the data provider</b> of an average too.</div>
+    </div>
+    <div class="ti">
+      <div class="tk">Misreading 05</div>
+      <div class="tx"><span>"If the price stays put, so does the forward P/E"</span></div>
+      <div class="to">The 12-month window rolls forward with the calendar. In November 2025, Kiwoom Securities estimated that even with prices unchanged, later forecasts entering the window would take the KOSPI forward P/E from <b>10.5x in early December to 10.2x in early January</b>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cklist" id="cklist">
+  <div class="ckh"><b class="hand">Five boxes for P/E stories</b><span id="ckn" role="status">0/5</span></div>
+  <button class="ckb" type="button" aria-pressed="false"><span>Checked whether it's <b>forward (forecast)</b> or on reported earnings</span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>Found <b>who tallied it</b>: the exchange, FnGuide, a broker, Bloomberg</span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>Saw <b>the as-of date</b>, and whether it's a close or intraday</span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>Checked the index (KOSPI, KOSPI 200, MSCI Korea) and whether <b>any stocks are left out</b></span></button>
+  <button class="ckb" type="button" aria-pressed="false"><span>Compared with averages only on <b>the same provider's same basis</b></span></button>
+  <p class="ckdone" id="ckdone" aria-live="polite"></p>
+</div>
+
+<div class="foldwrap more">
+<details class="fold">
+  <summary><span><em>Go deeper</em>Forward P/B, and the "Korea discount"</span></summary>
+  <div class="fb">
+    <p><span class="term">P/B<span class="tip">Price divided by book value per share.</span></span> compares the price with book value. A Meritz Securities analyst explained in early November that forward P/B, being based on equity, <b>moves less with earnings estimates</b>. That is why stories often run P/E and P/B together.</p>
+    <p>As of Dec. 14, the KOSPI's forward P/B was 0.93x (Etoday). KOSIS also carries an exchange series for the KOSPI's month-end P/B.</p>
+    <p>Readers outside Korea often meet these numbers under the "Korea discount" label. For that comparison, put countries side by side with one provider's numbers made the same way, such as the MSCI-based figures above, and look at P/B as well.</p>
+  </div>
+</details>
+</div>
+
+<h3 class="hd">More in Snowshagal</h3>
+<div class="rows sm">
+  <div class="rw"><span class="rk">Forward vs. trailing P/E</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/Market_Language_Ep4_Why_a_Good_Company_Isnt_Always_a_Good_Stock">The Language of Markets, Ep.&nbsp;4: A Good Company Isn't Always a Good Stock</a></span></div>
+  <div class="rw"><span class="rk">The denominator</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/basics-15-net-income_EN">The Language of Markets, Part&nbsp;15: Operating profit: KRW 83tn. Why is net income only KRW 40tn?</a></span></div>
+  <div class="rw"><span class="rk">How indexes are built</span><span class="rv"><a class="ilink" href="https://snowshagal.com/reports/en/Snowshagal_Market_Basics_16_What_Goes_Into_a_Stock_Index_EN">Market Basics, Part&nbsp;16: What Goes Into a Stock Index?</a></span></div>
+</div>
+
+<div class="final">
+  <div class="fk">Part 8 in one sentence</div>
+  <p class="f1">The exchange's P/E divides by <b>reported earnings</b>; the forward P/E divides by <b>the next 12 months' forecasts</b>.</p>
+  <p class="f2">Before comparing two P/Es, check the earnings period, as-of date, index and stocks covered, and who calculated them and how.</p>
+</div>
+
+<div class="foldwrap">
+<details class="fold">
+  <summary>Terms you'll see, in one line each</summary>
+  <div class="fb">
+    <dl class="gloss">
+      <dt>P/E</dt><dd>Price-to-earnings ratio: price divided by earnings per share. Korean sources write PER (<span lang="ko">주가수익비율</span>)</dd>
+      <dt>EPS</dt><dd>Earnings per share: earnings attributable to ordinary shareholders divided by the weighted-average number of ordinary shares outstanding (<span lang="ko">주당순이익</span>)</dd>
+      <dt>Forward P/E</dt><dd>P/E on forecasts for the next 12 months. Also written 12MF PER or PER (Fwd. 12M) (<span lang="ko">선행 PER</span>)</dd>
+      <dt>Reported earnings</dt><dd>Past results a company has disclosed in annual and quarterly reports (<span lang="ko">확정 실적</span>)</dd>
+      <dt>Consensus</dt><dd>Analysts' forecasts, averaged. Which stocks are included differs by data provider (<span lang="ko">컨센서스</span>)</dd>
+      <dt>Net income attributable to owners</dt><dd>Net income attributable to shareholders of the parent company (<span lang="ko">지배주주 순이익</span>)</dd>
+      <dt>FnGuide</dt><dd>A Korean data firm that collects listed companies' financials and consensus forecasts</dd>
+      <dt>KOSIS</dt><dd>Korea's national statistics portal. Carries Korea Exchange statistics too</dd>
+      <dt>KIND</dt><dd>Korea Exchange's corporate disclosure site</dd>
+      <dt>P/B</dt><dd>Price-to-book ratio: how many times book value per share the price is. Korean sources write PBR (<span lang="ko">주가순자산비율</span>)</dd>
+      <dt>MSCI Korea index</dt><dd>MSCI's index for Korea among its country indexes. It doesn't hold the same stocks as the KOSPI</dd>
+    </dl>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Notes on the numbers</summary>
+  <div class="fb">
+    <p><b>3.47x</b> · The Dec. 16 Etoday story names the source only as "the financial investment industry." So does the June 19 figure of 8.5x (SBS Biz, June 22).</p>
+    <p><b>5.38x around end-September</b> · The Korea Economic Daily wrote that the forward P/E fell from 7.69x to 5.38x over the three months of the third quarter. With no exact calculation date given, this page labels it "around end-September." The 10-year average of 10.25x covers Oct. 1, 2016, to Sept. 30, 2026.</p>
+    <p><b>Implied denominator</b> · (this month's index ÷ last month's) × (last month's P/E ÷ this month's), giving June 1.400, July 0.995, August 1.000, September 1.639 and October 1.001 (calculated). It uses the index for the numerator, so changes such as additions, removals or new share issues aren't in it. Only May to October were calculated. The jumps in June and September fall in the months when KIND's stock indicators add first-quarter and half-year results; that overlap is only an observation and isn't evidence that the exchange's index P/E follows the same schedule.</p>
+    <p><b>0.40</b> · (1 − 0.444) ÷ (1 + 0.379) = 0.403 (calculated).</p>
+    <p><b>3.8x and 6.2x</b> · Mirae Asset Securities, "OUTLOOK 2027" (Nov. 10, 2026), p. 13, source FnGuide and Mirae Asset research. Both are 12-month forward P/Es as of Nov. 5.</p>
+    <p><b>21.71x</b> · The calculation date of the Meritz report isn't in the story (NewDaily, June).</p>
+    <p><b>Latest figures</b> · When checked on Dec. 21, KOSIS's latest figure was for October. For the latest trading day, pick a date on the Data Marketplace (no sign-in needed from Dec. 25, per KRX).</p>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>Sources and data basis</summary>
+  <div class="fb">
+    <ol class="src">
+      <li><b>KOSPI 12-month forward P/E 3.47x and forward P/B 0.93x on Dec. 14 ("financial investment industry"), average forward P/E of 9.41x since 2001, 12-month forward net income forecast of ₩1,197 trillion on Dec. 11, 94.85% of the 2027 operating profit forecast increase from semiconductors (Daishin Securities, FnGuide data on 204 companies), MSCI country 12-month forward P/Es (Mirae Asset Securities)</b> · <a href="https://www.etoday.co.kr/news/view/2661047" target="_blank" rel="noopener">Etoday</a> Dec.&nbsp;16 (Korean)</li>
+      <li><b>12-month forward net income ₩1,197 trillion as of Dec. 11 (+37.9% from June 22), KOSPI −44.4% over the same period (9,115 → 5,064), source FnGuide</b> · Shinyoung Securities, Lee Sang-yeon, equity strategy report, Dec.&nbsp;14, 2026, p.&nbsp;3, chart 5 (<a href="https://www.openreport.kr/openReportDisk/issue/2026/12/14/0b7d5c5cc1781a1e29b6ac197899d9f08136e606.pdf#page=3" target="_blank" rel="noopener">copy on OpenReport</a>, Korean)</li>
+      <li><b>KOSPI P/E, May to October 2026, footnotes (negative values included; disclaimer or adverse opinions, unfiled annual reports and administrative designations excluded), updated Nov. 23, KOSPI month-end index</b> · Korea Exchange market statistics on <a href="https://kosis.kr/statHtml/statHtml.do?orgId=343&amp;tblId=DT_343_2010_S0033&amp;language=en" target="_blank" rel="noopener">KOSIS: Price Earning Ratio(PER) of KOSPI</a> and <a href="https://kosis.kr/statHtml/statHtml.do?orgId=343&amp;tblId=DT_343_2010_S0027&amp;language=en" target="_blank" rel="noopener">KOSPI index</a>, checked Dec.&nbsp;21</li>
+      <li><b>KIND investment indicators: provided by FnGuide, latest quarterly report, closing price on the quarter's last trading day, negatives shown as unable to calculate, updates in May, June, September and December, basis differs from the Data Marketplace (latest annual report once a year, real-time prices)</b> · <a href="https://engkind.krx.co.kr/valueup/invstindicsectors.do?method=valueupInvstIndicRankIndMain" target="_blank" rel="noopener">KIND</a> notes, checked Dec.&nbsp;21 · <b>P/E = latest quarter-end price ÷ EPS (last four quarters' net income attributable to owners ÷ weighted average shares outstanding), four times a year</b> · <a href="https://kind.krx.co.kr/external/dst/guidebook/Investment_Indicators_KOR.pdf" target="_blank" rel="noopener">calculation guide</a> (Korean)</li>
+      <li><b>Data Marketplace PER/PBR/Dividend yield menus for indexes and stocks; sign-in required as of Dec. 21. Notice: from Dec. 25, 2026, viewing statistics pages needs no sign-up or login, while purchasing data products still does</b> · <a href="https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=en" target="_blank" rel="noopener">KRX Data Marketplace</a> and its membership notice, checked Dec.&nbsp;21</li>
+      <li><b>July 1 to Sept. 30: KOSPI −19.33%, 12-month forward P/E 7.69x → 5.38x, prior 10-year average 10.25x (FnGuide); Shinhan Securities analyst: a low P/E is hard to read straight away as undervaluation</b> · <a href="https://www.hankyung.com/article/2026100178876" target="_blank" rel="noopener">Korea Economic Daily</a> Oct.&nbsp;2 (Korean)</li>
+      <li><b>End-2025 10.72x and April 14 7.63x (FnGuide)</b> · <a href="https://www.fnnews.com/news/202604161223293282" target="_blank" rel="noopener">Financial News</a> Apr.&nbsp;16 · <b>June 19 8.5x ("financial investment industry")</b> · <a href="https://biz.sbs.co.kr/amp/article/20000318066" target="_blank" rel="noopener">SBS Biz</a> June&nbsp;22 · <b>July 9 6.35x (Bloomberg)</b> · <a href="https://www.ytn.co.kr/_ln/0104_202607130944185843" target="_blank" rel="noopener">YTN</a> July&nbsp;13 (all Korean)</li>
+      <li><b>Nov. 4 close 3.99x and Nov. 5 2 p.m. intraday 3.79x (Meritz Securities), lowest since the tally began in 2005; forward P/B moves less with earnings estimates (Meritz analyst)</b> · <a href="https://www.etoday.co.kr/news/view/2644715" target="_blank" rel="noopener">Etoday</a> Nov.&nbsp;6 (Korean)</li>
+      <li><b>KOSPI 12-month forward P/E without Samsung Electronics and SK&nbsp;hynix 21.71x (Meritz Securities; calculation date not in the story)</b> · <a href="https://biz.newdaily.co.kr/site/data/html/2026/06/05/2026060500079.html" target="_blank" rel="noopener">NewDaily</a> June (Korean)</li>
+      <li><b>Nov. 5 KOSPI 12-month forward P/E 3.8x, 6.2x without Samsung Electronics and SK&nbsp;hynix, 10-year average 10.2x (source FnGuide)</b> · <a href="https://img.securities.miraeasset.com/ezrlink/report/156/20261109173913877_ko.pdf#page=13" target="_blank" rel="noopener">Mirae Asset Securities, "OUTLOOK 2027," p.&nbsp;13</a> Nov.&nbsp;10, 2026 (Korean)</li>
+      <li><b>With prices unchanged, forward P/E estimated at 10.5x in early December and 10.2x in early January (FnGuide consensus)</b> · <a href="https://bbn.kiwoom.com/rfQE238.pdf" target="_blank" rel="noopener">Kiwoom Daily Issue</a> Nov.&nbsp;6, 2025 · <b>[1702] screen coverage: views from three or more brokers within three months, data from FnGuide</b> · <a href="https://download.kiwoom.com/hero4_help_new/1702.htm" target="_blank" rel="noopener">Kiwoom help [1702]</a> (Korean)</li>
+      <li><b>Korea Exchange, May 2025: on 2024 results and May 2 closing prices, KOSPI 200 P/E 11.0x, developed markets 21.3x, emerging markets 15.2x, KOSPI P/E 12.7x</b> · <a href="https://biz.newdaily.co.kr/site/data/html/2025/05/07/2025050700374.amp.html" target="_blank" rel="noopener">NewDaily</a> May&nbsp;7, 2025 (Korean)</li>
+      <li>Multiples in the bars and tables are calculated from these sources. The ₩100 example on the whiteboard is hypothetical.</li>
+    </ol>
+  </div>
+</details>
+</div>
+</main>
+
+<p class="disc">This guide explains how to find and read market data. P/E figures differ by data provider and basis, and forecasts keep changing. It does not recommend buying or selling any stock or market; investment decisions and their results rest with the investor.</p>
+<p class="foot">Data Guide · 08</p>
+
+</div>
+
+<script>
+(function(){
+  if(window.__dataGuide08) return; window.__dataGuide08 = true;
+
+  /* 진행 막대 */
+  var pg=document.getElementById('pg');
+  function updateProg(){
+    if(!pg) return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var y=window.scrollY||window.pageYOffset||0;
+    pg.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProg,{passive:true});
+  window.addEventListener('resize',updateProg);
+  updateProg();
+
+  /* 툴팁 */
+  var openedAt=0;
+  function resetTip(el){ var tp=el.querySelector('.tip'); if(tp){ tp.classList.remove('below'); tp.removeAttribute('style'); } }
+  function clampTip(t){
+    var tip=t.querySelector('.tip'); if(!tip) return;
+    var vw=window.innerWidth, pad=12;
+    var w=Math.min(248, vw-2*pad);
+    tip.style.position='fixed'; tip.style.bottom='auto'; tip.style.transform='none';
+    tip.style.width=w+'px'; tip.style.left='0px'; tip.style.top='0px';
+    var tr=t.getBoundingClientRect();
+    var th=tip.getBoundingClientRect().height;
+    var left=tr.left+tr.width/2-w/2;
+    if(left<pad) left=pad;
+    if(left+w>vw-pad) left=vw-pad-w;
+    var top=tr.top-th-9, below=false;
+    if(top<pad+50){ top=tr.bottom+9; below=true; }
+    var vh=window.innerHeight;
+    if(top+th>vh-pad){ top=vh-pad-th; }
+    if(top<pad){ top=pad; }
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(top)+'px';
+    var tb=tip.getBoundingClientRect();
+    var dx=tb.left-left, dy=tb.top-top;
+    if(dx||dy){ tip.style.left=Math.round(left-dx)+'px'; tip.style.top=Math.round(top-dy)+'px'; }
+    tip.classList.toggle('below', below);
+    var ax=tr.left+tr.width/2-left;
+    ax=Math.max(12, Math.min(w-12, ax));
+    tip.style.setProperty('--ax', Math.round(ax)+'px');
+  }
+  var tipSeq=0;
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function closeTerms(except){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++){ if(open[i]!==except){ open[i].classList.remove('open'); open[i].setAttribute('aria-expanded','false'); resetTip(open[i]); } }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function(t){
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+    var tp0=t.querySelector('.tip');
+    if(tp0){
+      var nm=''; for(var c=t.firstChild;c;c=c.nextSibling){ if(c!==tp0) nm+=c.textContent; }
+      tipSeq++; tp0.id='tip'+tipSeq; tp0.setAttribute('role','tooltip');
+      t.setAttribute('aria-label',nm.replace(/\s+/g,' ').trim()); t.setAttribute('aria-describedby',tp0.id);
+    }
+    t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } if(e.key==='Escape'){ closeTerms(null); } });
+    t.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var willOpen=canHover?true:!t.classList.contains('open');
+      closeTerms(t);
+      t.classList.toggle('open', willOpen);
+      t.setAttribute('aria-expanded', willOpen?'true':'false');
+      if(willOpen){ openedAt=Date.now(); clampTip(t); }
+    });
+    t.setAttribute('aria-expanded','false');
+    if(canHover){
+      t.addEventListener('mouseenter', function(){ closeTerms(t); t.classList.add('open'); t.setAttribute('aria-expanded','true'); openedAt=Date.now(); clampTip(t); });
+      t.addEventListener('mouseleave', function(){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); });
+    }
+    t.addEventListener('focusout', function(){ if(t.classList.contains('open')){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); resetTip(t); } });
+  });
+  document.addEventListener('click', function(){ closeTerms(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeTerms(null); });
+  window.addEventListener('scroll', function(){ if(Date.now()-openedAt>700) closeTerms(null); }, {passive:true});
+  window.addEventListener('resize', function(){
+    var open=document.querySelectorAll('.term.open');
+    for(var i=0;i<open.length;i++) clampTip(open[i]);
+  });
+
+  /* 문제 카드 */
+  Array.prototype.forEach.call(document.querySelectorAll('.pop'), function(card){
+    var opts=card.querySelectorAll('.opt'), ans=card.querySelector('.popans');
+    var done=false;
+    Array.prototype.forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if(done) return; done=true;
+        Array.prototype.forEach.call(opts, function(o){
+          o.setAttribute('aria-disabled','true');
+          if(o.getAttribute('data-ok')==='1') o.classList.add('ok');
+          else if(o===b) o.classList.add('no');
+        });
+        b.setAttribute('aria-pressed','true');
+        if(ans){
+          ans.hidden=false;
+          var v=ans.querySelector('.verdict');
+          if(v){ v.textContent=(b.getAttribute('data-ok')==='1'?'Correct · ':'Not quite · ')+v.textContent; try{ v.focus({preventScroll:true}); }catch(e){ v.focus(); } }
+        }
+      });
+    });
+  });
+
+
+
+  /* 기사 한 줄 읽기 */
+  var ts=document.getElementById('tsim');
+  if(ts){
+    var TT={"c1": {"v": [["Dec. 14 (Mon.)", "As of"], ["Forward P/E · KOSPI", "Measure · scope"], ["\"The industry\"", "Provider"]], "c": ["ok", "", "no"], "m": "The data provider is named only as \"the financial investment industry.\" The story also gives an average of 9.41x since 2001 but doesn't say it was tallied the same way as 3.47x. To compare with an average, find a series from the same provider on the same basis."}, "c2": {"v": [["Nov. 4 (Wed.) close", "As of"], ["Forward P/E · KOSPI", "Measure · scope"], ["Meritz Securities", "Provider"]], "c": ["ok", "", "ok"], "m": "The story also cites 3.79x, an intraday figure at 2 p.m. the next day, and calls it the lowest since the tally began in 2005. \"Lowest\" reaches back only to when that tally started, and intraday and closing figures shouldn't be mixed."}, "c3": {"v": [["Not in the story", "As of"], ["Forward P/E · minus two stocks", "Measure · scope"], ["Meritz Securities", "Provider"]], "c": ["no", "", "ok"], "m": "This is the KOSPI without Samsung Electronics and SK hynix, a narrower group than the whole index. The calculation date isn't in the story. To compare with the whole KOSPI, find both figures in the same report on the same day."}, "c4": {"v": [["Not in the story", "As of"], ["Forward P/E · MSCI Korea", "Measure · scope"], ["Mirae Asset Securities", "Provider"]], "c": ["no", "", "ok"], "m": "These use MSCI country indexes instead of the KOSPI. Compare countries this way, with figures one provider made the same way. Against the same story's KOSPI forward P/E of 3.47x, both the index and the provider differ."}};
+    var tmsg=document.getElementById('tmsg');
+    function tdraw(k){
+      var d=TT[k]; if(!d) return;
+      ['ts1','ts2','ts3'].forEach(function(id,i){
+        var el=document.getElementById(id), b=el.querySelector('b');
+        b.firstChild.nodeValue=d.v[i][0]; el.querySelector('i').textContent=d.v[i][1];
+        el.classList.remove('ok','no'); if(d.c[i]) el.classList.add(d.c[i]);
+      });
+      tmsg.textContent=d.m;
+    }
+    Array.prototype.forEach.call(ts.querySelectorAll('.chip'),function(b){
+      b.addEventListener('click',function(){
+        Array.prototype.forEach.call(ts.querySelectorAll('.chip'),function(o){ var on=(o===b); o.classList.toggle('on',on); o.setAttribute('aria-pressed',on?'true':'false'); });
+        tdraw(b.getAttribute('data-d'));
+      });
+    });
+  }
+
+  /* 어디서 보나 카드 */
+  var pk=document.getElementById('pick');
+  if(pk){
+    pk.classList.add('js');
+    var pchips=pk.querySelectorAll('.pchips .chip'), pcards=pk.querySelectorAll('.bcard');
+    Array.prototype.forEach.call(pchips,function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-b');
+        Array.prototype.forEach.call(pchips,function(o){ var on=(o===b); o.classList.toggle('on',on); o.setAttribute('aria-pressed',on?'true':'false'); });
+        pk.classList.toggle('all',id==='all');
+        Array.prototype.forEach.call(pcards,function(c){ c.classList.toggle('on',c.getAttribute('data-b')===id); });
+      });
+    });
+    Array.prototype.forEach.call(pchips,function(o){ if(o.getAttribute('aria-pressed')==='true') o.classList.add('on'); });
+  }
+
+  /* 체크리스트 */
+  var ckl=document.getElementById('cklist');
+  if(ckl){
+    var ckbs=ckl.querySelectorAll('.ckb'), ckn=document.getElementById('ckn'), ckd=document.getElementById('ckdone');
+    Array.prototype.forEach.call(ckbs,function(b){
+      b.addEventListener('click',function(){
+        b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+        var n=ckl.querySelectorAll('.ckb[aria-pressed="true"]').length;
+        ckn.textContent=n+'/'+ckbs.length;
+        ckd.textContent=(n===ckbs.length)?"All five checked. Read the next P/E story in this order.":'';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

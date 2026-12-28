@@ -13,7 +13,7 @@
 // day (CARD_FILL_PER_DAY). Nothing here creates the table: without it every
 // path answers as if no card existed.
 import { escapeHtml, loadPosts } from './_seo.js';
-import { TABLE_NAME, normalizeKrwPairs } from './api/market/_shared.js';
+import { TABLE_NAME, normalizeStoredPayload } from './api/market/_shared.js';
 import { applyFxClose, fxCloseStamp } from './api/market/_fx-merge.js';
 import { loadFxCloseDay } from './api/market/fx/_shared.js';
 import { longDate, makeFormat, marketDatePath } from './_market-date-page.js';
@@ -225,15 +225,28 @@ function bytesOf(value) {
 }
 
 /**
- * The key a stored card was drawn from: the card design, the record's own
- * timestamp, what its USD/KRW read as (`fx`: fxCloseStamp, so the card is drawn
- * again once the ECOS 15:30 rate replaces the provisional bank rate) and, when
- * the card carries one, a hash of the takeaway line. A card without a line or
- * an FX stamp keeps the key it had before those were added.
+ * What the card shows that the record's timestamp does not tell: how USD/KRW
+ * reads (fxCloseStamp) and, on a day with KOSPI limit-up or limit-down stocks,
+ * that they are counted once (normalizeBreadth). Cards of those days drawn
+ * before 2026-12-23 show too many stocks, so this makes them stale. Until the
+ * new one is stored the old card keeps being served.
  */
-export function cardSourceKey(generatedAt, takeaway = '', fx = '') {
+export function cardReadingStamp(payload) {
+  const kospi = payload?.market_breadth?.KOSPI;
+  const limits = (Number(kospi?.upper_limit) || 0) + (Number(kospi?.lower_limit) || 0);
+  return [fxCloseStamp(payload), limits > 0 ? 'b1' : ''].filter(Boolean).join('~');
+}
+
+/**
+ * The key a stored card was drawn from: the card design, the record's own
+ * timestamp, how the record reads (`reading`: cardReadingStamp, so the card is
+ * drawn again once the ECOS 15:30 rate replaces the provisional bank rate) and,
+ * when the card carries one, a hash of the takeaway line. A card without a line
+ * or a reading stamp keeps the key it had before those were added.
+ */
+export function cardSourceKey(generatedAt, takeaway = '', reading = '') {
   const say = cleanLine(takeaway);
-  return `${CARD_VERSION}:${String(generatedAt || '')}${fx ? `~${fx}` : ''}${say ? `#${versionToken(say)}` : ''}`;
+  return `${CARD_VERSION}:${String(generatedAt || '')}${reading ? `~${reading}` : ''}${say ? `#${versionToken(say)}` : ''}`;
 }
 
 // A short, URL-safe form of the source key for ?v=.
@@ -332,8 +345,8 @@ export async function ensureMarketCard(env, date, lang = 'ko', { now = new Date(
     if (!record || record.status !== 'final') return { status: 'no_final_record' };
     const takeaway = cardTakeaway(record.takeaway, postList, date, key);
     // The card shows USD/KRW as every page does: the ECOS 15:30 rate once FX Close has it.
-    const payload = applyFxClose(normalizeKrwPairs(JSON.parse(record.payload_json)), await loadFxCloseDay(env, date));
-    const sourceKey = cardSourceKey(record.generated_at, takeaway, fxCloseStamp(payload));
+    const payload = applyFxClose(normalizeStoredPayload(JSON.parse(record.payload_json)), await loadFxCloseDay(env, date));
+    const sourceKey = cardSourceKey(record.generated_at, takeaway, cardReadingStamp(payload));
     const stamp = now.toISOString();
     const retryBefore = new Date(now.getTime() - RETRY_AFTER_MS).toISOString();
     // One attempt at a time per card: the row is taken only when there is no
@@ -381,7 +394,7 @@ export function cardPosts(request, env) {
  * is missing, or was drawn from another record version or another takeaway.
  */
 export function marketCardIsStale(cardMeta, payload, takeaway) {
-  return cardMeta?.sourceKey !== cardSourceKey(payload?.meta?.generated_at, takeaway, fxCloseStamp(payload));
+  return cardMeta?.sourceKey !== cardSourceKey(payload?.meta?.generated_at, takeaway, cardReadingStamp(payload));
 }
 
 /* ------------------------------------------------------------------ route */

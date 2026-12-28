@@ -515,13 +515,18 @@ export function postSeoTitle(post) {
 }
 
 // What the uploaded report says about itself in its <head>, read by the
-// middleware as the page streams: `report-seo-title`, `report-seo-description`
-// and `report-takeaway`. Absent on older uploads, which keep the generated text.
+// middleware as the page streams: `report-seo-title`, `report-seo-description`,
+// `description`, `report-summary` and `report-takeaway`. Absent on older
+// uploads, which keep the generated text. A category sentence is not a
+// description (assets/report-metadata.js), here as at publish.
 function reportOwnMeta(options) {
   const meta = options?.reportMeta || {};
+  const rules = globalThis.REPORT_METADATA;
   return {
     seoTitle: normalizeText(meta.seoTitle),
     seoDescription: normalizeText(meta.seoDescription),
+    description: normalizeText(rules.editorialDescription(meta.description)),
+    summary: rules.normalizeMetadataText(meta.summary),
     takeaway: normalizeText(meta.takeaway)
   };
 }
@@ -623,7 +628,13 @@ function factualDescription(post, lang) {
 }
 
 /**
- * A report's search and share description, one of three things:
+ * A report's search and share description. The uploaded file's own words come
+ * first, each used only when the one before it is missing or blank:
+ * 1. its `report-seo-description`, as written;
+ * 2. its `description`, as written;
+ * 3. the opening of its `report-summary`, cut to DESCRIPTION_MAX;
+ * 4. what the site writes for an upload with none of them, below.
+ * The site's own text is one of three things:
  * - a Daily or a Weekly with a published Market Close: the facts, then the
  *   editor's line for the session (Daily: its takeaway, else its summary;
  *   Weekly: its summary only — the description repeats the week's numbers);
@@ -635,8 +646,11 @@ export function reportDescription(post, options = {}) {
   const lang = postLanguage(post);
   const date = reportDateLabel(post, lang);
   const own = reportOwnMeta(options);
-  // The report's own search description, used as written.
+  // Sentences the author wrote for search are never cut; a summary, written
+  // for the reader and longer, is.
   if (own.seoDescription) return own.seoDescription;
+  if (own.description) return own.description;
+  if (own.summary) return limitText(own.summary);
   // A Daily or Weekly whose upload names its takeaway opens with it — the
   // reason for the move — and the numbers follow. Older uploads keep the
   // numbers first.

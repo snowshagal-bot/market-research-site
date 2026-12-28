@@ -68,12 +68,17 @@ test('English Korean hub warnings preserve explicit Korean citations and exclude
 test('future links keep their labels, reopen once registered, and remain distinguishable from 404s', () => {
   const pending = '/reports/basics-22-settlement';
   const original = `<a class="next" href="${pending}">Part 22</a>`;
-  const planned = rewriteReportLinks(original, posts, source);
+  // Part 22 was announced in earlier parts and published on 2026-12-25. The
+  // registry without it is the state those links waited in; the real registry
+  // is the state after it was registered.
+  const registered = posts.filter(post => post.href === `${pending.slice(1)}.html`);
+  assert.equal(registered.length, 1);
+  const before = posts.filter(post => !registered.includes(post));
+  const planned = rewriteReportLinks(original, before, source);
   assert.equal(planned, `<a class="next" data-pending-report="${pending}">Part 22</a>`);
-  assert.deepEqual(reportLinkDiagnostics(planned + '<a href="/reports/typo">typo</a>', source, posts).map(issue => issue.check),
+  assert.deepEqual(reportLinkDiagnostics(planned + '<a href="/reports/typo">typo</a>', source, before).map(issue => issue.check),
     ['links.pending-report', 'links.broken-report']);
-  const published = [...posts, { id: 'part-22', lang: 'ko', href: 'reports/basics-22-settlement.html' }];
-  assert.equal(rewriteReportLinks(original, published, source), original);
+  assert.equal(rewriteReportLinks(original, posts, source), original);
   assert.deepEqual(reportLinkDiagnostics(`<a href="${koLink}"><em>Read the Korean original</em></a>`, source, posts), []);
 });
 

@@ -137,7 +137,7 @@ test('middleware puts crawlable report links into homepage and category source',
     next: async () => new Response(homeSource, { headers: { 'content-type': 'text/html' } })
   });
   const homeHtml = await home.text();
-  assert.match(homeHtml, /id="home-edition"><div class="edition-front">[\s\S]*?<h2><a href="\/reports\//);
+  assert.match(homeHtml, /id="home-edition"><section class="front-lead"[\s\S]*?<h3><a href="\/reports\//);
   assert.match(homeHtml, /id="report-list"><a class="report-item"/);
 
   const landing = await middlewareRequest({

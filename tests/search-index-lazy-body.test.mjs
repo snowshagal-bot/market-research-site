@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
   metaSrc,
+  metaSrcs,
   legacyMetaRows,
   localeMetaPart,
   QUERY_CORPUS,
@@ -25,7 +26,7 @@ test('opening the dialog loads metadata only, never a body shard', async () => {
     assert.deepEqual(search.requests, [], 'nothing before the dialog opens');
     await search.open();
     assert.deepEqual(search.requests, [metaSrc(lang)]);
-    await search.settle(metaSrc(lang));
+    await search.settleMeta(lang);
     assert.deepEqual(bodyRequests(search), [], `${lang}: no body after meta loads with an empty box`);
     await search.close();
     assert.deepEqual(bodyRequests(search), [], `${lang}: closing without a query costs no body`);
@@ -55,7 +56,7 @@ test('the first query shows metadata results at once and requests only this loca
   for (const [lang, other, query] of [['ko', 'en', '반도체'], ['en', 'ko', 'semiconductor']]) {
     const search = await bootSearch({ lang, files });
     await search.open();
-    await search.settle(metaSrc(lang));
+    await search.settleMeta(lang);
     await search.type(query);
     assert.ok(search.resultIds().length > 0, `${lang}: metadata results before the body`);
     assert.deepEqual(bodyRequests(search), [bodySrc(lang)], `${lang}: exactly one body request, own locale`);
@@ -76,7 +77,7 @@ test('a body-only match appears once the body arrives', async () => {
   for (const [lang, query] of [['ko', '잔존만기'], ['en', 'indicating']]) {
     const search = await bootSearch({ lang, files });
     await search.open();
-    await search.settle(metaSrc(lang));
+    await search.settleMeta(lang);
     await search.type(query);
     assert.deepEqual(search.resultIds(), [], `${lang}: nothing from metadata`);
     assert.equal(search.empty.hidden, true, `${lang}: no definitive empty state while the body loads`);
@@ -91,7 +92,7 @@ test('a body-only match appears once the body arrives', async () => {
 test('a query changed while the body loads is the one re-run, never the old one', async () => {
   const search = await bootSearch({ lang: 'ko', files });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('삼성');
   await search.type('반도체');
   await search.type('SK하이닉스');
@@ -101,7 +102,7 @@ test('a query changed while the body loads is the one re-run, never the old one'
   // A fresh page that searched only the final query with the body present.
   const reference = await bootSearch({ lang: 'ko', files });
   await reference.open();
-  await reference.settle(metaSrc('ko'));
+  await reference.settleMeta('ko');
   await reference.type('SK하이닉스');
   await reference.settle(bodySrc('ko'));
   assert.deepEqual(afterLoad, reference.snapshot());
@@ -112,7 +113,7 @@ test('a query changed while the body loads is the one re-run, never the old one'
   // re-runs what is in the box then.
   const late = await bootSearch({ lang: 'en', files });
   await late.open();
-  await late.settle(metaSrc('en'));
+  await late.settleMeta('en');
   await late.type('Samsung');
   late.input.value = 'SK hynix'; // typed but its input event not yet handled
   await late.settle(bodySrc('en'));
@@ -123,7 +124,7 @@ test('a query changed while the body loads is the one re-run, never the old one'
 test('clearing the query never requests a body', async () => {
   const search = await bootSearch({ lang: 'ko', files });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('   ');
   await search.clear();
   await search.type('');
@@ -135,7 +136,7 @@ test('clearing the query never requests a body', async () => {
 test('reopening the dialog never requests the body again', async () => {
   const search = await bootSearch({ lang: 'en', files });
   await search.open();
-  await search.settle(metaSrc('en'));
+  await search.settleMeta('en');
   await search.type('SK hynix');
   await search.settle(bodySrc('en'));
   await search.close();
@@ -150,7 +151,7 @@ test('reopening the dialog never requests the body again', async () => {
 test('a body arriving after the dialog closed changes nothing on screen', async () => {
   const search = await bootSearch({ lang: 'ko', files });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('6거래일');
   const beforeClose = search.snapshot();
   await search.close();
@@ -165,7 +166,7 @@ test('a body arriving after the dialog closed changes nothing on screen', async 
 test('a failed body load leaves metadata search working', async () => {
   const search = await bootSearch({ lang: 'ko', files });
   await search.open();
-  await search.settle(metaSrc('ko'));
+  await search.settleMeta('ko');
   await search.type('반도체');
   const metadataOnly = search.resultIds();
   await search.settle(bodySrc('ko'), { fail: true });
@@ -190,7 +191,7 @@ test('final results are identical to the previous loading order and the full-fie
       )
     });
     await before.open();
-    await before.settle(metaSrc(lang));
+    await before.settleMeta(lang);
     await before.type('x');
     await before.settle(bodySrc(lang));
     await before.type('');
@@ -198,7 +199,7 @@ test('final results are identical to the previous loading order and the full-fie
     // After: slim metadata, bodies requested by the first query.
     const after = await bootSearch({ lang, files });
     await after.open();
-    await after.settle(metaSrc(lang));
+    await after.settleMeta(lang);
 
     for (const [kind, query] of QUERY_CORPUS[lang]) {
       await before.type(query);
@@ -234,7 +235,7 @@ test('every writer emits the same search artifacts and the body shards match the
   const index = JSON.parse(await read('data/search-index.json'));
   const posts = JSON.parse(await read('data/posts.json'));
   const artifacts = searchIndexArtifacts(index, posts);
-  assert.deepEqual(artifacts.map(a => a.path), ['data/search-index.json', 'data/search-index-meta.js', 'data/search-index-body-ko.js', 'data/search-index-body-en.js', 'data/glossary.json', 'data/search-index-meta-v2-ko.js', 'data/search-index-meta-v2-en.js']);
+  assert.deepEqual(artifacts.map(a => a.path), ['data/search-index.json', 'data/search-index-meta.js', 'data/search-index-body-ko.js', 'data/search-index-body-en.js', 'data/glossary.json', ...['ko', 'en'].flatMap(lang => metaSrcs(files, lang).map(src => src.slice(1)))]);
   for (const artifact of artifacts) {
     assert.equal(artifact.content, await read(artifact.path), `${artifact.path} is exactly what the writers produce`);
   }
@@ -253,14 +254,14 @@ test('market search finds all four public data series in both languages without 
   for (const lang of ['ko', 'en']) {
     const search = await bootSearch({ lang, files });
     await search.open();
-    await search.settle(metaSrc(lang));
+    await search.settleMeta(lang);
     for (const [index, query] of queries[lang].entries()) {
       await search.type(query);
       const origin = 'https://snowshagal.com' + (lang === 'en' ? '/en' : '');
       assert.ok(search.resultIds().includes(origin + '/market/' + paths[index] + '/'), query);
     }
     // Without a chunked index on this deployment: one manifest probe, then the body file.
-    assert.deepEqual(search.requests, [metaSrc(lang), `/data/search-shards/manifest-${lang}.js`, bodySrc(lang)]);
+    assert.deepEqual(search.requests, [...metaSrcs(files, lang), `/data/search-shards/manifest-${lang}.js`, bodySrc(lang)]);
   }
 });
 
@@ -272,7 +273,7 @@ test('a cached old body or stale companion edition cannot join current metadata'
   ]) {
     const search = await bootSearch({ lang: 'en', files: { ...files, [bodySrc('en')]: stale } });
     await search.open();
-    await search.settle(metaSrc('en'));
+    await search.settleMeta('en');
     await search.type('semiconductor');
     const metadataOnly = search.snapshot().html;
     await search.settle(bodySrc('en'));

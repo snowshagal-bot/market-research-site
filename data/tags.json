@@ -382,5 +382,23 @@
     "en": "Capital Reduction",
     "group": "company-policy",
     "custom": true
+  },
+  "real-estate": {
+    "ko": "부동산",
+    "en": "Real estate",
+    "group": "market",
+    "custom": true
+  },
+  "spin-offs": {
+    "ko": "기업분할",
+    "en": "Spin-Offs",
+    "group": "company-policy",
+    "custom": true
+  },
+  "airlines-transportation": {
+    "ko": "항공·운송",
+    "en": "Airlines & Transportation",
+    "group": "sector",
+    "custom": true
   }
 }

@@ -188,14 +188,17 @@ const fontStylesheetHandler = {
 const REPORT_HEAD_META = {
   'report-seo-title': 'seoTitle',
   'report-seo-description': 'seoDescription',
+  'description': 'description',
+  'report-summary': 'summary',
   'report-takeaway': 'takeaway'
 };
 
 /**
  * The string-path equivalent of the HTMLRewriter meta readers: the first
- * report-seo-title, report-seo-description and report-takeaway content in the
- * uploaded file, whatever the attribute order. Entities are decoded as an
- * HTML parser (and HTMLRewriter's getAttribute) would leave them.
+ * report-seo-title, report-seo-description, description, report-summary and
+ * report-takeaway content in the uploaded file, whatever the attribute order.
+ * Entities are decoded as an HTML parser (and HTMLRewriter's getAttribute)
+ * would leave them.
  */
 export function reportHeadMeta(body) {
   const found = {};
@@ -551,8 +554,8 @@ export async function onRequest(context) {
   else if (/비정기|소버린|research/i.test(decodedPath)) active = 'research';
   else if (/투자\s*노트|끄적|note/i.test(decodedPath)) active = 'note';
   // Builds the report's head tags once the uploaded file's own head metas
-  // (report-seo-title, report-seo-description, report-takeaway) are known.
-  // Replace the original SEO only when we can render a verified replacement.
+  // (REPORT_HEAD_META) are known. Replace the original SEO only when we can
+  // render a verified replacement.
   let seoFor = null;
   let readingNavigation = '';
   let reportTranslationHref = '';
@@ -588,7 +591,7 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=5b9dc370e0"></script><script src="/assets/report-shell.js?v=e1f3f338cc" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=e170f8fc5c"${translationAttr}></script>${engagement}`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=fbaf4c9ae3"></script><script src="/assets/report-shell.js?v=e1f3f338cc" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=197aee7bfe"${translationAttr}></script>${engagement}`;
   const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the
@@ -675,6 +678,9 @@ export async function onRequest(context) {
     const transformed = reportRewriter
       .on('meta[name="report-seo-title"]', readOwnMeta('seoTitle'))
       .on('meta[name="report-seo-description"]', readOwnMeta('seoDescription'))
+      // Read here, before the handler further down removes it from the page.
+      .on('meta[name="description"]', readOwnMeta('description'))
+      .on('meta[name="report-summary"]', readOwnMeta('summary'))
       .on('meta[name="report-takeaway"]', readOwnMeta('takeaway'))
       .on('html', { element(element) {
         element.setAttribute('lang', lang);

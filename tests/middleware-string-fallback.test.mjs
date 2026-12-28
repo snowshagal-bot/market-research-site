@@ -116,8 +116,12 @@ const CASES = [
 ];
 
 test('A–M. the string fallback removes the Production-removed tags in any attribute order and keeps the rest', async () => {
+  // The page states the uploaded description when the file names no search
+  // description of its own, so one is named here: what is left of an "old-"
+  // value is then the uploaded tag itself.
+  const named = '<meta name="report-seo-description" content="검색 설명">';
   for (const [label, tag, removed] of CASES) {
-    const html = await render(POST, withHead(tag));
+    const html = await render(POST, withHead(`${named}${tag}`));
     const marker = /(?:old|keep)-[a-z0-9]+/.exec(tag)[0];
     assert.equal(html.includes(marker), !removed, `${label}: ${tag}`);
   }

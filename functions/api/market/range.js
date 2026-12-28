@@ -1,4 +1,4 @@
-import { TABLE_NAME, MarketDbError, ensureMarketTable, fingerprint, isValidMarketDate, json, normalizeKrwPairs } from './_shared.js';
+import { TABLE_NAME, MarketDbError, ensureMarketTable, fingerprint, isValidMarketDate, json, normalizeStoredPayload } from './_shared.js';
 import { applyFxClose } from './_fx-merge.js';
 import { fxCloseDayOf, loadFxCloseDays } from './fx/_shared.js';
 import { SUPPORTED_PERIODS, computeMarketRange } from './_aggregate.js';
@@ -66,7 +66,7 @@ async function readFresh({ request, env }) {
     const fxDays = await loadFxCloseDays(env, { dates });
     const fxCovered = fxDays !== undefined && dates.every(date => fxDays.has(date));
     for (const snapshot of snapshots) {
-      normalizeKrwPairs(snapshot);
+      normalizeStoredPayload(snapshot);
       if (fxCovered) applyFxClose(snapshot, fxCloseDayOf(fxDays, snapshot.meta.market_date));
     }
     const aggregation = computeMarketRange(snapshots, period, requiredSessions);

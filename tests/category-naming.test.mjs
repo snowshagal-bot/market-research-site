@@ -50,13 +50,16 @@ for (const lang of ['ko', 'en']) {
   test(lang.toUpperCase()+' primary navigation gives the three editorial categories priority', async () => {
     const html = await read(HOMES[lang]);
     const nav = navCategories(html, 'main-nav');
-    assert.deepEqual(nav.map(item => item.type), ['note', 'research', 'basics', 'daily', 'weekly']);
-    // The header spells each category exactly as the locale.js label, so the
-    // menu, the category page heading and the footer never disagree.
-    assert.deepEqual(nav.map(item => item.label), nav.map(item => LOCALE.copy[lang].categories[item.type].label));
+    assert.deepEqual(nav.map(item => item.type), ['note', 'research', 'basics', 'daily']);
+    // The menu uses the short names on both layouts; Daily and Weekly share
+    // one menu. Category pages, the footer and the archive filter keep the
+    // full locale.js labels.
+    assert.deepEqual(nav.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics','Daily &amp; Weekly'] : ['인사이트','리서치','입문','데일리·위클리']);
+    const main = /<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
+    for (const type of ['daily', 'weekly']) assert.ok(main.includes('<a data-nav-category="'+type+'" href="'+(lang === 'en' ? '/en/' : '/')+type+'/">'+LOCALE.copy[lang].categories[type].label+'</a>'), type);
     const mobile = navCategories(html, 'mobile-quick-nav');
-    assert.deepEqual(mobile.map(item => item.type), ['note', 'research', 'basics', 'daily']);
-    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Research','Basics','Daily'] : ['인사이트','리서치','입문','데일리']);
+    assert.deepEqual(mobile.map(item => item.type), ['note', 'basics']);
+    assert.deepEqual(mobile.map(item => item.label), lang === 'en' ? ['Insights','Basics'] : ['인사이트','입문']);
   });
 }
 

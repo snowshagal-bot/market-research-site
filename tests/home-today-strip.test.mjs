@@ -2,15 +2,16 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
+import { publishedStripItems } from '../functions/_home-initial.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
 const ELEMENT_IDS = [
-  'archive-index', 'archive-order-label', 'archive-view-toggle', 'cal-next-btn', 'cal-prev-btn',
+  'archive-order-label', 'archive-view-toggle', 'cal-next-btn', 'cal-prev-btn',
   'calendar-container', 'filter-month', 'filter-reset-btn', 'filter-tag', 'filter-year',
   'global-search-input', 'latest-category-cards', 'report-list', 'search-clear-btn', 'search-dialog',
   'search-empty-state', 'search-quick-tags', 'search-results-list', 'search-tag-cloud',
-  'today-market-grid', 'today-strip-date', 'today-strip-notice', 'today-strip-tag', 'today-strip-transparency', 'today-takeaway-label', 'today-takeaway-link',
+  'today-market-grid', 'today-strip-basis', 'today-strip-date', 'today-strip-notice', 'today-strip-tag', 'today-strip-transparency', 'today-takeaway-label', 'today-takeaway-link',
   'today-takeaway-text'
 ];
 
@@ -97,11 +98,11 @@ const STATIC_SUMMARY = {
     en: 'The market retraced the selloff, but its center of gravity has yet to return.'
   },
   items: [
-    { id: 'kospi', label: 'KOSPI', value: '6,742.74', change: '▲ 0.68%', direction: 'up' },
-    { id: 'kosdaq', label: 'KOSDAQ', value: '827.15', change: '▲ 1.70%', direction: 'up' },
-    { id: 'usdkrw', label: 'USD/KRW', value: '1,386.10', change: { ko: '▲ 3.7원', en: '▲ ₩3.7' }, direction: 'up' },
-    { id: 'us10y', label: 'US 10Y', value: '4.70%', change: '▼ 4bp', direction: 'down' },
-    { id: 'gold', label: 'GOLD', value: '$4,694.60', change: '▲ 1.16%', direction: 'up' }
+    { id: 'kospi', label: { ko: '코스피', en: 'KOSPI' }, value: '6,742.74', change: '▲ 0.68%', direction: 'up' },
+    { id: 'kosdaq', label: { ko: '코스닥', en: 'KOSDAQ' }, value: '827.15', change: '▲ 1.70%', direction: 'up' },
+    { id: 'usdkrw', label: { ko: '원/달러', en: 'USD/KRW' }, value: '1,386.10', change: { ko: '▲ 3.7원', en: '▲ ₩3.7' }, direction: 'up' },
+    { id: 'us10y', label: { ko: '미국 10년물', en: 'US 10Y' }, value: '4.70%', change: '▼ 4bp', direction: 'down' },
+    { id: 'gold', label: { ko: '금', en: 'Gold' }, value: '$4,694.60', change: '▲ 1.16%', direction: 'up' }
   ]
 };
 
@@ -157,6 +158,7 @@ async function bootHomepage({ lang = 'ko', respond, summary = STATIC_SUMMARY, po
   elements.get('today-strip-tag').textContent = 'TODAY';
   elements.get('today-strip-notice').hidden = true;
   elements.get('today-strip-date').textContent = DASH;
+  elements.get('today-strip-basis').hidden = true;
   elements.get('today-market-grid').innerHTML = Array.from({ length: 5 }, () => (
     `<div class="today-item" role="listitem"><a class="today-item-link" href="${marketPath}x/"><span class="today-label">X</span><span class="today-value">${DASH}</span><span class="today-change pending">${DASH}</span></a></div>`
   )).join('');
@@ -795,11 +797,32 @@ function soft12(marketDate, unavailable) {
   return payload;
 }
 
+test('A4. a move that rounds to zero is flat: no arrow, no direction colour, in both renderers', async () => {
+  const payload = marketPayload('2026-08-26');
+  // +0.4bp, -0.004%, +0.04 won and -0.001% all show as zero at the strip's precision.
+  payload.rates_fx_volatility.US10Y = quote(5.03, 0.004, 0.08);
+  payload.indices.KOSDAQ = quote(826.87, -0.03, -0.004);
+  payload.rates_fx_volatility.USDKRW = quote(1384.7, 0.04, 0.003);
+  payload.commodities_crypto.GOLD = quote(4689.7, -0.05, -0.001);
+  const expected = { 코스피: ['▲ 0.97%', 'up'], 코스닥: ['0.00%', 'flat'], '원/달러': ['0.0원', 'flat'], '미국 10년물': ['0bp', 'flat'], 금: ['0.00%', 'flat'] };
+
+  const strip = await runHomepage({ fetchResult: payload });
+  const painted = Object.fromEntries([...strip.grid.innerHTML.matchAll(/today-label">([^<]*)<\/span><span class="today-value">[^<]*<\/span><span class="today-change (\w+)">([^<]*)</g)]
+    .map(([, label, direction, change]) => [label, [change, direction]]));
+  assert.deepEqual(painted, expected);
+  assert.doesNotMatch(strip.grid.innerHTML, /[▲▼] 0(?:\.0+)?(?:bp|%|원)/);
+
+  const served = Object.fromEntries(publishedStripItems(payload, 'ko').map(item => [item.label, [item.change, item.direction]]));
+  assert.deepEqual(served, expected);
+  const english = publishedStripItems(payload, 'en').find(item => item.label === 'USD/KRW');
+  assert.deepEqual([english.change, english.direction], ['₩0.0', 'flat']);
+});
+
 test('P. 1.2.0 declared-unavailable USD/KRW keeps the live session and reads "--"', async () => {
   const strip = await runHomepage({ fetchResult: soft12('2026-08-26', ['USDKRW']) });
   assert.equal(strip.date.textContent, 'AUG 26');
   assert.match(strip.grid.innerHTML, /6,808\.21/);
-  assert.match(strip.grid.innerHTML, /USD\/KRW<\/span><span class="today-value">--<\/span>/);
+  assert.match(strip.grid.innerHTML, /원\/달러<\/span><span class="today-value">--<\/span>/);
   assert.doesNotMatch(strip.grid.innerHTML, /1,386\.10/);
   assert.doesNotMatch(strip.grid.innerHTML, /6,742\.74/);
 });
