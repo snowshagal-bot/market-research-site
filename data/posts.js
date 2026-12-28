@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-29-basics-7qxufs",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-28T16:51:28.542Z",
+    "legacyImport": false,
+    "title": "한국거래소에서 내 종목 숫자 찾는 법 로그인 없이 폰으로, 기준일까지 읽기",
+    "seoTitle": "한국거래소 종목 조회, 로그인 없이 폰으로: 종가·외국인·PER 기준일",
+    "subtitle": "",
+    "description": "한국거래소(KRX) 통계 화면이 12월 25일부터 로그인 없이 열린다. 폰에서 내 종목의 종가, 투자자별 매매, 외국인 지분율, PER, 공매도를 찾는 바로가기와 숫자마다 다른 기준일, 다음 금융과 값이 다른 이유를 삼성전자 화면으로 정리했다.",
+    "summary": "한국거래소 「개별종목」 화면에서 종가, 투자자별 매매, 외국인 지분율, PER을 폰으로 로그인 없이 볼 수 있다. 종가는 오후 3시 30분, 외국인 지분율은 전 거래일, PER의 이익은 최근 사업보고서 기준이다. 12월 26일에 연 삼성전자 화면에서 종가 183,700원은 24일, 외국인비율 45.56%는 23일, 공매도 잔고는 22일 숫자였다. PER 27.81배는 2025년 주당순이익 6,605원으로 나눈 값이라 2026년 이익이 들어 있지 않다. 투자자별 매매는 최근 일주일 합계가 먼저 나와 하루치와 구분해야 한다. 다음 금융의 183,900원은 저녁 애프터마켓까지 반영한 가격이다.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 6,
+    "href": "reports/basics-data-guide-11-krx-stock-lookup.html",
+    "coverImage": "covers/2026-12-29-basics-7qxufs.webp",
+    "shareCardImage": "covers/share/2026-12-29-basics-7qxufs.jpg",
+    "coverThumbnail": "covers/2026-12-29-basics-7qxufs-450.webp"
+  },
+  {
     "id": "2026-12-29-note-un998p",
     "type": "note",
     "typeLabel": "Investment Insights",
