@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-28-daily-1npvjeh",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-28",
+    "reportDate": "2026-12-28",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-28T09:40:22.785Z",
+    "legacyImport": false,
+    "title": "코스피 2.05% 하락, SK하이닉스 3.7%, 삼성전자 2.7% 약세, 개인 2조1,699억 순매도",
+    "subtitle": "",
+    "description": "미국의 대중 반도체 수출통제 우려에 SK하이닉스와 삼성전자가 내리며 12월 28일 코스피 5,139.09(-2.05%) 마감 · 외국인 5,503억 순매수(잠정), 개인 2조1,699억 순매도 · 하락 이유와 29일 확인할 것",
+    "summary": "코스피가 28일 5,139.09(-2.05%)로 하락 · 트럼프 대통령이 거부 가능성을 접고 대중 반도체 수출통제 법안을 서명 없이 법이 되게 두겠다고 밝혀 1월 1일(현지) 확정될 전망, SK하이닉스 -3.74%, 삼성전자 -2.72% · 두 종목이 지수 하락폭의 약 70%를 차지한 것으로 추정 · CES 기대로 올랐던 현대차(-4.75%)와 LG전자(-4.39%)도 하락, 중국의 보복 우려에 희토류 관련주는 다시 급등 · 정규장 마감 직후 잠정 집계로 개인이 2조1,699억 순매도, 기관 1조7,003억과 외국인 5,503억은 순매수 · 외국인과 기관이 SK하이닉스와 삼성전자를 함께 샀지만 개인이 두 종목을 1조7,939억 순매도 · 29일은 삼성전자 등의 배당락일, 증권가가 계산한 영향은 코스피 45~60포인트",
+    "takeaway": "미국 반도체 수출통제 우려에 SK하이닉스와 삼성전자가 내리고 개인이 대규모로 순매도",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-28_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-28-daily-1npvjeh.webp",
+    "shareCardImage": "covers/share/2026-12-28-daily-1npvjeh.jpg",
+    "coverThumbnail": "covers/2026-12-28-daily-1npvjeh-450.webp"
+  },
+  {
     "id": "2026-12-28-note-1k4uy3z",
     "type": "note",
     "typeLabel": "Investment Insights",
