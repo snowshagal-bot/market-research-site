@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-29-basics-rxiv7i",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-28T16:53:29.077Z",
+    "legacyImport": false,
+    "title": "How to Look Up a Stock on the Korea Exchange Site In English, without a login, and with the right date",
+    "seoTitle": "Korea Exchange (KRX) Stock Lookup in English, No Login",
+    "subtitle": "",
+    "description": "How to look up a Korean stock in English on the Korea Exchange site, with no login. See which date each number is from and why Google Finance’s P/E differs.",
+    "summary": "The Korea Exchange’s Data Marketplace shows prices, trading by investor type, foreign ownership and P/E ratios for Korean stocks, in English and without a login. On Dec. 26, Samsung Electronics’ ₩183,700 close was from Dec. 24 and its 45.56% foreign ownership from Dec. 23. The exchange’s P/E of 27.81 used 2025 earnings. Google Finance, using more recent earnings, showed 5.75. Trading by investor starts with a total for several days, so check the period first.",
+    "tags": [
+      "korea",
+      "market-basic",
+      "kospi",
+      "kosdaq"
+    ],
+    "readingMinutes": 8,
+    "href": "reports/en/basics-data-guide-11-krx-stock-lookup_EN.html",
+    "translationGroup": "2026-12-29-basics-7qxufs",
+    "coverImage": "covers/2026-12-29-basics-rxiv7i.webp",
+    "shareCardImage": "covers/share/2026-12-29-basics-rxiv7i.jpg",
+    "coverThumbnail": "covers/2026-12-29-basics-rxiv7i-450.webp"
+  },
+  {
     "id": "2026-12-29-basics-7qxufs",
     "type": "basics",
     "typeLabel": "시장 입문",
