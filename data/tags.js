@@ -400,5 +400,11 @@ window.TAG_REGISTRY = {
     "en": "Airlines & Transportation",
     "group": "sector",
     "custom": true
+  },
+  "insurance": {
+    "ko": "보험",
+    "en": "Insurance:",
+    "group": "sector",
+    "custom": true
   }
 };

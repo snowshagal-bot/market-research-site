@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-29-note-s7cdu8",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-28T14:16:28.249Z",
+    "legacyImport": false,
+    "title": "보험사 해약환급금준비금 39조원 줄이기로. 배당까지는 세금과 자본비율이 남았다.",
+    "seoTitle": "해약환급금준비금 39조원 감소와 보험사 배당",
+    "subtitle": "",
+    "description": "금융위원회가 보험사 해약환급금준비금 계산 방식을 고친다. 9월 말 잔액에 모두 적용하면 67.6조원이 28.8조원이 된다. 준비금이 풀려도 남는 법인세와 기본자본비율 기준을 현대해상, 한화생명 등 보험사 6곳의 숫자로 정리했다.",
+    "summary": "9월 말 67.6조원인 보험사 해약환급금준비금은 새 계산 방식을 모두 적용하면 28.8조원이 된다. 줄어드는 준비금 가운데 2026년 결산에 꼭 풀어야 하는 비율은 0%이고 2031년까지 해마다 20%p씩 오른다. 준비금을 풀면 미뤄 둔 법인세를 내야 하는데, 대형 손해보험사 5곳이 미뤄 둔 세금은 4조 9,982억원이다. 2027년 1월 1일부터는 기본자본비율 50% 기준도 생긴다. 9월 말 한화생명은 50.1%, 삼성화재는 210.3%다. 배당을 쉬는 현대해상, 한화손해보험, 한화생명은 배당가능이익이 마이너스로 추정돼, 준비금을 풀어 이를 메우고 남는 돈이 있어야 배당할 수 있다. 회사별 환입액과 3월 말 기본자본비율, 배당 기준일 공시가 다음 확인 지점이다.",
+    "tags": [
+      "korea",
+      "insurance",
+      "policy",
+      "allocation"
+    ],
+    "readingMinutes": 14,
+    "href": "reports/20261229_Investment_Insight_Insurer_Reserve_Release.html",
+    "coverImage": "covers/2026-12-29-note-s7cdu8.webp",
+    "shareCardImage": "covers/share/2026-12-29-note-s7cdu8.jpg",
+    "coverThumbnail": "covers/2026-12-29-note-s7cdu8-450.webp"
+  },
+  {
     "id": "2026-12-28-daily-rowe1u",
     "type": "daily",
     "typeLabel": "Daily",
