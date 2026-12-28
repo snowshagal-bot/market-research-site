@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-28-daily-rowe1u",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-28",
+    "reportDate": "2026-12-28",
+    "registeredDate": "2026-12-28",
+    "registeredAt": "2026-12-28T09:42:14.670Z",
+    "legacyImport": false,
+    "title": "KOSPI falls 2.05%; SK hynix drops 3.7%, Samsung Electronics 2.7%; retail net selling hits ₩2.17tn",
+    "subtitle": "",
+    "description": "The KOSPI fell 2.05% to 5,139.09 on Dec. 28 as U.S. chip export control concerns hit SK hynix and Samsung Electronics. Retail investors net sold ₩2.17tn.",
+    "summary": "The KOSPI fell 2.05% to 5,139.09 on Dec. 28 after President Trump said a bill tightening chip export controls on China would become law without his signature. SK hynix and Samsung Electronics accounted for about 70% of the loss, by our estimate. Hyundai Motor and LG Electronics also fell, while rare-earth stocks surged. In preliminary figures, retail investors net sold ₩2.17tn as institutions and foreign investors bought. Samsung Electronics goes ex-dividend on Dec. 29.",
+    "takeaway": "SK hynix and Samsung Electronics fell on U.S. chip export control concerns as retail investors sold heavily.",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-28_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-28-daily-1npvjeh",
+    "coverImage": "covers/2026-12-28-daily-rowe1u.webp",
+    "shareCardImage": "covers/share/2026-12-28-daily-rowe1u.jpg",
+    "coverThumbnail": "covers/2026-12-28-daily-rowe1u-450.webp"
+  },
+  {
     "id": "2026-12-28-daily-1npvjeh",
     "type": "daily",
     "typeLabel": "주식 리포트",
