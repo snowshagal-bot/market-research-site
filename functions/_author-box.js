@@ -35,7 +35,7 @@ const COPY = {
   en: {
     label: 'Written by',
     bio: count => 'Snowshagal Research follows the Korean stock market every trading day and digs into why it moved the way it did. '
-      + 'It connects industries, policy and the flow of money to read the structure behind a one-line headline. '
+      + 'It connects industries, policy and the flow of money to explain the structure behind a one-line headline. '
       + `${count ? `More than ${count} reports have been published in English so far, and every` : 'Every'} interpretation is built on evidence such as company filings and official statistics.`,
     aboutHref: '/en/about/',
     about: 'About and data sources',
