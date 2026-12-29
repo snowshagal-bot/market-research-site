@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-29-basics-w0jp6k",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-29T09:33:38.290Z",
+    "legacyImport": false,
+    "title": "Why does your stock fall on block deal news?",
+    "seoTitle": "Block Deals in Korea: Why Stocks Can Fall on the News",
+    "subtitle": "",
+    "description": "What a block deal is, how the discount is set, why the stock can fall, and which sales Korean insiders must disclose 30 days before settlement.",
+    "summary": "In a block deal, a holder sells a large number of shares to agreed buyers at once, usually outside regular hours and below the market price. When an existing shareholder sells, no new money goes to the company. Lunit fell 24.2% on Dec. 24, 2026, the day after its chair and CEO disclosed plans to sell 2.25% of its shares. Directors, executives and major shareholders must disclose large trades 30 days before the first settlement date, but some financial investors are exempt.",
+    "tags": [
+      "korea",
+      "flows",
+      "market-basic",
+      "block-deals"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-41-block-deal_EN.html",
+    "translationGroup": "2026-12-29-basics-dmiaq9",
+    "coverImage": "covers/2026-12-29-basics-w0jp6k.webp",
+    "shareCardImage": "covers/share/2026-12-29-basics-w0jp6k.jpg",
+    "coverThumbnail": "covers/2026-12-29-basics-w0jp6k-450.webp"
+  },
+  {
     "id": "2026-12-29-basics-dmiaq9",
     "type": "basics",
     "typeLabel": "시장 입문",
