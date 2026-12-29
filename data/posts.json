@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-30-note-c5ccfm",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-30",
+    "registeredAt": "2026-12-29T19:35:22.993Z",
+    "legacyImport": false,
+    "title": "Korea’s long-dated bond issuance fell by more than ₩20 trillion in 2026. The 30-year yield still rose more than twice as much as the 10-year.",
+    "seoTitle": "Korea’s 2027 Bond Plan and the 30-Year Yield",
+    "subtitle": "",
+    "description": "Korea’s 2027 target for long-dated bonds is 30%, close to 2026’s actual 30.7%. Why the 30-year yield rose more as issuance fell, and what to watch next.",
+    "summary": "Korea’s 2027 bond plan alone cannot show whether the gap between 30- and 10-year yields will narrow. The target share implies ₩65.9tn of long-dated issuance, close to the ₩66.3tn implied for 2026. Implied issuance fell by more than ₩20tn in 2026, yet the 30-year yield rose 70.6bp, 2.3 times the 10-year’s 30.3bp. Hanwha Investment & Securities estimates insurers bought ₩37.5tn less. Korea’s phased World Government Bond Index inclusion ended in November. Watch the Jan. 5 30-year auction.",
+    "tags": [
+      "flows",
+      "korea",
+      "rates",
+      "korea-treasury-bond",
+      "insurance"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/en/20261230_Investment_Insight_Long_Bond_Supply_EN.html",
+    "translationGroup": "2026-12-30-note-oet4yc",
+    "coverImage": "covers/2026-12-30-note-c5ccfm.webp",
+    "shareCardImage": "covers/share/2026-12-30-note-c5ccfm.jpg",
+    "coverThumbnail": "covers/2026-12-30-note-c5ccfm-450.webp"
+  },
+  {
     "id": "2026-12-30-note-oet4yc",
     "type": "note",
     "typeLabel": "투자 인사이트",
