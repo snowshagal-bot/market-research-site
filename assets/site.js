@@ -60,6 +60,16 @@
     return entry ? (entry[l] || entry.ko || '') : '';
   }
 
+  // Tag ids renamed after publishing (old id → current id). The archive's tag
+  // address is `?tag=<id>`, so an old address opens the tag under its current
+  // id. A tag that exists under the old id again takes that address back.
+  const RENAMED_TAG_IDS = { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues' };
+  function currentTagId(id) {
+    if (!id || TAG_REGISTRY[id] || !Object.hasOwn(RENAMED_TAG_IDS, id)) return id;
+    const renamed = RENAMED_TAG_IDS[id];
+    return TAG_REGISTRY[renamed] ? renamed : id;
+  }
+
   function formatTags(tags, loc) {
     if (!Array.isArray(tags) || !tags.length) return '';
     return tags.map(t => tagLabel(t, loc)).filter(Boolean).join(' · ');
@@ -1000,7 +1010,13 @@
   let activeCategory = validTypes.includes(urlParams.get('category')) ? urlParams.get('category') : 'all';
   let activeYear = urlParams.get('year') || 'all';
   let activeMonth = urlParams.get('month') || 'all';
-  let activeTag = urlParams.get('tag') || 'all';
+  let activeTag = currentTagId(urlParams.get('tag')) || 'all';
+  if (urlParams.get('tag') && activeTag !== urlParams.get('tag')) {
+    // An old tag id: show the current one in the address bar too.
+    const renamedUrl = new URL(location.href);
+    renamedUrl.searchParams.set('tag', activeTag);
+    history.replaceState(null, '', renamedUrl);
+  }
   // The archive grows by a report a day, so only the first page is rendered
   // and the reader asks for more. Any change to the result set starts over.
   const ARCHIVE_PAGE = 20;
@@ -1387,7 +1403,7 @@
     activeCategory = validTypes.includes(params.get('category')) ? params.get('category') : 'all';
     activeYear = params.get('year') || 'all';
     activeMonth = params.get('month') || 'all';
-    activeTag = params.get('tag') || 'all';
+    activeTag = currentTagId(params.get('tag')) || 'all';
     archiveShown = ARCHIVE_PAGE;
     activeView = (activeCategory === 'daily' || activeCategory === 'weekly') && params.get('view') === 'calendar' ? 'calendar' : 'list';
     currentCalMonth = params.get('calMonth') || '';

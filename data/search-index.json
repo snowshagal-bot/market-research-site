@@ -293,7 +293,7 @@
       "korea",
       "insurance",
       "policy",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 15,
     "url": "/reports/en/20261229_Investment_Insight_Insurer_Reserve_Release_EN",
@@ -315,7 +315,7 @@
       "korea",
       "insurance",
       "policy",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 14,
     "url": "/reports/20261229_Investment_Insight_Insurer_Reserve_Release",
@@ -1362,7 +1362,7 @@
       "kosdaq",
       "market-basic",
       "korea",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 12,
     "url": "/reports/en/basics-38-preferred-stock_EN",
@@ -1430,7 +1430,7 @@
       "kosdaq",
       "market-basic",
       "korea",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 9,
     "url": "/reports/basics-38-preferred-stock",
@@ -2388,7 +2388,7 @@
     "tags": [
       "korea",
       "market-basic",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 14,
     "url": "/reports/en/Snowshagal_Market_Basics_34_Separate_Dividend_Tax_EN",
@@ -2446,7 +2446,7 @@
     "tags": [
       "korea",
       "market-basic",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 10,
     "url": "/reports/basics-34-dividend-separate-tax",
@@ -3761,7 +3761,7 @@
     "summary": "ActRO's 1-for-1 bonus issue lowers the ex-rights reference price from ₩9,950 to ₩4,975. At 1:06 p.m. KST on Dec. 10, shares traded at ₩5,770 (+15.98%). No cash is raised: ₩4.786bn of share premium becomes share capital. Value includes bonus shares due, even before their scheduled Dec. 30 listing. Korea's T+2 settlement determines eligibility. In a 2022 sample, mean ex-rights day gains fell from 6.61% to 1.59% excluding limit-up stocks.",
     "tags": [
       "korea",
-      "bonus-issue-of-shares",
+      "bonus-issues",
       "rights-offering"
     ],
     "readingMinutes": 14,
@@ -3835,7 +3835,7 @@
     "summary": "액트로는 2026년 11월 25일 1주당 1주를 주는 무상증자를 공시했다. 재원은 주식발행초과금 47억 8,573만 5,000원으로, 새 주식 957만 1,470주에 액면가 500원을 곱한 값이다. 거래소는 12월 9일 종가 9,950원을 바탕으로 10일 권리락 기준가를 4,975원으로 낮췄고, 이날 오후 1시 6분 주가는 5,770원으로 기준가보다 15.98% 높았다. 무상증자는 회사에 돈이 들어오지 않는 장부 안의 이동이라, 기준가 조정만으로는 받을 주식까지 합친 평가액이 바뀌지 않는다. 그 뒤 손익은 시장 주가가 정한다. 새 주식을 받으려면 신주배정기준일까지 결제가 끝나도록 사야 하고, 새 주식은 상장일(액트로는 12월 30일 예정) 무렵 들어온다. 그 전까지 앱 평가액은 옛 주식 수로만 셈해 손실처럼 보일 수 있고, 시가총액도 상장된 주식 수로 계산된다. 2022년 7월까지 권리락 날 평균 6.61% 상승은 상한가 종목을 빼면 1.59%였다.",
     "tags": [
       "korea",
-      "bonus-issue-of-shares",
+      "bonus-issues",
       "rights-offering"
     ],
     "readingMinutes": 10,
@@ -4207,7 +4207,7 @@
       "korea",
       "earnings",
       "market-basic",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 12,
     "url": "/reports/en/basics-data-guide-06-dividend-record-date_EN",
@@ -4258,7 +4258,7 @@
       "korea",
       "earnings",
       "market-basic",
-      "allocation"
+      "dividends"
     ],
     "readingMinutes": 9,
     "url": "/reports/basics-data-guide-06-dividend-record-date",
