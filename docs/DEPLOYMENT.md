@@ -411,6 +411,7 @@ Public `GET /api/announcements` returns only `publish_state = published`, `audie
 
 - **Workflow**: `.github/workflows/calendar-daily-sync.yml` (16:40 KST weekdays) runs `scripts/sync-calendar.mjs`, which calls `POST /api/calendar/sync` and then `?scope=company-names`.
 - **Status codes**: every source answered → `200`; one or more sources failed → `207` with `ok: false` and the failed sources named in the body. Not a 5xx: Cloudflare replaces a 5xx answer from a Function with its own error document when the caller asks for JSON, so the runner only ever saw "Error 502: Bad gateway" and reported `internal` (Dec 2026). The script still reads a 502 body from an older deployment.
+- **BEA (PCE dates)**: reads `https://www.bea.gov/news/schedule` (this year's remaining releases) and `/news/schedule/next-year`, committed as one set. After the year's last Personal Income and Outlays release (late December) this year's page lists none; in December and early January that is accepted only if the page is still BEA's Release Schedule page and next year's page parsed. Next year's page failing or being empty (January) is a note, not a failure. The cancel sweep covers only the dates that were read.
 - **Failure Alerting**: failed runs open or update the GitHub Issue `[Alert] Market calendar sync failure` (`<!-- snowshagal-calendar-sync-alert -->` marker) with the named sources.
 
 ## Report publishing dependencies

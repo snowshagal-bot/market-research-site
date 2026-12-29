@@ -209,9 +209,9 @@ export function parseUsLongDate(value) {
  * "September 30 8:30 AM | News | Personal Income and Outlays, August 2026",
  * so the year comes from the page heading rather than the row.
  */
-export function parseBeaSchedule(html, { year } = {}) {
+export function parseBeaSchedule(html, { year, sourceUrl = BEA_URL } = {}) {
   const rows = tableRows(html);
-  if (!rows.length) throw new SourceParseError('bea', 'no table rows on the page');
+  if (!rows.length) throw emptySchedule('no table rows on the page');
 
   const pageYear = Number(year) || beaScheduleYear(html);
   if (!pageYear) throw new SourceParseError('bea', 'could not determine the schedule year');
@@ -239,13 +239,24 @@ export function parseBeaSchedule(html, { year } = {}) {
       titleEn: 'US Personal Income and Outlays (PCE)',
       sourceType: 'official',
       sourceName: 'bea',
-      sourceUrl: BEA_URL,
+      sourceUrl,
       sourceEventId: `pce:${date}`,
       meta: { release: collapse(cells[cells.length - 1] || '') }
     });
   }
-  if (!events.length) throw new SourceParseError('bea', 'no Personal Income and Outlays releases found');
+  if (!events.length) throw emptySchedule('no Personal Income and Outlays releases found');
   return events;
+}
+
+/**
+ * A page that read cleanly but lists no Personal Income and Outlays release.
+ * The current-year page does this after the year's last release (late
+ * December), so the sync can tell it apart from a page that broke.
+ */
+function emptySchedule(message) {
+  const error = new SourceParseError('bea', message);
+  error.emptySchedule = true;
+  return error;
 }
 
 function beaScheduleYear(html) {
@@ -303,6 +314,8 @@ export function parseBokSchedule(html, { year } = {}) {
 
 export const FOMC_URL = 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm';
 export const BEA_URL = 'https://www.bea.gov/news/schedule';
+/** The coming year's releases, published before the current page empties. */
+export const BEA_NEXT_YEAR_URL = 'https://www.bea.gov/news/schedule/next-year';
 export const bokUrl = year =>
   `https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755&mtgSe=A&pYear=${year}`;
 
