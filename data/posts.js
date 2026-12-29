@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-29-daily-ovu1rc",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-29T09:47:22.071Z",
+    "legacyImport": false,
+    "title": "코스피 1.93% 상승, SK하이닉스 2.0%, 삼성SDI 11.9% 강세, 개인 5,248억 순매수",
+    "subtitle": "",
+    "description": "개인의 순매수 전환과 태양광·2차전지·방산 강세에 12월 29일 코스피 5,238.44(+1.93%) 마감 · 잠정 집계로 개인 5,248억 순매수, 외국인 4,150억 순매도 · 상승 이유와 30일 확인할 것",
+    "summary": "코스피가 배당락일인 29일 5,238.44(+1.93%)로 반등, 28일 하락폭의 약 93% 회복 · 28일 연말 대주주 지정을 앞두고 2조1,699억을 순매도했던 개인이 5,248억 순매수로 전환, 외국인 4,150억과 기관 918억은 순매도(정규장 마감 직후 잠정) · SK하이닉스 +2.03%, 삼성전자 +1.34%로 반등했지만 지수 상승폭의 약 60%는 두 종목 밖에서 나온 것으로 추정 · 중국의 생산능력 조정 방침과 정부의 변전소 확충 계획안에 HD현대에너지솔루션 +26.98%, 한화솔루션 +19.82%, 삼성SDI +11.89% · 미국의 쿠바 공습 뒤 방산주도 강세 · 외국인은 15시 51분 종목별 집계로 SK하이닉스와 삼성전자를 7,027억 팔고 나머지는 2,939억 순매수 · 30일은 올해 마지막 거래일, 5,200 이상 마감과 외국인의 순매수 전환 여부를 확인할 것",
+    "takeaway": "배당락일의 반등, SK하이닉스와 삼성전자만이 아니라 2차전지·방산·건설까지 함께 오른 날",
+    "tags": [
+      "kosdaq",
+      "kospi",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-29_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-29-daily-ovu1rc.webp",
+    "shareCardImage": "covers/share/2026-12-29-daily-ovu1rc.jpg",
+    "coverThumbnail": "covers/2026-12-29-daily-ovu1rc-450.webp"
+  },
+  {
     "id": "2026-12-29-basics-w0jp6k",
     "type": "basics",
     "typeLabel": "Market Basics",
