@@ -16,6 +16,7 @@
 
 import { monthlyExpiryEvents } from './_derivatives-expiry.js';
 import {
+  BEA_NEXT_YEAR_URL,
   BEA_URL,
   BLS_SERIES,
   FOMC_URL,
@@ -227,17 +228,75 @@ export async function syncBls(db, { series, fetchImpl, now }) {
   }
 }
 
+/**
+ * BEA keeps two schedule pages: this year's (`/news/schedule`), which lists
+ * the releases still to come, and next year's (`/news/schedule/next-year`).
+ * After the year's last Personal Income and Outlays release in late December
+ * this year's page lists none, and it only fills again when BEA moves the new
+ * year over in January. Both pages are read and their releases committed as
+ * one set:
+ *
+ * - this year's page is the one that must answer. A broken or unreachable page
+ *   fails the source, as before. Listing no release at all is accepted only in
+ *   December and only when next year's page parsed, because that is the
+ *   year-end gap and not a fault.
+ * - next year's page is a bonus. It may be missing or empty (in January it is
+ *   the year after next), so its failure is a note, never a failure.
+ *
+ * The cancel sweep covers only the span the releases that were read cover, so
+ * a year whose page was not read keeps its stored events.
+ */
 export async function syncBea(db, { years, fetchImpl, now }) {
   let stage = 'fetch';
   try {
-    const html = await fetchText(BEA_URL, fetchImpl);
+    // December, and the first days of January before BEA moves the new year
+    // onto this year's page.
+    const yearEnd = [11, 0].includes(now.getUTCMonth());
+    const read = async url => {
+      let html = '';
+      try {
+        html = await fetchText(url, fetchImpl);
+        return { html, events: parseBeaSchedule(html, { sourceUrl: url }) };
+      } catch (error) {
+        return { html, error };
+      }
+    };
+
+    const current = await read(BEA_URL);
+    const next = await read(BEA_NEXT_YEAR_URL);
+
+    // An answered page with no release left on it, that is still BEA's
+    // schedule page: not a maintenance page, a challenge or another site.
+    const currentIsEmptySchedule = Boolean(current.error?.emptySchedule) && /Release Schedule/i.test(current.html);
+
+    const notes = [];
+    let events = [];
+    if (current.events) {
+      events.push(...current.events);
+    } else if (currentIsEmptySchedule && yearEnd && next.events) {
+      notes.push('this year\'s page lists no release left (year end)');
+    } else {
+      stage = current.error instanceof SourceFetchError ? 'fetch' : 'parse';
+      throw current.error;
+    }
+    if (next.events) {
+      events.push(...next.events);
+    } else {
+      notes.push(`next year's page not read: ${shortError(next.error)}`);
+    }
+
     stage = 'parse';
-    const events = parseBeaSchedule(html);
+    // In January both pages can list the same year; one release is one event.
+    const byId = new Map();
+    for (const event of events) if (!byId.has(event.sourceEventId)) byId.set(event.sourceEventId, event);
+    events = [...byId.values()];
     const dates = events.map(event => event.eventDate).sort();
+
     stage = 'publish';
     return await commitSource(db, {
       sourceName: 'bea', sourceUrl: BEA_URL, events,
-      window: { from: dates[0], to: dates[dates.length - 1] }
+      window: { from: dates[0], to: dates[dates.length - 1] },
+      note: notes.join('; ')
     }, now);
   } catch (error) {
     return failSource(db, { sourceName: 'bea', sourceUrl: BEA_URL, error, stage }, now);

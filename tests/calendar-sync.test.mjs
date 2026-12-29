@@ -9,7 +9,7 @@ import {
   getEventsForMonth,
   getSourceRuns
 } from '../functions/_calendar-events.js';
-import { FAILURE_STAGES, runCalendarSync, syncBok, syncFomc, syncYears } from '../functions/_calendar-sync.js';
+import { FAILURE_STAGES, runCalendarSync, syncBea, syncBok, syncFomc, syncYears } from '../functions/_calendar-sync.js';
 
 class SqliteStatement {
   constructor(database, sql) { this.database = database; this.sql = sql; this.values = []; }
@@ -41,6 +41,7 @@ const PAGES = {
   'cpi.htm': await fixture('bls-cpi.html'),
   'empsit.htm': await fixture('bls-empsit.html'),
   'bea.gov': await fixture('bea-schedule.html'),
+  'bea.gov/news/schedule/next-year': await fixture('bea-schedule-next-year.html'),
   'pYear=2026': await fixture('bok-2026.html'),
   'pYear=2027': await fixture('bok-2027.html'),
   'newsevents/2026-september.htm': await fixture('fed-2026-september.html')
@@ -420,4 +421,81 @@ test('the press conference is never picked up as the decision', async () => {
   await runCalendarSync(db, { fetchImpl: pageFetch(), now: NOW });
   const times = db.rows(`SELECT event_time FROM ${EVENTS_TABLE} WHERE source_name = 'federal-reserve' AND event_time IS NOT NULL`);
   assert.deepEqual([...new Set(times.map(row => row.event_time))], ['14:00']);
+});
+
+/* ------------------------------------------- BEA: this year and next year */
+
+const BEA_NEXT = await fixture('bea-schedule-next-year.html');
+const BEA_EMPTY = await fixture('bea-schedule-empty.html');
+const page = html => ({ ok: true, status: 200, text: async () => html });
+const beaPages = (current, next) => pageFetch({
+  'bea.gov/news/schedule/next-year': next,
+  'bea.gov/news/schedule': current
+});
+const beaRows = db => db.rows(`SELECT event_date, status, source_url FROM ${EVENTS_TABLE} WHERE source_name = 'bea' ORDER BY event_date`);
+
+test('BEA: both pages are read, so next year\'s PCE dates are on the calendar before the year turns', async () => {
+  const db = await freshDb();
+  const result = await syncBea(db, { years: [2026, 2027], fetchImpl: pageFetch(), now: NOW });
+  assert.equal(result.status, 'ok');
+  const rows = beaRows(db);
+  assert.deepEqual(rows.filter(row => row.event_date < '2027').map(row => row.event_date), ['2026-09-30', '2026-10-29', '2026-11-25', '2026-12-23']);
+  assert.equal(rows.filter(row => row.event_date >= '2027').length, 12);
+  assert.ok(rows.find(row => row.event_date === '2027-01-28').source_url.endsWith('/news/schedule/next-year'));
+  db.close();
+});
+
+test('BEA: in late December an emptied current page is the year-end gap, and this year\'s dates are kept', async () => {
+  const db = await freshDb();
+  await syncBea(db, { years: [2026, 2027], fetchImpl: pageFetch(), now: NOW });
+  const result = await syncBea(db, { years: [2026, 2027], fetchImpl: beaPages(page(BEA_EMPTY), page(BEA_NEXT)), now: new Date('2026-12-28T18:10:00Z') });
+
+  assert.equal(result.status, 'ok');
+  assert.equal(result.cancelled, 0, 'the sweep stays inside the year that was read');
+  const rows = beaRows(db);
+  assert.ok(rows.filter(row => row.event_date < '2027').every(row => row.status !== 'cancelled'), 'this year\'s releases are not cancelled');
+  assert.equal(rows.filter(row => row.event_date >= '2027').length, 12);
+  const run = db.row(`SELECT last_status, last_note FROM market_calendar_sources WHERE source_name = 'bea'`);
+  assert.equal(run.last_status, 'ok');
+  assert.match(run.last_note, /year end/);
+  db.close();
+});
+
+test('BEA: an emptied current page still fails outside the year end, or when next year\'s page did not parse', async () => {
+  const db = await freshDb();
+  const september = await syncBea(db, { years: [2026, 2027], fetchImpl: beaPages(page(BEA_EMPTY), page(BEA_NEXT)), now: NOW });
+  assert.equal(september.status, 'error');
+  assert.match(september.error, /no table rows/);
+
+  const noNext = await syncBea(db, { years: [2026, 2027], fetchImpl: beaPages(page(BEA_EMPTY), { ok: false, status: 404, text: async () => '' }), now: new Date('2026-12-28T18:10:00Z') });
+  assert.equal(noNext.status, 'error');
+  db.close();
+});
+
+test('BEA: a current page that is not the schedule page fails even in December', async () => {
+  const db = await freshDb();
+  const maintenance = page('<html><head><title>Site maintenance</title></head><body>Back soon</body></html>');
+  const broken = await syncBea(db, { years: [2026, 2027], fetchImpl: beaPages(maintenance, page(BEA_NEXT)), now: new Date('2026-12-28T18:10:00Z') });
+  assert.equal(broken.status, 'error');
+  assert.equal(broken.stage, 'parse');
+
+  const down = await syncBea(db, { years: [2026, 2027], fetchImpl: beaPages({ ok: false, status: 503, text: async () => '' }, page(BEA_NEXT)), now: new Date('2026-12-28T18:10:00Z') });
+  assert.equal(down.status, 'error');
+  assert.deepEqual({ stage: down.stage, httpStatus: down.httpStatus }, { stage: 'fetch', httpStatus: 503 });
+  assert.equal(beaRows(db).length, 0, 'a failed source writes nothing');
+  db.close();
+});
+
+test('BEA: in January the new year moves onto the current page and a missing next-year page is only a note', async () => {
+  const db = await freshDb();
+  const result = await syncBea(db, { years: [2027, 2028], fetchImpl: beaPages(page(BEA_NEXT), { ok: false, status: 404, text: async () => '' }), now: new Date('2027-01-05T18:10:00Z') });
+  assert.equal(result.status, 'ok');
+  assert.equal(beaRows(db).length, 12);
+  assert.match(db.row(`SELECT last_note FROM market_calendar_sources WHERE source_name = 'bea'`).last_note, /next year's page not read/);
+
+  // Both pages listing the same year (BEA mid-move) count each release once.
+  const same = await syncBea(db, { years: [2027, 2028], fetchImpl: beaPages(page(BEA_NEXT), page(BEA_NEXT)), now: new Date('2027-01-06T18:10:00Z') });
+  assert.equal(same.status, 'ok');
+  assert.equal(same.events, 12);
+  db.close();
 });

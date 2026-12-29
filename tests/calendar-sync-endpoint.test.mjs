@@ -171,7 +171,7 @@ test('a run where every source answered passes', async () => {
 });
 
 test('a run with a failed source still reports what every source did', async () => {
-  // The endpoint answers 502 with a full body; the detail is the point of the
+  // The endpoint answers 207 with a full body; the detail is the point of the
   // run and must survive the failure rather than being thrown away.
   const result = await syncCalendar({
     key: SYNC_KEY,
@@ -182,13 +182,31 @@ test('a run with a failed source still reports what every source did', async () 
         { sourceName: 'bea', status: 'error', error: 'HTTP 503' },
         { sourceName: 'bank-of-korea-2027', status: 'pending', events: 0 }
       ]
-    }), { status: 502, headers: { 'content-type': 'application/json' } })
+    }), { status: 207, headers: { 'content-type': 'application/json' } })
   });
 
   assert.equal(result.ok, false);
   assert.deepEqual(result.failed, ['bea']);
   assert.equal(result.results.length, 3);
   assert.equal(result.results.find(entry => entry.sourceName === 'bank-of-korea-2027').status, 'pending');
+});
+
+test('a run with a failed source still names it from an older deployment that answers 502', async () => {
+  const result = await syncCalendar({
+    key: SYNC_KEY,
+    fetchImpl: async () => new Response(JSON.stringify({
+      ok: false, years: [2026], failed: ['bea'],
+      results: [{ sourceName: 'bea', status: 'error', error: 'HTTP 503' }]
+    }), { status: 502, headers: { 'content-type': 'application/json' } })
+  });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.failed, ['bea']);
+});
+
+test('a failed source is answered with 207, never a 5xx that Cloudflare would replace', async () => {
+  const sync = await readFile(new URL('../functions/api/calendar/sync.js', import.meta.url), 'utf8');
+  assert.match(sync, /outcome\.ok \? 200 : 207/);
+  assert.doesNotMatch(sync, /outcome\.ok \? 200 : 5\d\d/);
 });
 
 test('an authentication failure is named as one', async () => {
@@ -305,7 +323,7 @@ test('a pass that cannot run at all still answers with a named internal failure'
     env: { COMMENTS_DB: db, DISCLOSURE_SYNC_KEY: SYNC_KEY },
     now: new Date('not a date')
   });
-  assert.equal(response.status, 502);
+  assert.equal(response.status, 207, 'the body has to reach the runner, so no 5xx');
   const payload = await response.json();
   assert.equal(payload.ok, false);
   assert.deepEqual(payload.failed, ['internal']);
