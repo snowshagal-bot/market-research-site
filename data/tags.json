@@ -347,15 +347,15 @@
     "group": "company-policy",
     "custom": true
   },
-  "allocation": {
+  "dividends": {
     "ko": "배당",
-    "en": "Allocation",
+    "en": "Dividends",
     "group": "company-policy",
     "custom": true
   },
-  "bonus-issue-of-shares": {
+  "bonus-issues": {
     "ko": "무상증자",
-    "en": "Bonus issue of shares",
+    "en": "Bonus Issues",
     "group": "company-policy",
     "custom": true
   },

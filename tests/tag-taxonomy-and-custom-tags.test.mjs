@@ -210,6 +210,49 @@ test('Tag cleanup 2026-12-05: country tags in 국가·지역, duplicates merged,
   assert.equal(tags['u-s-a'].en, 'U.S.');
 });
 
+test('Tag rename 2026-12-29: 배당 is Dividends, 무상증자 is Bonus Issues, 블록딜 is Block Deals; old ids are on nothing and old addresses still open', () => {
+  const tags = JSON.parse(tagsJsonRaw);
+  assert.deepEqual(tags.dividends, { ko: '배당', en: 'Dividends', group: 'company-policy', custom: true });
+  assert.deepEqual(tags['bonus-issues'], { ko: '무상증자', en: 'Bonus Issues', group: 'company-policy', custom: true });
+  assert.deepEqual(tags['block-deals'], { ko: '블록딜', en: 'Block Deals', group: 'company-policy', custom: true });
+
+  const oldIds = ['allocation', 'bonus-issue-of-shares'];
+  const posts = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'posts.json'), 'utf8'));
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'search-index.json'), 'utf8'));
+  for (const id of oldIds) {
+    assert.equal(tags[id], undefined, id);
+    assert.ok(!posts.some(post => (post.tags || []).includes(id)), id + ' still on a post');
+    assert.ok(!searchIndex.some(entry => (entry.tags || []).includes(id)), id + ' still in the search index');
+  }
+  for (const label of ['Allocation', 'Bonus issue of shares']) {
+    assert.ok(!Object.values(tags).some(tag => tag.en === label), label + ' is still a label');
+  }
+
+  // The archive address is ?tag=<id>: assets/site.js opens an old id as the current one.
+  const site = fs.readFileSync(path.join(rootDir, 'assets', 'site.js'), 'utf8');
+  const source = /  const RENAMED_TAG_IDS = [\s\S]*?\n  function currentTagId\(id\) \{[\s\S]*?\n  \}\n/.exec(site)[0];
+  const resolver = registry => Function('TAG_REGISTRY', `${source}; return { RENAMED_TAG_IDS, currentTagId };`)(registry);
+  const { RENAMED_TAG_IDS, currentTagId } = resolver(tags);
+  assert.deepEqual(RENAMED_TAG_IDS, { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues' });
+  assert.equal(currentTagId('allocation'), 'dividends');
+  assert.equal(currentTagId('bonus-issue-of-shares'), 'bonus-issues');
+  for (const [from, to] of Object.entries(RENAMED_TAG_IDS)) {
+    assert.equal(tags[from], undefined, from + ' must not be a live tag');
+    assert.ok(tags[to], to + ' must be a live tag');
+  }
+  // Everything else is left as it came.
+  assert.equal(currentTagId('dividends'), 'dividends');
+  assert.equal(currentTagId('kospi'), 'kospi');
+  assert.equal(currentTagId('no-such-tag'), 'no-such-tag');
+  assert.equal(currentTagId('constructor'), 'constructor');
+  assert.equal(currentTagId(null), null);
+  // A tag created under the old id later takes its address back.
+  const reused = resolver({ ...tags, allocation: { ko: '자산배분', en: 'Allocation', group: 'market', custom: true } });
+  assert.equal(reused.currentTagId('allocation'), 'allocation');
+  assert.ok(site.includes("let activeTag = currentTagId(urlParams.get('tag')) || 'all';"));
+  assert.ok(site.includes("activeTag = currentTagId(params.get('tag')) || 'all';"));
+});
+
 test('Admin new-tag dialog starts with no group chosen and offers every group, 국가·지역 included', () => {
   const html = fs.readFileSync(path.join(rootDir, 'admin', 'index.html'), 'utf8');
   const select = /<select id="new-tag-group"[^>]*>([\s\S]*?)<\/select>/.exec(html)[1];
