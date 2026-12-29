@@ -1,5 +1,34 @@
 [
   {
+    "id": "2026-12-29-daily-wkxlh2",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-29T09:49:55.704Z",
+    "legacyImport": false,
+    "title": "KOSPI rises 1.93%; SK hynix gains 2.0%, Samsung SDI 11.9%; retail buys net ₩525bn",
+    "subtitle": "",
+    "description": "The KOSPI rose 1.93% to 5,238.44 on Dec. 29 as chip, solar and battery stocks rallied. Preliminary data show retail investors net bought ₩524.8bn.",
+    "summary": "The KOSPI rose 1.93% to 5,238.44 on Dec. 29, recovering about 93% of the previous day’s loss even on the ex-dividend date. SK hynix and Samsung Electronics rebounded, but about 60% of the gain came from other stocks, by our estimate. Solar, battery and defense stocks surged. In preliminary figures, retail investors net bought ₩524.8bn as foreign investors and institutions sold. Dec. 30 is the final session of the year.",
+    "takeaway": "An ex-dividend-day rebound that reached beyond SK hynix and Samsung Electronics to battery, defense and construction stocks",
+    "tags": [
+      "kosdaq",
+      "kospi",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-29_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-29-daily-ovu1rc",
+    "coverImage": "covers/2026-12-29-daily-wkxlh2.webp",
+    "shareCardImage": "covers/share/2026-12-29-daily-wkxlh2.jpg",
+    "coverThumbnail": "covers/2026-12-29-daily-wkxlh2-450.webp"
+  },
+  {
     "id": "2026-12-29-daily-ovu1rc",
     "type": "daily",
     "typeLabel": "주식 리포트",
