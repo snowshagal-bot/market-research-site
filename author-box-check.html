@@ -26,8 +26,8 @@ async function one(i,w){
  if(P&&P.height&&P.bottom>R.top+2)bad.push('overlap '+prev.tagName+'.'+prev.className+Math.round(P.bottom-R.top));
  r=(bad.length?'BAD '+bad.join('; '):'ok')+' h'+Math.round(R.height)+' sw'+sw0+'/'+cw+' '+cs.color;}}catch(e){r='ERR '+e.message}
  if(!show)c.remove();return i+' w'+w+' '+r+(r.startsWith('ok')?'':' '+decodeURIComponent(L[i]));}
-(async()=>{const jobs=[];for(const w of W)for(const i of pick)jobs.push([i,w]);const res=[];
- if(show){for(const j of jobs)res.push(one(...j));await Promise.all(res);out.textContent='done';return}
+(async()=>{await sleep(3500);const jobs=[];for(const w of W)for(const i of pick)jobs.push([i,w]);const res=[];
+ if(show){for(const j of jobs)res.push(one(...j));await Promise.all(res);out.remove();return}
  let k=0;await Promise.all(Array.from({length:4},async()=>{while(k<jobs.length){const n=k++;res[n]=await one(...jobs[n]);out.textContent=k+'/'+jobs.length}}));
  out.textContent='FINISHED ok='+res.filter(x=>/ ok /.test(x)).length+'/'+res.length+'\n'+res.join('\n');})();
 </script></body></html>
