@@ -28,11 +28,11 @@ const reportHtml = canonical => `<!doctype html><html><head><title>T</title><lin
 test('the quoted count is the largest ten strictly below the real one, and left out while small', () => {
   assert.deepEqual([0, 19, 20, 270, 271, 273, 280, 281, NaN, undefined].map(quotedReportCount), [0, 0, 10, 260, 270, 270, 270, 280, 0, 0]);
   assert.doesNotMatch(reportAuthorBox('ko', 3), /지금까지/);
-  assert.match(text(reportAuthorBox('en', 3)), /headline\. Every interpretation/);
+  assert.match(text(reportAuthorBox('en', 3)), /headline\. Its analysis is based on/);
 });
 
 test('the Korean box carries the owner-approved wording word for word', () => {
-  assert.ok(text(reportAuthorBox('ko', 273)).includes('Snowshagal 리서치는 한국 증시를 거래일마다 기록하고, 시장이 왜 그렇게 움직였는지 파고듭니다. 산업과 정책, 돈의 흐름을 연결해 뉴스 한 줄 뒤에 있는 구조를 읽습니다. 지금까지 리포트 270여 편을 냈고, 모든 해석은 공시와 공식 통계 같은 근거 위에 씁니다.'));
+  assert.ok(text(reportAuthorBox('ko', 273)).includes('Snowshagal 리서치는 한국 증시를 거래일마다 기록하고 시장이 움직이는 이유를 분석합니다. 산업과 정책, 돈의 흐름을 연결해 뉴스 한 줄 뒤에 있는 구조를 읽습니다. 지금까지 270여 편의 리포트를 발행했으며, 공시와 공식 통계를 바탕으로 분석합니다.'));
 });
 
 test('neither language claims a team, experts or credentials: /about/ says one editor writes the site', () => {
@@ -53,7 +53,7 @@ for (const lang of ['ko', 'en']) {
       assert.ok(order.every(index => index > 0));
       assert.deepEqual(order, [...order].sort((a, b) => a - b));
       const count = quotedReportCount(posts.filter(item => postLanguage(item) === lang).length);
-      assert.ok(html.includes(lang === 'en' ? `More than ${count} reports` : `리포트 ${count}여 편`));
+      assert.ok(html.includes(lang === 'en' ? `more than ${count} reports` : `${count}여 편의 리포트`));
       const box = html.slice(order[1], order[2]);
       const about = lang === 'en' ? '/en/about/' : '/about/';
       assert.ok(box.includes(`href="${about}" rel="author"`) && box.includes(`href="${about}#contact"`));
