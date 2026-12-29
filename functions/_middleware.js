@@ -33,6 +33,7 @@ import {
   isAdminUiPath
 } from './_host-policy.js';
 import { feedDiscoveryTag } from './_feed.js';
+import { authorBoxCss, reportAuthorBox } from './_author-box.js';
 import { loadReportFacts } from './_report-facts.js';
 import { applyInitialHtmlToRewriter, applyInitialHtmlToString, buildInitialHtml, initialHtmlPage } from './_initial-html.js';
 import { EDGE_TTL, bumpDataVersionLater, edgeCachedValue, normalizedSearch } from './_edge-cache.js';
@@ -558,6 +559,7 @@ export async function onRequest(context) {
   // render a verified replacement.
   let seoFor = null;
   let readingNavigation = '';
+  let authorBox = '';
   let reportTranslationHref = '';
   let reportLinks = null;
   let tags = null;
@@ -575,6 +577,7 @@ export async function onRequest(context) {
       if (post) {
         lang = postLanguage(post);
         reportLinks = { posts, post };
+        authorBox = reportAuthorBox(lang, posts.filter(item => postLanguage(item) === lang).length);
         // The published Market Close for the report's date supplies the
         // numbers the <title> and description quote; without one they fall
         // back to dated wording with no numbers.
@@ -591,8 +594,8 @@ export async function onRequest(context) {
 
   const tagBootstrap = serializeTagRegistryBootstrap(tags);
   const translationAttr = reportLinks ? ` data-translation-href="${escapeHtml(reportTranslationHref)}"` : '';
-  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=fbaf4c9ae3"></script><script src="/assets/report-shell.js?v=e1f3f338cc" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=197aee7bfe"${translationAttr}></script>${engagement}`;
-  const footerStyle = `<style id="site-footer-css">${footerCss()}</style>`;
+  const shell = `${tagBootstrap}<script src="/assets/locale.js?v=fbaf4c9ae3"></script><script src="/assets/report-shell.js?v=cdffbe88eb" data-category="${active}" data-lang="${lang}" data-search-script="/assets/site.js?v=197aee7bfe"${translationAttr}></script>${engagement}`;
+  const footerStyle = `<style id="site-footer-css">${footerCss()}</style>${authorBox ? `<style id="mrs-author-box-css">${authorBoxCss()}</style>` : ''}`;
   const footerMarkup = siteFooter(lang, { reportTranslationHref });
   // One feed link per page, for the page's own language. Any Atom link the
   // uploaded report happened to carry is dropped first, so there is exactly one.
@@ -653,7 +656,7 @@ export async function onRequest(context) {
       body = await rewriteInlineImages(body, url.pathname, imageManifest);
       body = insertBeforeClosingTag(body, 'head', `${FAVICON_TAGS}${seo}${feedLink}${footerStyle}${REPORT_IMAGE_STYLE}`);
       body = insertAfterOpeningTag(body, 'body', REPORT_NAV_SPACER);
-      body = insertBeforeClosingTag(body, 'body', `${readingNavigation}${footerMarkup}${shell}`);
+      body = insertBeforeClosingTag(body, 'body', `${authorBox}${readingNavigation}${footerMarkup}${shell}`);
       body = setHtmlLang(body, lang);
       body = appendGa4ToHtml(body, ga4);
       const headers = new Headers(response.headers);
@@ -723,7 +726,7 @@ export async function onRequest(context) {
         element(element) {
           element.onEndTag(end => { bodyClosed = end.name === 'body'; });
           element.prepend(REPORT_NAV_SPACER, { html: true });
-          element.append(`${readingNavigation}${footerMarkup}${shell}`, { html: true });
+          element.append(`${authorBox}${readingNavigation}${footerMarkup}${shell}`, { html: true });
         }
       })
       .transform(response);

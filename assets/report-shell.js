@@ -57,6 +57,8 @@
     shellHosts.forEach(host => { host.dataset.theme = theme; });
     const footer = document.getElementById('site-footer');
     if (footer) footer.dataset.theme = theme;
+    const authorBox = document.getElementById('mrs-author-box');
+    if (authorBox) authorBox.dataset.theme = theme;
   }
 
   function appendBeforeGlobalFooter(node) {
