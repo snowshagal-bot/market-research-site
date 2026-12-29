@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-30-note-oet4yc",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-30",
+    "registeredAt": "2026-12-29T19:33:03.781Z",
+    "legacyImport": false,
+    "title": "2026년 장기 국고채 발행 20조원 넘게 감소. 30년 금리 상승 폭은 10년의 두 배를 넘었다.",
+    "seoTitle": "2027년 국고채 발행계획과 30년 국고채 금리",
+    "subtitle": "",
+    "description": "2027년 국고채 장기물 목표 비중은 30%이고 2026년 실제 비중은 30.7%였다. 장기물 발행이 20조원 넘게 줄어든 해에 30년 금리가 10년보다 더 오른 배경과 보험사 매수, 1월 30년물 입찰 일정을 숫자로 정리했다.",
+    "summary": "2027년 발행계획만으로는 국고채 30년과 10년의 금리차가 좁혀질지 알 수 없다. 목표 비중을 적용한 만기 20년 이상 국고채 발행은 65.9조원으로 2026년 실적 환산액 66.3조원과 비슷하다. 장기물 발행은 2025년 87.3조원에서 2026년에 20조원 넘게 줄었지만, 국고채 30년 금리는 70.6bp 올라 10년 금리 상승 폭 30.3bp의 2.3배였다. 한화투자증권은 같은 해 보험사의 장기 국고채 매수가 37.5조원 줄었다고 추정하고, 배경으로 금리 상승에 따른 보험부채 감소와 규제 일정 연기를 든다. 세계국채지수의 한국 국채 단계 편입은 11월에 끝났다. 발행 축소와 장기물 매수가 겹친 8~11월에는 30년−10년 금리차가 39.1bp에서 4.6bp로 좁혀졌다. 1월 5일 30년물 입찰, 12월 보험사 매수 통계, 6월 말 발행 비중 재조정이 다음 확인 지점이다.",
+    "tags": [
+      "flows",
+      "korea",
+      "rates",
+      "korea-treasury-bond",
+      "insurance"
+    ],
+    "readingMinutes": 16,
+    "href": "reports/20261230_Investment_Insight_Long_Bond_Supply.html",
+    "coverImage": "covers/2026-12-30-note-oet4yc.webp",
+    "shareCardImage": "covers/share/2026-12-30-note-oet4yc.jpg",
+    "coverThumbnail": "covers/2026-12-30-note-oet4yc-450.webp"
+  },
+  {
     "id": "2026-12-29-daily-wkxlh2",
     "type": "daily",
     "typeLabel": "Daily",
