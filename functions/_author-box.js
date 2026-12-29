@@ -11,7 +11,7 @@ const COUNT_FROM = 20;
 
 /**
  * The round number the box quotes: the largest ten strictly below the count,
- * so "270여 편" and "more than 270" are both true from 271 to 280. 0 when there
+ * so "270여 편의" and "more than 270" are both true from 271 to 280. 0 when there
  * are too few reports to quote.
  */
 export function quotedReportCount(count) {
@@ -24,19 +24,20 @@ export const AUTHOR_NAMES = Object.freeze({ ko: 'Snowshagal 리서치', en: 'Sno
 
 const COPY = {
   ko: {
-    label: '이 글을 쓴 곳',
-    bio: count => 'Snowshagal 리서치는 한국 증시를 거래일마다 기록하고, 시장이 왜 그렇게 움직였는지 파고듭니다. '
+    label: '작성',
+    bio: count => 'Snowshagal 리서치는 한국 증시를 거래일마다 기록하고 시장이 움직이는 이유를 분석합니다. '
       + '산업과 정책, 돈의 흐름을 연결해 뉴스 한 줄 뒤에 있는 구조를 읽습니다. '
-      + `${count ? `지금까지 리포트 ${count}여 편을 냈고, ` : ''}모든 해석은 공시와 공식 통계 같은 근거 위에 씁니다.`,
+      + `${count ? `지금까지 ${count}여 편의 리포트를 발행했으며, ` : ''}공시와 공식 통계를 바탕으로 분석합니다.`,
     aboutHref: '/about/',
     about: '소개와 자료 기준',
     report: '오류 제보'
   },
   en: {
     label: 'Written by',
-    bio: count => 'Snowshagal Research follows the Korean stock market every trading day and digs into why it moved the way it did. '
+    bio: count => 'Snowshagal Research tracks the Korean stock market every trading day and analyzes why it moves. '
       + 'It connects industries, policy and the flow of money to explain the structure behind a one-line headline. '
-      + `${count ? `More than ${count} reports have been published in English so far, and every` : 'Every'} interpretation is built on evidence such as company filings and official statistics.`,
+      + (count ? `It has published more than ${count} reports in English so far, with analysis based on company filings and official statistics.`
+        : 'Its analysis is based on company filings and official statistics.'),
     aboutHref: '/en/about/',
     about: 'About and data sources',
     report: 'Report an error'
