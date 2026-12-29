@@ -1022,7 +1022,8 @@ export function reportArticleStructuredData(post, options = {}) {
       '@type': 'Organization',
       '@id': ORGANIZATION_ID,
       'name': 'Snowshagal',
-      'url': `${PRODUCTION_ORIGIN}/`
+      // The page that says who writes the reports, as the author box links it.
+      'url': `${PRODUCTION_ORIGIN}${lang === 'en' ? '/en/about/' : '/about/'}`
     }
   };
 
