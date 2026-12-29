@@ -406,5 +406,11 @@
     "en": "Insurance:",
     "group": "sector",
     "custom": true
+  },
+  "block-deals": {
+    "ko": "블록딜",
+    "en": "Block Deals",
+    "group": "company-policy",
+    "custom": true
   }
 }

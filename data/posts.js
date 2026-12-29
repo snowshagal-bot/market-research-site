@@ -1,5 +1,32 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-29-basics-dmiaq9",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-29",
+    "reportDate": "2026-12-29",
+    "registeredDate": "2026-12-29",
+    "registeredAt": "2026-12-29T09:29:55.493Z",
+    "legacyImport": false,
+    "title": "내 종목에 블록딜이 떴다, 왜 주가가 빠지나",
+    "seoTitle": "블록딜 뜻·할인율·사전공시: 내 종목에 블록딜이 떴다, 왜 주가가 빠지나",
+    "subtitle": "",
+    "description": "블록딜은 많은 주식을 정해진 상대에게 한 번에 넘기는 거래다. 대개 정규장이 닫힌 시간에 시간외 대량매매로, 시세보다 싸게 넘긴다. 할인율 계산, 주가가 내리는 이유, 30일 전 사전공시 대상, 블록딜 뒤 확인할 공시를 루닛·HPSP·리노공업 사례로 정리했다.",
+    "summary": "블록딜은 많은 주식을 정해진 상대에게 한 번에 넘기는 거래다. 기존 주주가 파는 경우에는 회사에 새 돈이 들어오지 않고 전체 주식 수도 그대로다. 2026년 12월 23일 루닛 의장과 대표가 전체 주식의 2.25%를 팔겠다고 공시하자 다음 날 주가가 24.2% 내렸다. 할인된 가격이 비교 기준이 되고, 주식이 더 나올 수 있고, 회사를 잘 아는 사람이 팔았다는 점 때문에 주가가 내릴 수 있다. 상장사 임원과 주요주주가 일정 규모 이상을 팔려면 첫 결제일 30일 전까지 계획을 공시해야 하지만, 법에서 정한 재무적 투자자는 대상에서 빠진다. 블록딜 가격 아래로 주가가 내려가는 일도 있다. 판 사람과 이유, 할인율, 남은 지분을 확인한다.",
+    "tags": [
+      "korea",
+      "flows",
+      "market-basic",
+      "block-deals"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-41-block-deal.html",
+    "coverImage": "covers/2026-12-29-basics-dmiaq9.webp",
+    "shareCardImage": "covers/share/2026-12-29-basics-dmiaq9.jpg",
+    "coverThumbnail": "covers/2026-12-29-basics-dmiaq9-450.webp"
+  },
+  {
     "id": "2026-12-29-basics-rxiv7i",
     "type": "basics",
     "typeLabel": "Market Basics",
