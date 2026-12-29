@@ -236,9 +236,10 @@ export async function syncCalendar({
     throw new CalendarSyncError('auth', `calendar sync authentication failed (HTTP ${response.status})`, response.status, diagnostics);
   }
 
-  // 502 is how the endpoint reports that some sources failed, and its body
-  // still lists what every source did. That detail is the point of the run,
-  // so it is read rather than thrown away.
+  // The endpoint reports failed sources in its body: 207 since Dec 2026, 502
+  // before (Cloudflare replaced that body with its own error page, which is
+  // why it moved). Either way the body lists what every source did, and that
+  // detail is the point of the run, so it is read rather than thrown away.
   if (!response.ok && response.status !== 502) {
     let errorDetail = '';
     try {

@@ -68,6 +68,13 @@ export async function onRequestPost({ request, env, now = new Date() }) {
 
   // A failed source is a real failure and the workflow should see it, but the
   // sources that did answer have already been written and are not rolled back.
+  //
+  // The failure is said in the body (ok: false and the named sources), with
+  // 207 rather than a 5xx status. Cloudflare answers a 5xx from a Function with
+  // its own error document when the caller asks for JSON, so a 502 carrying
+  // this body reached the runner as a bare "Error 502: Bad gateway" and every
+  // failed source was reported as `internal` (Dec 2026: four runs in a row,
+  // while the Function itself had finished and logged success).
   return json({
     ok: outcome.ok,
     authSource,
@@ -76,7 +83,7 @@ export async function onRequestPost({ request, env, now = new Date() }) {
     failures: outcome.failures,
     results: outcome.results,
     sources
-  }, outcome.ok ? 200 : 502);
+  }, outcome.ok ? 200 : 207);
 }
 
 /** A read-only view of how each source last fared, for the admin surface. */
