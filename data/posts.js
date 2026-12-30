@@ -1,5 +1,31 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-30-basics-1iaqgqw",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-30T15:43:36.043Z",
+    "legacyImport": false,
+    "title": "Korea’s ISA limit: does unused room expire?",
+    "seoTitle": "Korea’s ISA Contribution Limit: Does Unused Room Carry Over?",
+    "subtitle": "",
+    "description": "Unused room in Korea’s ISA carries into the next year, up to ₩100 million per account. Why the plan to end it was dropped, and how the new ISA compares.",
+    "summary": "Korea’s ordinary ISA adds ₩20 million of contribution room each year, and unused room carries forward up to a ₩100 million cap per account. A 2026 account with ₩5 million contributed has ₩35 million available in 2027. A plan to end carryover was dropped in September 2026. Taxable net income up to ₩2 million is exempt and the excess is taxed at 9.9%. The law creating the productive finance ISA takes effect on Jan. 1, 2027, and its launch is reportedly planned for the second half of 2027.",
+    "tags": [
+      "market-basic",
+      "korea"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/basics-42-isa-contribution-limit_EN.html",
+    "translationGroup": "2026-12-30-basics-1yepu95",
+    "coverImage": "covers/2026-12-30-basics-1iaqgqw.webp",
+    "shareCardImage": "covers/share/2026-12-30-basics-1iaqgqw.jpg",
+    "coverThumbnail": "covers/2026-12-30-basics-1iaqgqw-450.webp"
+  },
+  {
     "id": "2026-12-30-basics-1yepu95",
     "type": "basics",
     "typeLabel": "시장 입문",
