@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-30-daily-zlpws4",
+    "type": "daily",
+    "typeLabel": "주식 리포트",
+    "lang": "ko",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-30",
+    "registeredAt": "2026-12-30T10:11:33.322Z",
+    "legacyImport": false,
+    "title": "코스피 1.16% 하락, SK하이닉스 2.9%, 삼성전자 2.8% 약세, 올해 22.9% 상승 마감",
+    "subtitle": "",
+    "description": "D램 가격 상승 둔화 전망에 반도체가 내리며 12월 30일 코스피 5,177.80(-1.16%) 마감, 2026년은 22.87% 상승 · 잠정 집계로 기관 9,194억, 외국인 2,444억 순매도 · 하락 이유와 1월 4일 확인할 것",
+    "summary": "코스피가 올해 마지막 거래일인 30일 5,177.80(-1.16%)으로 하락, 2026년 전체로는 22.87% 상승 · 2027년 1분기 범용 D램 계약가격 상승률이 3~8%로 줄어든다는 전망에 미국 마이크론이 4.5% 내렸고 SK하이닉스 -2.85%, 삼성전자 -2.76% · 개장 때 1.49% 내린 뒤 종가까지 일부 회복, 추정 기여도는 두 종목 합 -1.28%p, 나머지 +0.12%p · 삼성바이오로직스 +8.45%, 에코프로머티 +18.42% 등 바이오와 2차전지가 올라 코스피 오른 종목이 내린 종목의 1.7배, 코스닥은 +2.27% · 기관 9,194억과 외국인 2,444억 순매도, 개인 1조1,406억 순매수(정규장 마감 직후 잠정) · 기관은 15시 51분 종목별 집계로 SK하이닉스와 삼성전자를 8,584억 순매도 · 1월 4일에는 코스피의 5,200 회복과 기관의 순매수 전환 여부를 확인할 것",
+    "takeaway": "SK하이닉스와 삼성전자가 내리며 지수는 떨어졌지만, 바이오와 2차전지가 올라 오른 종목이 더 많았던 2026년 마지막 거래일",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/2026-12-30_Snowshagal_Daily.html",
+    "coverImage": "covers/2026-12-30-daily-zlpws4.webp",
+    "shareCardImage": "covers/share/2026-12-30-daily-zlpws4.jpg",
+    "coverThumbnail": "covers/2026-12-30-daily-zlpws4-450.webp"
+  },
+  {
     "id": "2026-12-30-note-c5ccfm",
     "type": "note",
     "typeLabel": "Investment Insights",
