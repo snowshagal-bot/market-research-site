@@ -1,5 +1,30 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-30-basics-1yepu95",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-30T15:40:25.427Z",
+    "legacyImport": false,
+    "title": "ISA 납입한도, 올해 못 채우면 사라질까",
+    "seoTitle": "ISA 납입한도 이월·비과세 한도·생산적금융 ISA: 올해 못 채우면 사라질까",
+    "subtitle": "",
+    "description": "ISA 납입한도는 한 해 2,000만 원이고, 그해에 못 넣은 한도는 다음 해 한도에 더해진다. 다 합쳐 1억 원까지다. 2026년 8월에 나온 이월 폐지안이 9월에 철회된 과정, 비과세 한도와 세금 계산, 생산적금융 ISA 출시 일정을 2026년 12월 22일 공포된 법으로 정리했다.",
+    "summary": "ISA(개인종합자산관리계좌)는 계좌 안에서 번 이자와 배당의 세금을 줄여 주는 계좌다. 한 해 납입한도는 2,000만 원이고, 못 넣은 한도는 다음 해 한도에 더해져 1억 원까지 쌓인다. 2026년에 가입해 500만 원만 넣었다면 2027년에는 3,500만 원까지 넣을 수 있다. 2026년 8월 3일 정부 세제개편안에는 이월을 없애는 내용이 있었지만 9월 1일 국무회의에서 철회됐고, 12월 22일 공포된 법에도 들어가지 않았다. 일반형은 계약기간 전체의 과세 대상 순이익 200만 원까지 세금이 없고 넘는 금액에 9.9%를 낸다. 이자와 배당을 전액 비과세하는 생산적금융 ISA는 법이 2027년 1월 1일 시행되지만, 계좌는 2027년 하반기에 출시될 예정이라고 보도됐다.",
+    "tags": [
+      "market-basic",
+      "korea"
+    ],
+    "readingMinutes": 10,
+    "href": "reports/basics-42-isa-contribution-limit.html",
+    "coverImage": "covers/2026-12-30-basics-1yepu95.webp",
+    "shareCardImage": "covers/share/2026-12-30-basics-1yepu95.jpg",
+    "coverThumbnail": "covers/2026-12-30-basics-1yepu95-450.webp"
+  },
+  {
     "id": "2026-12-30-daily-1s615jn",
     "type": "daily",
     "typeLabel": "Daily",
