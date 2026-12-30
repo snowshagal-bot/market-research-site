@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-30-daily-1s615jn",
+    "type": "daily",
+    "typeLabel": "Daily",
+    "lang": "en",
+    "date": "2026-12-30",
+    "reportDate": "2026-12-30",
+    "registeredDate": "2026-12-30",
+    "registeredAt": "2026-12-30T10:41:56.369Z",
+    "legacyImport": false,
+    "title": "KOSPI falls 1.16%; SK hynix drops 2.9%, Samsung Electronics 2.8%; index ends 2026 up 22.9%",
+    "subtitle": "",
+    "description": "The KOSPI fell 1.16% to 5,177.80 on Dec. 30 as chip stocks slid. Preliminary data show institutions net sold ₩919.4bn. The index rose 22.87% in 2026.",
+    "summary": "The KOSPI fell 1.16% to 5,177.80 on Dec. 30, ending 2026 up 22.87%. A forecast of slower DRAM price gains hit chip stocks. SK hynix and Samsung Electronics took an estimated 1.28 percentage points off the index. Biotech and battery stocks rose, and the KOSDAQ gained 2.27%. In preliminary figures, institutions net sold ₩919.4bn, foreign investors net sold ₩244.4bn and retail investors net bought ₩1.1406tn. On Jan. 4, watch 5,200 and whether institutions return to net buying.",
+    "takeaway": "SK hynix and Samsung Electronics pulled the KOSPI lower, but biotech and battery stocks rose and gainers outnumbered losers on the last trading day of 2026.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "semiconductors"
+    ],
+    "readingMinutes": 3,
+    "href": "reports/en/2026-12-30_Snowshagal_Daily_EN.html",
+    "translationGroup": "2026-12-30-daily-zlpws4",
+    "coverImage": "covers/2026-12-30-daily-1s615jn.webp",
+    "shareCardImage": "covers/share/2026-12-30-daily-1s615jn.jpg",
+    "coverThumbnail": "covers/2026-12-30-daily-1s615jn-450.webp"
+  },
+  {
     "id": "2026-12-30-daily-zlpws4",
     "type": "daily",
     "typeLabel": "주식 리포트",
