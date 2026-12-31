@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2027-01-01-note-5e6xv7",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2027-01-01",
+    "reportDate": "2027-01-01",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T14:45:46.118Z",
+    "legacyImport": false,
+    "title": "Rates on new Korean mortgages fell for the first time in seven months. The average on existing mortgages hit a 13-year high.",
+    "seoTitle": "Korea Mortgage Rates and the 2027 Reset Calendar",
+    "subtitle": "",
+    "description": "The average rate on new Korean mortgages fell to 4.96% in November 2026, but the average on existing loans hit a 13-year high. See the 2027 COFIX reset calendar.",
+    "summary": "New mortgage rates in Korea averaged 4.96% in November 2026, down for the first time in seven months, while the average on existing loans rose to 4.34%, the highest since April 2013. For mortgages that reset every six months on the new-funding COFIX, the benchmark is 0.84 percentage point higher at an early-January reset than six months earlier. If COFIX stays at 3.74%, rates would rise at resets through mid-June, with spreads and discounts unchanged. December COFIX is due Jan. 15.",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "rates",
+      "policy"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/20270101_Investment_Insight_Mortgage_Rate_Reset_EN.html",
+    "translationGroup": "2027-01-01-note-1jckxno",
+    "coverImage": "covers/2027-01-01-note-5e6xv7.webp",
+    "shareCardImage": "covers/share/2027-01-01-note-5e6xv7.jpg",
+    "coverThumbnail": "covers/2027-01-01-note-5e6xv7-450.webp"
+  },
+  {
     "id": "2027-01-01-note-1jckxno",
     "type": "note",
     "typeLabel": "투자 인사이트",
