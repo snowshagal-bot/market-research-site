@@ -4,6 +4,7 @@ import test from 'node:test';
 import '../assets/locale.js';
 import '../assets/home-editorial.js';
 import { marketMenu as headerMarketMenu } from '../scripts/editorial-header.mjs';
+import { buildHomeInitial } from '../functions/_home-initial.js';
 
 const { renderEdition, renderGuides, titleParts, marketMenu } = globalThis.HOME_EDITORIAL;
 const posts = JSON.parse(await readFile(new URL('../data/posts.json', import.meta.url), 'utf8'));
@@ -49,6 +50,63 @@ test('featured is the newest four Investment Insights and one Research report, n
   // Too few of one kind: the other fills the row.
   const onlyNotes = [1, 2, 3, 4, 5, 6].map(n => fixture('ko', 'note', n));
   assert.equal(slideLinks(renderEdition(onlyNotes, 'ko')).length, 5);
+});
+
+const PIN_ID = '2026-12-31-research-1gxd92r';
+const PIN_LAST_MOMENT = '2027-01-06T23:59:59+09:00';
+const PIN_ENDS = '2027-01-07T00:00:00+09:00';
+const NO19 = { ko: '/reports/20261231_Research_NO19_2026_Korea_Economy_Top10', en: '/reports/en/20261231_Research_NO19_2026_Korea_Economy_Top10_EN' };
+
+test('a pinned report leads the featured row in both languages until its date, then the ordinary rule returns', () => {
+  for (const lang of ['ko', 'en']) {
+    const prefix = lang === 'en' ? '/reports/en/' : '/reports/';
+    // The English edition is matched through its translationGroup.
+    const pin = lang === 'en' ? { id: 'en-edition', translationGroup: PIN_ID } : { id: PIN_ID };
+    const fixtures = [
+      ...[5, 7, 9, 11, 13].map(n => fixture(lang, 'note', n)),
+      fixture(lang, 'research', 1), fixture(lang, 'research', 3, pin), fixture(lang, 'research', 12),
+      fixture(lang, 'basics', 14)
+    ];
+    const names = list => list.map(name => prefix+name);
+    const during = renderEdition(fixtures, lang, PIN_LAST_MOMENT);
+    // First, and the row stays five: the oldest ordinary pick (note-7) goes back to its list.
+    assert.deepEqual(slideLinks(during), names(['research-3', 'note-13', 'research-12', 'note-11', 'note-9']), lang);
+    assert.deepEqual(listLinks(panel(during, 'research')), names(['research-1']), lang);
+    assert.deepEqual(listLinks(panel(during, 'note')), names(['note-7', 'note-5']), lang);
+    assert.match(section(during, 'lead').split('</article>')[0], /href="[^"]*research-3"/);
+    const after = renderEdition(fixtures, lang, PIN_ENDS);
+    assert.deepEqual(slideLinks(after), names(['note-13', 'research-12', 'note-11', 'note-9', 'note-7']), lang);
+    assert.deepEqual(listLinks(panel(after, 'research')), names(['research-3', 'research-1']), lang);
+  }
+});
+
+test('Research NO.19 leads the real featured row through Jan 6 (KST); from Jan 7 the row is newest first again', () => {
+  const ko = posts.find(post => post.id === PIN_ID);
+  assert.equal('/'+ko.href.replace(/\.html$/, ''), NO19.ko);
+  assert.equal('/'+posts.find(post => post.translationGroup === PIN_ID).href.replace(/\.html$/, ''), NO19.en);
+  for (const lang of ['ko', 'en']) {
+    const during = slideLinks(renderEdition(posts, lang, PIN_LAST_MOMENT));
+    assert.equal(during[0], NO19[lang], lang);
+    assert.equal(new Set(during).size, 5, lang);
+    const later = slideLinks(renderEdition(posts, lang, PIN_ENDS));
+    const published = later.map(link => {
+      const post = posts.find(item => '/'+item.href.replace(/\.html$/, '') === link);
+      return post.registeredAt || post.registeredDate;
+    });
+    assert.deepEqual(published, [...published].sort().reverse(), lang+': newest first, nothing held in front');
+  }
+});
+
+test('the server judges the pin at its own request time', async () => {
+  const none = async () => null;
+  for (const lang of ['ko', 'en']) {
+    const url = new URL(lang === 'en' ? 'https://snowshagal.com/en/' : 'https://snowshagal.com/');
+    for (const [now, leads] of [['2027-01-02T09:00:00+09:00', true], [PIN_ENDS, false]]) {
+      const home = await buildHomeInitial(url, {}, posts, { now: new Date(now), readMarket: none, readNotice: none, readGlobal: none });
+      const first = slideLinks(home.edits.find(edit => edit.id === 'home-edition').html)[0];
+      assert.equal(first === NO19[lang], leads, lang+' '+now);
+    }
+  }
 });
 
 test('the carousel renders its hand controls and never a timer', () => {

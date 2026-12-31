@@ -11,6 +11,15 @@
   const FEATURED_TOTAL = 5;
   const LATEST_PER_TAB = 5;
   const DEFAULT_TAB = 'basics';
+  // A report the owner keeps first among the featured for a while, named by
+  // the Korean post id (its English edition carries that id as its
+  // translationGroup). Before `until` it leads the carousel in both
+  // languages; from `until` on the ordinary rule below returns by itself.
+  // An entry past its date does nothing and can be removed at any time.
+  const PINNED_FEATURED = [
+    // Research NO.19, the 2026 year-end review: Dec 31 to Jan 6 (KST).
+    { id: '2026-12-31-research-1gxd92r', until: '2027-01-07T00:00:00+09:00' }
+  ];
   const copy = {
     en: {
       note: 'Investment Insights', research: 'Research', basics: 'Market Basics', daily: 'Daily', weekly: 'Weekly',
@@ -113,8 +122,9 @@
   }
 
   // Featured: the newest Investment Insights and one Research report. When a
-  // language has too few of one, the other fills the row.
-  function featuredPosts(posts) {
+  // language has too few of one, the other fills the row. A pinned report
+  // still in its days comes first; the row stays five, losing its oldest.
+  function featuredPosts(posts, now) {
     const notes = posts.filter(post => post.type === 'note');
     const research = posts.filter(post => post.type === 'research');
     const picked = [...notes.slice(0, FEATURED_NOTES), ...research.slice(0, FEATURED_TOTAL - FEATURED_NOTES)];
@@ -122,7 +132,11 @@
       if (picked.length >= FEATURED_TOTAL) break;
       picked.push(post);
     }
-    return posts.filter(post => picked.includes(post));
+    const ordinary = posts.filter(post => picked.includes(post));
+    const time = new Date(now ?? Date.now()).getTime();
+    const pins = PINNED_FEATURED.filter(pin => time < Date.parse(pin.until));
+    const pinned = posts.find(post => pins.some(pin => post.id === pin.id || post.translationGroup === pin.id));
+    return pinned ? [pinned, ...ordinary.filter(post => post !== pinned)].slice(0, FEATURED_TOTAL) : ordinary;
   }
 
   function slide(post, index, total, text) {
@@ -194,7 +208,9 @@
     return guides.length ? '<ul class="edition-list guide-list">'+guides.map(post => '<li><a class="edition-list-link" href="'+esc(href(post))+'">'+metadata(post, copy[lang], true)+'<strong>'+esc(post.title)+'</strong></a></li>').join('')+'</ul>' : '';
   }
 
-  function renderEdition(input, lang) {
+  // `now` only decides whether a pinned report is still in its days; the
+  // server passes its request time, the browser its own clock.
+  function renderEdition(input, lang, now) {
     const text = copy[lang];
     const posts = editionPosts(input, lang);
     if (!posts.length) return '';
@@ -202,7 +218,7 @@
     const counts = {};
     for (const post of posts) counts[post.type] = (counts[post.type] || 0) + 1;
     // A report appears once on the home page: featured ones leave the lists.
-    const featured = featuredPosts(posts);
+    const featured = featuredPosts(posts, now);
     const used = new Set(featured);
     const groups = tabOrder.map(type => [type, posts.filter(post => post.type === type && !used.has(post)).slice(0, LATEST_PER_TAB)]);
     const weekly = posts.find(post => post.type === 'weekly');
