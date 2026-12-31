@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2027-01-01-note-1jckxno",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2027-01-01",
+    "reportDate": "2027-01-01",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T14:40:37.654Z",
+    "legacyImport": false,
+    "title": "새 주담대 금리 7개월 만에 하락. 이미 빌린 대출의 평균은 13년 만에 최고.",
+    "seoTitle": "주담대 금리 하락과 변동금리 재산정 달력",
+    "subtitle": "",
+    "description": "2026년 11월 새 주담대 금리는 4.96%로 7개월 만에 내렸지만 이미 빌린 대출의 평균은 4.34%로 13년 7개월 만에 가장 높다. 신규취급액 코픽스에 연동된 6개월 변동형이 2027년 상반기 재산정에서 얼마나 바뀌는지 계산했다.",
+    "summary": "새로 빌리는 고정형 주담대 금리는 내렸지만, 신규취급액 코픽스에 연동된 6개월 변동형은 2027년 상반기 재산정에서 금리가 오를 가능성이 크다. 가산금리와 우대금리가 그대로라면 7월 초에 빌린 대출은 1월 초에 0.84%p 오르고, 코픽스가 3.74%에 멈춰도 6월 중순 재산정분까지는 오르는 계산이다. 11월 새 주담대 금리는 4.96%로 0.02%p 내렸고, 이미 빌린 주담대의 평균은 4.34%로 2013년 4월 이후 가장 높다. 2016년 이후 새 금리가 전달 평균보다 낮았던 54달 가운데 44달에 평균이 내렸는데, 지금은 새 금리가 0.62%p 높다. 1월 15일 12월분 코픽스가 3.05%보다 낮은지가 다음 확인 지점이다.",
+    "tags": [
+      "korea",
+      "kospi",
+      "kosdaq",
+      "rates",
+      "policy"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/20270101_Investment_Insight_Mortgage_Rate_Reset.html",
+    "coverImage": "covers/2027-01-01-note-1jckxno.webp",
+    "shareCardImage": "covers/share/2027-01-01-note-1jckxno.jpg",
+    "coverThumbnail": "covers/2027-01-01-note-1jckxno-450.webp"
+  },
+  {
     "id": "2026-12-31-basics-ufifa8",
     "type": "basics",
     "typeLabel": "Market Basics",
