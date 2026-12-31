@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-31-basics-k8zcua",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2026-12-31",
+    "reportDate": "2026-12-31",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T13:37:21.281Z",
+    "legacyImport": false,
+    "title": "대주주 주식이 반대매매됐다, 내 종목은 어떻게 되나",
+    "seoTitle": "대주주 반대매매·최대주주 주식담보대출·담보제공 계약 공시: 내 종목은 어떻게 되나",
+    "subtitle": "",
+    "description": "대주주 반대매매는 최대주주가 주식을 맡기고 빌린 돈을 갚지 못하거나 담보가 모자랄 때 돈을 빌려준 쪽이 그 주식을 파는 일이다. 광진실업의 주식담보제공 계약 공시 다섯 건, 11월 11일 최대주주 변경, 관리종목 지정까지 따라가며 공시에서 미리 볼 숫자를 정리했다.",
+    "summary": "대주주 반대매매는 최대주주가 보유 주식을 담보로 돈을 빌렸다가 제때 갚지 못하거나 담보가 모자라게 됐을 때, 돈을 빌려준 쪽이 그 주식을 팔아 돈을 회수하는 일이다. 회사가 그 빚을 보증하거나 담보를 내주지 않았다면 처분 자체로 회사 돈이 나가지는 않지만, 큰 물량이 예고 없이 처분돼 주가가 급락하고 최대주주가 바뀔 수 있다. 코스닥 상장사 광진실업은 2026년 11월 11일 최대주주 디엔티인터네셔널의 지분이 12.96%에서 0.2%로 줄었고, 주식 수가 그대로인 2대주주 카이로스가 최대주주가 됐다. 그날 종가는 29.88% 내린 1,795원이었고, 시가총액이 200억 원 아래로 내려가 12월 23일 관리종목으로 지정됐다. 회사의 담보 계약 공시에는 비율이 없었지만, 최대주주가 낸 대량보유보고서에는 첫 계약의 담보유지비율 160%가 적혀 있었다. 마지막 계약의 비율은 확인되지 않는다.",
+    "tags": [
+      "market-basic",
+      "korea",
+      "margin-call",
+      "governance",
+      "delisting"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/basics-43-major-shareholder-margin-call.html",
+    "coverImage": "covers/2026-12-31-basics-k8zcua.webp",
+    "shareCardImage": "covers/share/2026-12-31-basics-k8zcua.jpg",
+    "coverThumbnail": "covers/2026-12-31-basics-k8zcua-450.webp"
+  },
+  {
     "id": "2026-12-31-research-1539c5q",
     "type": "research",
     "typeLabel": "Research",

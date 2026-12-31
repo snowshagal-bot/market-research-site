@@ -412,5 +412,11 @@ window.TAG_REGISTRY = {
     "en": "Block Deals",
     "group": "company-policy",
     "custom": true
+  },
+  "margin-call": {
+    "ko": "반대매매",
+    "en": "Margin Call",
+    "group": "market",
+    "custom": true
   }
 };
