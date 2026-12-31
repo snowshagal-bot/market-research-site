@@ -357,7 +357,7 @@ export async function buildHomeInitial(url, env, posts, { now = new Date(), budg
     const bootstrap = {};
 
     const hasPosts = Array.isArray(posts);
-    if (hasPosts) edits.push({ id: 'home-edition', html: globalThis.HOME_EDITORIAL.renderEdition(posts, lang) });
+    if (hasPosts) edits.push({ id: 'home-edition', html: globalThis.HOME_EDITORIAL.renderEdition(posts, lang, now) });
     if (notice) {
       const item = notice.notice;
       if (item) edits.push(...noticeEdits(item, lang));
