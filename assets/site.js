@@ -63,7 +63,7 @@
   // Tag ids renamed after publishing (old id → current id). The archive's tag
   // address is `?tag=<id>`, so an old address opens the tag under its current
   // id. A tag that exists under the old id again takes that address back.
-  const RENAMED_TAG_IDS = { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues' };
+  const RENAMED_TAG_IDS = { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues', 'margin-call': 'forced-sale' };
   function currentTagId(id) {
     if (!id || TAG_REGISTRY[id] || !Object.hasOwn(RENAMED_TAG_IDS, id)) return id;
     const renamed = RENAMED_TAG_IDS[id];

@@ -983,6 +983,7 @@ The current v1 baseline is now in normal operation. There is no predetermined ne
     3. Write `data/posts.js`, `data/tags.js` (`generateTagsJs`) and the search index files (`searchIndexArtifacts`) from them. The metadata revision changes with the ids, so the files are not edited by hand.
     4. Add the old id to `RENAMED_TAG_IDS` in `assets/site.js`. An old address then opens the tag under its current id and shows the current id in the address bar. A tag created under the old id later takes that address back.
   - **2026-12-29 renames.** 배당: `allocation` / Allocation → `dividends` / Dividends (4 KO and 4 EN posts). 무상증자: `bonus-issue-of-shares` / Bonus issue of shares → `bonus-issues` / Bonus Issues (1 KO and 1 EN post). 블록딜 / Block Deals (`block-deals`, 기업·정책) was added when 시장 입문 41편 was published.
+  - **2026-12-31 rename.** 반대매매: `margin-call` / Margin Call → `forced-sale` / Forced Sale (1 KO post, 시장 입문 2026-12-31).
 - `scripts/build-search-index.mjs` — builds the search index and syncs reading time
 - `scripts/backfill-report-metadata.mjs` / `scripts/backfill-report-metadata.manifest.json` — one-off historical metadata backfill (PR C, applied in Production): compare-and-swap against the owner-approved manifest, regenerated through the canonical build; a rerun is a no-op
 - `functions/api/_search-index.js` — shared search index serializer used by the build script, publisher and manager

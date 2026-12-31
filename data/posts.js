@@ -76,7 +76,7 @@ window.RESEARCH_POSTS = [
       "korea",
       "market-basic",
       "delisting",
-      "margin-call"
+      "forced-sale"
     ],
     "readingMinutes": 12,
     "href": "reports/en/basics-43-major-shareholder-margin-call_EN.html",
@@ -105,7 +105,7 @@ window.RESEARCH_POSTS = [
       "korea",
       "market-basic",
       "delisting",
-      "margin-call"
+      "forced-sale"
     ],
     "readingMinutes": 10,
     "href": "reports/basics-43-major-shareholder-margin-call.html",
