@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-31-basics-ufifa8",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2026-12-31",
+    "reportDate": "2026-12-31",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T14:08:46.300Z",
+    "legacyImport": false,
+    "title": "The largest shareholder’s shares were force-sold. What happens to your stock?",
+    "seoTitle": "Forced Sales of Pledged Shares in Korea: What Happens to Your Stock",
+    "subtitle": "",
+    "description": "When a lender sells the largest shareholder’s pledged shares, the price can plunge and control can change. One KOSDAQ case, from pledge filings to watchlist.",
+    "summary": "In Korea, a lender can sell shares the largest shareholder pledged for a loan if the loan goes unpaid or the collateral falls short. The sale itself takes no cash out of the company unless it guaranteed the loan or put up collateral. At Kwang Jin Ind., DNT International’s stake fell from 12.96% to 0.2% on Nov. 11, 2026, and the stock fell 29.88%. It joined the delisting watchlist on Dec. 23. The first loan’s 160% maintenance ratio was in DNT’s own report. The last loan’s ratio is unknown.",
+    "tags": [
+      "governance",
+      "korea",
+      "market-basic",
+      "delisting",
+      "margin-call"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/basics-43-major-shareholder-margin-call_EN.html",
+    "translationGroup": "2026-12-31-basics-k8zcua",
+    "coverImage": "covers/2026-12-31-basics-ufifa8.webp",
+    "shareCardImage": "covers/share/2026-12-31-basics-ufifa8.jpg",
+    "coverThumbnail": "covers/2026-12-31-basics-ufifa8-450.webp"
+  },
+  {
     "id": "2026-12-31-basics-k8zcua",
     "type": "basics",
     "typeLabel": "시장 입문",
