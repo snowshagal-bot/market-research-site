@@ -1,5 +1,34 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2026-12-31-research-1539c5q",
+    "type": "research",
+    "typeLabel": "Research",
+    "lang": "en",
+    "date": "2026-12-31",
+    "reportDate": "2026-12-31",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T11:29:54.877Z",
+    "legacyImport": false,
+    "title": "Korea’s Economy 2026: The 10 Biggest Issues",
+    "seoTitle": "Korea's 10 Biggest Economic Issues of 2026",
+    "subtitle": "",
+    "description": "Korea's ten biggest economic issues of 2026, ranked by size, breadth and surprise. No. 1 is the chip boom, No. 2 the Iran war. With a check of late-2025 forecasts.",
+    "summary": "KOSPI-listed companies made ₩638tn in operating profit in January-September 2026, 3.6 times a year earlier. Yet the KOSPI, which hit 9,385 intraday in June, ended the year at 5,178, near its January level. Most of the added profit came from the two big chipmakers as chip prices rose, and the market doubted those prices would hold. The Iran war sent Brent to $118, and the Bank of Korea raised its base rate to 3.25%. The report ranks ten issues and checks eight late-2025 forecasts.",
+    "tags": [
+      "kospi",
+      "semiconductors",
+      "ai",
+      "policy",
+      "geopolitics"
+    ],
+    "readingMinutes": 18,
+    "href": "reports/en/20261231_Research_NO19_2026_Korea_Economy_Top10_EN.html",
+    "translationGroup": "2026-12-31-research-1gxd92r",
+    "coverImage": "covers/2026-12-31-research-1539c5q.webp",
+    "shareCardImage": "covers/share/2026-12-31-research-1539c5q.jpg",
+    "coverThumbnail": "covers/2026-12-31-research-1539c5q-450.webp"
+  },
+  {
     "id": "2026-12-31-research-1gxd92r",
     "type": "research",
     "typeLabel": "비정기 리서치",
