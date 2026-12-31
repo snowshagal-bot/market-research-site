@@ -103,6 +103,8 @@ Required when Gemini analysis is enabled:
 - Env `DISCLOSURE_LLM_PROVIDER=gemini`
 - Env `DISCLOSURE_LLM_MODEL=gemini-3.5-flash-lite`
 
+Optional fallback when Gemini is busy or fails: Secret `ANTHROPIC_API_KEY` (Claude Haiku 5.5 writes the commentary; see DISCLOSURES.md).
+
 Recommended source and budget env values:
 
 - `DISCLOSURE_SOURCE_PROVIDER=opendart`

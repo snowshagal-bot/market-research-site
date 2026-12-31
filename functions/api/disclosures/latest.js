@@ -105,7 +105,8 @@ export async function onRequestGet({ request, env }) {
         sourceConfigured: config.opendartConfigured,
         llmConfigured: config.primaryProvider === 'gemini'
           ? config.geminiConfigured
-          : config.primaryProvider === 'openai-compatible' ? config.openAiCompatibleConfigured : false
+          : config.primaryProvider === 'openai-compatible' ? config.openAiCompatibleConfigured
+            : config.primaryProvider === 'anthropic' ? config.anthropicConfigured : false
       }
     });
   } catch (error) {

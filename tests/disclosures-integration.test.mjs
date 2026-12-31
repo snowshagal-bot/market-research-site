@@ -306,6 +306,7 @@ test('AI output validation rejects figures absent from filing metadata', () => {
 test('retryable Gemini failure falls back, but authentication failure does not', async () => {
   const db = await seededDb();
   const env = envFor(db, {
+    DISCLOSURE_LLM_RETRY_DELAYS_MS: '0,0',
     DISCLOSURE_LLM_FALLBACK_PROVIDER: 'openai-compatible',
     DISCLOSURE_LLM_FALLBACK_MODEL: 'fallback-model',
     DISCLOSURE_LLM_BASE_URL: 'https://fallback.example/v1',
@@ -322,7 +323,8 @@ test('retryable Gemini failure falls back, but authentication failure does not',
   };
   const output = await analyzeWithLlm({ filing: normalizeFiling(item('20260830000001'), NOW), env, db, now: NOW });
   assert.equal(output.provider, 'openai-compatible');
-  assert.equal(calls, 2);
+  // Gemini's first try and two retries on the 500, then the fallback.
+  assert.equal(calls, 4);
 
   const secondDb = await seededDb();
   let authCalls = 0;
