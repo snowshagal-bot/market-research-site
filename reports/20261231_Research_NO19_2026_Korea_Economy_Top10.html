@@ -839,6 +839,17 @@ table.tb.n27 td.it{width:21%}.when{font-weight:700!important;font-size:14px}
 .sh:not(.endh){padding:58px 0 16px}.sh:not(.endh)::before{width:calc(100% - 36px);margin-bottom:22px}
 .oth .os{grid-template-columns:1fr}.oth .os li{border-right:0;border-bottom:1px solid rgba(255,255,255,.22);padding:14px 0}
 }
+/* 16판: 사이트 상단 바(52px) 아래에서도 표지 한 장이 첫 화면에 들어오게. 큰 숫자는 남는 높이에 맞춰 줄어든다 */
+@supports (container-type:size) and (height:1svh){
+.covw{--ch:100svh}
+#mrs-nav-spacer~.covw{--ch:calc(100svh - 52px)}
+.hero.cov{height:var(--ch);min-height:520px}
+.cov .hc{container-type:size}
+.cov .yr{font-size:clamp(80px,min(33vw,calc(var(--ch)*.52),104cqh),440px)}
+@media (max-width:640px){.cov .yr{font-size:min(52vw,calc(var(--ch)*.3),58cqh)}}
+@media (max-width:900px){.ct{padding-bottom:48px}}
+@media (max-height:571px){.hero.cov{position:relative}}
+}
 /* 홈페이지가 표지를 찍는 화면(480×720): 표지 한 장이 그대로 카드가 된다 */
 @media (min-width:470px) and (max-width:490px) and (max-height:760px){
 .hero.cov{height:100vh;min-height:0}

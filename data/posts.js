@@ -18,14 +18,15 @@ window.RESEARCH_POSTS = [
       "kospi",
       "semiconductors",
       "ai",
-      "geopolitics",
-      "policy"
+      "policy",
+      "geopolitics"
     ],
     "readingMinutes": 12,
     "href": "reports/20261231_Research_NO19_2026_Korea_Economy_Top10.html",
     "coverImage": "covers/2026-12-31-research-1gxd92r.webp",
     "shareCardImage": "covers/share/2026-12-31-research-1gxd92r.jpg",
-    "coverThumbnail": "covers/2026-12-31-research-1gxd92r-450.webp"
+    "coverThumbnail": "covers/2026-12-31-research-1gxd92r-450.webp",
+    "updatedAt": "2026-12-31T11:15:02.771Z"
   },
   {
     "id": "2026-12-30-basics-1iaqgqw",
