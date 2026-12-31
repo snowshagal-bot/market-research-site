@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-31-research-1gxd92r",
+    "type": "research",
+    "typeLabel": "비정기 리서치",
+    "lang": "ko",
+    "date": "2026-12-31",
+    "reportDate": "2026-12-31",
+    "registeredDate": "2026-12-31",
+    "registeredAt": "2026-12-31T11:01:55.594Z",
+    "legacyImport": false,
+    "title": "2026년 한국 경제 10대 이슈",
+    "seoTitle": "2026년 한국 경제 10대 이슈와 전망 채점",
+    "subtitle": "",
+    "description": "2026년 한국 경제 10대 이슈를 경제적 규모, 영향 범위, 예상과의 차이로 순위를 매겼다. 1위는 반도체 호황, 2위는 이란 전쟁이다. 2025년 말 전망 여덟 가지를 실적과 비교하고 2027년 일정을 담았다.",
+    "summary": "코스피 상장사는 2026년 1~9월에 영업이익 638조원을 냈다. 1년 전의 3.6배다. 그런데 코스피는 6월 장중 9,385까지 올랐다가 12월 30일 5,178로 1월 수준에 돌아왔다. 늘어난 이익은 대부분 반도체 가격에서 나왔고, 시장은 그 가격이 2027년에도 유지될지를 의심했다. 이란 전쟁으로 브렌트유는 118달러까지 올랐고, 한국은행은 기준금리를 3.25%까지 올렸다. 10대 이슈의 순위와 이유, 2025년 말 전망 여덟 가지의 결과, 자산별 등락률, 2027년에 확인할 날짜 열두 개를 실었다.",
+    "tags": [
+      "kospi",
+      "semiconductors",
+      "ai",
+      "geopolitics",
+      "policy"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/20261231_Research_NO19_2026_Korea_Economy_Top10.html",
+    "coverImage": "covers/2026-12-31-research-1gxd92r.webp",
+    "shareCardImage": "covers/share/2026-12-31-research-1gxd92r.jpg",
+    "coverThumbnail": "covers/2026-12-31-research-1gxd92r-450.webp"
+  },
+  {
     "id": "2026-12-30-basics-1iaqgqw",
     "type": "basics",
     "typeLabel": "Market Basics",
