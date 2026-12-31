@@ -1114,7 +1114,11 @@ export function reportSeoTags(posts, post, options = {}) {
   const publishedTimeTag = (published ? `<meta property="article:published_time" content="${published}">` : '')
     + (modified ? `<meta property="article:modified_time" content="${modified}">` : '');
 
-  return `<title>${escapeHtml(title)}</title><link rel="canonical" href="${escapeHtml(canonical)}">${alternates}${descriptionTags}`
+  // Bing weighs content-language far above hreflang when it decides which
+  // market a page is for; the static /en/ pages carry the same tag.
+  const contentLanguage = lang === 'en' ? '<meta http-equiv="content-language" content="en-us">' : '';
+
+  return `<title>${escapeHtml(title)}</title><link rel="canonical" href="${escapeHtml(canonical)}">${alternates}${contentLanguage}${descriptionTags}`
     + `<meta property="og:type" content="article">`
     + publishedTimeTag
     + `<meta property="og:site_name" content="Snowshagal">`

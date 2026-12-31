@@ -61,7 +61,7 @@ function page(type, lang) {
   return `<!doctype html>
 <html lang="${lang}" data-site-lang="${lang}">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${en ? '\n<meta http-equiv="content-language" content="en-us">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#f7f4ec">
