@@ -53,7 +53,7 @@ for (const lang of ['ko', 'en']) {
     return `<!doctype html>
 <html lang="${lang}" data-site-lang="${lang}">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8">${en ? '\n  <meta http-equiv="content-language" content="en-us">' : ''}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>${escape(pageTitle)}</title>
