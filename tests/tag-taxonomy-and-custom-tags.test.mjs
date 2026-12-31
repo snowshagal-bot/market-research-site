@@ -233,7 +233,7 @@ test('Tag rename 2026-12-29: 배당 is Dividends, 무상증자 is Bonus Issues, 
   const source = /  const RENAMED_TAG_IDS = [\s\S]*?\n  function currentTagId\(id\) \{[\s\S]*?\n  \}\n/.exec(site)[0];
   const resolver = registry => Function('TAG_REGISTRY', `${source}; return { RENAMED_TAG_IDS, currentTagId };`)(registry);
   const { RENAMED_TAG_IDS, currentTagId } = resolver(tags);
-  assert.deepEqual(RENAMED_TAG_IDS, { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues' });
+  assert.deepEqual(RENAMED_TAG_IDS, { allocation: 'dividends', 'bonus-issue-of-shares': 'bonus-issues', 'margin-call': 'forced-sale' });
   assert.equal(currentTagId('allocation'), 'dividends');
   assert.equal(currentTagId('bonus-issue-of-shares'), 'bonus-issues');
   for (const [from, to] of Object.entries(RENAMED_TAG_IDS)) {
@@ -251,6 +251,23 @@ test('Tag rename 2026-12-29: 배당 is Dividends, 무상증자 is Bonus Issues, 
   assert.equal(reused.currentTagId('allocation'), 'allocation');
   assert.ok(site.includes("let activeTag = currentTagId(urlParams.get('tag')) || 'all';"));
   assert.ok(site.includes("activeTag = currentTagId(params.get('tag')) || 'all';"));
+});
+
+test('Tag rename 2026-12-31: 반대매매 is Forced Sale; margin-call is on nothing and its old address opens forced-sale', () => {
+  const tags = JSON.parse(tagsJsonRaw);
+  assert.deepEqual(tags['forced-sale'], { ko: '반대매매', en: 'Forced Sale', group: 'market', custom: true });
+  assert.equal(tags['margin-call'], undefined);
+  assert.ok(!Object.values(tags).some(tag => tag.en === 'Margin Call'), 'Margin Call is still a label');
+  const posts = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'posts.json'), 'utf8'));
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'search-index.json'), 'utf8'));
+  assert.ok(!posts.some(post => (post.tags || []).includes('margin-call')), 'margin-call still on a post');
+  assert.ok(!searchIndex.some(entry => (entry.tags || []).includes('margin-call')), 'margin-call still in the search index');
+
+  const site = fs.readFileSync(path.join(rootDir, 'assets', 'site.js'), 'utf8');
+  const source = /  const RENAMED_TAG_IDS = [\s\S]*?\n  function currentTagId\(id\) \{[\s\S]*?\n  \}\n/.exec(site)[0];
+  const { currentTagId } = Function('TAG_REGISTRY', `${source}; return { currentTagId };`)(tags);
+  assert.equal(currentTagId('margin-call'), 'forced-sale');
+  assert.equal(currentTagId('forced-sale'), 'forced-sale');
 });
 
 test('Admin new-tag dialog starts with no group chosen and offers every group, 국가·지역 included', () => {

@@ -17,7 +17,7 @@ window.RESEARCH_POSTS = [
     "tags": [
       "market-basic",
       "korea",
-      "margin-call",
+      "forced-sale",
       "governance",
       "delisting"
     ],

@@ -413,9 +413,9 @@ window.TAG_REGISTRY = {
     "group": "company-policy",
     "custom": true
   },
-  "margin-call": {
+  "forced-sale": {
     "ko": "반대매매",
-    "en": "Margin Call",
+    "en": "Forced Sale",
     "group": "market",
     "custom": true
   }
