@@ -55,7 +55,7 @@ window.RESEARCH_POSTS = [
     "coverImage": "covers/2026-12-31-research-1gxd92r.webp",
     "shareCardImage": "covers/share/2026-12-31-research-1gxd92r.jpg",
     "coverThumbnail": "covers/2026-12-31-research-1gxd92r-450.webp",
-    "updatedAt": "2026-12-31T11:15:02.771Z"
+    "updatedAt": "2026-12-31T11:36:46.663Z"
   },
   {
     "id": "2026-12-30-basics-1iaqgqw",
