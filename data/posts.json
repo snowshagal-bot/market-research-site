@@ -1,5 +1,34 @@
 [
   {
+    "id": "2027-01-02-note-15m10gi",
+    "type": "note",
+    "typeLabel": "Investment Insights",
+    "lang": "en",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-02",
+    "registeredAt": "2027-01-01T19:11:06.481Z",
+    "legacyImport": false,
+    "title": "Dunamu shares that Hana Bank, Hanwha and Samsung bought at ₩439,252 ended 2026 at ₩110,000 in OTC trading",
+    "seoTitle": "Naver-Dunamu Deal Blocked: Hana, Hanwha and Samsung Stakes",
+    "subtitle": "",
+    "description": "Hana Bank, Hanwha and Samsung affiliates bought Dunamu shares at ₩439,252. With the Naver deal blocked, here is what to expect from their year-end valuations.",
+    "summary": "In 2026 Hana Bank, Hanwha Investment & Securities, Samsung Securities, Samsung Card and Samsung SDS paid ₩2.21 trillion for Dunamu shares at ₩439,252 each, the price set for the Naver Financial deal. Regulators blocked that deal on Dec. 30, and the OTC price ended the year at ₩110,000. Year-end values will probably be lower than the purchase price, though OTC trading is too thin for that price alone to settle them. Results in February and annual reports in March 2027 will show the numbers.",
+    "tags": [
+      "korea",
+      "policy",
+      "valuation",
+      "crypto",
+      "banks-financials"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/en/20270102_Investment_Insight_Dunamu_Swap_Price_EN.html",
+    "translationGroup": "2027-01-02-note-19straw",
+    "coverImage": "covers/2027-01-02-note-15m10gi.webp",
+    "shareCardImage": "covers/share/2027-01-02-note-15m10gi.jpg",
+    "coverThumbnail": "covers/2027-01-02-note-15m10gi-450.webp"
+  },
+  {
     "id": "2027-01-02-note-19straw",
     "type": "note",
     "typeLabel": "투자 인사이트",
