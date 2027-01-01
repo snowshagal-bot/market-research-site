@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-01-basics-1mwyv26",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2027-01-01",
+    "reportDate": "2027-01-01",
+    "registeredDate": "2027-01-01",
+    "registeredAt": "2027-01-01T13:52:14.848Z",
+    "legacyImport": false,
+    "title": "Where to Find Samsung’s Earnings Forecast And why consensus estimates differ from source to source",
+    "seoTitle": "Samsung Earnings Estimates: Where to Find the Consensus",
+    "subtitle": "",
+    "description": "Look up Samsung Electronics’ earnings forecast on a computer or phone. The Q4 2026 operating profit forecast was ₩126.29 trillion on Jan. 1. Why sources differ.",
+    "summary": "You can look up Samsung Electronics’ earnings forecast on Toss Securities from a computer or on Naver Finance from a phone. On Jan. 1, 2027, both put Q4 2026 operating profit at ₩126.29 trillion. Forecasts differ by date, reports included, averaging method and type of profit. Samsung’s preliminary third-quarter figure of ₩107.4 trillion beat the FnGuide and LSEG forecasts and missed Bloomberg’s. Across 11 past quarters on Toss, the absolute difference from forecasts averaged 20%.",
+    "tags": [
+      "korea",
+      "earnings",
+      "market-basic"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/en/basics-data-guide-12-earnings-consensus_EN.html",
+    "translationGroup": "2027-01-01-basics-qau5j0",
+    "coverImage": "covers/2027-01-01-basics-1mwyv26.webp",
+    "shareCardImage": "covers/share/2027-01-01-basics-1mwyv26.jpg",
+    "coverThumbnail": "covers/2027-01-01-basics-1mwyv26-450.webp"
+  },
+  {
     "id": "2027-01-01-basics-qau5j0",
     "type": "basics",
     "typeLabel": "시장 입문",
