@@ -1,5 +1,33 @@
 window.RESEARCH_POSTS = [
   {
+    "id": "2027-01-02-weekly-1m7jmr1",
+    "type": "weekly",
+    "typeLabel": "Weekly",
+    "lang": "en",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-02",
+    "registeredAt": "2027-01-01T19:48:09.387Z",
+    "legacyImport": false,
+    "title": "KOSPI falls 1.31% for the week; KOSDAQ gains 5.68%",
+    "subtitle": "",
+    "description": "The KOSPI fell 1.31% in the last week of 2026 while the KOSDAQ rose 5.68%. Next: Samsung’s preliminary earnings, DRAM prices, CES and U.S. jobs.",
+    "summary": "The KOSPI fell 1.31% to 5,177.80 on Dec. 28–30, while the KOSDAQ rose 5.68% to 779.11. Samsung Electronics and SK hynix cut the KOSPI’s return by an estimated 2.0 percentage points. Pharmaceuticals gained 9.41%. The PHLX Semiconductor Index fell 3.06% over two U.S. sessions after Korea closed. Next week: the Jan. 4 opening, CES presentations, Samsung’s preliminary earnings expected Jan. 8 and first-quarter DRAM price forecasts.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 7,
+    "href": "reports/en/2027-01-02_Snowshagal_Weekly_EN.html",
+    "translationGroup": "2027-01-02-weekly-1hk69uw",
+    "coverImage": "covers/2027-01-02-weekly-1m7jmr1.webp",
+    "shareCardImage": "covers/share/2027-01-02-weekly-1m7jmr1.jpg",
+    "coverThumbnail": "covers/2027-01-02-weekly-1m7jmr1-450.webp"
+  },
+  {
     "id": "2027-01-02-weekly-1hk69uw",
     "type": "weekly",
     "typeLabel": "위클리 리포트",
