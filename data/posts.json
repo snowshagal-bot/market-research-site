@@ -1,5 +1,31 @@
 [
   {
+    "id": "2027-01-01-basics-qau5j0",
+    "type": "basics",
+    "typeLabel": "시장 입문",
+    "lang": "ko",
+    "date": "2027-01-01",
+    "reportDate": "2027-01-01",
+    "registeredDate": "2027-01-01",
+    "registeredAt": "2027-01-01T13:33:01.069Z",
+    "legacyImport": false,
+    "title": "삼성전자 실적 전망치는 어디서 보나 컨센서스가 곳마다 다른 이유",
+    "seoTitle": "삼성전자 실적 전망치(컨센서스) 보는 곳, 곳마다 다른 이유",
+    "subtitle": "",
+    "description": "삼성전자 4분기 영업이익 전망치는 PC에서는 토스증권 웹, 폰에서는 네이버 증권에서 볼 수 있다. 1월 1일에 확인한 값은 126조 2,875억 원이다. 화면에서 찾는 순서와 에프앤가이드, 블룸버그, LSEG, 연합인포맥스의 숫자가 다른 이유를 실제 사례로 정리했다.",
+    "summary": "삼성전자의 2026년 4분기 영업이익 전망치는 PC에서는 토스증권 웹의 「종목정보」와 「실적」, 폰에서는 네이버 증권의 「재무」 탭에서 볼 수 있다. 1월 1일에 확인한 값은 두 곳 모두 126조 2,875억 원이다. 에프앤가이드 집계로는 12월 14일 131조 4,940억 원에서 열흘 만에 126조 8,190억 원으로 낮아졌다. 3분기 잠정 영업이익 107.4조 원은 LSEG와 에프앤가이드의 전망치를 웃돌고 블룸버그 전망치를 밑돌았다. 전망치는 모은 날짜, 넣은 보고서의 기간, 평균 내는 방법, 이익의 종류에 따라 달라진다. 토스증권 화면에 나온 지난 11개 분기의 영업이익은 위아래를 가리지 않고 예상치와 평균 20% 차이 났다.",
+    "tags": [
+      "korea",
+      "earnings",
+      "market-basic"
+    ],
+    "readingMinutes": 7,
+    "href": "reports/basics-data-guide-12-earnings-consensus.html",
+    "coverImage": "covers/2027-01-01-basics-qau5j0.webp",
+    "shareCardImage": "covers/share/2027-01-01-basics-qau5j0.jpg",
+    "coverThumbnail": "covers/2027-01-01-basics-qau5j0-450.webp"
+  },
+  {
     "id": "2027-01-01-note-5e6xv7",
     "type": "note",
     "typeLabel": "Investment Insights",
