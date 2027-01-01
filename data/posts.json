@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-02-weekly-1hk69uw",
+    "type": "weekly",
+    "typeLabel": "위클리 리포트",
+    "lang": "ko",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-02",
+    "registeredAt": "2027-01-01T19:45:23.883Z",
+    "legacyImport": false,
+    "title": "코스피 한 주 1.31% 하락, 코스닥은 5.68% 상승",
+    "subtitle": "",
+    "description": "코스피는 12월 마지막 주 1.31% 내려 5,177.80, 코스닥은 5.68% 올라 779.11로 2026년을 마쳤습니다. 다음 주는 삼성전자 4분기 잠정실적과 D램 가격, CES 로봇 발표, 미국 고용을 봅니다.",
+    "summary": "코스피는 12월 28~30일 사흘 동안 1.31% 내려 5,177.80, 코스닥은 5.68% 올라 779.11로 마감. 삼성전자와 SK하이닉스가 지수를 약 2.0%p 낮춘 것으로 추정되고 제약 업종은 9.41% 상승. 국내 휴장 중 미국 반도체지수는 이틀 동안 3.06% 하락. 12월 반도체 수출은 사상 최대였지만 DDR5 16Gb 칩 고정가격은 9.8% 하락. 다음 주는 4일 개장, CES 로봇 발표, 8일로 예상되는 삼성전자 잠정실적과 1분기 D램 가격 전망이 핵심.",
+    "tags": [
+      "kospi",
+      "kosdaq",
+      "flows",
+      "foreign-investors",
+      "korea"
+    ],
+    "readingMinutes": 4,
+    "href": "reports/2027-01-02_Snowshagal_Weekly.html",
+    "coverImage": "covers/2027-01-02-weekly-1hk69uw.webp",
+    "shareCardImage": "covers/share/2027-01-02-weekly-1hk69uw.jpg",
+    "coverThumbnail": "covers/2027-01-02-weekly-1hk69uw-450.webp"
+  },
+  {
     "id": "2027-01-02-note-15m10gi",
     "type": "note",
     "typeLabel": "Investment Insights",
