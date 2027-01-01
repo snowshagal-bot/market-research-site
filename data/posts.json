@@ -1,5 +1,33 @@
 [
   {
+    "id": "2027-01-02-note-19straw",
+    "type": "note",
+    "typeLabel": "투자 인사이트",
+    "lang": "ko",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-02",
+    "registeredAt": "2027-01-01T19:08:10.453Z",
+    "legacyImport": false,
+    "title": "하나은행·한화·삼성이 43만9천원에 산 두나무 주식, 연말 장외가는 11만원",
+    "seoTitle": "네이버·두나무 결합 불허, 하나은행·한화·삼성의 두나무 지분",
+    "subtitle": "",
+    "description": "공정위가 네이버파이낸셜과 두나무의 결합을 금지했다. 하나은행·한화투자증권·삼성증권·삼성카드·삼성SDS가 1주 43만9,252원에 산 두나무 주식 2조2천억원어치가 연말 장부에서 어떻게 평가될지 공시와 장외가로 살펴봤다.",
+    "summary": "하나은행·한화투자증권·삼성증권·삼성카드·삼성SDS는 2026년 두나무 주식 504만주를 1주 43만9,252원, 모두 2조2,138억원에 샀다. 네이버파이낸셜과 두나무가 합칠 때 쓰려고 정한 가격이었지만 12월 30일 결합이 금지되면서 공시에서 빠졌다. 12월 31일 장외가는 11만원이고, 현금흐름으로 평가한 우리기술투자의 9월 말 장부가는 34만7,616원이다. 결합이 막히고 두나무 실적도 나빠져 연말 평가액은 산 가격보다 낮아질 가능성이 크다. 장외가는 거래가 적어 그 가격만으로 평가액을 정하기 어렵다. 회사별 평가액은 2027년 2월 실적과 3월 사업보고서에서 확인할 수 있다.",
+    "tags": [
+      "korea",
+      "policy",
+      "valuation",
+      "crypto",
+      "banks-financials"
+    ],
+    "readingMinutes": 13,
+    "href": "reports/20270102_Investment_Insight_Dunamu_Swap_Price.html",
+    "coverImage": "covers/2027-01-02-note-19straw.webp",
+    "shareCardImage": "covers/share/2027-01-02-note-19straw.jpg",
+    "coverThumbnail": "covers/2027-01-02-note-19straw-450.webp"
+  },
+  {
     "id": "2027-01-01-basics-1mwyv26",
     "type": "basics",
     "typeLabel": "Market Basics",
