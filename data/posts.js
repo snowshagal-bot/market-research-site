@@ -51,6 +51,35 @@ window.RESEARCH_POSTS = [
     "coverThumbnail": "covers/2027-01-03-basics-9098zy-450.webp"
   },
   {
+    "id": "2027-01-02-research-td0fxy",
+    "type": "research",
+    "typeLabel": "Research",
+    "lang": "en",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-03",
+    "registeredAt": "2027-01-02T19:57:59.821Z",
+    "legacyImport": false,
+    "title": "Korea’s 2026 Forecast Implies a KRW 20.7tn Drop in Q4 Nominal GDP",
+    "seoTitle": "Korea Nominal GDP Forecast 2027: 8.7% Growth",
+    "subtitle": "",
+    "description": "Korea’s 23.8% nominal growth forecast for 2026 implies a 2.4% Q4 drop from Q3, yet exports rose 12%. If 2026 ends larger, the same 2027 GDP means growth below 8.7%.",
+    "summary": "Even if Korea’s 2027 nominal growth falls short of the 8.7% forecast, that alone would not mean a weaker economy. The 23.8% forecast for 2026 requires Q4 GDP of KRW 846.6tn, 2.4% below Q3, by our calculation. Actual Q4 exports rose 12.0% in won, the customs trade surplus grew about KRW 41tn, and Oct.–Nov. retail sales fell 3.3%. With 2027 GDP fixed at KRW 3,602tn, a flat Q4 means 2027 growth of 8.0%. Also covered: chip profits, wages, corporate tax, household debt and the release calendar.",
+    "tags": [
+      "korea",
+      "semiconductors",
+      "earnings",
+      "fx",
+      "price"
+    ],
+    "readingMinutes": 12,
+    "href": "reports/en/20270102_Research_NO20_Nominal_Growth_Slowdown_Cover_EN.html",
+    "translationGroup": "2027-01-02-research-107fnw1",
+    "coverImage": "covers/2027-01-02-research-td0fxy.webp",
+    "shareCardImage": "covers/share/2027-01-02-research-td0fxy.jpg",
+    "coverThumbnail": "covers/2027-01-02-research-td0fxy-450.webp"
+  },
+  {
     "id": "2027-01-02-research-107fnw1",
     "type": "research",
     "typeLabel": "비정기 리서치",
