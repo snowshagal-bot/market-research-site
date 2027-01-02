@@ -51,6 +51,34 @@
     "coverThumbnail": "covers/2027-01-03-basics-9098zy-450.webp"
   },
   {
+    "id": "2027-01-02-research-107fnw1",
+    "type": "research",
+    "typeLabel": "비정기 리서치",
+    "lang": "ko",
+    "date": "2027-01-02",
+    "reportDate": "2027-01-02",
+    "registeredDate": "2027-01-03",
+    "registeredAt": "2027-01-02T19:52:16.719Z",
+    "legacyImport": false,
+    "title": "정부 전망대로면 4분기 명목 GDP는 3분기보다 20.7조원 적다",
+    "seoTitle": "2027년 명목성장률 8.7%와 4분기 GDP",
+    "subtitle": "",
+    "description": "정부의 2026년 명목성장률 전망 23.8%가 맞으려면 4분기 명목 GDP가 3분기보다 20.7조원 적어야 한다. 4분기 원화 수출은 12% 늘었다. 2026년이 더 크게 끝나면 2027년 성장률은 금액이 정부 전망과 같아도 8.7%보다 낮아진다.",
+    "summary": "2027년 명목성장률이 정부 전망 8.7%보다 낮게 나오더라도 그것만으로 경기가 나빠졌다고 볼 수는 없다. 정부의 2026년 전망 23.8%가 맞으려면 4분기 명목 GDP가 3분기보다 2.4% 적은 846.6조원이어야 하는데, 이는 연간 전망으로 계산한 값이다. 실제 4분기 수출은 원화로 12.0%, 통관 무역흑자는 약 41조원 늘었고 10~11월 소매판매는 3.3% 줄었다. 2027년 금액을 약 3,602조원으로 고정하면 4분기가 3분기와 같기만 해도 2027년 성장률은 8.0%가 된다. 반도체 이익 전망과 임금, 법인세, 가계부채에 주는 영향, 3월까지의 발표 일정도 정리했다.",
+    "tags": [
+      "korea",
+      "semiconductors",
+      "earnings",
+      "fx",
+      "price"
+    ],
+    "readingMinutes": 9,
+    "href": "reports/20270102_Research_NO20_Nominal_Growth_Slowdown_Cover.html",
+    "coverImage": "covers/2027-01-02-research-107fnw1.webp",
+    "shareCardImage": "covers/share/2027-01-02-research-107fnw1.jpg",
+    "coverThumbnail": "covers/2027-01-02-research-107fnw1-450.webp"
+  },
+  {
     "id": "2027-01-02-weekly-1m7jmr1",
     "type": "weekly",
     "typeLabel": "Weekly",
