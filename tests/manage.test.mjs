@@ -184,7 +184,9 @@ test('metadata update preserves immutable fields, keeps HTML, and synchronizes p
   const legacy = { ...basePost, id: 'older', reportDate: '2026-08-01', date: '2026-08-01', href: 'reports/older.html', legacyImport: true };
   const calls = githubMock([legacy, basePost]);
   try {
+    const savedFrom = Date.now();
     const { response, data } = await run();
+    const savedTo = Date.now();
     assert.equal(response.status, 200);
     assert.equal(data.action, 'update');
     const tree = treeFrom(calls);
@@ -196,7 +198,9 @@ test('metadata update preserves immutable fields, keeps HTML, and synchronizes p
     assert.equal(updated.date, '2026-08-12');
     assert.equal(updated.reportDate, '2026-08-12');
     assert.equal(updated.title, '수정한 제목');
-    assert.match(updated.updatedAt, /^2026-/);
+    // updatedAt is the moment of this save (any year), written as an ISO instant.
+    assert.match(updated.updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    assert.ok(Date.parse(updated.updatedAt) >= savedFrom && Date.parse(updated.updatedAt) <= savedTo, updated.updatedAt);
     assert.equal(Object.hasOwn(legacy, 'updatedAt'), false);
     const js = tree.find((entry) => entry.path === 'data/posts.js').content;
     assert.equal(js, `window.RESEARCH_POSTS = ${JSON.stringify(postsFromTree(tree), null, 2)};\n`);
