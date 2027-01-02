@@ -1,5 +1,31 @@
 [
   {
+    "id": "2027-01-03-basics-10ozh83",
+    "type": "basics",
+    "typeLabel": "Market Basics",
+    "lang": "en",
+    "date": "2027-01-03",
+    "reportDate": "2027-01-03",
+    "registeredDate": "2027-01-03",
+    "registeredAt": "2027-01-02T17:58:53.172Z",
+    "legacyImport": false,
+    "title": "When will an Investment Warning end, and at what price?",
+    "seoTitle": "When Is an Investment Warning Lifted in Korea? Dates and Price Tests",
+    "subtitle": "",
+    "description": "How the Korea Exchange lifts an Investment Warning, using AhnLab’s two December 2026 warnings. Includes a calculator for stocks under the same three tests.",
+    "summary": "The Korea Exchange first reviews an Investment Warning on trading day 10, counting the designation date. It is lifted the next trading day if the close is below all three price thresholds. AhnLab’s second warning has its first review on Jan. 12, 2027. As of Dec. 30 the lowest threshold is ₩410,000, and January closes can move it. Market cap rank does not lift a warning. Of 435 warnings placed from January to November 2026 and since lifted, 74.0% ended on the 11th market trading day.",
+    "tags": [
+      "korea",
+      "market-basic"
+    ],
+    "readingMinutes": 11,
+    "href": "reports/en/basics-44-market-warning-release_EN.html",
+    "translationGroup": "2027-01-03-basics-9098zy",
+    "coverImage": "covers/2027-01-03-basics-10ozh83.webp",
+    "shareCardImage": "covers/share/2027-01-03-basics-10ozh83.jpg",
+    "coverThumbnail": "covers/2027-01-03-basics-10ozh83-450.webp"
+  },
+  {
     "id": "2027-01-03-basics-9098zy",
     "type": "basics",
     "typeLabel": "시장 입문",
